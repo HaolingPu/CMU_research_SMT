@@ -104,13 +104,11 @@ Simul-tst-COMMON). A 2-hour watcher in the Claude Code session follows it.
   accept 34,999 with that row named, or add a repetition brake to `force_complete_translation`
   (method change, needs validation). Until decided the decode gate stays unsatisfied.
 
-- [ ] Use the `lilab` private partition where it helps (details in `wiki/entities/babel-cluster.md`):
-  non-preemptible, priority 20000, 16 A6000, 8 GPUs/user, interactive allowed. FP8-on-A6000 is
-  verified working (job 10372018), so the only code blocker left is the hardcoded
-  `--gres=gpu:L40S:N` in 212 sbatch files. A6000 is ~2x slower than L40S on paper; measure one
-  worker before moving any throughput-sensitive stage.
-
-### P0 — right after decode reaches 40,000
+- [x] DECIDED 2026-09-09: keep production decode/training on `preempt`, not `lilab`. lilab has only
+  16 A6000 total with an 8-GPU per-user cap, which cannot hold the 24-GPU decode fan-out, and it is
+  routinely fully used by the lab. Use lilab only for interactive `/data` shells
+  (`srun --partition=lilab --qos=lilab_qos --cpus-per-task=4 --mem=16G --time=04:00:00 --pty bash`).
+  Reference facts, including the verified FP8-on-A6000 result, stay in `wiki/entities/babel-cluster.md`.
 - [x] Run the verifier over rows 0–39,999 and build the one-JSON-per-utterance view.
   (Raw root: 40,000 unique, 0 missing, 1,793 duplicates from task_00/01. Dedup
   symlink view `<decode_root>-dedup` built by `external_runner/dedupe_decode_root.py`,
