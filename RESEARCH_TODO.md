@@ -104,6 +104,11 @@ Simul-tst-COMMON). A 2-hour watcher in the Claude Code session follows it.
   accept 34,999 with that row named, or add a repetition brake to `force_complete_translation`
   (method change, needs validation). Until decided the decode gate stays unsatisfied.
 
+- [ ] Use the `lilab` private partition where it helps (details in `wiki/entities/babel-cluster.md`):
+  non-preemptible, priority 20000, 16 A6000, 8 GPUs/user, interactive allowed. Blockers before any
+  GPU use: all 212 sbatch files hardcode `--gres=gpu:L40S:N`, and FP8 checkpoints are untested on
+  Ampere A6000. First step is a single-worker smoke test on lilab.
+
 ### P0 — right after decode reaches 40,000
 - [x] Run the verifier over rows 0–39,999 and build the one-JSON-per-utterance view.
   (Raw root: 40,000 unique, 0 missing, 1,793 duplicates from task_00/01. Dedup

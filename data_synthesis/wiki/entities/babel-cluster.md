@@ -87,3 +87,41 @@ source manifests under `/data/group_data/li_lab/siqiouya/...` ([[gigaspeech]]).
 - [[megatron-swift]], [[synthesis-pipeline]], [[streaming-inference]], [[checkpoint-evaluation]],
   [[metricx]], [[gigaspeech]]
 - code: every `*.sbatch` / `submit_*.sh` under `../codes/` and `scripts/`
+
+## Private lab partition `lilab` (confirmed 2026-09-09)
+
+The Babel admin bot DM'd Haoling on 2026-09-08: our lab has priority scheduling, used as
+`--partition=lilab --qos=lilab_qos`. Verified against Slurm the next day.
+
+| property | lilab | preempt (what every run has used so far) |
+|---|---|---|
+| nodes | `babel-n5-20`, `babel-w9-28` | ~120 shared |
+| GPUs | 16 × **A6000** (48 GB, Ampere) | L40S (48 GB, Ada) |
+| GPUs per user | **8** (`MaxTRESPU`) | 24 |
+| jobs per user | 10 (50 queued) | 24 |
+| QoS priority | **20000** | 1000 |
+| preemptible by others | **no** (it preempts *down* the chain) | yes, constantly |
+| max wall time | 20 days | 31 days |
+| interactive `srun --pty` | allowed | not allowed |
+| account / QoS | `leili` / `lilab_qos` | `preempt_qos`, `preempt_cpu_qos` |
+
+Verified with `sbatch --test-only`: a 2-GPU A6000 job starts immediately and lists
+`Preempts: <jobid>`; 8 GPUs is accepted; 10 GPUs is rejected; a CPU-only job is accepted but is
+queued behind GPU work rather than preempting.
+
+**Three things to know before moving work there.**
+
+1. **Every sbatch in this repo hardcodes `--gres=gpu:L40S:N`** (212 files). On lilab that request
+   fails with `Requested node configuration is not available`, because the nodes carry A6000. Use
+   `--gres=gpu:A6000:N`, or drop the type and write `--gres=gpu:N`.
+2. **FP8 weights are the open risk.** The samplers and translator are FP8
+   (`Qwen3.8-27B-FP8`, `Qwen3.6-35B-A3B-FP8`). A6000 is Ampere (compute capability 8.6) and has no
+   native FP8; L40S is Ada (8.9) and does. vLLM may fall back to a dequantising kernel or refuse
+   the checkpoint outright. **Untested.** Run one worker on lilab before planning any decode there.
+3. **Our jobs preempt labmates.** The test showed a lilab submission evicting another member's
+   running job. Coordinate before taking all 8 GPUs for a long run.
+
+**Where lilab clearly wins today:** interactive sessions with `/data` mounted, which the login
+nodes cannot give (`srun --partition=lilab --qos=lilab_qos --cpus-per-task=4 --mem=16G
+--time=04:00:00 --pty bash`), and any stage that must not be preempted. The 24-GPU decode fan-out
+does not fit inside the 8-GPU cap, so large decodes stay on `preempt`.
