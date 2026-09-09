@@ -418,3 +418,53 @@ produced. The guard is behaving correctly: it refuses a degenerate completion in
 Options (decision pending, no method change made): accept 34,999 of 35,000 rows and let the decode
 gate allow that one named row; or add a repetition brake (presence/frequency penalty) to the
 completion call only, which is a synthesis-method change and would need its own validation.
+
+### Does the training data cause the Simul-tst repetition loops? No (2026-09-09)
+
+Hypothesis: the trained model loops on Simul-tst because the synthesis translator wrote loops into
+the training targets. Tested on the six zh training manifests, target = concatenation of the
+assistant turns, `rep_frac` = share of characters inside a unit of ≤80 chars repeated 3+ times:
+
+| training set | rows | distinct 4-gram (mean) | rows rep>30% | rows rep>50% | worst example |
+|---|---|---|---|---|---|
+| consensus ambiguity 12.5k **(model loops)** | 12,472 | 0.994 | 0.00 % | 0.00 % | 0.14 |
+| consensus ambiguity 17.3k **(model loops)** | 17,265 | 0.995 | 0.00 % | 0.00 % | 0.14 |
+| EAST-even + Qwen3.6 (clean model) | 11,056 | 0.995 | 0.04 % | 0.01 % | 0.80 |
+| Simul-MuST-C + Qwen3.6 (clean model) | 12,196 | 0.990 | 0.21 % | 0.04 % | **1.00** |
+| EAST-even (clean model) | 11,625 | 0.994 | 0.03 % | 0.01 % | 0.39 |
+| hibiki (clean model) | 12,858 | 0.993 | 0.00 % | 0.00 % | 0.10 |
+
+**The direction is the opposite of the hypothesis.** The two datasets whose checkpoints loop have
+the *cleanest* targets and not a single row above 30 % repeated span; the datasets whose
+checkpoints never loop contain the actual degenerate rows, e.g. Simul-MuST-C holds
+`什么你看到？什么你看到？什么你看到？什么你看到？什么你看到？` (rep_frac 1.00) and EAST holds
+`走，走，走，走，走。`. So a handful of repetitive training rows neither causes nor prevents
+inference-time loops, and cleaning the targets would not have fixed Simul-tst.
+
+Second hypothesis, that consensus data teaches the model never to stay silent, is also refuted:
+empty assistant turns are 23.0 % for consensus-ambiguity versus 19.3 % for hibiki and 20.1 % for
+Simul-MuST-C, both of which are lower yet produce loop-free models (EAST is much higher at 34–37 %).
+Turns per example (6.8 vs 6.9) and characters per non-empty turn (20.0 vs 19.9) are likewise
+indistinguishable between consensus-ambiguity and hibiki.
+
+What remains unexplained is why consensus-trained checkpoints loop on non-speech audio while
+alignment-trained ones do not, given near-identical surface statistics. A plausible but untested
+account: alignment targets tie each turn to words actually present in that audio chunk, whereas
+consensus targets are "safe continuations" agreed by the futures, so with no speech the model
+continues the text instead of emitting nothing. Testing that needs a probe of audio dependence,
+not another corpus statistic.
+
+### Dropping degenerate rows instead of failing a task (implemented)
+
+The precise signal for the synthesis failure is already available and needs no heuristic:
+`finish_reason == "length"` on the boundary completion, which the guard checks. Calibration from
+the table above shows a text-only repetition threshold would be unsafe, because legitimate Chinese
+reduplication reaches rep_frac 0.35–1.00 in short turns. What was wrong was the blast radius: one
+bad row killed a 1,459-row task and then the whole `afterok` chain.
+
+New opt-in flags (default off, historical fail-fast preserved):
+`--max-dropped-rows N` records a failing row to `<verbose-dir>/dropped_rows.jsonl`
+(`row_idx`, `utt_id`, `reason`, `error_type`, timestamp) and continues, failing the task only when
+more than N rows drop; `--dropped-rows-log` overrides the path. Both the serial and the concurrent
+row loops now catch per-row exceptions. The worker passes `MAX_DROPPED_ROWS` and accepts
+`written + dropped == rows_per_task`. 48 tests pass.

@@ -31,6 +31,8 @@ fi
 TARGETED_NUM_FUTURES="${TARGETED_NUM_FUTURES:-20}"
 MIN_VOTERS_RATIO="${MIN_VOTERS_RATIO:-1.0}"
 FUTURE_SRC_WINDOW="${FUTURE_SRC_WINDOW:-1}"
+# Rows the decoder may skip (recorded in dropped_rows.jsonl) rather than failing the whole task.
+MAX_DROPPED_ROWS="${MAX_DROPPED_ROWS:-0}"
 
 ROWS_PER_TASK=$(( (TOTAL_ROWS + NUM_TASKS - 1) / NUM_TASKS ))
 START_ROW=$(( ROW_OFFSET + TASK_ID * ROWS_PER_TASK ))
@@ -133,6 +135,7 @@ start_ts=$(date +%s)
   --row-idx "${START_ROW}" \
   --max-rows "${ROWS_PER_TASK}" \
   --num-concurrent-cases "${NUM_CONCURRENT_CASES}" \
+  --max-dropped-rows "${MAX_DROPPED_ROWS}" \
   --skip-existing \
   --output-jsonl "${TASK_DIR}/per_utt/_.jsonl" \
   --verbose --compact-verbose --verbose-dir "${TASK_DIR}/verbose" \
@@ -140,9 +143,16 @@ start_ts=$(date +%s)
   2>&1 | tee -a "${TASK_DIR}/run.log"
 
 actual=$(find "${TASK_DIR}/per_utt" -maxdepth 1 -name '*.json' -type f | wc -l)
-if (( actual != ROWS_PER_TASK )); then
-  echo "[ERROR] wrote ${actual}/${ROWS_PER_TASK} outputs" >&2
+dropped=0
+if [[ -f "${TASK_DIR}/verbose/dropped_rows.jsonl" ]]; then
+  dropped=$(sort -u "${TASK_DIR}/verbose/dropped_rows.jsonl" | wc -l)
+fi
+if (( actual + dropped != ROWS_PER_TASK )); then
+  echo "[ERROR] wrote ${actual}/${ROWS_PER_TASK} outputs (${dropped} dropped)" >&2
   exit 1
+fi
+if (( dropped > 0 )); then
+  echo "[WARN] ${dropped} row(s) dropped; see ${TASK_DIR}/verbose/dropped_rows.jsonl" >&2
 fi
 printf 'task=%s rows=%s elapsed_seconds=%s prompt=%s\n' \
   "${TASK_ID}" "${actual}" "$(( $(date +%s) - start_ts ))" "${PROMPT_VERSION:-future_set_v2_two_groups}" >"${DONE_FILE}"

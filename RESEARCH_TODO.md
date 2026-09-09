@@ -92,7 +92,13 @@ Simul-tst-COMMON). A 2-hour watcher in the Claude Code session follows it.
 - [x] Simul-MuST-C Qwen3.6 teacher control finished 2026-09-08 (train 10329392_2, ACL eval 10352244,
   Simul-tst eval 10352246): the two-method teacher study is complete; both controls are loop-free.
 
-- [ ] DECIDE: 35k run row `AUD0000000233_363` (global row 25,745) fails the sentence-end guard
+- [x] RESOLVED 2026-09-09: row `AUD0000000233_363` dropped with Haoling's approval (decode gate
+  10371661 carries it in ALLOW_MISSING_UTTS). Training-data repetition is NOT the cause of the
+  Simul-tst loops (wiki table: looping datasets are the cleanest); empty-turn rate is not the cause
+  either. `--max-dropped-rows` added so one bad row cannot stall a pipeline again.
+- [ ] OPEN: why consensus-trained checkpoints loop on non-speech audio and alignment-trained ones do
+  not, given near-identical corpus statistics. Needs an audio-dependence probe, not another corpus stat.
+- [ ] superseded: DECIDE: 35k run row `AUD0000000233_363` (global row 25,745) fails the sentence-end guard
   deterministically because the synthesis translator emits a repetition loop on a subject-less
   fragment (diagnosed job 10371576; max_tokens 128/256/512 all loop). Either let the decode gate
   accept 34,999 with that row named, or add a repetition brake to `force_complete_translation`

@@ -138,6 +138,13 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--targeted-sampler-context", choices=["source-and-target", "source-only"],
                    default="source-and-target",
                    help="Opt-in source-only removes committed target text from both sampler prompt and seed.")
+    p.add_argument("--max-dropped-rows", type=int, default=0,
+                   help="Rows whose decode raises (e.g. the sentence-end guard refusing a degenerate "
+                        "completion) are recorded and skipped instead of failing the task, as long as "
+                        "no more than this many are dropped. 0 keeps the historical fail-fast behaviour.")
+    p.add_argument("--dropped-rows-log", default="",
+                   help="JSONL file receiving one record per dropped row (default: "
+                        "<verbose-dir>/dropped_rows.jsonl when --verbose-dir is set).")
     p.add_argument("--contrastive-notes", action="store_true",
                    help="v3 JSON only: each contrastive item must also name the reading it resolves "
                         "(object with suffix and resolves); the note is kept in the audit, not in the future.")
@@ -2429,25 +2436,53 @@ def main() -> None:
     num_concurrent = max(1, args.num_concurrent_cases)
     row_items = [(idx, s.to_dict()) for idx, (_, s) in enumerate(rows.iterrows())]
     failures: List[str] = []
+    drops_path = args.dropped_rows_log or (
+        os.path.join(args.verbose_dir, "dropped_rows.jsonl") if args.verbose_dir else None)
+
+    def record_failure(row_idx: int, row_dict: Dict[str, Any], exc: BaseException) -> None:
+        """One unusable row must not cost the other rows in this task."""
+        utt = str(row_dict.get(args.id_column, row_dict.get("id", f"row_{row_idx}")))
+        print(f"[ERROR] Row {row_idx} ({utt}) raised: {exc}", file=sys.stderr, flush=True)
+        failures.append(f"Row {row_idx} ({utt}): {exc}")
+        if drops_path:
+            os.makedirs(os.path.dirname(drops_path) or ".", exist_ok=True)
+            with open(drops_path, "a", encoding="utf-8") as stream:
+                stream.write(json.dumps({
+                    "row_idx": row_idx, "utt_id": utt, "reason": str(exc),
+                    "error_type": type(exc).__name__,
+                    "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                }, ensure_ascii=False) + "\n")
 
     if num_concurrent <= 1:
         for row_idx, row_dict in row_items:
-            _process_one_row(row_idx, row_dict)
+            try:
+                _process_one_row(row_idx, row_dict)
+            except Exception as exc:
+                record_failure(row_idx, row_dict, exc)
     else:
         print(f"[Concurrent] {len(row_items)} rows, {num_concurrent} workers")
         with ThreadPoolExecutor(max_workers=num_concurrent) as executor:
-            futs = {executor.submit(_process_one_row, ri, rd): ri for ri, rd in row_items}
+            futs = {executor.submit(_process_one_row, ri, rd): (ri, rd) for ri, rd in row_items}
             for fut in as_completed(futs):
+                row_idx, row_dict = futs[fut]
                 try:
                     fut.result()
                 except Exception as exc:
-                    row_id = futs[fut]
-                    print(f"[ERROR] Row {row_id} raised: {exc}", file=sys.stderr)
-                    failures.append(f"Row {row_id}: {exc}")
+                    record_failure(row_idx, row_dict, exc)
 
     if failures:
-        print(f"[FATAL] {len(failures)} row(s) failed", file=sys.stderr)
-        raise SystemExit(1)
+        allowed = max(0, int(args.max_dropped_rows))
+        where = f" (recorded in {drops_path})" if drops_path else ""
+        if len(failures) > allowed:
+            print(f"[FATAL] {len(failures)} row(s) failed, more than --max-dropped-rows={allowed}{where}",
+                  file=sys.stderr)
+            for item in failures[:20]:
+                print(f"  {item}", file=sys.stderr)
+            raise SystemExit(1)
+        print(f"[DROPPED] {len(failures)} row(s) dropped, within --max-dropped-rows={allowed}{where}",
+              file=sys.stderr)
+        for item in failures:
+            print(f"  {item}", file=sys.stderr)
 
 
 if __name__ == "__main__":
