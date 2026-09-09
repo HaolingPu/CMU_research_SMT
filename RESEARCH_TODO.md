@@ -1,6 +1,6 @@
 # Research TODO
 
-Updated: 2026-09-05 23:01 ET
+Updated: 2026-09-09 ET
 
 This is the working task list for the ambiguity-aware future-consensus
 simultaneous translation project. Do not change the active 40K run's frozen
@@ -24,6 +24,52 @@ writing 1,793 duplicate copies; those are excluded by the dedup symlink view
 was resubmitted from that view at 10:15 ET (jobs 10323222–10323232: SEGALE →
 MetricX QE → length filter → convert → LoRA train → eval on ACL 6060 dev and
 Simul-tst-COMMON). A 2-hour watcher in the Claude Code session follows it.
+
+### P0 — needs a decision from Haoling and the mentor: the ms-swift empty-turn loss bug
+- [x] Read Siqi's 2026-09-07 report in `#simulsst-will-siqi-jiaxuan` and verify it against the
+  ms-swift source pinned in our container (`swift3.9.1`). Confirmed: an assistant turn whose
+  content is `""` contributes **zero supervised tokens** — `_add_dynamic_eos` cannot restore its
+  `<|im_end|>` because there is no labeled token in front of it. Details, mechanism and the
+  upstream-not-fixed check are in `wiki/entities/megatron-swift.md`.
+- [x] Measure our exposure (job 10372629, `scripts/train/count_empty_turns.sbatch`):
+  **19,545 / 84,896 turns (23.0%)** of the matched-12,500 consensus manifest carried no loss;
+  29.5% of rows contain at least one such turn; longest run of consecutive empty turns is 23.
+  `hibiki_maxm1` (m=1 only) is 46.7% / 100% of rows — Siqi's "m=1 效果这么烂" in one number.
+- [x] Found the change: `LeiLiLab/Open-LiveTranslate` branch `exp/m1-wait-gate` (tip `f378b53`,
+  unmerged, tag `archive/exp-m1-wait-gate`). **There is no ms-swift fix.** Siqi's response is a
+  wait *gate*: `data/scripts/s2t/wait_gate_manifest.py` re-times the corpus so only every N-th
+  turn speaks, plus a matching inference-time `WAIT_GATE`. Gate-closed turns still emit `""`, so
+  the loss hole is untouched. The `D_ungated` control proves it teaches no waiting policy.
+  Numbers and quotes in `wiki/entities/megatron-swift.md`.
+- [x] Held the pending 35k training job **10356216** (`JobHeldUser`, 2026-09-09) so it cannot
+  train on buggy masking. Upstream chain still runs; release with `scontrol release 10356216`.
+  Recorded in the run manifest.
+- [x] **Route chosen (2026-09-09): the ms-swift `loss_scale` plugin**, pointed out by Lei.
+  `swift/plugin/loss_scale/loss_scale.py` is the sanctioned hook for "which tokens get loss";
+  `scripts/train/plugins/turn_end_loss_scale.py` overrides `get_loss_scale` so the turn-closing
+  separator is trained, and `--external_plugins` + `--loss_scale train_turn_end` load it with the
+  container untouched. **Verified in the real container** (job 10373217, Qwen3-Omni template):
+  stock trains 3/5 assistant `<|im_end|>` and 6 tokens; `train_turn_end` trains 5/5 and 12 tokens
+  — the empty turns go from zero supervision to trained.
+- [x] Retrains submitted 2026-09-09 on preempt/preempt_qos, `-train_turn_end` exp suffix so the
+  stock checkpoints are untouched: consensus 10373617, hibiki 10373618, EAST-even 10373619,
+  Simul-MuST-C-fixed-v2 10373620. Manifest `~/slurm_runs/turnend_retrain_20260909/`.
+  A non-default scale forces `--load_from_cache_file false`: it changes the LABELS, and a stale
+  tokenized cache would silently train the old ones.
+- [ ] Score the four `-train_turn_end` checkpoints against their stock twins on ACL 6060 dev and
+  Simul-tst-COMMON. The question that matters: do the Simul-tst repetition loops go away?
+- [ ] Then decide the 35k arm. Job 10356216 is still held and holds the OLD script (sbatch snapshots
+  at submit time), so it must be resubmitted with the plugin, not released.
+- [ ] Superseded options, kept for the record:
+  (a) patch ms-swift's `_add_dynamic_eos` in a container overlay so empty turns are supervised —
+      the only route that actually teaches waiting, but retrains every arm;
+  (b) adopt Siqi's wait gate — proven +5.8 BLEU on their setup, but it spends latency to buy it
+      and changes the shared inference policy, so it is a fairness question;
+  (c) train as-is and stop claiming the model learns a release policy.
+- [ ] Re-open the Simul-tst loop question with this in hand. The bug is a plausible cause of
+  "the model cannot emit nothing on the TED jingle", but the census shows `EAST-even12500`
+  (34.0% empty) and Simul-MuST-C (22.8%) have equal or worse exposure and are loop-free, so it
+  is not on its own the discriminator. See `wiki/experiments/2026-09-ambiguity-12500-tst-failure-audit.md`.
 
 ### P0 — needs a decision from Haoling
 - [x] Cancel main-array tasks 0 and 1. (Cancelled by Haoling 2026-09-05 10:05 ET.)

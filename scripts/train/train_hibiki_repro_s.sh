@@ -6,7 +6,9 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128GB
 #SBATCH --gres=gpu:L40S:4
-#SBATCH --partition=general
+#SBATCH --partition=preempt
+#SBATCH --qos=preempt_qos
+#SBATCH --requeue
 #SBATCH --exclude=babel-p9-32,babel-p5-24,babel-t9-16
 #SBATCH --time=1-00:00:00
 ##SBATCH --dependency=afterok:job_id
@@ -32,6 +34,21 @@ WANDB_MODE=${WANDB_MODE:-disabled}
 EXP_NAME=gigaspeech-zh-hibiki-s-bsz4
 TRAIN_DATASET=/data/group_data/li_lab/haolingp/data_synthesis/gigaspeech/hibiki/train_s_zh-hibiki_backup-audio.jsonl
 
+# Stock ms-swift gives an empty assistant turn no loss at all: its <|im_end|> is
+# never labelled, so "wait" is never supervised (wiki/entities/megatron-swift.md).
+# LOSS_SCALE=train_turn_end registers scripts/train/plugins/turn_end_loss_scale.py
+# and trains every turn's end token. Default keeps the stock behaviour.
+LOSS_SCALE="${LOSS_SCALE:-default}"
+PLUGIN_PATH="${PLUGIN_PATH:-/home/haolingp/CMU_research_SMT/scripts/train/plugins/turn_end_loss_scale.py}"
+# A non-default loss_scale changes the LABELS, not just the weights. Re-use of a
+# tokenized cache built under the stock scale would silently train the old labels
+# and make the fix a no-op, so a non-default scale always re-tokenizes.
+CACHE_TOKENIZED="${CACHE_TOKENIZED:-true}"
+if [[ "${LOSS_SCALE}" != "default" ]]; then
+  EXP_NAME="${EXP_NAME}-${LOSS_SCALE}"
+  CACHE_TOKENIZED=false
+fi
+
 apptainer exec \
   --nv \
   --env "MODELSCOPE_CACHE=/home/haolingp/.cache/modelscope/" \
@@ -43,6 +60,9 @@ apptainer exec \
   --env "EXP_NAME=${EXP_NAME}" \
   --env "train_dataset=${TRAIN_DATASET}" \
   --env "SSL_CERT_FILE=/home/haolingp/CMU_research_SMT/scripts/train/cacert.pem" \
+  --env "LOSS_SCALE=${LOSS_SCALE}" \
+  --env "PLUGIN_PATH=${PLUGIN_PATH}" \
+  --env "CACHE_TOKENIZED=${CACHE_TOKENIZED}" \
   docker://modelscope-registry.us-west-1.cr.aliyuncs.com/modelscope-repo/modelscope:ubuntu22.04-cuda12.8.1-py311-torch2.8.0-vllm0.11.0-modelscope1.31.0-swift3.9.1 \
   bash -c '
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
@@ -52,8 +72,10 @@ ENABLE_AUDIO_OUTPUT=False \
 megatron sft \
     --load /data/user_data/haolingp/ckpts/pretrained/llm/Qwen3-Omni-30B-A3B-Instruct-mcore/ \
     --dataset ${train_dataset} \
+    --external_plugins ${PLUGIN_PATH} \
+    --loss_scale ${LOSS_SCALE} \
     --split_dataset_ratio 0.01 \
-    --load_from_cache_file true \
+    --load_from_cache_file ${CACHE_TOKENIZED} \
     --train_type lora \
     --lora_rank 32 \
     --lora_alpha 32 \
