@@ -114,12 +114,20 @@ queued behind GPU work rather than preempting.
 1. **Every sbatch in this repo hardcodes `--gres=gpu:L40S:N`** (212 files). On lilab that request
    fails with `Requested node configuration is not available`, because the nodes carry A6000. Use
    `--gres=gpu:A6000:N`, or drop the type and write `--gres=gpu:N`.
-2. **FP8 weights are the open risk.** The samplers and translator are FP8
-   (`Qwen3.8-27B-FP8`, `Qwen3.6-35B-A3B-FP8`). A6000 is Ampere (compute capability 8.6) and has no
-   native FP8; L40S is Ada (8.9) and does. vLLM may fall back to a dequantising kernel or refuse
-   the checkpoint outright. **Untested.** Run one worker on lilab before planning any decode there.
+2. **FP8 weights: tested, and they work.** A6000 is Ampere (compute capability 8.6) with no native
+   FP8, but vLLM serves the FP8 checkpoints anyway through a dequantising kernel. Verified on
+   2026-09-09 (job 10372018, `babel-s9-16`, an A6000 node in `preempt` so no labmate was evicted):
+   `Qwen3.6-35B-A3B-FP8` came up healthy at `GPU_MEM_UTIL=0.85` and returned a correct translation,
+   `叉子飞散成十几块碎片。` Server readiness took 147 s versus 78 s for the same script on an L40S
+   (job 10371576), so expect it to be slower, but it is not blocked.
 3. **Our jobs preempt labmates.** The test showed a lilab submission evicting another member's
    running job. Coordinate before taking all 8 GPUs for a long run.
+
+**Speed.** L40S is the stronger card on paper: same 48 GB, but ~864 vs ~768 GB/s of memory
+bandwidth and roughly 2.3x the BF16 tensor throughput, plus native FP8 that the A6000 lacks. Our
+decode is prefill-heavy (13 probe prompts of ~400 tokens per consensus step), which is the
+compute-bound direction, so expect a noticeable slowdown per worker on A6000. Not yet measured
+end to end.
 
 **Where lilab clearly wins today:** interactive sessions with `/data` mounted, which the login
 nodes cannot give (`srun --partition=lilab --qos=lilab_qos --cpus-per-task=4 --mem=16G

@@ -105,9 +105,10 @@ Simul-tst-COMMON). A 2-hour watcher in the Claude Code session follows it.
   (method change, needs validation). Until decided the decode gate stays unsatisfied.
 
 - [ ] Use the `lilab` private partition where it helps (details in `wiki/entities/babel-cluster.md`):
-  non-preemptible, priority 20000, 16 A6000, 8 GPUs/user, interactive allowed. Blockers before any
-  GPU use: all 212 sbatch files hardcode `--gres=gpu:L40S:N`, and FP8 checkpoints are untested on
-  Ampere A6000. First step is a single-worker smoke test on lilab.
+  non-preemptible, priority 20000, 16 A6000, 8 GPUs/user, interactive allowed. FP8-on-A6000 is
+  verified working (job 10372018), so the only code blocker left is the hardcoded
+  `--gres=gpu:L40S:N` in 212 sbatch files. A6000 is ~2x slower than L40S on paper; measure one
+  worker before moving any throughput-sensitive stage.
 
 ### P0 — right after decode reaches 40,000
 - [x] Run the verifier over rows 0–39,999 and build the one-JSON-per-utterance view.
