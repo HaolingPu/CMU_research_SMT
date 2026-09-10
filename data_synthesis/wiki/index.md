@@ -44,6 +44,10 @@ Master catalog. See [[WIKI.md]] for conventions.
 - [[infinisst-omni]] — the streaming agent + trained checkpoint family
 
 ## Experiments
+- [[2026-09-suffix-icl-v3-50cases]] - same-50-case v3 prompt rerun (10345238/10345239), frozen old archive and paired Experiments viewer; results pending.
+- [[2026-09-east-qwen36-teacher-results]] - EAST 12.5K teacher control complete on both sets: higher-chunk BLEU improves, XCOMET regresses; 6,114 training-row replacements limit causal attribution. Full unfiltered tables and Simul control status.
+- [[2026-09-source-only-boundary-50cases]] - completed paired synthesis pilot and exact per-chunk sampler-input review; not speech evaluation.
+- [[2026-09-ambiguity-12500-tst-failure-audit]] - complete 12.5K ambiguity results, repetition/latency failure analysis and training-filter audit.
 - [[2026-06-consensus-axis5-vs-futures200]] — 5-axis (20 directed futures) beats the futures=200 baseline at every latency; soft-vote and 100-future scaling don't help
 - [[2026-06-consensus-post-edit-bleu]] — LLM post-edit (soft-vote / re-translate / polish) all regress vs raw consensus; the BLEU gap is structural
 - [[2026-06-qwenasr-asr-regression-periodfix]] — new Qwen-ASR regresses −4–6 BLEU vs the old-asr 5-axis baseline; period-fix ~+1 BLEU, spaCy split-fix +0.7/2.5 at long latency. But a clause-split (⑤b) matching old-asr granularity exactly does NOT help (−1..−3.6 vs split-fix, still −5.5..−7.0 vs ①) → **segmentation/granularity refuted as the cause**; last uncontrolled confound is decode window (baseline win1 vs new-asr win3) — testing qwenasr@win1
@@ -62,6 +66,7 @@ Master catalog. See [[WIKI.md]] for conventions.
 
 ## Comparisons
 - [[scoreboard]] — measured COMET/BLEU/chrF/latency of all trained checkpoints (ACL 6060 dev)
+- [[consensus-method-evolution]] — what the two 2026 method revisions each bought: contrastive futures traded COMET for +8 BLEU, sentence-boundary anchoring won the COMET back
 - [[chunk-bleu-streamlaal-scoreboard]] — pre-June chunk-level SimulEval BLEU + StreamLAAL table for EAST / Refined-EAST / Simul-MuST-C / word-align / Hibiki / consensus, plus the 2026-09 ambiguity run in the same metric
 - [[la-n-vs-wait-k]] — rule-based LA/wait-k/PA offline policies + trained counterparts
 - [[comet-vs-bleu-ranking]] — why we rank by COMET, not BLEU
