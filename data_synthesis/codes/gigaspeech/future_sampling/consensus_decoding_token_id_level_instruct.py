@@ -148,6 +148,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--contrastive-notes", action="store_true",
                    help="v3 JSON only: each contrastive item must also name the reading it resolves "
                         "(object with suffix and resolves); the note is kept in the audit, not in the future.")
+    p.add_argument("--oracle-future-audit", action="store_true",
+                   help="Audit only, never changes a commit: probe the TRUE source continuation "
+                        "alongside the sampled futures and record whether it would have vetoed the "
+                        "token the sampled futures unanimously committed. Measures how often the "
+                        "sampler misses the real ambiguity.")
     p.add_argument("--probe-prompt-order", choices=["historical", "shared-first"], default="historical",
                    help="Order of the probe prompt sections. 'shared-first' puts the fixed [IMPORTANT] instruction "
                         "before [INPUT] so vLLM prefix caching covers everything up to the future; wording is identical.")
@@ -305,6 +310,25 @@ def build_source_observed_recent_units(
         prev_full = full_through_unit
 
     return observed_full
+
+
+def oracle_future_suffix(source_units: List[str], observed_full: str, max_chars: int = 200) -> str:
+    """The TRUE continuation of the sentence the observed prefix sits inside.
+
+    This is the thing a sampled future is guessing at. It exists for the audit in
+    `extend_pending_tokens` and is never a voter: the decoder must stay a function of
+    what the student can see, or the targets teach a policy the student cannot learn.
+    Returns "" when the prefix already covers the whole unit (nothing left to guess).
+    """
+    if not source_units or not observed_full:
+        return ""
+    prev_full = ""
+    for unit in source_units:
+        full_through_unit = append_text_continuation(prev_full, unit)
+        if full_through_unit.startswith(observed_full):
+            return full_through_unit[len(observed_full):].strip()[:max_chars]
+        prev_full = full_through_unit
+    return ""
 
 
 def current_unit_index(source_units: List[str], observed_full: str) -> int:
@@ -1654,6 +1678,7 @@ def extend_pending_tokens(
     min_voters_ratio: float = 0.75,
     future_join_mode: str = "space",
     probe_shared_first: bool = False,
+    oracle_future: str = "",
 ) -> Tuple[List[int], List[Dict[str, Any]]]:
     pending_token_ids: List[int] = []
     grow_logs: List[Dict[str, Any]] = []
@@ -1662,6 +1687,12 @@ def extend_pending_tokens(
         # 2a) 每条 future 拼成完整 source，问 instruct 模型："给定这个完整英文 + 已有中文前缀，下一个中文 token 是啥？"
         target_prefix_token_ids = list(committed_token_ids) + list(pending_token_ids)
         full_sources = [join_future_to_source(source_observed, f, future_join_mode) for f in futures]
+        # The oracle rides along in the same batch (no extra round trip) but is sliced
+        # off before the vote. It only ever answers "would the true continuation have
+        # rejected what we just committed?".
+        n_voting = len(full_sources)
+        if oracle_future:
+            full_sources.append(join_future_to_source(source_observed, oracle_future, future_join_mode))
         probe_started = time.perf_counter()
 
         batch_results = batch_get_next_token_distributions(
@@ -1678,6 +1709,9 @@ def extend_pending_tokens(
             min_logprobs=soft_vote_top_k,
             shared_first=probe_shared_first,
         )
+
+        oracle_result = batch_results[n_voting] if oracle_future and len(batch_results) > n_voting else None
+        batch_results = batch_results[:n_voting]
 
         distributions: List[Dict[int, float]] = []
         per_future: List[Dict[str, Any]] = []
@@ -1708,9 +1742,26 @@ def extend_pending_tokens(
             min_voters_ratio=min_voters_ratio,
         )
         probe_elapsed = round(time.perf_counter() - probe_started, 3)
+
+        oracle_audit: Optional[Dict[str, Any]] = None
+        if oracle_result is not None:
+            odist = oracle_result[0] or {}
+            oracle_audit = {"oracle_future": oracle_future, "has_dist": bool(odist)}
+            if odist:
+                ocands = set(_select_candidates(odist, top_p=top_p, min_p=min_p, top_k=soft_vote_top_k))
+                otop = max(odist, key=odist.get)
+                oracle_audit["oracle_top_token"] = _single_token_text(instruct_tokenizer, otop)
+                if consensus_token_id is not None:
+                    oracle_audit["committed_token"] = _single_token_text(instruct_tokenizer, consensus_token_id)
+                    # would_veto: the sampled futures were unanimous, but the true
+                    # continuation would not have voted for this token.
+                    oracle_audit["would_veto"] = consensus_token_id not in ocands
+                    oracle_audit["committed_prob_under_oracle"] = round(odist.get(consensus_token_id, 0.0), 5)
+
         if consensus_token_id is None: #没有共识token，停止本轮生长
             grow_logs.append({"step": step_idx, "stop": "no_consensus_token",
-                              "per_future": per_future, "meta": meta, "elapsed_s": probe_elapsed})
+                              "per_future": per_future, "meta": meta, "elapsed_s": probe_elapsed,
+                              **({"oracle_audit": oracle_audit} if oracle_audit else {})})
             break
 
         pending_token_ids.append(consensus_token_id) #共识成功，追加到pending buffer，继续下一步
@@ -1726,6 +1777,8 @@ def extend_pending_tokens(
             "per_future": per_future,
             "meta": meta,
         }
+        if oracle_audit:
+            log_entry["oracle_audit"] = oracle_audit
         grow_logs.append(log_entry)
 
     return pending_token_ids, grow_logs
@@ -2133,6 +2186,8 @@ def run_one_utterance(
             soft_vote_threshold=args.soft_vote_threshold,
             min_voters_ratio=args.min_voters_ratio,
             probe_shared_first=args.probe_prompt_order == "shared-first",
+            oracle_future=(oracle_future_suffix(source_units, source_observed_full)
+                           if getattr(args, "oracle_future_audit", False) else ""),
         )
         _vlog(verbose_log_file, f"[Timing] probe_batches={sum(1 for g in grow_logs if 'elapsed_s' in g)} "
                                 f"total={sum(g.get('elapsed_s', 0.0) for g in grow_logs):.2f}s")

@@ -104,6 +104,7 @@ def expected_settings(extra, seed, window):
         "targeted_fail_on_api_error": True, "sentence_end_completion": False,
         "sentence_end_boundary_mode": "literal", "sentence_end_punctuation": "off",
         "probe_prompt_order": "historical", "contrastive_notes": False,
+        "oracle_future_audit": False,
     }
     tokens = iter(shlex.split(extra))
     for token in tokens:
