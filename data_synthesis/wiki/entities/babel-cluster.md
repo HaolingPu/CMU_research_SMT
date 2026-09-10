@@ -133,3 +133,34 @@ end to end.
 nodes cannot give (`srun --partition=lilab --qos=lilab_qos --cpus-per-task=4 --mem=16G
 --time=04:00:00 --pty bash`), and any stage that must not be preempted. The 24-GPU decode fan-out
 does not fit inside the 8-GPU cap, so large decodes stay on `preempt`.
+
+## Bad nodes (2026-09-10 census)
+
+Six nodes accounted for **all 12 inference failures** of the turn-end retrain; the other 17
+nodes returned **36 completions and zero failures**. This is hardware, not our code.
+
+| node | completions | failures |
+|---|---:|---:|
+| `babel-o5-32` | **0** | 4 + 2 hangs |
+| `babel-o5-20` | 0 | 3 |
+| `babel-p5-28` | 0 | 2 |
+| `babel-q5-28` | 0 | 1 |
+| `babel-p5-16` | 0 | 1 |
+| `babel-o9-20` | 1 | 1 |
+
+**Symptom.** A corrupt `/dev/shm`. vLLM logs `No available shared memory broadcast block found
+in 60 seconds` once a minute forever; the job processes **zero** instances (`generate()` count
+stays 0) and the wrapper's 5400 s watchdog burns 90 minutes before killing it. Its three retries
+then die on `Free memory on device cuda:N (12.96/44.42 GiB)` because the hung engine never
+released the GPU. Total cost per hit: ~5 h x 2 GPUs. The same nodes produced the NCCL
+`unhandled system error` and `/dev/shm/nccl-<garbage>` failures that killed three training jobs
+on 2026-09-09.
+
+**Triage rule.** Count `^generate: ` in the task log. Zero after ~30 min means hung — a healthy
+segment reaches thousands of calls within 15 minutes and finishes in 10-20. That test separates
+an infra hang from a genuine model stall, which would show a non-zero count that then stops.
+
+These six are excluded in `scripts/infer/infer_slurm.sh`, `infer_slurm_simultst.sh` and
+`INFER_EXCLUDE` in `scripts/submit_v3json_35k.sh`. Worth reporting to `#babel-babble`: corrupt
+shared memory hits any multi-GPU job on the cluster, not only ours.
+
