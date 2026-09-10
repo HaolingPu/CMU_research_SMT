@@ -12,7 +12,9 @@ SRC = "consensus_decoding_token_id_level_instruct.py"
 
 def _lift(*names):
     src = open(SRC, encoding="utf-8").read()
-    ns = {"List": list, "Any": object, "re": re}
+    # MAX_SUFFIX_CHARS is the sampler's own suffix budget, imported by the decoder;
+    # the lifted function uses it as a default argument, so bind the real value.
+    ns = {"List": list, "Any": object, "re": re, "MAX_SUFFIX_CHARS": 200}
     for name in names:
         m = re.search(rf"^def {name}\(.*?\n(?=\ndef |\n# ---|\n@)", src, re.S | re.M)
         assert m, f"could not lift {name}"
@@ -26,19 +28,31 @@ class OracleSuffix(unittest.TestCase):
         self.units = ["And the fork flew into a dozen pieces.",
                       "The giant was even angrier than the first."]
 
-    def test_returns_the_rest_of_the_current_sentence(self):
-        self.assertEqual(self.f(self.units, "And the fork flew"), "into a dozen pieces.")
-        self.assertEqual(self.f(self.units, "And the fork flew into a"), "dozen pieces.")
+    def test_returns_the_true_continuation(self):
+        self.assertTrue(self.f(self.units, "And the fork flew").startswith("into a dozen pieces."))
+        self.assertTrue(self.f(self.units, "And the fork flew into a").startswith("dozen pieces."))
 
-    def test_empty_when_the_unit_is_already_fully_observed(self):
-        self.assertEqual(self.f(self.units, "And the fork flew into a dozen pieces."), "")
+    def test_spans_unit_boundaries(self):
+        # About half the units of src_text_full end at a comma, so stopping at the unit
+        # boundary would give the oracle a shorter horizon than the futures it is compared
+        # against, and it would under-veto.
+        units = ["And the fork flew into a dozen pieces,", "which nobody expected."]
+        self.assertEqual(self.f(units, "And the fork flew"),
+                         "into a dozen pieces, which nobody expected.")
+
+    def test_empty_when_everything_is_already_observed(self):
+        self.assertEqual(self.f(self.units, "And the fork flew into a dozen pieces. "
+                                            "The giant was even angrier than the first."), "")
 
     def test_empty_on_missing_inputs(self):
         self.assertEqual(self.f(self.units, ""), "")
         self.assertEqual(self.f([], "And the fork"), "")
 
-    def test_truncates_to_max_chars(self):
-        self.assertEqual(len(self.f(["x" + "a" * 500], "x", max_chars=200)), 200)
+    def test_truncates_on_the_sampler_budget_at_a_word_boundary(self):
+        units = ["x " + " ".join("word" for _ in range(200))]
+        got = self.f(units, "x", max_chars=200)
+        self.assertLessEqual(len(got), 200)
+        self.assertTrue(got.endswith("word"), f"cut mid-token: {got[-12:]!r}")
 
 
 class WiringStaysAudit(unittest.TestCase):

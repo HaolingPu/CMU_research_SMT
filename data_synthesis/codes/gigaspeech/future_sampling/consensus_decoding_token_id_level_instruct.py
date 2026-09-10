@@ -28,6 +28,7 @@ import pandas as pd
 from transformers import AutoTokenizer
 
 from ambiguity_sampler_prompt import (
+    MAX_SUFFIX_CHARS,
     PROMPT_VERSION, PROMPT_VERSIONS, SUFFIX_ICL_PROMPT_VERSION,
     build_coordinated_future_messages, parse_grouped_future_output, sample_grouped_futures,
     structured_output_extras,
@@ -312,23 +313,36 @@ def build_source_observed_recent_units(
     return observed_full
 
 
-def oracle_future_suffix(source_units: List[str], observed_full: str, max_chars: int = 200) -> str:
-    """The TRUE continuation of the sentence the observed prefix sits inside.
+def oracle_future_suffix(source_units: List[str], observed_full: str,
+                         max_chars: int = MAX_SUFFIX_CHARS) -> str:
+    """The TRUE continuation of the source, on the same budget a sampled future gets.
 
-    This is the thing a sampled future is guessing at. It exists for the audit in
-    `extend_pending_tokens` and is never a voter: the decoder must stay a function of
-    what the student can see, or the targets teach a policy the student cannot learn.
-    Returns "" when the prefix already covers the whole unit (nothing left to guess).
+    A sampled future is a suffix of up to MAX_SUFFIX_CHARS that the sampler is told to
+    carry past the end of the open grammatical structure. The oracle has to span the
+    same horizon or the comparison is rigged: about half the units of `src_text_full`
+    end at a comma rather than a sentence end, so stopping at the unit boundary would
+    hand the oracle a systematically shorter view than the futures it is being
+    compared against, and it would under-veto. So this walks THROUGH unit boundaries
+    and cuts on the same character budget, backing off to a word boundary rather than
+    splitting a token.
+
+    This is for the audit in `extend_pending_tokens`. It is never a voter: the decoder
+    must stay a function of what the student can see, or the targets teach a policy the
+    student cannot reproduce. Returns "" when the prefix already covers everything.
     """
     if not source_units or not observed_full:
         return ""
-    prev_full = ""
+    full = ""
     for unit in source_units:
-        full_through_unit = append_text_continuation(prev_full, unit)
-        if full_through_unit.startswith(observed_full):
-            return full_through_unit[len(observed_full):].strip()[:max_chars]
-        prev_full = full_through_unit
-    return ""
+        full = append_text_continuation(full, unit)
+    if not full.startswith(observed_full):
+        return ""
+    remainder = full[len(observed_full):].strip()
+    if len(remainder) <= max_chars:
+        return remainder
+    cut = remainder[:max_chars]
+    space = cut.rfind(" ")
+    return (cut[:space] if space > max_chars // 2 else cut).rstrip()
 
 
 def current_unit_index(source_units: List[str], observed_full: str) -> int:
