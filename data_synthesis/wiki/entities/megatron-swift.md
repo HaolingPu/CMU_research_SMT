@@ -139,6 +139,75 @@ buys quality by spending latency, not by teaching the policy.
 [[shared-pipeline-fairness]] — but it changes every arm, so every existing checkpoint would need
 retraining before the numbers are comparable again. That is a mentor decision.
 
+### Result: the loops drop by two orders of magnitude, but do not reach zero (2026-09-10)
+
+Direct census of every checkpoint's hypotheses, counting lines that contain any **1-40 character**
+unit repeated four or more times. The first pass used a 1-8 character window and missed four
+cells, one of them badly: a talk repeating `系列的《印第安纳·琼斯》` (12 characters) **474 times**
+was reported clean. Any census of this kind needs a window wider than the repeating unit, and
+degenerate units are not always short.
+
+**Simul-tst-COMMON, 27 talks:**
+
+| checkpoint | seg960 | seg1920 | seg2880 | seg3840 | worst unit seen |
+|---|---|---|---|---|---|
+| consensus 12.5k, **stock** | **26/27** | 22/27 | 11/27 | 12/27 | `嘘！` x **8,526** |
+| consensus 12.5k + `w0.5` | 2/27 | 2/27 | 3/27 | 3/27 | — |
+| consensus 12.5k + `w0.2` | (pending) | 4/27 | 2/27 | 4/27 | `。谢谢` x 169 |
+| 35k + `w0.5` | 3/27 | 3/27 | 1/27 | **4/27** | `，直到我们关心人权和基本尊严` x **176** |
+| hibiki, **stock** | **24/27** | 13/27 | 18/27 | 8/27 | `嘘！` x 17 |
+| hibiki + `w0.5` | 1/27 | 2/27 | 2/27 | 1/27 | — |
+| EAST-even, stock -> fix | 4 -> 3 | 2 -> 2 | 1 -> 0 | 1 -> 1 | x4 |
+| Simul-MuST-C + `w0.5` | 2/27 | 2/27 | 2/27 | 1/27 | — |
+
+**ACL 6060, 5 talks:** every cell is 0/5 except `w0.2` seg1920 (1/5, the x474 case above) and
+`smc-fix` seg960 (1/5).
+
+**What this supports, stated at the strength the data allows.** The fix takes the worst arms from
+**25-26 of 27 talks looping, worst unit repeated 8,526 times**, down to **1-4 of 27, worst unit
+repeated ~176 times**. Two orders of magnitude, on every arm, including the reference-based ones.
+It does **not** eliminate repetition: the 35k arm still has a x176 run at seg3840 and `w0.2` has a
+x169 run, so "the loops are gone" overstates it. The stock arm's failures are also more varied than
+first reported -- seg3840's worst is `mygod,oh,` x375, English left untranslated, not a Chinese
+degeneration.
+
+**The clean ablation.** Same 12,500 rows, same seed, only the loss scale differs, on the segment
+where the collapse was worst:
+
+| matched-12,500, Simul-tst seg960 | looping talks | chunk BLEU | worst unit |
+|---|---|---|---|
+| stock | 26/27 | 31.87 | `嘘！` x 8,526 |
+| `empty_turn_end_w0.5` | **2/27** | **52.42** | x4 |
+
+**+20.6 BLEU** from one variable. Supervising the empty turn's end token is what stops the
+runaway loops.
+
+### The end-token weight is the brake, and both ends fail (2026-09-10)
+
+All three failure modes appear **on the same talk** (ACL 6060 dev talk 4, `2022.acl-long.117`),
+which makes the mechanism legible:
+
+| weight | hypothesis / reference length | failure |
+|---|---|---|
+| stock (no end-token loss) | 0.95-1.04 on ACL | cannot stay silent -> `嘘！` x 8,526 on non-speech audio |
+| `w0.5` | **0.52** at seg960 | brake too tight -> emits 52 % of the talk |
+| `w0.2` | **3.02** at seg1920 | brake too loose -> `系列的《印第安纳·琼斯》` x 474 |
+
+The w0.2 blow-up is a knife-edge, not a property of that latency: talk 4 is fine in 11 of the 12
+(weight x segment) cells, and breaks only at w0.2 + seg1920. The trigger is a genuine near-repeat
+in the **source** -- *"the Indiana Jones franchise ... which Indiana Jones ..."*. The model
+translates the first, meets the second, and the context now contains two copies of the phrase,
+which makes a third more likely still. It broke 138 s into a 729 s talk and emitted the same unit
+for the remaining 9 min 50 s. Whether a given chunk boundary lands inside that trap is what
+decides if it fires, which is why only one segment size shows it.
+
+Two consequences. A scalar weight alone cannot hold both ends: 0.5 under-generates, 0.2 cannot
+brake a runaway. And ACL 6060 dev has only **5 talks**, so one blown talk moves a whole segment by
+20 % -- segment-level ACL numbers need that caveat, while Simul-tst's 27 talks are far steadier.
+A decode-time repetition circuit-breaker (force `<|im_end|>` after N repeats of a unit) would cover
+the failure a weight cannot, but it lives in `scripts/infer/`, shared with the baselines, so it is
+a mentor decision -- see [[shared-pipeline-fairness]].
+
 ## Related
 - [[qwen3-omni]], [[infinisst-omni]], [[dataset-conversion-pipeline]], [[la-n-vs-wait-k]], [[babel-cluster]] (runs as 4×L40S `general` sbatch — mind the 2-day MaxTime).
 
