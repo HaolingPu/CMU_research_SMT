@@ -6,14 +6,23 @@ sources:
   - https://wiki.babel.cs.cmu.edu/index.php/BABEL
   - live config — sinfo / scontrol show partition / sacctmgr show qos (2026-06-20)
 created: 2026-06-20
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 
 # Babel HPC Cluster (SLURM)
 
-The CMU LTI cluster everything in this project runs on. SLURM **24.05.1**. Login:
-`ssh <andrew_id>@login.babel.cs.cmu.edu` (Andrew ID, **not** SCS creds; 4 round-robin login
-nodes — `ssh login2` to reach a specific one). All training/synthesis/eval jobs here are `sbatch`
+The CMU LTI cluster everything in this project runs on. SLURM **24.05.1**. Login with Andrew ID
+(**not** SCS creds) through the `~/.ssh/config` alias **`ssh babel`** = `login2.babel.cs.cmu.edu` with ControlMaster
+(`ssh babel3` = login3 if login2 is busy). Never use the bare `login.babel.cs.cmu.edu`: it round-robins over 4 login
+nodes, and on 2026-12-08 login4 reset four of five connections while login2 worked.
+
+**Login-node etiquette** (agents took the login nodes and NAS down on 2026-10-19; admin page
+wiki.babel.cs.cmu.edu/index.php/Agent_etiquette): one ssh call that gathers everything; automated polling at most once per
+about 30 min; no loops or waiters on the login node; never ssh from the login node into a compute node (start a short
+`srun -p lilab` CPU job instead). `/data` is not mounted on the login nodes: read it from a job. The three places (Mac,
+login node, compute node) and where the data and per-row cases are: `AGENTS.md` at the repo root.
+
+All training/synthesis/eval jobs here are `sbatch`
 (see [[megatron-swift]], [[synthesis-pipeline]], [[streaming-inference]], [[checkpoint-evaluation]]).
 
 ## Partitions — MaxTime is a HARD ceiling (the #1 footgun)

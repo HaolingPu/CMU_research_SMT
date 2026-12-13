@@ -1,7 +1,7 @@
 ---
-title: 35k production run, method v5 — v3-JSON + boundary + oracle vote + sampled probe (running)
+title: 35k production run, method v5 — v3-JSON + boundary + oracle vote + sampled probe (done)
 type: experiment
-tags: [synthesis, consensus, production, oracle, probe, method-v5, in-progress]
+tags: [synthesis, consensus, production, oracle, probe, method-v5]
 sources:
   - /home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/run_manifest.txt
   - /home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/logs/babysit_notes.md
@@ -9,10 +9,12 @@ sources:
   - scripts/submit_v3json_35k.sh
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py (BABEL commit cb8503f)
 created: 2026-09-12
-updated: 2026-11-04
+updated: 2026-12-13
 ---
 
-# 35k production run, method v5 (`v3json-oracle-probe-35k-20260912`) — running
+# 35k production run, method v5 (`v3json-oracle-probe-35k-20260912`) — done
+
+**Status 2026-12-13: done.** Trained at w0.2 (`v0-20260913-224729-hf`) and evaluated on ACL and Simul-tst (XCOMET averaged over the four chunks: ACL .8015, Simul-tst .8667, in [[2026-09-trained-model-significance]]); adopted as the canonical recipe [[consensus-v5-oracle-recipe]] on 2026-09-28. The two flags stay confounded (no one-flag ablation was run).
 
 **Status 2026-09-12 14:20 EDT: timing 16,027 / 35,000 utterances; 12 of 24 array tasks running
 (job 10410093, most with ~11–12 h elapsed); the 12 downstream jobs are PENDING on dependencies.**

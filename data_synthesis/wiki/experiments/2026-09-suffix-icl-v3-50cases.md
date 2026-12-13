@@ -1,5 +1,7 @@
 # Same-50-case suffix-ICL rerun and paired viewer
 
+**Status 2026-12-13: complete.** Results are in "Completed and published (2026-09-07 15:42 UTC)" below. The first run (10345238 / 10345239) failed on parser errors and was rerun as 10345647 / 10345648. The v3-JSON variant shipped as the v4 35k run.
+
 ## Scope
 
 Requested 2026-09-07: preserve the completed cases and rerun the same 50 with

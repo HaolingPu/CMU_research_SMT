@@ -27,6 +27,8 @@ Filenames are kebab-case, NO type prefix (the dir is the type).
   (greedy translation, JSON-guided output).
 - Code, folder, flag, JSON-key and job names keep their spelling (`decode_train_ST/`, `decoder_settings`,
   `consensus_decoding_*.py`): quote them in backticks.
+- **RUN_BOARD** = the run log `CMU_research_SMT/RUN_BOARD.md` (one dated line per job or decision, newest at the
+  bottom). It is on Haoling's Mac only and gitignored, so pages that cite it also give the number they take from it.
 
 ## Page format
 

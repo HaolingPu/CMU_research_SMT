@@ -148,7 +148,7 @@ cue word, and 84 % of those come 1-2 words after the word (median 0.4 s). This f
   in .708 of rows (synthesized .750, speech .361; `archive/v4_vs_C_20261130/README.md`).
 
 ## Sources
-Under `/Users/haolingpu/Desktop/research/CMU_research_SMT/`:
+Under `CMU_research_SMT/`:
 - `archive/decoder_ablation_20261104/PLAN.md` (design, selection rule, σ, review notes); scripts in the same folder
 - `RUN_BOARD.md`: line "Decoder ablation zh v4" (outcome, dev numbers, job ids); detection ablation lines of 2026-11-04 and
   the D3 score line of 2026-11-17; the detection prompt test of 2026-11-17

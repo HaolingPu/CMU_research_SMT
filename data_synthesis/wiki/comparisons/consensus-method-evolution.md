@@ -14,7 +14,7 @@ sources:
   - scripts/submit_v3json_35k.sh
   - /home/haolingp/submit35k.sh
 created: 2026-09-10
-updated: 2026-11-04
+updated: 2026-12-13
 ---
 
 # The five versions of the consensus method, and what each change bought
@@ -42,7 +42,7 @@ not the training size: `v3json-boundary-35k` 12,500 rows; `ambiguity-40k-…-n12
 
 | | **v1 futures-200** | **v2 five-axis** | **v3 ambiguity-ICL** | **v4 sentence boundary** | **v5 oracle + sampled probe** |
 |---|---|---|---|---|---|
-| checkpoint / run | `consensus-topk5` | `consensus-top5-axis5` (J_40k) | `ambiguity-…-fsetv2-…-40k-r1-20260831`, n12500 seed42 | `v3json-boundary-q38-gemma-q36-strict-35k-20260908` | `v3json-oracle-probe-35k-20260912` (**running**) |
+| checkpoint / run | `consensus-topk5` | `consensus-top5-axis5` (J_40k) | `ambiguity-…-fsetv2-…-40k-r1-20260831`, n12500 seed42 | `v3json-boundary-q38-gemma-q36-strict-35k-20260908` | `v3json-oracle-probe-35k-20260912` (done 2026-09-13) |
 | when | 2026-05/06 | 2026-06 | 2026-08-31 → 09-06 | 2026-09-08 → 09-11 | 2026-09-12 → |
 | futures per step | **200** undirected (100 + 100, two base models) | **20** directed: 5 axes × 4 | **20 per sampler** = 10 plausible + 10 contrastive, planned jointly; ≤ 40 raw | same, but fewer survive (v3 prompt allows < 10 per group; ~13.5 raw/step) | same **+ 1 oracle voter** (true continuation) |
 | samplers | base `google/gemma-4-E2B` + `Qwen3-4B-Base` | instruct `gemma-4-E2B-it` + `Qwen3-30B-A3B-Instruct-2507` (targeted prefill with an axis hint) | instruct `gemma-4-E2B-it` + `Qwen3.8-27B-FP8` | same | same |
@@ -172,7 +172,7 @@ close cleanly — **24.15 → 66.02 char-BLEU on that case alone**. An invented 
 *semantic* error, which BLEU barely punishes and COMET punishes hard, so removing it is exactly
 where COMET was hiding. LAAL also falls 7.33 → 5.38: the gain is not bought with extra waiting.
 
-## Change 3 — v4 sentence boundary → v5 oracle vote + sampled probe ([[oracle-future-vote]], running)
+## Change 3 — v4 sentence boundary → v5 oracle vote + sampled probe ([[oracle-future-vote]]; done, adopted 2026-09-28)
 
 Two more opt-in flags on the unchanged v4 configuration:
 

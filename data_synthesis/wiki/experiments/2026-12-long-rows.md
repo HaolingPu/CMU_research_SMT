@@ -26,7 +26,7 @@ updated: 2026-12-13
 Our training rows are short (one GigaSpeech clip around one planned ambiguous word, about 15 s); talks last minutes. At the
 2026-12-08 SimulS2ST meeting Siqi suggested rows with several sentences, so the model learns where a sentence ends while speech
 goes on. Three arms swap some real-speech rows for longer **grown rows**. Base arms (H, U, Usil) and the silence rule:
-[[2026-12-data-composition-ablation]]. Paths are under `/Users/haolingpu/Desktop/research/CMU_research_SMT/ablation_composition_20261206/`.
+[[2026-12-data-composition-ablation]]. Paths are under `CMU_research_SMT/ablation_composition_20261206/`.
 
 ## Terms
 
@@ -210,6 +210,8 @@ near 4,000; from H 1,423 / 1,267 / 1,201), median 31.1 s, 6,522 reach 30 s, 5,02
 the grown cut), median 31.0 s, 5,372 over 30 s, 3,282 from H; 1,316 lost a word part in MFA. `jt_prepare.py items` gave
 8,327 grown rows to translate (225 rows are only re-cut and keep their reviewed reference); the translation (192 shards) started.
 Review, timing, filters, training and evals are not done. No results yet.
+
+**State 2026-12-13 14:01** (RUN_BOARD): review done, 7,310 of 8,327 grown rows pass, so wave `wmg3` has 7,535 rows (7,310 grown + 225 re-cut only; far 2,500 / middle 2,376 / near 2,659). Detection done (236 / 236 shards); consensus timing running (about 756 rows timed, ETA about 2026-12-14 midday). Filter, tokens, training and evals are chained after it. The 10,292 above is the grown-row count before MFA and review; the final training set is Usil's 18,000 rows with H's 6,000 speech rows swapped for grown rows that pass review, timing and the filters, so its size is not known yet.
 
 ## Open
 

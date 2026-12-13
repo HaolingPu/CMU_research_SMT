@@ -465,3 +465,19 @@ Fills every gap of the 2026-12-13 lint entry. Six writers, then two fact checker
 - open, not decided: whether Usil is the paper's main system; which ρ Haoling picked (not recorded).
 - paths: 54 finished folders moved to CMU_research_SMT/archive/<name> on 2026-12-12 (archive/README.md); 145 local paths
   in 10 pages now point there. BABEL paths keep their old form.
+
+## [2026-12-13] lint | stale statuses, Mac / BABEL guide, wave names
+Done after two cold-read tests (one repo-only, one that had to reach BABEL and read a real case).
+- updated: index.md (8 stale index lines: Usil-xl (two lines), design v3, German, [[2026-09-hibiki-qwen36-matched]],
+  [[2026-09-east-simulmustc-pool-regeneration]], [[2026-09-v3json-oracle-probe-35k]], [[2026-09-suffix-icl-v3-50cases]];
+  the outcomes come from RUN_BOARD and the later pages each line now names)
+- updated: those four pages plus [[2026-10-ambiguity-sampler-v3]] (adopted; not the v3 data release retired 10-29),
+  [[2026-12-long-rows]] (Usil-xl at 14:01: 7,535 rows reviewed, timing running; 10,292 is the grown count before MFA and
+  review), [[2026-12-german-v6]] (all four waves timed, freeze passed, Usil-de built, training released), [[consensus-method-evolution]] (v5 35k done)
+- updated: [[timing-pipeline]] (new section "Wave names and where each row's files are": wave table, per-row file paths,
+  `SYN` ids in every wave, verbose-log markers), [[babel-cluster]] (log in with `ssh babel` = login2 only; login-node
+  etiquette; `/data` only from a job)
+- paths: the Mac base path `/Users/haolingpu/Desktop/research/CMU_research_SMT/` became `CMU_research_SMT/` in 6 pages.
+- repo: AGENTS.md got "Where things are: Mac, BABEL login node, BABEL compute node" (paths checked on BABEL 2026-12-13);
+  its audio / latency rules now separate talks (2 s pad, LongYAAL) from sentence sets (5 s pad, speech-only YAAL).
+- not changed: the lag-0 vs lag-2 comparison and the talk p-value contradiction are already in [[2026-12-baselines-on-v6]].

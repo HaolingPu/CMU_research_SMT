@@ -7,10 +7,12 @@ sources:
   - /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/qwen36_teacher_ablation/consensus_pool_20260923/ (smoke300b/, smoke300c/, east/, simul_must_c/)
   - teacher-r2 generators: /home/haolingp/slurm_runs/qwen36-teacher-baselines-20260906-qwen36-teacher-r2/generation_runtime/
 created: 2026-09-24
-updated: 2026-11-04
+updated: 2026-12-13
 ---
 
 # EAST-even and Simul-MuST-C regenerated on the consensus source pool
+
+**Status 2026-12-13: stopped 2026-09-26; this run never trained.** Simul-MuST-C fell short of the 12.5k gate (9,784 rows after QE ≤ 5.0, so finalize exited 3); EAST generation timed out on some tasks and its repair run was cancelled. Superseded on 2026-09-28 by a rerun of EAST and Simul-MuST-C on the three styles, then by the 2026-10-16 no-QE decision (v3c baselines) and by the v6 baselines in [[2026-12-baselines-on-v6]].
 
 **Status 2026-09-24: full run queued** behind the de/ja timing, at lower priority than
 [[2026-09-hibiki-qwen36-matched]]. Nothing trained yet.

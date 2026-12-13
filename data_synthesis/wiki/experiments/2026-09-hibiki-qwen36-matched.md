@@ -6,10 +6,12 @@ sources:
   - /home/haolingp/slurm_runs/hibiki_qwen36_matched_20260924/ (env.sh, prepare_inputs.py, code/, translate.sbatch, align.sbatch, build_manifest.sbatch, submit_chain.sh, wait_and_submit.sh, submit_train_eval.sh, run_manifest.txt, chain_submitted)
   - /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/hibiki_qwen36_matched_20260924/alignment
 created: 2026-09-24
-updated: 2026-09-24
+updated: 2026-12-13
 ---
 
 # Hibiki-Qwen3.6 on the consensus 12,500 utterances
+
+**Status 2026-12-13: done.** Trained 2026-09-25 (`v2-20260925-205723-hf`) and evaluated: ACL XCOMET .7838 / .8101 / .8127 / .8219, Simul-tst .8508 / .8646 / .8699 / .8728 (960 / 1920 / 2880 / 3840). It ties word-align matched; significance in [[2026-09-trained-model-significance]]. The later paper-consistent Hibiki rebuild (2026-10-06, spike removal + 2 s lag) replaced this model as the baseline. The "Next" section below is done.
 
 **Status 2026-09-24 17:15: data built, training queued.** Translation 23 min; alignment 8 tasks, 3–4 h each, done
 16:55; build 16:58 → **12,400 rows** (gate ≥ 12,250). 100 utterances were skipped by the aligner on a source

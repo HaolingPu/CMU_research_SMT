@@ -31,6 +31,39 @@ Steps 2-3 are the "final stage": `final_stage/final.sh <wave> setup | setup-chec
 2026-12-04, `final_drive.sh` calls `status` every 15 min), run on two BABEL accounts (D19-D23 in DESIGN.md). German /
 Japanese waves use the ported copies `code_v31_de` / `code_v31_ja` with `--target-lang`.
 
+## Wave names and where each row's files are
+
+A wave is one batch of rows that goes through the final stage together. Each wave's outputs are on BABEL (compute nodes
+only) under `/data/user_data/haolingp/v6_share/final_out/<account>/<wave>/`, where `<account>` is `haolingp` for this
+account's share and `second` for the other account's share (read only). Per row: `timing/SX/per_utt/<utt_id>.json` (the
+trajectories, actions, prediction, reference) and `timing/SX/verbose/verbose_<utt_id>.log` (the futures and the vote at
+each chunk). Per wave: `FINAL_REPORT.txt`, `decode.tsv`, `list.tsv`. Row ids start with `SYN` in every wave, real speech
+included (the speech rows reuse the id blocks of the TTS script), so the wave, not the id, says which speech a row has.
+
+Verbose-log markers (printed by the timing code, `consensus_decoding_token_id_level_instruct.py`; `code_v31` adds the
+cross-sentence ones), one block per chunk:
+- `[NoNewSource]`: no new source word in this chunk, so READ without sampling.
+- `[ListOpen]`, `[ListRequest]`: the ambiguous words still open, and the targeted request for futures per reading.
+- `[Step 1-1]` / `[Step 1-2]`: futures sampled and accepted, then the futures kept (natural and targeted).
+- `[Resolved]`, `[Hold]`: a word's reading is settled; tokens held back while a word is open.
+- `[PrefixOnly]`: the heard source is the only voter.
+- `[Step 4-5] consensus summary`: the vote, with the step where it stopped and why (for `ratio_veto`, the probabilities
+  under the futures and under the true continuation).
+- `[Step 6-7]`: the pending text and what is written (committed) at this chunk.
+To jump to the votes: `grep -n "Step 4-5\|Step 6-7" verbose_<utt_id>.log`.
+
+| wave | rows | speech | started (RUN_BOARD) |
+|---|---|---|---|
+| `canary` | 48-row test run | synthesized | 2026-11-20 |
+| `w1`, `w2` | synthesized rows, parts a and b (`w1` 11,035 rows) | synthesized (TTS) | 2026-11-20 / 11-21 |
+| `w2b` | a copy of the other account's `w2` (7,020 rows), taken over in D22, parked in D23 | synthesized | 2026-11-21 |
+| `w3`, `w3b` | GigaSpeech speech rows (9,076 timed together) | real | 2026-11-21 |
+| `w4`, `w5` | speech rows for the near bucket (`w5`: 5,094 gap-2 near rows; `w4` partly on the other account) | real | `w4`: not recorded; `w5`: 2026-12-04 |
+| `w6tfa`, `w6tfb` | far rows (8,752 together) | synthesized | 2026-12-05 |
+| `wft1`, `wft2` | far speech, tiers 1 and 2 | real | 2026-12-06 / 12-07 |
+| `wmg3` | grown long rows for Usil-xl ([[2026-12-long-rows]]) | real | 2026-12-13 |
+| `w_deu1`-`w_deu4` | German ([[2026-12-german-v6]]) | both | 2026-12 |
+
 ## Step 2: detection (the ambiguity list)
 - **What it does.** Qwen3.8-27B-FP8 reads the source as numbered chunks and names the ambiguous words, the chunk where
   each is heard, two or more readings (gloss + Chinese) and the chunk where the passage settles it (`settled_chunk`, or
@@ -185,7 +218,7 @@ Hibiki cost: not recorded.
    once and the same rows go to every method (above).
 
 ## Sources
-Under `/Users/haolingpu/Desktop/research/CMU_research_SMT/` (BABEL copies under `~/slurm_runs/`):
+Under `CMU_research_SMT/` (BABEL copies under `~/slurm_runs/`):
 - `hard_set_v6_build_20261118/final_stage/` (`README.md`, `code/fs_{detect,merge,decode}.sbatch`,
   `code/build_{ambiguity_tsv,settled_list_v6}.py`, `ref/{wordalign,hibiki}_align.sbatch`); `post_v6/` (`candidates_f5.py`,
   `candidates_f80.py`, `freeze_v6.py`, `repair_hibiki_row.py`, `st_inspect/analysis_{dump80,stall4,late_first}.md`)

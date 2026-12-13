@@ -10,10 +10,12 @@ sources:
   - /home/haolingp/slurm_runs/ambiguity_v3_20261010/run_manifest.txt
   - ../../docs/sampler_prompts_20261009.md, ../../docs/sampler_prompts_v3_20261009.md
 created: 2026-10-10
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 
 # Ambiguity-aware future sampling, design v3
+
+**Status 2026-12-13: adopted.** R8 timing on the 12.5k rows was trained and evaluated on 2026-10-10 (section 7); the design (time a fixed reference, detection with `settled_chunk`) became the standard timing step ([[consensus-timing]], [[timing-pipeline]]). The "Open" items below are historical. The v3 *data release* retired on 2026-10-29 ([[2026-10-v3-retired]]) is a different thing.
 
 Follow-up of the ta12k consensus model that waited 4–10 s on talks (RUN_BOARD §25). Haoling's order: **features first,
 translator second** — the futures must cover the senses of the ambiguous word before the translator can be made to stop

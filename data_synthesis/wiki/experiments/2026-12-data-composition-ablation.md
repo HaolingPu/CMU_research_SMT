@@ -33,7 +33,7 @@ In December 2026 we trained the same model on different mixes of training rows: 
 rows, real GigaSpeech speech rows, the number of rows, or silence after the speech? The arm **Usil** (S's rows + H's speech
 rows + silence) came out best and is the base of the later runs; whether it is the paper's main system is not decided
 (the paper draft asked Haoling on 2026-12-12). Long-row arms (H-long, Usil-long, Usil-xl): [[2026-12-long-rows]].
-Paths are under `/Users/haolingpu/Desktop/research/CMU_research_SMT/ablation_composition_20261206/` unless they start with `CMU_research_SMT/`.
+Paths are under `CMU_research_SMT/ablation_composition_20261206/` unless they start with `CMU_research_SMT/`.
 
 ## Terms
 

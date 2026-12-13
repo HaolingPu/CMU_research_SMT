@@ -22,7 +22,7 @@ updated: 2026-12-13
 One line per idea, in order of the date it was proposed. **Outcome**: *adopted* (now part of the pipeline or a standing
 rule), *dropped* (decided against, mostly without a run), *negative* (tried, did not help), *open* (no decision yet or
 still running). "Not recorded" means the sources give no date. Paths are under
-`/Users/haolingpu/Desktop/research/CMU_research_SMT/`; "memory:" names a note in Claude's memory folder. Names used below:
+`CMU_research_SMT/`; "memory:" names a note in Claude's memory folder. Names used below:
 **consensus-ST** = our method, [[consensus-timing]]; **C, S, H, U, Usil** = the Chinese v6 training arms
 ([[2026-12-v6-results-notes]]); **Gemma** = the Gemma 4 GEMBA-ESA judge (0-100); **hard-222** = the cleaned hard test set.
 
