@@ -11,12 +11,22 @@ Pattern: Karpathy "LLM Wiki" — the LLM owns and maintains these pages; this is
 
 ## Page types & where they go
 
-- `concepts/<name>.md` — a method/idea (e.g. `future-sampling`, `consensus-decoding`, `min-p`).
+- `concepts/<name>.md` — a method/idea (e.g. `future-sampling`, `consensus-timing`, `min-p`).
 - `entities/<name>.md` — a dataset/tool/model (e.g. `gigaspeech`, `metricx`, `mfa`, `east`).
 - `experiments/<YYYY-MM-name>.md` — a concrete run + its findings.
 - `comparisons/<a>-vs-<b>.md` — head-to-head of two approaches/metrics.
 
 Filenames are kebab-case, NO type prefix (the dir is the type).
+
+## Terminology
+
+- **timing** = the data-synthesis step that decides after which source chunk each target token is written
+  (consensus timing, word-align / Hibiki timing; "re-time" a pool, "timing runs", "timing settings"). Haoling,
+  2026-11-04: it is not called *decode*. See [[consensus-timing]].
+- **decode / decoding** = model inference only: evaluation decoding of trained models, and LLM text generation
+  (greedy translation, JSON-guided output).
+- Code, folder, flag, JSON-key and job names keep their spelling (`decode_train_ST/`, `decoder_settings`,
+  `consensus_decoding_*.py`): quote them in backticks.
 
 ## Page format
 
@@ -36,7 +46,7 @@ updated: YYYY-MM-DD
 
 # Human Readable Title
 
-Body. Link other pages with [[consensus-decoding]]. Cite code as `path:line`.
+Body. Link other pages with [[consensus-timing]]. Cite code as `path:line`.
 
 ## Sources
 - [[gigaspeech]]

@@ -1,0 +1,81 @@
+{
+  "seed": 20260927,
+  "resamples": 10000,
+  "config_fingerprint": "4a90b87893b8834e33755e4c65c428354b48f07796e4e3d5e45fc64bb2c7fc96",
+  "systems": [
+    {
+      "system": "consensus_v5",
+      "chunk": 1920,
+      "mean_all": 81.00641025641026,
+      "mean_judged": 81.00641025641026,
+      "n_records": 468,
+      "n_judged": 468,
+      "n_skipped": 0,
+      "gemini_noref": 79.8
+    },
+    {
+      "system": "hibiki_matched",
+      "chunk": 1920,
+      "mean_all": 81.77777777777777,
+      "mean_judged": 81.77777777777777,
+      "n_records": 468,
+      "n_judged": 468,
+      "n_skipped": 0,
+      "gemini_noref": 81.2
+    },
+    {
+      "system": "wordalign_matched",
+      "chunk": 1920,
+      "mean_all": 81.2051282051282,
+      "mean_judged": 81.37687366167023,
+      "n_records": 468,
+      "n_judged": 467,
+      "n_skipped": 1,
+      "gemini_noref": 80.1
+    }
+  ],
+  "pairs": [
+    {
+      "system_a": "consensus_v5",
+      "system_b": "hibiki_matched",
+      "n": 468,
+      "mean_difference": -0.7713675213675214,
+      "ci_low": -2.0684294871794875,
+      "ci_high": 0.5491452991452992,
+      "p_raw": 0.2516748325167483,
+      "wins": 193,
+      "ties": 46,
+      "losses": 229,
+      "p_holm": 0.7550244975502449,
+      "significant_05": false
+    },
+    {
+      "system_a": "consensus_v5",
+      "system_b": "wordalign_matched",
+      "n": 468,
+      "mean_difference": -0.1987179487179487,
+      "ci_low": -1.5385683760683762,
+      "ci_high": 1.1624465811965805,
+      "p_raw": 0.7808219178082192,
+      "wins": 201,
+      "ties": 52,
+      "losses": 215,
+      "p_holm": 0.7808219178082192,
+      "significant_05": false
+    },
+    {
+      "system_a": "hibiki_matched",
+      "system_b": "wordalign_matched",
+      "n": 468,
+      "mean_difference": 0.5726495726495726,
+      "ci_low": -0.6538461538461539,
+      "ci_high": 1.8419871794871778,
+      "p_raw": 0.3842615738426157,
+      "wins": 205,
+      "ties": 58,
+      "losses": 205,
+      "p_holm": 0.7685231476852314,
+      "significant_05": false
+    }
+  ]
+}

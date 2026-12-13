@@ -7,7 +7,7 @@ sources:
   - scripts/infer/eval_all_ckpts_simultst.sh
   - ../simul_tst_common/
 created: 2026-07-11
-updated: 2026-07-11
+updated: 2026-11-04
 ---
 
 # Re-scoring zh checkpoints on Simul-tst-COMMON (monotonic refs)
@@ -85,7 +85,7 @@ Combined with hibiki's targets being word-aligned **frozen offline LLM translati
 (`…frozen_llm_reference.tsv`, see [[gigaspeech]]), the deficit localizes to the **style of
 consensus's synthesis targets** (base-model/instruct candidate distribution + agreement
 machinery), not to the honest online constraint alone. This *partially contradicts* the
-"structural, future-blind cost" framing in [[consensus-decoding]] /
+"structural, future-blind cost" framing in [[consensus-timing]] /
 [[2026-06-consensus-post-edit-bleu]] — post-edit of committed text still can't fix it
 (proven), but a **canonical-register candidate prior inside the commit loop** (e.g. the
 frozen-reference translator as the instruct scorer, or plain-register constrained ranking)
@@ -94,7 +94,7 @@ separates future-quality headroom from mechanism headroom.
 
 ## Related
 - [[simul-tst-common]], [[acl-6060]], [[comet-vs-bleu-ranking]], [[scoreboard]],
-  [[consensus-decoding]], [[checkpoint-evaluation]], [[latency-quality-tradeoff]].
+  [[consensus-timing]], [[checkpoint-evaluation]], [[latency-quality-tradeoff]].
 
 ## Sources
 - scores: `<ckpt>/evaluation/simul_tst_common/en-zh/seg<N>/segmentation_output/scores.tsv`

@@ -5,7 +5,7 @@ tags: [eval, results, scoreboard]
 sources:
   - ckpts/infinisst-omni/
 created: 2026-06-01
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Checkpoint Scoreboard (ACL 6060 dev)
@@ -23,9 +23,9 @@ Chunk-level SimulEval BLEU + StreamLAAL (the pre-June metric family, ~5 BLEU hig
 ## Reading the board (key observations)
 - **BLEU ≠ COMET.** [[east]] variants (`EAST-even`, `EAST-lowonly`) post the highest zh **BLEU**
   (43–47) but mediocre **COMET** (0.69–0.79) — surface match without semantic quality.
-- **hibiki** (ref-based, sees the reference, cf. [[consensus-decoding]] note) tops both zh BLEU
+- **hibiki** (ref-based, sees the reference, cf. [[consensus-timing]] note) tops both zh BLEU
   and COMET (0.82) — expected for a ref-based system.
-- Among **ref-free** systems, the `consensus-top5-axis5` family ([[consensus-decoding]]) is the
+- Among **ref-free** systems, the `consensus-top5-axis5` family ([[consensus-timing]]) is the
   COMET leader (~0.817 @ seg3840) at much lower BLEU — it trades BLEU for COMET as designed.
   `top5-axis5` (5-axis, 20 futures) beats the futures=200 baseline `topk5` (0.806) at every
   latency, and soft-vote/100-future scaling don't help — see [[2026-06-consensus-axis5-vs-futures200]].
@@ -36,7 +36,7 @@ Chunk-level SimulEval BLEU + StreamLAAL (the pre-June metric family, ~5 BLEU hig
   baselines. Its matched `-n12500-seed42` rerun is jobs 10328626–10328628. Do not promote
   the 47.8 BLEU result as the primary result. Seg960 on Simul-tst is also degenerate.
 - **`top5-axis5` is trained on the OLD ASR** (`asr_filtered`) and is the canonical **old-asr+QE
-  baseline**. Re-decoding with a **new Qwen-ASR (sentsplit)** regresses every latency by −4–6 BLEU /
+  baseline**. Re-timing with a **new Qwen-ASR (sentsplit)** regresses every latency by −4–6 BLEU /
   −0.05 COMET; period-fix recovers only ~+1 BLEU. The `FULL40k-win3*` and `top5-axis5-qwenasr*` rows
   below are the regressed new-asr runs — see [[2026-06-qwenasr-asr-regression-periodfix]].
 
@@ -96,10 +96,21 @@ path — run pending / nested differently.)_
 | EAST-low | 3840 | 25.61 | 63.57 | 0.888 | 3046 |
 | Simul-MuST-C | 3840 | 27.97 | 64.87 | 0.885 | 3293 |
 
+## Turn-end-fixed arms and the 2026-09 controls
+The current comparison set (all `empty_turn_end_w0.2`, scored uniformly with NFKC on both sides) is in
+[[2026-09-bleu-xcomet-gap-analysis]]: consensus v5 leads corpus BLEU by 3–7 (hibiki) / 6–11 (word-align) at tied
+XCOMET on both sets. New rows since: word-align w0.5/w0.2 ([[2026-09-wordalign-turnend-retrain]]),
+Hibiki-Qwen3.6 ([[2026-09-hibiki-qwen36-translator-control]]), word-align matched
+([[2026-09-wordalign-matched-utterances]]). The earlier "hibiki tops zh BLEU" observation above predates the
+Qwen3.6 probe and the NFKC fix.
+
 ## Related
 - [[checkpoint-evaluation]], [[latency-quality-tradeoff]], [[comet-vs-bleu-ranking]],
-  [[infinisst-omni]], [[consensus-decoding]], [[la-n-vs-wait-k]], [[east]], [[acl-6060]],
+  [[infinisst-omni]], [[consensus-timing]], [[la-n-vs-wait-k]], [[east]], [[acl-6060]],
   [[2026-07-anchor-smoke500-sweep]], [[2026-09-ambiguity-fsetv2-40k]].
 
 ## Sources
 - results: `ckpts/infinisst-omni/<exp>/<version>-hf/evaluation/acl_6060/<lang>/seg<N>/segmentation_output/scores.tsv`
+
+## Updates
+- 2026-10-16: v3c retrain scoreboard (960 ms, cleaned hard-222, MetricX added): [[2026-10-v3c-retrain-results]].

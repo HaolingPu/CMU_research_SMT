@@ -7,7 +7,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/llm_future_sampling_core.py
   - ../codes/gigaspeech/future_sampling/LLM_FUTURE_SAMPLING_FINAL_WALKTHROUGH.md
 created: 2026-06-01
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Future Sampling
@@ -28,7 +28,7 @@ MD). Earlier: `llm_future_sampling_core.py`, `_v2/_v3`.
   `_b1.py`, `_b2.py` (70% confidence threshold).
 - [[majority-vote]] — commit the most common candidate.
 - [[thinking-policy]] — a reasoning model decides READ/WRITE.
-- [[consensus-decoding]] — distribution-level agreement across two base models.
+- [[consensus-timing]] — distribution-level agreement across two base models.
 - Diversity of the candidate set is swept in [[min-p-sampling]].
 
 The commit rule sits at a conservative sweet spot: loosening it (soft-vote majority) or

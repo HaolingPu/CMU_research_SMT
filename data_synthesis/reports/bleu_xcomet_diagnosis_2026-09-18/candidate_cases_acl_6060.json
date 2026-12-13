@@ -1,0 +1,1250 @@
+[
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 106,
+    "doc": "2022.acl-long.268.wav",
+    "src": "Thank you so much for listening.",
+    "ref": "非常感谢大家的聆听。",
+    "v5_w02": {
+      "text": "非常感谢大家的聆听。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9983,
+      "QE": 0.98
+    },
+    "v4_w02": {
+      "text": "非常感谢您的聆听。",
+      "sBLEU": 53.4,
+      "XCOMET": 0.9879,
+      "QE": 0.9701
+    },
+    "hibiki_w02": {
+      "text": "非常感谢您的聆听。",
+      "sBLEU": 53.4,
+      "XCOMET": 0.9879,
+      "QE": 0.9701
+    },
+    "wordalign_w02": {
+      "text": "非常感谢大家的聆听。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9983,
+      "QE": 0.98
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 461,
+    "doc": "2022.acl-long.117.wav",
+    "src": "Audio of perturbations are context specific.",
+    "ref": "扰动的音频是上下文特定的。",
+    "v5_w02": {
+      "text": "RJF扰动是上下文特定的。",
+      "sBLEU": 61.9,
+      "XCOMET": 0.6795,
+      "QE": 0.5478
+    },
+    "v4_w02": {
+      "text": "RJF扰动是上下文相关的,",
+      "sBLEU": 24.2,
+      "XCOMET": 0.6709,
+      "QE": 0.5194
+    },
+    "hibiki_w02": {
+      "text": "RJF扰动是上下文相关的。",
+      "sBLEU": 26.4,
+      "XCOMET": 0.6847,
+      "QE": 0.5867
+    },
+    "wordalign_w02": {
+      "text": "扰动。RGF的扰动是上下文相关的。",
+      "sBLEU": 22.9,
+      "XCOMET": 0.5651,
+      "QE": 0.4222
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 185,
+    "doc": "2022.acl-long.367.wav",
+    "src": "Also by looking at the low scores for finetuning, we find that KinyaBERT has better convergence in most cases.",
+    "ref": "此外,通过查看微调的低分数,我们发现KinyaBERT在大多数情况下具有更好的收敛性。",
+    "v5_w02": {
+      "text": "此外,通过查看微调的损失曲线,我们发现Kinyabert在大多数情况下具有更好的收敛性。",
+      "sBLEU": 76.2,
+      "XCOMET": 0.6532,
+      "QE": 0.4929
+    },
+    "v4_w02": {
+      "text": "此外,通过查看微调的损失曲线,我们发现在大多数情况下,KinyaBERT具有更好的收敛性。",
+      "sBLEU": 69.9,
+      "XCOMET": 0.6337,
+      "QE": 0.5986
+    },
+    "hibiki_w02": {
+      "text": "此外,通过观察微调过程中的损失曲线,我们发现KinyaBERT的收敛性更好,在大多数情况下。",
+      "sBLEU": 45.9,
+      "XCOMET": 0.6664,
+      "QE": 0.6023
+    },
+    "wordalign_w02": {
+      "text": "此外,通过查看微调过程中的损失曲线,我们发现在大多数情况下",
+      "sBLEU": 48.4,
+      "XCOMET": 0.3318,
+      "QE": 0.3792
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 191,
+    "doc": "2022.acl-long.590.wav",
+    "src": "Let me start with the problems our work targets.",
+    "ref": "让我先谈谈我们的工作目标。",
+    "v5_w02": {
+      "text": "让我先谈谈我们这项工作所针对的问题。",
+      "sBLEU": 38.1,
+      "XCOMET": 0.888,
+      "QE": 0.8835
+    },
+    "v4_w02": {
+      "text": "让我先谈谈我们这项工作的目标。",
+      "sBLEU": 54.1,
+      "XCOMET": 0.9224,
+      "QE": 0.868
+    },
+    "hibiki_w02": {
+      "text": "让我从我们工作所针对的问题开始讲起。",
+      "sBLEU": 8.0,
+      "XCOMET": 0.8893,
+      "QE": 0.9653
+    },
+    "wordalign_w02": {
+      "text": "让我先谈谈我们这项工作所针对的问题。",
+      "sBLEU": 38.1,
+      "XCOMET": 0.888,
+      "QE": 0.8835
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 357,
+    "doc": "2022.acl-long.110.wav",
+    "src": "These are low level functions that do not have much dependency on others.",
+    "ref": "这些都是较低级别的函数,与其他函数没有太多依赖关系。",
+    "v5_w02": {
+      "text": "这些是低级别的函数,对其他函数的依赖性较小。",
+      "sBLEU": 37.2,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    },
+    "v4_w02": {
+      "text": "这些是低级函数,它们与其他函数的依赖关系不大,因此在延迟减少方面表现突出。",
+      "sBLEU": 22.1,
+      "XCOMET": 0.8051,
+      "QE": 0.7938
+    },
+    "hibiki_w02": {
+      "text": "这些是低级函数,彼此之间依赖性较小。",
+      "sBLEU": 9.1,
+      "XCOMET": 1.0,
+      "QE": 0.9912
+    },
+    "wordalign_w02": {
+      "text": "这些是低层级函数,没有太多依赖关系。",
+      "sBLEU": 37.9,
+      "XCOMET": 0.9825,
+      "QE": 0.9744
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 25,
+    "doc": "2022.acl-long.268.wav",
+    "src": "This is a sentence in Spanish: Las prendas bestsellers se estampan con motivos florales, animal print o retales tipo patchwork.",
+    "ref": "这是一个西班牙语的句子:Las Prendas Bestsellers Se estampan con motivos florales,Animal print o retales tipo patchwork.",
+    "v5_w02": {
+      "text": "这是一个西班牙语句子:“Lasprendasbestsellersseestampanconmotivosflorales,animalprintoarretalestipopatchwork.",
+      "sBLEU": 26.1,
+      "XCOMET": 0.48,
+      "QE": 0.5154
+    },
+    "v4_w02": {
+      "text": "这是西班牙语中的一句话。畅销服装印有动物图案或拼布风格的花卉图",
+      "sBLEU": 9.9,
+      "XCOMET": 0.6336,
+      "QE": 0.8035
+    },
+    "hibiki_w02": {
+      "text": "这是西班牙语中的一句话:“最畅销的服装印有花卉图案、动物图案或拼布风格的装饰。",
+      "sBLEU": 8.0,
+      "XCOMET": 0.7869,
+      "QE": 0.8326
+    },
+    "wordalign_w02": {
+      "text": "这是一句西班牙语:畅销服装印有花卉、动物图案或拼布风格的装",
+      "sBLEU": 12.7,
+      "XCOMET": 0.6436,
+      "QE": 0.7247
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 396,
+    "doc": "2022.acl-long.117.wav",
+    "src": "For instance, it recovers two more answers corresponding to the captains of the reserve team and the women's team of the same club, and this can lead to interesting edits.",
+    "ref": "例如,它还提取了另外两个回答,分别对应于同一俱乐部预备队和女队的队长,这可能会带来有趣的编辑。",
+    "v5_w02": {
+      "text": "例如,它恢复了另外两个答案,分别对应同俱乐部的预备队和女子队的队长,这可能导致有趣的编辑。",
+      "sBLEU": 54.0,
+      "XCOMET": 0.6178,
+      "QE": 0.601
+    },
+    "v4_w02": {
+      "text": "例如,它还恢复了两个额外的答案,分别对应该俱乐部的预备队和女子队的队长,这可能导致有趣的编辑。",
+      "sBLEU": 50.6,
+      "XCOMET": 0.5809,
+      "QE": 0.4849
+    },
+    "hibiki_w02": {
+      "text": "例如,它还找到了另外两个答案,分别对应同一家俱乐部的预备队和女子队的队长。这可能会导致一些有趣的修改。",
+      "sBLEU": 41.9,
+      "XCOMET": 0.8711,
+      "QE": 0.8588
+    },
+    "wordalign_w02": {
+      "text": "例如,它还恢复了另外两个答案,分别对应该俱乐部的预备队和女子队队长。这可以引发有趣的修改。",
+      "sBLEU": 37.4,
+      "XCOMET": 0.6042,
+      "QE": 0.57
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 309,
+    "doc": "2022.acl-long.110.wav",
+    "src": "The second approach directly predicts the program from user utterance prefixes.",
+    "ref": "第二种方法直接从用户话语前缀预测程序。",
+    "v5_w02": {
+      "text": "第二种方法直接从用户交替前缀预测程序。",
+      "sBLEU": 79.1,
+      "XCOMET": 0.7132,
+      "QE": 0.7697
+    },
+    "v4_w02": {
+      "text": "第二种方法直接从用户交替前缀预测程序。",
+      "sBLEU": 79.1,
+      "XCOMET": 0.7132,
+      "QE": 0.7697
+    },
+    "hibiki_w02": {
+      "text": "第二种方法直接从用户输入的前缀中预测出程序。",
+      "sBLEU": 53.1,
+      "XCOMET": 0.9652,
+      "QE": 0.8441
+    },
+    "wordalign_w02": {
+      "text": "第二种方法直接根据用户交替前缀预测程序。",
+      "sBLEU": 61.5,
+      "XCOMET": 0.7666,
+      "QE": 0.8189
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 356,
+    "doc": "2022.acl-long.110.wav",
+    "src": "There are also some functions on which we gain impressive latency reduction where the red bar is much longer, such as find manager and recipient.",
+    "ref": "还有一些函数,在红色条较长的情况下,我们获得了令人印象深刻的延迟减少,例如查找管理员和收件人。",
+    "v5_w02": {
+      "text": "还有一些函数在这些函数上,我们获得了显著的延迟减少,红色条形图明显更长,例如“findmanager”和“recipient”。",
+      "sBLEU": 35.4,
+      "XCOMET": 0.5328,
+      "QE": 0.6059
+    },
+    "v4_w02": {
+      "text": "还有一些函数,我们在这些函数上实现了令人印象深刻的延迟减少,其中红色条形图明显更长,例如`find_manager`和`recipient`。",
+      "sBLEU": 40.5,
+      "XCOMET": 0.7302,
+      "QE": 0.797
+    },
+    "hibiki_w02": {
+      "text": "我们还发现,对于某些函数,其红色条形明显更长,延迟减少效果显著,例如查找经理和接收者。",
+      "sBLEU": 22.2,
+      "XCOMET": 0.7612,
+      "QE": 0.629
+    },
+    "wordalign_w02": {
+      "text": "有些函数的收益甚至高达红色条形明显更长,例如“查找经理”和“查找收件人”。",
+      "sBLEU": 9.4,
+      "XCOMET": 0.4741,
+      "QE": 0.4662
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 307,
+    "doc": "2022.acl-long.110.wav",
+    "src": "First approach combines a language model completion with full utterance to graph parsing.",
+    "ref": "第一种方法将语言模型的完成与完整的话语到图形的解析相结合。",
+    "v5_w02": {
+      "text": "第一种方法将语言模型补全与完整交替相结合,以进行图解析。",
+      "sBLEU": 43.1,
+      "XCOMET": 0.6022,
+      "QE": 0.6651
+    },
+    "v4_w02": {
+      "text": "第一种方法结合了一个语言模型补全,与完整的交替方案,以实现图解析。",
+      "sBLEU": 28.4,
+      "XCOMET": 0.5738,
+      "QE": 0.6602
+    },
+    "hibiki_w02": {
+      "text": "第一种方法结合了语言模型补全与完整的图解析。",
+      "sBLEU": 31.8,
+      "XCOMET": 0.8193,
+      "QE": 0.8061
+    },
+    "wordalign_w02": {
+      "text": "第一种方法结合了语言模型补全与完整交替图解析。",
+      "sBLEU": 27.7,
+      "XCOMET": 0.7902,
+      "QE": 0.8251
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 180,
+    "doc": "2022.acl-long.367.wav",
+    "src": "Previous work on text classification for Kinyarwanda had found that simple keyword detection is mostly enough for solving this specific task.",
+    "ref": "之前关于基尼亚卢旺达语文本分类的工作发现,简单的关键词检测就足以解决这个特定的任务。",
+    "v5_w02": {
+      "text": "之前关于卢旺达语上下文分类的工作发现简单的关键词检测对于解决这个特定任务已经足够。",
+      "sBLEU": 53.9,
+      "XCOMET": 0.7337,
+      "QE": 0.7132
+    },
+    "v4_w02": {
+      "text": "先前关于Kinyarwanda的文本分类工作发现,简单的关键词检测对于解决这个特定任务来说已经足够,",
+      "sBLEU": 50.5,
+      "XCOMET": 0.7494,
+      "QE": 0.7232
+    },
+    "hibiki_w02": {
+      "text": "yarwanda的上下文分类先前的工作结果参差不齐。发现简单的关键词检测对于解决这一特定任务已足够。",
+      "sBLEU": 27.4,
+      "XCOMET": 0.5188,
+      "QE": 0.4404
+    },
+    "wordalign_w02": {
+      "text": "之前的工作表明,对于卢旺达语的文本分类,简单的关键词检测已足以解决这一特定任务。",
+      "sBLEU": 47.0,
+      "XCOMET": 0.88,
+      "QE": 0.6739
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 347,
+    "doc": "2022.acl-long.110.wav",
+    "src": "We compare the two approaches we propose and a baseline that does nothing but directly applying the offline parser for online use.",
+    "ref": "我们比较了我们提出的两种方法和一个基线,这个基线除了直接应用离线解析器用于在线使用外,什么都不做。",
+    "v5_w02": {
+      "text": "我们比较了我们提出的两种方法和一个基线,该基线除了直接应用离线解析器用于在线使用外,不做任何其他操作。",
+      "sBLEU": 78.5,
+      "XCOMET": 0.9847,
+      "QE": 0.7657
+    },
+    "v4_w02": {
+      "text": "我们比较了我们提出的两种方法和一种基线,该基线除了直接将离线解析器应用于在线使用外,不做任何其他操作。",
+      "sBLEU": 63.0,
+      "XCOMET": 0.954,
+      "QE": 0.7708
+    },
+    "hibiki_w02": {
+      "text": "我们比较了所提出的两种方法与一个基线方法,该基线方法除了直接应用离线解析器进行在线使用外,不做任何其他处理。",
+      "sBLEU": 50.3,
+      "XCOMET": 0.7968,
+      "QE": 0.7628
+    },
+    "wordalign_w02": {
+      "text": "我们将提出的两种方法与基线方法进行了比较,基线方法只是直接应用离线解析器进行在线使用。",
+      "sBLEU": 37.3,
+      "XCOMET": 0.7663,
+      "QE": 0.8065
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 324,
+    "doc": "2022.acl-long.110.wav",
+    "src": "We select confidence subgraphs based on the thresholding heuristic to be executed.",
+    "ref": "我们根据要执行的阈值启发式选择置信度子图。",
+    "v5_w02": {
+      "text": "我们根据阈值启发式选择置信度高的子图,以供执行。",
+      "sBLEU": 54.4,
+      "XCOMET": 0.8849,
+      "QE": 0.7243
+    },
+    "v4_w02": {
+      "text": "我们根据阈值启发式选择自信的子图,以供执行。",
+      "sBLEU": 44.6,
+      "XCOMET": 0.6671,
+      "QE": 0.6792
+    },
+    "hibiki_w02": {
+      "text": "我们根据阈值启发式方法选择可信的子图进行执行。",
+      "sBLEU": 33.6,
+      "XCOMET": 0.7252,
+      "QE": 0.76
+    },
+    "wordalign_w02": {
+      "text": "我们选择基于阈值启发式方法的置信子图来执行操作。",
+      "sBLEU": 24.5,
+      "XCOMET": 0.7941,
+      "QE": 0.7058
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 223,
+    "doc": "2022.acl-long.590.wav",
+    "src": "So in short, we combine them linearly by performing a softmax over their scores.",
+    "ref": "因此,简而言之,我们通过对它们的分数执行softmax来线性地组合它们。",
+    "v5_w02": {
+      "text": "因此,简而言之,我们通过在得分上执行Softmax来线性组合它们。",
+      "sBLEU": 55.8,
+      "XCOMET": 0.8509,
+      "QE": 0.7192
+    },
+    "v4_w02": {
+      "text": "因此,简而言之,我们通过执行对得分进行softmax操作,以线性方式组合它们。",
+      "sBLEU": 50.1,
+      "XCOMET": 0.855,
+      "QE": 0.7362
+    },
+    "hibiki_w02": {
+      "text": "因此,简而言之,我们通过线性组合的方式将它们结合起来。通过执行对得分进行softmax操作。在合",
+      "sBLEU": 34.4,
+      "XCOMET": 0.6995,
+      "QE": 0.6219
+    },
+    "wordalign_w02": {
+      "text": "简而言之,我们通过执行Softmax来线性组合它们。对它们的得分进行Softmax处理。",
+      "sBLEU": 49.2,
+      "XCOMET": 0.7728,
+      "QE": 0.7954
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 39,
+    "doc": "2022.acl-long.268.wav",
+    "src": "Here you can see that there's no overlap in the in the time.",
+    "ref": "在这里大家可以看到,在时间上没有重叠。",
+    "v5_w02": {
+      "text": "在训练集中未见过,这里你可以看到时间上没有重叠。",
+      "sBLEU": 42.7,
+      "XCOMET": 0.6028,
+      "QE": 0.4018
+    },
+    "v4_w02": {
+      "text": "在训练集中未出现,你可以看到,时间上没有重叠。",
+      "sBLEU": 46.2,
+      "XCOMET": 0.5964,
+      "QE": 0.3306
+    },
+    "hibiki_w02": {
+      "text": "在这里你可以看到,时间上没有重叠。",
+      "sBLEU": 63.2,
+      "XCOMET": 0.9763,
+      "QE": 0.8684
+    },
+    "wordalign_w02": {
+      "text": "在这里你可以看到,在时间上没有重叠。",
+      "sBLEU": 79.4,
+      "XCOMET": 0.9779,
+      "QE": 0.8696
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 156,
+    "doc": "2022.acl-long.367.wav",
+    "src": "For affix prediction, we face some multi label classification problem.",
+    "ref": "对于词缀预测,我们面临一些多标签分类问题。",
+    "v5_w02": {
+      "text": "对于词缀,我们面临一个多标签分类问题。",
+      "sBLEU": 67.3,
+      "XCOMET": 0.7391,
+      "QE": 0.7114
+    },
+    "v4_w02": {
+      "text": "对于词缀预测,我们面临一个多标签分类问题。",
+      "sBLEU": 86.6,
+      "XCOMET": 0.9392,
+      "QE": 0.7679
+    },
+    "hibiki_w02": {
+      "text": "对于词缀预测,我们面临一个多标签分类问题。",
+      "sBLEU": 86.6,
+      "XCOMET": 0.9392,
+      "QE": 0.7679
+    },
+    "wordalign_w02": {
+      "text": "对于词缀预测,我们面临一个多标签分类问题。",
+      "sBLEU": 86.6,
+      "XCOMET": 0.9392,
+      "QE": 0.7679
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 149,
+    "doc": "2022.acl-long.367.wav",
+    "src": "This is because each of the morphemes occupies a known slot in the morphological model.",
+    "ref": "这是因为每个语素在形态化模型中占据了一个已知的位置。",
+    "v5_w02": {
+      "text": "因为每个词素在形态学模型中占据一个已知槽位,",
+      "sBLEU": 41.3,
+      "XCOMET": 0.7639,
+      "QE": 0.7605
+    },
+    "v4_w02": {
+      "text": "这是因为在形态编码器中,每个词素都占据一个已知的位置,",
+      "sBLEU": 39.6,
+      "XCOMET": 0.7762,
+      "QE": 0.7274
+    },
+    "hibiki_w02": {
+      "text": "这是因为每个词素在形态模型中占据一个固定的位置。",
+      "sBLEU": 51.9,
+      "XCOMET": 0.9427,
+      "QE": 0.719
+    },
+    "wordalign_w02": {
+      "text": "这是因为每个词素在形态学模型中占据一个已知的位置。",
+      "sBLEU": 67.1,
+      "XCOMET": 0.9577,
+      "QE": 0.7576
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 171,
+    "doc": "2022.acl-long.367.wav",
+    "src": "For the GLUE benchmark, we find that KinyaBERT consistently outperforms baseline models.",
+    "ref": "对于GLUE基准,我们发现KinyaBERT始终优于基线模型。",
+    "v5_w02": {
+      "text": "对于GLUE基准测试,我们发现Kinyabert在所有任务上consistently超越了基线模型,",
+      "sBLEU": 33.5,
+      "XCOMET": 0.7397,
+      "QE": 0.645
+    },
+    "v4_w02": {
+      "text": "对于GLUE基准测试,我们发现KinyaBERT始终优于基线模型,",
+      "sBLEU": 77.4,
+      "XCOMET": 0.9069,
+      "QE": 0.7499
+    },
+    "hibiki_w02": {
+      "text": "对于GLUE基准测试,我们发现KinyaBERT始终优于基线模型。",
+      "sBLEU": 82.3,
+      "XCOMET": 0.9184,
+      "QE": 0.762
+    },
+    "wordalign_w02": {
+      "text": "对于GLUE基准测试,我们发现肯尼亚语-BERT始终优于基线模型,",
+      "sBLEU": 53.4,
+      "XCOMET": 0.6603,
+      "QE": 0.6399
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 133,
+    "doc": "2022.acl-long.367.wav",
+    "src": "And embeddings for the stem.",
+    "ref": "以及词干的嵌入。",
+    "v5_w02": {
+      "text": "并为词干生成嵌入。",
+      "sBLEU": 22.3,
+      "XCOMET": 0.6724,
+      "QE": 0.543
+    },
+    "v4_w02": {
+      "text": "词干的嵌入。",
+      "sBLEU": 71.7,
+      "XCOMET": 0.8082,
+      "QE": 0.6606
+    },
+    "hibiki_w02": {
+      "text": "以及词干的嵌入表示。",
+      "sBLEU": 66.1,
+      "XCOMET": 0.8455,
+      "QE": 0.7002
+    },
+    "wordalign_w02": {
+      "text": "以及词干的嵌入表示。",
+      "sBLEU": 66.1,
+      "XCOMET": 0.8455,
+      "QE": 0.7002
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 291,
+    "doc": "2022.acl-long.110.wav",
+    "src": "So, we only need to consider the rest of the nodes that we are confident about as well.",
+    "ref": "因此,我们只需要考虑我们也有信心的其余节点。",
+    "v5_w02": {
+      "text": "因此我们只需要考虑我们同样有信心的其他节点。",
+      "sBLEU": 61.5,
+      "XCOMET": 0.8852,
+      "QE": 0.7558
+    },
+    "v4_w02": {
+      "text": "中,所以我们只需要考虑那些我们也确信的节点。",
+      "sBLEU": 40.0,
+      "XCOMET": 0.6892,
+      "QE": 0.6624
+    },
+    "hibiki_w02": {
+      "text": "因此我们只需考虑那些我们同样有把握的节点即可。",
+      "sBLEU": 17.7,
+      "XCOMET": 0.9148,
+      "QE": 0.856
+    },
+    "wordalign_w02": {
+      "text": "因此我们只需考虑那些我们同样有把握的节点。",
+      "sBLEU": 21.3,
+      "XCOMET": 0.9045,
+      "QE": 0.833
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 237,
+    "doc": "2022.acl-long.590.wav",
+    "src": "Please note that the beneficial impact of blockwise encoding and self attention is sustained.",
+    "ref": "请注意,分块编码和自我注意力的有益影响是持续的。",
+    "v5_w02": {
+      "text": "请注意,块级编码和自注意力的有益影响是持续的。",
+      "sBLEU": 72.9,
+      "XCOMET": 0.8437,
+      "QE": 0.7652
+    },
+    "v4_w02": {
+      "text": "请注意,块级编码和自注意力的有益影响得到了保持。",
+      "sBLEU": 51.0,
+      "XCOMET": 0.8096,
+      "QE": 0.7981
+    },
+    "hibiki_w02": {
+      "text": "请注意。值得注意的是,分块编码和自注意力的有益影响是持续存在的。",
+      "sBLEU": 54.9,
+      "XCOMET": 0.7409,
+      "QE": 0.6936
+    },
+    "wordalign_w02": {
+      "text": "请注意。块状编码和自注意力对性能的有益影响得以保持。",
+      "sBLEU": 32.8,
+      "XCOMET": 0.8241,
+      "QE": 0.7764
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 440,
+    "doc": "2022.acl-long.117.wav",
+    "src": "We find that both data augmentation baselines are not able to improve our domain generalization.",
+    "ref": "我们发现两个数据增强基线都无法改善我们的域泛化。",
+    "v5_w02": {
+      "text": "我们发现,这两种数据增强基线都无法改善域外泛化。",
+      "sBLEU": 59.7,
+      "XCOMET": 0.8226,
+      "QE": 0.8032
+    },
+    "v4_w02": {
+      "text": "我们发现,这两种数据增强基线都无法改善域外泛化。",
+      "sBLEU": 59.7,
+      "XCOMET": 0.8226,
+      "QE": 0.8032
+    },
+    "hibiki_w02": {
+      "text": "我们发现,这两种数据增强基线都无法改善跨域泛化性能,",
+      "sBLEU": 54.1,
+      "XCOMET": 0.8084,
+      "QE": 0.8137
+    },
+    "wordalign_w02": {
+      "text": "我们发现,这两种数据增强基线方法都无法提升模型在外部领域上的泛化能力。",
+      "sBLEU": 26.1,
+      "XCOMET": 0.8241,
+      "QE": 0.8022
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 456,
+    "doc": "2022.acl-long.117.wav",
+    "src": "All baselines are unable to significantly improve consistency with the ensemble model improving consistency by a small margin.",
+    "ref": "所有基线都无法显著提高与整体模型的一致性,只能小幅提高一致性。",
+    "v5_w02": {
+      "text": "所有基线模型都无法显著提高一致性,而集成模型仅以微小的幅度提高了一致性。",
+      "sBLEU": 44.4,
+      "XCOMET": 0.8509,
+      "QE": 0.8963
+    },
+    "v4_w02": {
+      "text": "所有基线都无法显著提高一致性,而集成模型仅略微提高了一致性。",
+      "sBLEU": 56.9,
+      "XCOMET": 0.8599,
+      "QE": 0.844
+    },
+    "hibiki_w02": {
+      "text": "所有基线模型都无法显著提升一致性,而集成模型仅小幅提升了一致性。",
+      "sBLEU": 41.6,
+      "XCOMET": 0.8553,
+      "QE": 0.8933
+    },
+    "wordalign_w02": {
+      "text": "所有基线模型在使用集成模型时,对一致性的提升并不显著,仅略有改善。",
+      "sBLEU": 13.4,
+      "XCOMET": 0.8489,
+      "QE": 0.8123
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 450,
+    "doc": "2022.acl-long.117.wav",
+    "src": "Finally, we also evaluate on the model's ability to improve consistency in the local neighborhood of the original question.",
+    "ref": "最后,我们还评估了模型在原始问题的局部邻域中提高一致性的能力。",
+    "v5_w02": {
+      "text": "最后,我们还评估了模型在原始问题的局部邻域内提高一致性的能力。",
+      "sBLEU": 91.3,
+      "XCOMET": 0.9656,
+      "QE": 0.8714
+    },
+    "v4_w02": {
+      "text": "最后,我们还评估了模型在原始问题的局部邻域内提高一致性的能力。",
+      "sBLEU": 91.3,
+      "XCOMET": 0.9656,
+      "QE": 0.8714
+    },
+    "hibiki_w02": {
+      "text": "最后,我们还评估了模型在原始问题局部邻域内提升一致性的能力。",
+      "sBLEU": 76.2,
+      "XCOMET": 0.9214,
+      "QE": 0.884
+    },
+    "wordalign_w02": {
+      "text": "最后,我们还评估了模型在局部邻域内提升一致性的能力。",
+      "sBLEU": 62.0,
+      "XCOMET": 0.951,
+      "QE": 0.8377
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 307,
+    "doc": "2022.acl-long.110.wav",
+    "src": "First approach combines a language model completion with full utterance to graph parsing.",
+    "ref": "第一种方法将语言模型的完成与完整的话语到图形的解析相结合。",
+    "v5_w02": {
+      "text": "第一种方法将语言模型补全与完整交替相结合,以进行图解析。",
+      "sBLEU": 43.1,
+      "XCOMET": 0.6022,
+      "QE": 0.6651
+    },
+    "v4_w02": {
+      "text": "第一种方法结合了一个语言模型补全,与完整的交替方案,以实现图解析。",
+      "sBLEU": 28.4,
+      "XCOMET": 0.5738,
+      "QE": 0.6602
+    },
+    "hibiki_w02": {
+      "text": "第一种方法结合了语言模型补全与完整的图解析。",
+      "sBLEU": 31.8,
+      "XCOMET": 0.8193,
+      "QE": 0.8061
+    },
+    "wordalign_w02": {
+      "text": "第一种方法结合了语言模型补全与完整交替图解析。",
+      "sBLEU": 27.7,
+      "XCOMET": 0.7902,
+      "QE": 0.8251
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 404,
+    "doc": "2022.acl-long.117.wav",
+    "src": "REALM retrieves the gold passage and answer in most cases.",
+    "ref": "在大多数情况下,REALM会检索黄金段落和回答。",
+    "v5_w02": {
+      "text": "RAG在大多数情况下检索黄金段落和答案,",
+      "sBLEU": 60.5,
+      "XCOMET": 0.7377,
+      "QE": 0.7558
+    },
+    "v4_w02": {
+      "text": "Realm在大多数情况下检索到黄金段落和答案,",
+      "sBLEU": 52.1,
+      "XCOMET": 0.8478,
+      "QE": 0.8029
+    },
+    "hibiki_w02": {
+      "text": "RAG在大多数情况下都能检索到黄金段落和答案,",
+      "sBLEU": 49.2,
+      "XCOMET": 0.7861,
+      "QE": 0.7421
+    },
+    "wordalign_w02": {
+      "text": "RELM在大多数情况下都能检索出黄金段落和答案。",
+      "sBLEU": 49.2,
+      "XCOMET": 0.9185,
+      "QE": 0.7677
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 179,
+    "doc": "2022.acl-long.367.wav",
+    "src": "For the news categorization task, we find mixed results.",
+    "ref": "对于新闻分类任务,我们发现结果好坏参半。",
+    "v5_w02": {
+      "text": "对于新闻分类任务,我们发现了混合的结果。",
+      "sBLEU": 66.6,
+      "XCOMET": 0.816,
+      "QE": 0.8395
+    },
+    "v4_w02": {
+      "text": "对于新闻分类任务,我们发现结果混合,",
+      "sBLEU": 73.1,
+      "XCOMET": 0.7997,
+      "QE": 0.8305
+    },
+    "hibiki_w02": {
+      "text": "对于新闻分类任务,我们发现,Kin",
+      "sBLEU": 61.0,
+      "XCOMET": 0.6809,
+      "QE": 0.5619
+    },
+    "wordalign_w02": {
+      "text": "在新闻分类任务中,我们发现结果参差不齐。",
+      "sBLEU": 54.7,
+      "XCOMET": 0.9964,
+      "QE": 0.97
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 131,
+    "doc": "2022.acl-long.367.wav",
+    "src": "After this step, we make embeddings for the spee- for the part of speech tags.",
+    "ref": "在这一步之后,我们为语音标签的部分进行嵌入。",
+    "v5_w02": {
+      "text": "在这一步之后,我们为词性标签生成嵌入,为",
+      "sBLEU": 47.2,
+      "XCOMET": 0.5797,
+      "QE": 0.3403
+    },
+    "v4_w02": {
+      "text": "在这一步之后,我们为词性标签制作嵌入。",
+      "sBLEU": 50.5,
+      "XCOMET": 0.7718,
+      "QE": 0.6523
+    },
+    "hibiki_w02": {
+      "text": "这一步之后,我们为词性标签生成嵌入表示。",
+      "sBLEU": 42.9,
+      "XCOMET": 0.7569,
+      "QE": 0.6919
+    },
+    "wordalign_w02": {
+      "text": "完成此步骤后,我们为词性标记生成嵌入表示。",
+      "sBLEU": 20.4,
+      "XCOMET": 0.7582,
+      "QE": 0.6913
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 466,
+    "doc": "2022.acl-long.117.wav",
+    "src": "And we find that RGF counterfactuals are semantically diverse without introducing bias during augmentation.",
+    "ref": "我们发现,RGF反事实在语义上是多样化的,不会在增强过程中引入偏差。",
+    "v5_w02": {
+      "text": "我们发现在增强过程中,RJF反事实在语义上是多样的,而不会引入偏差。",
+      "sBLEU": 64.8,
+      "XCOMET": 0.7425,
+      "QE": 0.6786
+    },
+    "v4_w02": {
+      "text": "我们发现RJF反事实在语义上是多样的,而不会在增强过程中引入偏差。",
+      "sBLEU": 75.2,
+      "XCOMET": 0.7016,
+      "QE": 0.7675
+    },
+    "hibiki_w02": {
+      "text": "我们发现,RJF的反事实在语义上是多样的,且在增强过程中不会引入偏差。",
+      "sBLEU": 65.6,
+      "XCOMET": 0.6694,
+      "QE": 0.7186
+    },
+    "wordalign_w02": {
+      "text": "我们发现,RGF生成的反事实在语义上具有多样性,且在增强过程中不会引入偏差。",
+      "sBLEU": 54.7,
+      "XCOMET": 0.9101,
+      "QE": 0.6888
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 185,
+    "doc": "2022.acl-long.367.wav",
+    "src": "Also by looking at the low scores for finetuning, we find that KinyaBERT has better convergence in most cases.",
+    "ref": "此外,通过查看微调的低分数,我们发现KinyaBERT在大多数情况下具有更好的收敛性。",
+    "v5_w02": {
+      "text": "此外,通过查看微调的损失曲线,我们发现Kinyabert在大多数情况下具有更好的收敛性。",
+      "sBLEU": 76.2,
+      "XCOMET": 0.6532,
+      "QE": 0.4929
+    },
+    "v4_w02": {
+      "text": "此外,通过查看微调的损失曲线,我们发现在大多数情况下,KinyaBERT具有更好的收敛性。",
+      "sBLEU": 69.9,
+      "XCOMET": 0.6337,
+      "QE": 0.5986
+    },
+    "hibiki_w02": {
+      "text": "此外,通过观察微调过程中的损失曲线,我们发现KinyaBERT的收敛性更好,在大多数情况下。",
+      "sBLEU": 45.9,
+      "XCOMET": 0.6664,
+      "QE": 0.6023
+    },
+    "wordalign_w02": {
+      "text": "此外,通过查看微调过程中的损失曲线,我们发现在大多数情况下",
+      "sBLEU": 48.4,
+      "XCOMET": 0.3318,
+      "QE": 0.3792
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 358,
+    "doc": "2022.acl-long.110.wav",
+    "src": "In conclusion, we proposed online semantic parsing as new task to explore with the rigorous latency reduction metric.",
+    "ref": "总之,我们提出了在线语义解析作为新的任务,以探索严格的延迟减少指标。",
+    "v5_w02": {
+      "text": "总之,我们提出了在线语义解析作为一种新任务,以探索严格的延迟减少指标。",
+      "sBLEU": 87.0,
+      "XCOMET": 0.9668,
+      "QE": 0.7246
+    },
+    "v4_w02": {
+      "text": "总之,我们提出了在线语法解析作为一项新任务,并采用严格的延迟减少度量标准。",
+      "sBLEU": 53.5,
+      "XCOMET": 0.8514,
+      "QE": 0.8432
+    },
+    "hibiki_w02": {
+      "text": "总之,我们提出了在线语义解析这一新任务,以探索在严格的延迟减少度量下,",
+      "sBLEU": 67.1,
+      "XCOMET": 0.7673,
+      "QE": 0.683
+    },
+    "wordalign_w02": {
+      "text": "总之,我们提出了一种在线语义解析新任务,以探索在严格延迟减少指标下,",
+      "sBLEU": 62.3,
+      "XCOMET": 0.7343,
+      "QE": 0.6952
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 347,
+    "doc": "2022.acl-long.110.wav",
+    "src": "We compare the two approaches we propose and a baseline that does nothing but directly applying the offline parser for online use.",
+    "ref": "我们比较了我们提出的两种方法和一个基线,这个基线除了直接应用离线解析器用于在线使用外,什么都不做。",
+    "v5_w02": {
+      "text": "我们比较了我们提出的两种方法和一个基线,该基线除了直接应用离线解析器用于在线使用外,不做任何其他操作。",
+      "sBLEU": 78.5,
+      "XCOMET": 0.9847,
+      "QE": 0.7657
+    },
+    "v4_w02": {
+      "text": "我们比较了我们提出的两种方法和一种基线,该基线除了直接将离线解析器应用于在线使用外,不做任何其他操作。",
+      "sBLEU": 63.0,
+      "XCOMET": 0.954,
+      "QE": 0.7708
+    },
+    "hibiki_w02": {
+      "text": "我们比较了所提出的两种方法与一个基线方法,该基线方法除了直接应用离线解析器进行在线使用外,不做任何其他处理。",
+      "sBLEU": 50.3,
+      "XCOMET": 0.7968,
+      "QE": 0.7628
+    },
+    "wordalign_w02": {
+      "text": "我们将提出的两种方法与基线方法进行了比较,基线方法只是直接应用离线解析器进行在线使用。",
+      "sBLEU": 37.3,
+      "XCOMET": 0.7663,
+      "QE": 0.8065
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 425,
+    "doc": "2022.acl-long.117.wav",
+    "src": "A model trained on reference predicate annotations for NQ gives us this question decomposition.",
+    "ref": "在NQ的引用谓词注释上训练的模型为我们提供了这个问题的分解。",
+    "v5_w02": {
+      "text": "一个在NQ的参考-谓词注释上训练的模型为我们提供了这个问题的分解。",
+      "sBLEU": 78.4,
+      "XCOMET": 0.8494,
+      "QE": 0.7694
+    },
+    "v4_w02": {
+      "text": "一个在NQ的参考谓词注释上训练的模型,为我们提供了这个问题的分解。",
+      "sBLEU": 73.0,
+      "XCOMET": 0.9228,
+      "QE": 0.7927
+    },
+    "hibiki_w02": {
+      "text": "一个在参考谓词标注上训练的模型,为我们提供了这个查询的分解。",
+      "sBLEU": 49.0,
+      "XCOMET": 0.7062,
+      "QE": 0.6712
+    },
+    "wordalign_w02": {
+      "text": "一个在实体和谓词标注上训练的模型可以给出这个问题的分解。",
+      "sBLEU": 42.6,
+      "XCOMET": 0.6638,
+      "QE": 0.6965
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 101,
+    "doc": "2022.acl-long.268.wav",
+    "src": "Ah, as you can see here, some frequent false negatives include uppercase borrowings, words that exist in both English and Spanish, for instance.",
+    "ref": "正如大家在这里看到的,一些常见的假阴性包括大写的借词,例如在英语和西班牙语中都存在的单词。",
+    "v5_w02": {
+      "text": "如你在这里看到的,一些常见的假阴性包括大写借用词,例如在英语和西班牙语中都存在的单词。",
+      "sBLEU": 83.7,
+      "XCOMET": 0.7524,
+      "QE": 0.6763
+    },
+    "v4_w02": {
+      "text": "如您在此处所见,一些常见的假阴性包括大写借用词,在英语和西班牙语中都存在的单词,例如,此外,",
+      "sBLEU": 62.7,
+      "XCOMET": 0.6103,
+      "QE": 0.646
+    },
+    "hibiki_w02": {
+      "text": "如你所见,一些常见的假阴性包括大写形式的借词,这些词在英语和西班牙语中都存在,例如,",
+      "sBLEU": 59.8,
+      "XCOMET": 0.6555,
+      "QE": 0.6257
+    },
+    "wordalign_w02": {
+      "text": "如你所见,一些常见的错误漏检包括大写形式的借用词,即在英语和西班牙语中都存在的单词,例如。",
+      "sBLEU": 54.1,
+      "XCOMET": 0.5836,
+      "QE": 0.6023
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 416,
+    "doc": "2022.acl-long.117.wav",
+    "src": "For example, we remove the question who did graham negate in the grand final last year?",
+    "ref": "例如,我们删除了“格雷厄姆在去年的总决赛中打败了谁?”的问题 。",
+    "v5_w02": {
+      "text": "例如,我们移除问题“格雷厄姆去年在总决赛中击败了谁”,因为它与原始问题的编辑距离较长,而保留问题“谁是里士满VFL预备队的队长”,",
+      "sBLEU": 18.7,
+      "XCOMET": 0.2272,
+      "QE": 0.2759
+    },
+    "v4_w02": {
+      "text": "例如,我们删除了问题“格雷厄姆·麦凯在去年总决赛中为谁效力?”,",
+      "sBLEU": 47.3,
+      "XCOMET": 0.6322,
+      "QE": 0.6918
+    },
+    "hibiki_w02": {
+      "text": "例如,我们移除问题“去年格拉汉姆在总决赛中击败了谁”,",
+      "sBLEU": 28.1,
+      "XCOMET": 0.748,
+      "QE": 0.7625
+    },
+    "wordalign_w02": {
+      "text": "例如,我们去掉问题“格雷厄姆去年在总决赛中击败了谁?”,",
+      "sBLEU": 45.2,
+      "XCOMET": 0.7738,
+      "QE": 0.7697
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 39,
+    "doc": "2022.acl-long.268.wav",
+    "src": "Here you can see that there's no overlap in the in the time.",
+    "ref": "在这里大家可以看到,在时间上没有重叠。",
+    "v5_w02": {
+      "text": "在训练集中未见过,这里你可以看到时间上没有重叠。",
+      "sBLEU": 42.7,
+      "XCOMET": 0.6028,
+      "QE": 0.4018
+    },
+    "v4_w02": {
+      "text": "在训练集中未出现,你可以看到,时间上没有重叠。",
+      "sBLEU": 46.2,
+      "XCOMET": 0.5964,
+      "QE": 0.3306
+    },
+    "hibiki_w02": {
+      "text": "在这里你可以看到,时间上没有重叠。",
+      "sBLEU": 63.2,
+      "XCOMET": 0.9763,
+      "QE": 0.8684
+    },
+    "wordalign_w02": {
+      "text": "在这里你可以看到,在时间上没有重叠。",
+      "sBLEU": 79.4,
+      "XCOMET": 0.9779,
+      "QE": 0.8696
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 156,
+    "doc": "2022.acl-long.367.wav",
+    "src": "For affix prediction, we face some multi label classification problem.",
+    "ref": "对于词缀预测,我们面临一些多标签分类问题。",
+    "v5_w02": {
+      "text": "对于词缀,我们面临一个多标签分类问题。",
+      "sBLEU": 67.3,
+      "XCOMET": 0.7391,
+      "QE": 0.7114
+    },
+    "v4_w02": {
+      "text": "对于词缀预测,我们面临一个多标签分类问题。",
+      "sBLEU": 86.6,
+      "XCOMET": 0.9392,
+      "QE": 0.7679
+    },
+    "hibiki_w02": {
+      "text": "对于词缀预测,我们面临一个多标签分类问题。",
+      "sBLEU": 86.6,
+      "XCOMET": 0.9392,
+      "QE": 0.7679
+    },
+    "wordalign_w02": {
+      "text": "对于词缀预测,我们面临一个多标签分类问题。",
+      "sBLEU": 86.6,
+      "XCOMET": 0.9392,
+      "QE": 0.7679
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 149,
+    "doc": "2022.acl-long.367.wav",
+    "src": "This is because each of the morphemes occupies a known slot in the morphological model.",
+    "ref": "这是因为每个语素在形态化模型中占据了一个已知的位置。",
+    "v5_w02": {
+      "text": "因为每个词素在形态学模型中占据一个已知槽位,",
+      "sBLEU": 41.3,
+      "XCOMET": 0.7639,
+      "QE": 0.7605
+    },
+    "v4_w02": {
+      "text": "这是因为在形态编码器中,每个词素都占据一个已知的位置,",
+      "sBLEU": 39.6,
+      "XCOMET": 0.7762,
+      "QE": 0.7274
+    },
+    "hibiki_w02": {
+      "text": "这是因为每个词素在形态模型中占据一个固定的位置。",
+      "sBLEU": 51.9,
+      "XCOMET": 0.9427,
+      "QE": 0.719
+    },
+    "wordalign_w02": {
+      "text": "这是因为每个词素在形态学模型中占据一个已知的位置。",
+      "sBLEU": 67.1,
+      "XCOMET": 0.9577,
+      "QE": 0.7576
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 133,
+    "doc": "2022.acl-long.367.wav",
+    "src": "And embeddings for the stem.",
+    "ref": "以及词干的嵌入。",
+    "v5_w02": {
+      "text": "并为词干生成嵌入。",
+      "sBLEU": 22.3,
+      "XCOMET": 0.6724,
+      "QE": 0.543
+    },
+    "v4_w02": {
+      "text": "词干的嵌入。",
+      "sBLEU": 71.7,
+      "XCOMET": 0.8082,
+      "QE": 0.6606
+    },
+    "hibiki_w02": {
+      "text": "以及词干的嵌入表示。",
+      "sBLEU": 66.1,
+      "XCOMET": 0.8455,
+      "QE": 0.7002
+    },
+    "wordalign_w02": {
+      "text": "以及词干的嵌入表示。",
+      "sBLEU": 66.1,
+      "XCOMET": 0.8455,
+      "QE": 0.7002
+    }
+  }
+]

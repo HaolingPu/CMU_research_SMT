@@ -1,0 +1,43 @@
+rows per group: {'AUD/rest': 1980, 'AUD/mix': 4166, 'POD/mix': 4167, 'POD/rest': 3396, 'YOU/mix': 4167, 'YOU/rest': 3739}
+parse checks: {'verbose_ok': 21615}
+
+Chunk kinds (share of all chunks):
+  AUD/mix   chunks  103543  read_disagreement 0.475  read_final_chunk 0.006  read_silence 0.051  read_source_sentence_end 0.000  write 0.468
+  AUD/rest  chunks   49220  read_disagreement 0.474  read_final_chunk 0.006  read_silence 0.051  read_source_sentence_end 0.000  write 0.470
+  POD/mix   chunks   84533  read_disagreement 0.490  read_final_chunk 0.005  read_silence 0.049  read_source_sentence_end 0.000  write 0.455
+  POD/rest  chunks   68490  read_disagreement 0.490  read_final_chunk 0.006  read_silence 0.050  read_source_sentence_end 0.000  write 0.454
+  YOU/mix   chunks   84146  read_disagreement 0.464  read_final_chunk 0.007  read_silence 0.089  read_source_sentence_end 0.000  write 0.440
+  YOU/rest  chunks   74446  read_disagreement 0.460  read_final_chunk 0.007  read_silence 0.090  read_source_sentence_end 0.000  write 0.444
+
+Why a disagreement READ happened (share of disagreement READs):
+  AUD/mix   split_after_one_token 0.283  split_first_token 0.697  too_few_futures 0.020
+  AUD/rest  split_after_one_token 0.273  split_first_token 0.708  too_few_futures 0.018
+  POD/mix   split_after_one_token 0.313  split_first_token 0.670  too_few_futures 0.017
+  POD/rest  split_after_one_token 0.306  split_first_token 0.679  too_few_futures 0.016
+  YOU/mix   split_after_one_token 0.300  split_first_token 0.683  too_few_futures 0.018
+  YOU/rest  split_after_one_token 0.303  split_first_token 0.678  too_few_futures 0.019
+
+Wait spans by disagreement length (chunks of new speech with futures disagreeing; 6 = 6 or more):
+  AUD/mix   spans  30425  0:   1947  1:  15806  2:   7886  3:   2955  4:   1112  5:    416  6:    303
+  AUD/rest  spans  14557  0:    916  1:   7637  2:   3729  3:   1437  4:    526  5:    177  6:    135
+  POD/mix   spans  24037  0:   1235  1:  12074  2:   6237  3:   2606  4:   1076  5:    447  6:    362
+  POD/rest  spans  19408  0:   1060  1:   9610  2:   4980  3:   2215  4:    881  5:    391  6:    271
+  YOU/mix   spans  23780  0:   1745  1:  11898  2:   6067  3:   2447  4:    992  5:    363  6:    268
+  YOU/rest  spans  21043  0:   1543  1:  10680  2:   5285  3:   2150  4:    840  5:    320  6:    225
+
+Rows with at least one wait of disagreement length >= 3 (>= 2.9 s of new speech, nothing written):
+  AUD/mix     2950 of   4166 = 0.708
+  AUD/rest    1407 of   1980 = 0.711
+  POD/mix     2835 of   4167 = 0.680
+  POD/rest    2374 of   3396 = 0.699
+  YOU/mix     2660 of   4167 = 0.638
+  YOU/rest    2303 of   3739 = 0.616
+
+Long waits (all): 22915 spans in 14529 rows; words heard during the wait median 9; resolved by {'future_sampling': 16291, 'source_sentence_end': 4366, 'final_chunk': 2257, 'none': 1}
+
+Long waits (not initial): 17640 spans in 12232 rows; words heard during the wait median 8.0; resolved by {'future_sampling': 12111, 'source_sentence_end': 3448, 'final_chunk': 2080, 'none': 1}
+
+Even-mix rows (word-align on the same chunks): 13347 long waits; word-align also wrote nothing in 974, wrote in 1 chunk 2735, in >= 2 chunks (consensus-only wait) 9638 in 6923 rows
+  AUD: 3522 consensus-only waits in 2481 rows; not initial 2648
+  POD: 3199 consensus-only waits in 2300 rows; not initial 2416
+  YOU: 2917 consensus-only waits in 2142 rows; not initial 2213

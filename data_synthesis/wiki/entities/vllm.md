@@ -5,7 +5,7 @@ tags: [tool, inference, serving]
 sources:
   - ../codes/gigaspeech/future_sampling/llm_future_sampling_final.py
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-11-18
 ---
 
 # vLLM
@@ -19,7 +19,10 @@ On the training/eval side it backs [[streaming-inference]] (v0.11.0, `tensor_par
 prefix caching, `enforce_eager=True` to dodge a TP>1 shm_broadcast deadlock).
 
 ## Related
-- [[future-sampling]], [[consensus-decoding]], [[streaming-inference]], [[infinisst-omni]].
+- [[future-sampling]], [[consensus-timing]], [[streaming-inference]], [[infinisst-omni]].
 
 ## Sources
 - code: `../codes/gigaspeech/future_sampling/llm_future_sampling_final.py`; `scripts/infer/infinisst_omni.py`
+
+## See also
+- [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): Qwen3.6-35B-A3B-FP8 served per shard for the writer and the letter-probability judge

@@ -1,0 +1,133 @@
+{
+  "scope": "ACL 1920 ms, existing one-run TASER judgments",
+  "talks": [
+    {
+      "doc_id": "0",
+      "n": 107,
+      "consensus_v5": 77.80373831775701,
+      "hibiki_matched": 79.71028037383178,
+      "wordalign_matched": 81.79439252336448
+    },
+    {
+      "doc_id": "1",
+      "n": 82,
+      "consensus_v5": 82.67073170731707,
+      "hibiki_matched": 84.82926829268293,
+      "wordalign_matched": 84.64634146341463
+    },
+    {
+      "doc_id": "2",
+      "n": 66,
+      "consensus_v5": 81.16666666666667,
+      "hibiki_matched": 78.45454545454545,
+      "wordalign_matched": 77.95454545454545
+    },
+    {
+      "doc_id": "3",
+      "n": 108,
+      "consensus_v5": 82.29629629629629,
+      "hibiki_matched": 83.11111111111111,
+      "wordalign_matched": 79.97222222222223
+    },
+    {
+      "doc_id": "4",
+      "n": 105,
+      "consensus_v5": 81.54285714285714,
+      "hibiki_matched": 82.21904761904761,
+      "wordalign_matched": 81.22857142857143
+    }
+  ],
+  "pairs": [
+    {
+      "a": "consensus_v5",
+      "b": "hibiki_matched",
+      "difference": -0.7713675213675214,
+      "mean_absolute_sentence_difference": 9.626068376068377,
+      "sentences_abs_difference_at_least_10": 167,
+      "sentences_abs_difference_at_least_20": 74,
+      "sentence_wins_ties_losses": [
+        193,
+        46,
+        229
+      ],
+      "talks_wins_ties_losses": [
+        1,
+        0,
+        4
+      ],
+      "talk_bootstrap_percentile_95": [
+        -1.759825327510917,
+        0.7506493506493507
+      ],
+      "talk_exact_signflip_p_unadjusted": 0.375,
+      "leave_one_talk_out_mean_difference": [
+        -0.43490304709141275,
+        -0.47668393782383417,
+        -1.3432835820895523,
+        -0.7583333333333333,
+        -0.7988980716253443
+      ]
+    },
+    {
+      "a": "consensus_v5",
+      "b": "wordalign_matched",
+      "difference": -0.1987179487179487,
+      "mean_absolute_sentence_difference": 9.767094017094017,
+      "sentences_abs_difference_at_least_10": 171,
+      "sentences_abs_difference_at_least_20": 67,
+      "sentence_wins_ties_losses": [
+        201,
+        52,
+        215
+      ],
+      "talks_wins_ties_losses": [
+        3,
+        0,
+        2
+      ],
+      "talk_bootstrap_percentile_95": [
+        -2.624733475479744,
+        2.116997792494481
+      ],
+      "talk_exact_signflip_p_unadjusted": 1.0,
+      "leave_one_talk_out_mean_difference": [
+        0.925207756232687,
+        0.17875647668393782,
+        -0.7587064676616916,
+        -0.9555555555555556,
+        -0.34710743801652894
+      ]
+    },
+    {
+      "a": "hibiki_matched",
+      "b": "wordalign_matched",
+      "difference": 0.5726495726495726,
+      "mean_absolute_sentence_difference": 8.974358974358974,
+      "sentences_abs_difference_at_least_10": 158,
+      "sentences_abs_difference_at_least_20": 69,
+      "sentence_wins_ties_losses": [
+        205,
+        58,
+        205
+      ],
+      "talks_wins_ties_losses": [
+        4,
+        0,
+        1
+      ],
+      "talk_bootstrap_percentile_95": [
+        -1.08130081300813,
+        2.223091976516634
+      ],
+      "talk_exact_signflip_p_unadjusted": 0.5625,
+      "leave_one_talk_out_mean_difference": [
+        1.3601108033240996,
+        0.655440414507772,
+        0.5845771144278606,
+        -0.19722222222222222,
+        0.45179063360881544
+      ]
+    }
+  ],
+  "method": "All 5^5 ordered talk resamples; ratio of sums retains sentence weighting. All 2^5 talk sign flips. Exploratory only; five talks are insufficient for precise cluster inference. No judge/decoding repeat uncertainty included."
+}

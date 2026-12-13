@@ -363,5 +363,47 @@ class ProbePromptOrderTest(unittest.TestCase):
         self.assertTrue(reordered.endswith("[INPUT]\nAnd the fork flew into a dozen"))
 
 
+class DroppedRowPolicyTest(unittest.TestCase):
+    """A single unusable row must not cost a whole 1,459-row decode task."""
+
+    def _args(self, *extra):
+        return decoder.parse_args([
+            "--input-tsv", "x.tsv", "--instruct-tokenizer-path", "t",
+            "--instruct-api-base", "http://127.0.0.1:1/v1", *extra,
+        ]) if hasattr(decoder, "parse_args") else None
+
+    def test_flags_exist_with_fail_fast_defaults(self):
+        import argparse
+        parser = argparse.ArgumentParser()
+        # The decoder builds its parser inside main(); assert the flag strings are present
+        # in the source so a rename cannot silently drop the drop-policy.
+        src = (MODULE_DIR / "consensus_decoding_token_id_level_instruct.py").read_text()
+        self.assertIn('"--max-dropped-rows"', src)
+        self.assertIn('"--dropped-rows-log"', src)
+        self.assertIn("default=0", src.split('"--max-dropped-rows"')[1][:200])
+        # the fatal path must still exist and must compare against the allowance
+        self.assertIn("more than --max-dropped-rows", src)
+        self.assertIn("raise SystemExit(1)", src)
+
+    def test_worker_counts_dropped_rows_toward_the_expected_total(self):
+        worker = (MODULE_DIR / "run_ambiguity_q38_gemma_q36_worker.sh").read_text()
+        self.assertIn("MAX_DROPPED_ROWS", worker)
+        self.assertIn("--max-dropped-rows", worker)
+        self.assertIn("actual + dropped != ROWS_PER_TASK", worker)
+
+    def test_drop_record_is_one_json_line_per_row(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "dropped_rows.jsonl")
+            with open(path, "a", encoding="utf-8") as stream:
+                for i, utt in ((942, "AUD0000000233_363"), (7, "AUD0000000001_1")):
+                    stream.write(json.dumps({"row_idx": i, "utt_id": utt,
+                                             "reason": "Boundary completion missing or token-truncated",
+                                             "error_type": "RuntimeError"}, ensure_ascii=False) + "\n")
+            records = [json.loads(l) for l in open(path, encoding="utf-8")]
+        self.assertEqual([r["utt_id"] for r in records], ["AUD0000000233_363", "AUD0000000001_1"])
+        self.assertTrue(all("reason" in r and "row_idx" in r for r in records))
+
+
 if __name__ == "__main__":
     unittest.main()

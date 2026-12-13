@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/llm_output_gigaspeech_trajectory.py
   - ../codes/gigaspeech/east/pipeline.sh
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-10-16
 ---
 
 # EAST
@@ -31,3 +31,6 @@ and must be inferred with `--prompt-type Standard`, not the EAST default. See
 
 ## Sources
 - code: `../codes/gigaspeech/llm_output_gigaspeech_trajectory.py`, `east/pipeline.sh`
+
+## Updates
+- 2026-10-16: on the v3c set EAST (low latency, Qwen3.6, paper prompt) scores last by XCOMET; causes are monotone targets by design, a weaker generator than the paper's GPT-4, and partly missing punctuation. The paper uses only length filtering, no QE. See [[2026-10-east-simulmustc-v3c-diagnosis]].

@@ -1,27 +1,27 @@
 ---
-title: Reference-selected best-of-5 (ref-free decode, ref-based selection)
+title: Reference-selected best-of-5 (ref-free timing, ref-based selection)
 type: experiment
 tags: [consensus, selection, bleu, synthesis, ref-based-filtering]
 sources:
   - ../codes/gigaspeech/future_sampling/select_bestof5_headroom.py
   - ../outputs/gigaspeech/consensus_decoding_prod/
 created: 2026-07-19
-updated: 2026-07-19
+updated: 2026-11-04
 status: CLOSED NEGATIVE — bestof5 AND bestof4 both below top5-axis5; per-utt selection dead
 ---
 
-# Reference-selected best-of-5 (ref-free decode, ref-based selection)
+# Reference-selected best-of-5 (ref-free timing, ref-based selection)
 
 Successor to the closed anchor-and-veto line ([[2026-07-anchor-smoke500-sweep]]). Objective set
 2026-07-19: close the **headline BLEU** gap to hibiki (COMET is already ~tied; BLEU gap is
 largely surface-form — see [[comet-vs-bleu-ranking]], [[scoreboard]]). Constraint agreed with
-Haoling: the **decoder stays reference-free; filtering/selection may use the reference**
+Haoling: the **timing step stays reference-free; filtering/selection may use the reference**
 (the pipeline already does — length_ratio_ref). Hibiki's BLEU edge comes from conditioning on
 the ref; this design applies the same information at the only admissible stage: selection.
 
 ## Design
 
-**Candidate pools** — five complete ref-free decodes of the SAME old-ASR 40k TSV
+**Candidate pools** — five complete ref-free timing runs of the SAME old-ASR 40k TSV
 (`train_xl_case_robust_asr_filtered_frozen_llm_reference.tsv`), all with segale-p24 + QE done:
 `J_40k` (flagship axis5), `J_40k_fut100`, `J_40k_n100`, `J_40k_softvote`, `anchor_40k`
 (anchor track). qwenasr pools excluded (different source set, known regression).
@@ -44,7 +44,7 @@ and hibiki.
 
 **Success / kill** — trained BLEU ≥ +2 over top5-axis5 with COMET and LAAL held. Below that:
 candidate diversity is the bottleneck → decide Approach B (widen pools with wording-diverse
-decodes, re-select) or stop.
+timing runs, re-select) or stop.
 
 ## Step-0 result (2026-07-19): gate PASSED, +10.9 oracle
 
@@ -118,5 +118,5 @@ not run, same logic applies. The lever training absorbs is systematic distributi
 not per-example picking — see [[2026-07-present-rank-winner]] for the successor family.
 
 ## Related
-[[consensus-decoding]], [[future-sampling]], [[scoreboard]], [[synthesis-pipeline]],
+[[consensus-timing]], [[future-sampling]], [[scoreboard]], [[synthesis-pipeline]],
 [[2026-07-anchor-smoke500-sweep]], [[comet-vs-bleu-ranking]].

@@ -7,12 +7,12 @@ sources:
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
   - ../codes/gigaspeech/future_sampling/run_J_smoke5_retranslate.sbatch
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-11-04
 ---
 
 # Consensus Post-Edit to Recover BLEU — a Triple Negative Result
 
-**Question.** [[consensus-decoding]] scores ~5–8 BLEU below reference-based synthesis
+**Question.** [[consensus-timing]] scores ~5–8 BLEU below reference-based synthesis
 ([[east]], hibiki, word-align/`s_origin`) on [[acl-6060]] (see [[scoreboard]]). Can an LLM
 **post-edit** step recover that BLEU without abandoning consensus's value (ref-free, no
 [early-commitment](#why-conservatism-is-the-frontier))?
@@ -89,8 +89,8 @@ strict → no gain).
   dual track (consensus vs post-edit); currently holds the polish variant. The post-edit prompt
   is the only substantive lever (`build_polish_prompt`).
 - `run_J_smoke5_retranslate.sbatch` — 5-case verbose smoke harness (clone of the axis5
-  `run_J_smoke5_softvote.sbatch`, decoder filename swapped).
+  `run_J_smoke5_softvote.sbatch`, timing filename swapped).
 
 ## Sources
-- [[consensus-decoding]], [[future-sampling]], [[comet-vs-bleu-ranking]], [[scoreboard]],
+- [[consensus-timing]], [[future-sampling]], [[comet-vs-bleu-ranking]], [[scoreboard]],
   [[east]], [[salami]], [[acl-6060]], [[2026-06-consensus-axis5-vs-futures200]]

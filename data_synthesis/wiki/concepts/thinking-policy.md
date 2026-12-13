@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/llm_future_sampling_thinking_policy.py
   - ../codes/gigaspeech/future_sampling/THINKING_POLICY_PIPELINE_SIMPLE_EXPLAINER.md
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-11-04
 ---
 
 # Thinking Policy
@@ -26,7 +26,7 @@ Main framework: `../codes/gigaspeech/future_sampling/llm_future_sampling_thinkin
 Output: `../outputs/gigaspeech/train_xl_future_sampling_thinking*`.
 
 ## Related
-- [[future-sampling]], [[consensus-decoding]], [[synthesis-pipeline]].
+- [[future-sampling]], [[consensus-timing]], [[synthesis-pipeline]].
 
 ## Sources
 - code: `../codes/gigaspeech/future_sampling/` (thinking_policy*, gemini/, deepseek/)

@@ -1,0 +1,1282 @@
+[
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 1969,
+    "doc": "ted_1366.wav",
+    "src": "And this made me really sad.",
+    "ref": "这让我非常难过。",
+    "v5_w02": {
+      "text": "这让我非常难过。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.981,
+      "QE": 0.8328
+    },
+    "v4_w02": {
+      "text": "这让我感到非常悲伤。",
+      "sBLEU": 20.6,
+      "XCOMET": 0.9747,
+      "QE": 0.9581
+    },
+    "hibiki_w02": {
+      "text": "这让我感到非常悲伤。",
+      "sBLEU": 20.6,
+      "XCOMET": 0.9747,
+      "QE": 0.9581
+    },
+    "wordalign_w02": {
+      "text": "这让我感到非常悲伤。",
+      "sBLEU": 20.6,
+      "XCOMET": 0.9747,
+      "QE": 0.9581
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 445,
+    "doc": "ted_1115.wav",
+    "src": "Isn't that awesome?",
+    "ref": "那不是很棒吗?",
+    "v5_w02": {
+      "text": "这不是很棒吗?",
+      "sBLEU": 80.9,
+      "XCOMET": 0.9989,
+      "QE": 0.9838
+    },
+    "v4_w02": {
+      "text": "这太棒了!",
+      "sBLEU": 7.2,
+      "XCOMET": 0.9945,
+      "QE": 0.9722
+    },
+    "hibiki_w02": {
+      "text": "太棒了,对吧?",
+      "sBLEU": 7.8,
+      "XCOMET": 0.9899,
+      "QE": 0.9824
+    },
+    "wordalign_w02": {
+      "text": "是不是很了不起?",
+      "sBLEU": 22.1,
+      "XCOMET": 0.8729,
+      "QE": 0.8867
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 2123,
+    "doc": "ted_1368.wav",
+    "src": "Life hadn't changed for centuries.",
+    "ref": "生活几个世纪以来都没有改变。",
+    "v5_w02": {
+      "text": "生活几个世纪以来都没有改变。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9988,
+      "QE": 0.9747
+    },
+    "v4_w02": {
+      "text": "生活几个世纪都没有改变。",
+      "sBLEU": 70.6,
+      "XCOMET": 0.9938,
+      "QE": 0.9156
+    },
+    "hibiki_w02": {
+      "text": "几百年来,生活没有改变。",
+      "sBLEU": 32.9,
+      "XCOMET": 0.9824,
+      "QE": 0.9824
+    },
+    "wordalign_w02": {
+      "text": "几个世纪以来,生活从未改变。",
+      "sBLEU": 48.4,
+      "XCOMET": 0.9886,
+      "QE": 0.9654
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 226,
+    "doc": "ted_1114.wav",
+    "src": "What else is risky?",
+    "ref": "还有什么是有风险的?",
+    "v5_w02": {
+      "text": "还有什么是有风险的?",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9833,
+      "QE": 0.9048
+    },
+    "v4_w02": {
+      "text": "还有什么危险?",
+      "sBLEU": 29.6,
+      "XCOMET": 0.9869,
+      "QE": 0.9912
+    },
+    "hibiki_w02": {
+      "text": "还有什么风险呢?",
+      "sBLEU": 33.3,
+      "XCOMET": 0.9829,
+      "QE": 0.9269
+    },
+    "wordalign_w02": {
+      "text": "还有什么风险?",
+      "sBLEU": 33.1,
+      "XCOMET": 0.9855,
+      "QE": 0.9458
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "hibiki_w02",
+    "index": 1645,
+    "doc": "ted_1337.wav",
+    "src": "They want to tell their stories.",
+    "ref": "他们想要讲述他们的故事。",
+    "v5_w02": {
+      "text": "他们想要讲述他们的故事,",
+      "sBLEU": 90.4,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    },
+    "v4_w02": {
+      "text": "他们想要讲述他们的故事,",
+      "sBLEU": 90.4,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    },
+    "hibiki_w02": {
+      "text": "他们想讲述自己的故事,",
+      "sBLEU": 24.3,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    },
+    "wordalign_w02": {
+      "text": "他们愿意讲述自己的故事,",
+      "sBLEU": 18.5,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 1707,
+    "doc": "ted_1346.wav",
+    "src": "Now, I think that the reason is, is because we all feel that something's happening there.",
+    "ref": "现在,我认为原因是,因为我们都觉得那里发生了一些事情。",
+    "v5_w02": {
+      "text": "在我整个一生中。我认为,原因是,我们都觉得那里正在发生一些事情,",
+      "sBLEU": 40.0,
+      "XCOMET": 0.4872,
+      "QE": 0.3237
+    },
+    "v4_w02": {
+      "text": "现在,我认为原因是,我们都觉得那里正在发生一些事情,",
+      "sBLEU": 65.8,
+      "XCOMET": 0.9177,
+      "QE": 0.8131
+    },
+    "hibiki_w02": {
+      "text": "现在我想,原因在于,我们每个人都觉得那里正在发生着什么。",
+      "sBLEU": 20.8,
+      "XCOMET": 0.9661,
+      "QE": 0.8973
+    },
+    "wordalign_w02": {
+      "text": "我认为,之所以会这样,是因为我们所有人都觉得,那里正在发生着一些事情。",
+      "sBLEU": 26.6,
+      "XCOMET": 0.9762,
+      "QE": 0.9767
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 1337,
+    "doc": "ted_1330.wav",
+    "src": "Of the people who stopped when they were 24, only 3% of them actually bought a jar of jam.",
+    "ref": "在那些人中,谁在他们24岁时停下,只有3%的人实际上买了一罐果酱。",
+    "v5_w02": {
+      "text": "在那些停下来的人中,当有二十四种口味时,只有百分之三的人实际上买了一罐果酱,而只有六种口味时,",
+      "sBLEU": 30.6,
+      "XCOMET": 0.2181,
+      "QE": 0.3245
+    },
+    "v4_w02": {
+      "text": "在那些停下来的人中,当有二十四种选择时,只有百分之三的人实际上购买了一罐果酱。",
+      "sBLEU": 34.2,
+      "XCOMET": 0.5549,
+      "QE": 0.5211
+    },
+    "hibiki_w02": {
+      "text": "在有二十四种选择时停下来的人中,只有百分之三的人最终买了一瓶果酱。",
+      "sBLEU": 14.8,
+      "XCOMET": 0.6244,
+      "QE": 0.6891
+    },
+    "wordalign_w02": {
+      "text": "在有二十四种果酱时停下的人中,只有百分之三的人最终购买了一罐果酱。",
+      "sBLEU": 29.5,
+      "XCOMET": 0.5894,
+      "QE": 0.6205
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 1495,
+    "doc": "ted_1337.wav",
+    "src": "Now, the truth of the matter is, nobody knows in all of medicine what a good surgeon or physician or paramedic is supposed to bat.",
+    "ref": "现在,事实真相是,没有人知道在整个医学领域,一个好的外科医生或内科医生或护理人员应该达到什么标准。",
+    "v5_w02": {
+      "text": "现在,事实是,没人知道。在整个医学领域,一个优秀的外科医生、医生或急救人员应该达到什么样的打击率。",
+      "sBLEU": 53.6,
+      "XCOMET": 0.5946,
+      "QE": 0.5305
+    },
+    "v4_w02": {
+      "text": "现在,事实是,没有人知道。在医学界,没有人知道一个好的外科医生、医生或急救员应该是什么样的。",
+      "sBLEU": 40.6,
+      "XCOMET": 0.9191,
+      "QE": 0.8872
+    },
+    "hibiki_w02": {
+      "text": "事实上,没有人知道。在医学界,没有人知道一位优秀的外科医生、医生或急救人员应该达到怎样的水平。",
+      "sBLEU": 31.2,
+      "XCOMET": 0.9113,
+      "QE": 0.7915
+    },
+    "wordalign_w02": {
+      "text": "现在,事实是,没有人知道。在医学界,没有人知道一个优秀的外科医生或内科医生或急救人员应有的打击率是多少。",
+      "sBLEU": 41.9,
+      "XCOMET": 0.7106,
+      "QE": 0.5655
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 254,
+    "doc": "ted_1114.wav",
+    "src": "We are a smaller brand, much like you talked about being a smaller, you know, movie, we're very much a challenger brand, so we don't have the budgets that other brands have.",
+    "ref": "我们是一个较小的品牌,就像你提到的较小的电影一样,我们也是一个挑战者品牌,所以我们没有其他品牌那样的预算。",
+    "v5_w02": {
+      "text": "我们是一个较小的品牌,就像你提到的,就像你提到的较小的电影一样,我们非常像一个挑战者品牌,所以我们没有其他品牌那样的预算。",
+      "sBLEU": 80.6,
+      "XCOMET": 0.6507,
+      "QE": 0.5215
+    },
+    "v4_w02": {
+      "text": "我们是一个较小的品牌,就像你所说的,你知道,一部较小的电影。我们是一个挑战者品牌,所以我们没有其他品牌那样的预算。",
+      "sBLEU": 73.3,
+      "XCOMET": 0.7222,
+      "QE": 0.6181
+    },
+    "hibiki_w02": {
+      "text": "我们是一个较小的品牌,就像你之前提到的小电影一样。我们是一个挑战者品牌,所以我们的预算远不如其他品牌。",
+      "sBLEU": 62.6,
+      "XCOMET": 0.8966,
+      "QE": 0.6756
+    },
+    "wordalign_w02": {
+      "text": "我们是一家小品牌,就像你刚才提到的,就像一部小电影一样。我们非常明确地定位为挑战者品牌。因此,我们没有其他品牌那样的预算。",
+      "sBLEU": 47.2,
+      "XCOMET": 0.8423,
+      "QE": 0.6409
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "hibiki_w02",
+    "index": 2119,
+    "doc": "ted_1368.wav",
+    "src": "I made the decision to move to the US after only one trip, my hunches again.",
+    "ref": "我做了决定搬到美国,在只去了一次之后,又是我的直觉。",
+    "v5_w02": {
+      "text": "了。在只去了一次之后,我决定搬到美国。我的直觉再次起作用。",
+      "sBLEU": 53.2,
+      "XCOMET": 0.5501,
+      "QE": 0.3547
+    },
+    "v4_w02": {
+      "text": "了。在只去了一次之后,我决定搬到美国。我的直觉再次告诉我。",
+      "sBLEU": 53.2,
+      "XCOMET": 0.5684,
+      "QE": 0.3491
+    },
+    "hibiki_w02": {
+      "text": "我只去了一次美国后就决定搬过去。我的直觉再次告诉我。",
+      "sBLEU": 30.4,
+      "XCOMET": 0.7951,
+      "QE": 0.7076
+    },
+    "wordalign_w02": {
+      "text": "我在仅一次旅行后,便决定移居美国。再次凭借直觉。",
+      "sBLEU": 10.2,
+      "XCOMET": 0.7619,
+      "QE": 0.7008
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 2410,
+    "doc": "ted_1378.wav",
+    "src": "My grandmother was tough, but she was also loving.",
+    "ref": "我的祖母很坚强,但是她也很有爱心。",
+    "v5_w02": {
+      "text": "我的祖母虽然坚强,但也很有爱心。",
+      "sBLEU": 57.6,
+      "XCOMET": 0.9934,
+      "QE": 0.9305
+    },
+    "v4_w02": {
+      "text": "我的祖母虽然坚强,但也很有爱心。",
+      "sBLEU": 57.6,
+      "XCOMET": 0.9934,
+      "QE": 0.9305
+    },
+    "hibiki_w02": {
+      "text": "我母亲,我祖母很严厉,但",
+      "sBLEU": 10.9,
+      "XCOMET": 0.466,
+      "QE": 0.4872
+    },
+    "wordalign_w02": {
+      "text": "而我的母亲,我的祖母虽然严厉,但也很有爱心。",
+      "sBLEU": 34.9,
+      "XCOMET": 0.6056,
+      "QE": 0.5273
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 507,
+    "doc": "ted_1131.wav",
+    "src": "We branch off of a common ancestor to modern chimpanzees about six or eight million years ago.",
+    "ref": "我们分支来自一个共同的祖先,到现代黑猩猩,大约六百万或八百万年前。",
+    "v5_w02": {
+      "text": "我们从一个共同的祖先分支出来,与现代黑猩猩大约在六百万或八百万年前。",
+      "sBLEU": 59.3,
+      "XCOMET": 0.6671,
+      "QE": 0.5362
+    },
+    "v4_w02": {
+      "text": "我们从一个共同的祖先分支出来,与现代黑猩猩大约在六百万到八百万年前分道扬镳。",
+      "sBLEU": 41.9,
+      "XCOMET": 0.6013,
+      "QE": 0.5363
+    },
+    "hibiki_w02": {
+      "text": "我们与现代黑猩猩大约在六到八百万年前从一个共同祖先分道扬镳。年前。",
+      "sBLEU": 35.8,
+      "XCOMET": 0.3137,
+      "QE": 0.4566
+    },
+    "wordalign_w02": {
+      "text": "我们从一个共同祖先分化出来,成为现代黑猩猩,大约在六百万到八百万年前。",
+      "sBLEU": 47.6,
+      "XCOMET": 0.9325,
+      "QE": 0.6411
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 2524,
+    "doc": "ted_1378.wav",
+    "src": "And these older people come up to me now and they say, Mr. Stevenson, you give talks, you make speeches.",
+    "ref": "这些年长的人现在走到我面前,他们说,史蒂文森先生,你做演讲,你发表演说。",
+    "v5_w02": {
+      "text": "这些老年人现在来找我。他们说,史蒂文森先生,你做演讲,你发表演讲,",
+      "sBLEU": 61.8,
+      "XCOMET": 0.8224,
+      "QE": 0.6388
+    },
+    "v4_w02": {
+      "text": "这些老年人现在来找我。他们说,史蒂文森先生,你发表演讲,你发表演说,",
+      "sBLEU": 56.6,
+      "XCOMET": 0.7989,
+      "QE": 0.6878
+    },
+    "hibiki_w02": {
+      "text": "这些老年人如今与我交谈时的生活。他们说:“斯蒂文森先生,您发表演讲,发表演说,",
+      "sBLEU": 27.2,
+      "XCOMET": 0.4699,
+      "QE": 0.4037
+    },
+    "wordalign_w02": {
+      "text": "如今,这些年长的人们来到我面前。他们说:“史蒂文森先生,您经常发表演讲,发表演说,",
+      "sBLEU": 43.8,
+      "XCOMET": 0.8765,
+      "QE": 0.8117
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 1458,
+    "doc": "ted_1330.wav",
+    "src": "Because I believe that the key to getting the most from choice is to be choosy about choosing.",
+    "ref": "因为我相信,从选择中获得最大收益的关键是对选择要挑剔。",
+    "v5_w02": {
+      "text": "因为我认为从选择中获得最大收益的关键是在选择时要挑剔。",
+      "sBLEU": 65.7,
+      "XCOMET": 0.9808,
+      "QE": 0.8478
+    },
+    "v4_w02": {
+      "text": "因为我相信从选择中获得最大价值的关键是谨慎地选择,",
+      "sBLEU": 50.1,
+      "XCOMET": 0.9001,
+      "QE": 0.8909
+    },
+    "hibiki_w02": {
+      "text": "因为我相信,要充分利用选择,关键在于要有所选择。关于选择,我们越能对选择保持挑剔,",
+      "sBLEU": 18.0,
+      "XCOMET": 0.6705,
+      "QE": 0.5615
+    },
+    "wordalign_w02": {
+      "text": "因为我认为,要从选择中获得最大收益,关键在于对选择保持挑剔。",
+      "sBLEU": 45.6,
+      "XCOMET": 0.9841,
+      "QE": 0.9009
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "hibiki_w02",
+    "index": 761,
+    "doc": "ted_1144.wav",
+    "src": "It's to supplement the experience.",
+    "ref": "这是为了补充经验。",
+    "v5_w02": {
+      "text": "这是为了补充这种体验。",
+      "sBLEU": 51.9,
+      "XCOMET": 0.9254,
+      "QE": 0.8895
+    },
+    "v4_w02": {
+      "text": "是为了补充这种体验,",
+      "sBLEU": 42.7,
+      "XCOMET": 0.9105,
+      "QE": 0.8954
+    },
+    "hibiki_w02": {
+      "text": "只是为了补充这种体验,仅此而已。谢谢。谢谢。",
+      "sBLEU": 18.2,
+      "XCOMET": 0.6223,
+      "QE": 0.4835
+    },
+    "wordalign_w02": {
+      "text": "是补充这种体验,仅此而已。谢谢。",
+      "sBLEU": 6.4,
+      "XCOMET": 0.8078,
+      "QE": 0.8252
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 1621,
+    "doc": "ted_1337.wav",
+    "src": "Those who have lousy outcomes and those who have great outcomes.",
+    "ref": "那些结果糟糕的人和那些结果很好的人。",
+    "v5_w02": {
+      "text": "那些有糟糕结果的人,和那些没有糟糕结果的人。那些有糟糕结果的人,和那些有糟糕结果的人。",
+      "sBLEU": 8.4,
+      "XCOMET": 0.2238,
+      "QE": 0.1838
+    },
+    "v4_w02": {
+      "text": "那些结果糟糕的医生,和那些结果好的医生。以及那些结果优秀的医生。",
+      "sBLEU": 31.0,
+      "XCOMET": 0.6642,
+      "QE": 0.6493
+    },
+    "hibiki_w02": {
+      "text": "那些结果糟糕的人和那些结果出色的人。",
+      "sBLEU": 77.8,
+      "XCOMET": 0.8651,
+      "QE": 0.8532
+    },
+    "wordalign_w02": {
+      "text": "那些治疗效果差的人,和那些治疗效果好的人。那些治疗效果差的人,和那些治疗效果好的人。",
+      "sBLEU": 10.0,
+      "XCOMET": 0.4109,
+      "QE": 0.279
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 2678,
+    "doc": "ted_1378.wav",
+    "src": "56% of all rape cases don't result.",
+    "ref": "56%强奸案没有结果。",
+    "v5_w02": {
+      "text": "56%没有导致逮捕,所以,",
+      "sBLEU": 9.6,
+      "XCOMET": 0.5151,
+      "QE": 0.4308
+    },
+    "v4_w02": {
+      "text": "56%的所有强奸案没有导致逮捕,所",
+      "sBLEU": 26.3,
+      "XCOMET": 0.8493,
+      "QE": 0.7953
+    },
+    "hibiki_w02": {
+      "text": "56%的强奸案件没有结果,因此",
+      "sBLEU": 28.7,
+      "XCOMET": 0.9696,
+      "QE": 0.9042
+    },
+    "wordalign_w02": {
+      "text": "所有强奸案中,有56%都没有破案。",
+      "sBLEU": 13.8,
+      "XCOMET": 0.9849,
+      "QE": 0.9321
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 2199,
+    "doc": "ted_1371.wav",
+    "src": "But what's important here is the creativity that it inspired amongst this techie, geeky internet culture.",
+    "ref": "但这里重要的是,它激发了创造力,在这个技术宅、极客的互联网文化中。",
+    "v5_w02": {
+      "text": "好吧,但是,但是,这里重要的是,这里重要的是,它激发了这种技术性、极客式的互联网文化中的创造力,那里",
+      "sBLEU": 40.0,
+      "XCOMET": 0.3031,
+      "QE": 0.2357
+    },
+    "v4_w02": {
+      "text": "但这里重要的是,这里重要的是,它在这个技术、极客、互联网文化中激发的创造力。",
+      "sBLEU": 51.0,
+      "XCOMET": 0.4696,
+      "QE": 0.4179
+    },
+    "hibiki_w02": {
+      "text": "好了,但这里重要的是,是它激发了这些技术宅、极客和互联网文化群体的创造力。",
+      "sBLEU": 51.4,
+      "XCOMET": 0.7129,
+      "QE": 0.8736
+    },
+    "wordalign_w02": {
+      "text": "好吧,但是什么重要呢?这里重要的是,它所激发的创造力。这种技术宅、极客风格的互联网文化,让人们开始创作",
+      "sBLEU": 35.5,
+      "XCOMET": 0.7217,
+      "QE": 0.6749
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 2414,
+    "doc": "ted_1378.wav",
+    "src": "And if I said no, she'd assault me again, and if I'd say yes, she'd leave me alone.",
+    "ref": "如果我说不,她会再次攻击我,如果我说是,她会让我一个人待着。",
+    "v5_w02": {
+      "text": "”如果我说不,她就会再次拥抱我,如果我说是,她就会让我安静,",
+      "sBLEU": 53.9,
+      "XCOMET": 0.5192,
+      "QE": 0.2997
+    },
+    "v4_w02": {
+      "text": "”如果我说没有,她会再次攻击我,如果我说是,她就会让我一个人待着。",
+      "sBLEU": 77.1,
+      "XCOMET": 0.8576,
+      "QE": 0.6727
+    },
+    "hibiki_w02": {
+      "text": "”如果我说不,她就会再次攻击我,如果我说是,她就会放过我。",
+      "sBLEU": 64.9,
+      "XCOMET": 0.8686,
+      "QE": 0.7357
+    },
+    "wordalign_w02": {
+      "text": "如果我说不能,她就会再次抱住我,而如果我说能,她就会放我走。",
+      "sBLEU": 28.8,
+      "XCOMET": 0.509,
+      "QE": 0.5152
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "hibiki_w02",
+    "index": 1044,
+    "doc": "ted_1166.wav",
+    "src": "So we're seeing this in all sorts of places in human life.",
+    "ref": "所以我们看到这种情况在各种地方在人类生活中。",
+    "v5_w02": {
+      "text": "因此,我们在人类生活",
+      "sBLEU": 13.6,
+      "XCOMET": 0.6981,
+      "QE": 0.6144
+    },
+    "v4_w02": {
+      "text": "因此,我们在人类生活",
+      "sBLEU": 13.6,
+      "XCOMET": 0.6981,
+      "QE": 0.6144
+    },
+    "hibiki_w02": {
+      "text": "因此,我们在人类生活的各个领域都看到了这种情况。",
+      "sBLEU": 29.9,
+      "XCOMET": 0.9982,
+      "QE": 0.9798
+    },
+    "wordalign_w02": {
+      "text": "因此,我们在人类生活",
+      "sBLEU": 13.6,
+      "XCOMET": 0.6981,
+      "QE": 0.6144
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 1983,
+    "doc": "ted_1366.wav",
+    "src": "It can know where we are.",
+    "ref": "它可以知道我们在哪里。",
+    "v5_w02": {
+      "text": "可以知道我们在哪里。",
+      "sBLEU": 90.5,
+      "XCOMET": 0.896,
+      "QE": 0.9339
+    },
+    "v4_w02": {
+      "text": "它能够知道我们所在的位置。",
+      "sBLEU": 22.2,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    },
+    "hibiki_w02": {
+      "text": "它能知道我们在哪里。",
+      "sBLEU": 70.8,
+      "XCOMET": 1.0,
+      "QE": 1.0
+    },
+    "wordalign_w02": {
+      "text": "能感知我们的位置。",
+      "sBLEU": 9.1,
+      "XCOMET": 0.9159,
+      "QE": 0.938
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 1969,
+    "doc": "ted_1366.wav",
+    "src": "And this made me really sad.",
+    "ref": "这让我非常难过。",
+    "v5_w02": {
+      "text": "这让我非常难过。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.981,
+      "QE": 0.8328
+    },
+    "v4_w02": {
+      "text": "这让我感到非常悲伤。",
+      "sBLEU": 20.6,
+      "XCOMET": 0.9747,
+      "QE": 0.9581
+    },
+    "hibiki_w02": {
+      "text": "这让我感到非常悲伤。",
+      "sBLEU": 20.6,
+      "XCOMET": 0.9747,
+      "QE": 0.9581
+    },
+    "wordalign_w02": {
+      "text": "这让我感到非常悲伤。",
+      "sBLEU": 20.6,
+      "XCOMET": 0.9747,
+      "QE": 0.9581
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 877,
+    "doc": "ted_1161.wav",
+    "src": "Monday, color is powerful.",
+    "ref": "星期一,颜色是有力量的。",
+    "v5_w02": {
+      "text": "星期一,颜色是有力量的。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9592,
+      "QE": 0.8636
+    },
+    "v4_w02": {
+      "text": "星期一。颜色是强大的。",
+      "sBLEU": 24.3,
+      "XCOMET": 0.9445,
+      "QE": 0.8226
+    },
+    "hibiki_w02": {
+      "text": "星期一,颜色具有力量。",
+      "sBLEU": 55.1,
+      "XCOMET": 0.9658,
+      "QE": 0.882
+    },
+    "wordalign_w02": {
+      "text": "星期一,色彩具有强大的力量。",
+      "sBLEU": 24.0,
+      "XCOMET": 0.9674,
+      "QE": 0.9617
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 2497,
+    "doc": "ted_1378.wav",
+    "src": "We're actually doing some litigation.",
+    "ref": "我们实际上正在进行一些诉讼。",
+    "v5_w02": {
+      "text": "我们实际上正在进行一些诉讼。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9952,
+      "QE": 0.9603
+    },
+    "v4_w02": {
+      "text": "我们实际上正在进行一些诉讼。",
+      "sBLEU": 100.0,
+      "XCOMET": 0.9952,
+      "QE": 0.9603
+    },
+    "hibiki_w02": {
+      "text": "而且我们实际上正在提起一些诉讼,",
+      "sBLEU": 53.1,
+      "XCOMET": 0.9705,
+      "QE": 0.8954
+    },
+    "wordalign_w02": {
+      "text": "实际上,我们正在开展一些诉讼工作。",
+      "sBLEU": 25.8,
+      "XCOMET": 0.9863,
+      "QE": 0.9594
+    }
+  },
+  {
+    "category": "bleu_high_comet_tie",
+    "compare": "wordalign_w02",
+    "index": 2649,
+    "doc": "ted_1378.wav",
+    "src": "As soon as I walked inside, the judge saw me coming in.",
+    "ref": "我一走进去,法官就看到我进来。",
+    "v5_w02": {
+      "text": "我一走进去,法官就看到我进来,",
+      "sBLEU": 92.5,
+      "XCOMET": 0.9665,
+      "QE": 0.8328
+    },
+    "v4_w02": {
+      "text": "我走进去时,法官看到我进来,",
+      "sBLEU": 41.6,
+      "XCOMET": 0.8658,
+      "QE": 0.852
+    },
+    "hibiki_w02": {
+      "text": "一进门,法官就看见我进来了,",
+      "sBLEU": 35.0,
+      "XCOMET": 0.9377,
+      "QE": 0.9278
+    },
+    "wordalign_w02": {
+      "text": "一进门,法官看见我进来,",
+      "sBLEU": 18.3,
+      "XCOMET": 0.9521,
+      "QE": 0.8877
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 1707,
+    "doc": "ted_1346.wav",
+    "src": "Now, I think that the reason is, is because we all feel that something's happening there.",
+    "ref": "现在,我认为原因是,因为我们都觉得那里发生了一些事情。",
+    "v5_w02": {
+      "text": "在我整个一生中。我认为,原因是,我们都觉得那里正在发生一些事情,",
+      "sBLEU": 40.0,
+      "XCOMET": 0.4872,
+      "QE": 0.3237
+    },
+    "v4_w02": {
+      "text": "现在,我认为原因是,我们都觉得那里正在发生一些事情,",
+      "sBLEU": 65.8,
+      "XCOMET": 0.9177,
+      "QE": 0.8131
+    },
+    "hibiki_w02": {
+      "text": "现在我想,原因在于,我们每个人都觉得那里正在发生着什么。",
+      "sBLEU": 20.8,
+      "XCOMET": 0.9661,
+      "QE": 0.8973
+    },
+    "wordalign_w02": {
+      "text": "我认为,之所以会这样,是因为我们所有人都觉得,那里正在发生着一些事情。",
+      "sBLEU": 26.6,
+      "XCOMET": 0.9762,
+      "QE": 0.9767
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 1362,
+    "doc": "ted_1330.wav",
+    "src": "You've heard it said before, but it's never been more true than today that less is more.",
+    "ref": "你们以前听说过这句话,但今天说比以往任何时候都更真实,那就是\"少即是多\"。",
+    "v5_w02": {
+      "text": "你以前可能听说过,但今天它比以往任何时候都更加真实,即少即是多!当我提到削减时,",
+      "sBLEU": 39.1,
+      "XCOMET": 0.6528,
+      "QE": 0.5692
+    },
+    "v4_w02": {
+      "text": "你以前可能听说过这句话,但它今天比以往任何时候都更加真实,少即是多!当我说削减时,",
+      "sBLEU": 47.8,
+      "XCOMET": 0.6987,
+      "QE": 0.639
+    },
+    "hibiki_w02": {
+      "text": "你以前可能听过这句话,但如今这句话比以往任何时候都更真实:少即是多。",
+      "sBLEU": 49.1,
+      "XCOMET": 0.9714,
+      "QE": 0.9349
+    },
+    "wordalign_w02": {
+      "text": "你们以前可能已经听说过,但如今“少即是多”这句话再真实不过了。",
+      "sBLEU": 20.5,
+      "XCOMET": 0.9651,
+      "QE": 0.9141
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 429,
+    "doc": "ted_1115.wav",
+    "src": "We took a PS3 camera, hacked it open, mounted it to an LED light and now there's a device that is free, you build this yourself, we publish the code for free.",
+    "ref": "我们拿了一台PS3摄像头,破解了它,把它安装到一个LED灯上,现在有一个免费的设备,你可以自己组装,我们免费发布代码。",
+    "v5_w02": {
+      "text": "我们拿了一个PS3摄像头,把它拆开,安装在一个LED灯上,现在有一个设备,它是免费的,你可以自己制作,我们免费发布了代码,你",
+      "sBLEU": 54.7,
+      "XCOMET": 0.5997,
+      "QE": 0.6737
+    },
+    "v4_w02": {
+      "text": "我们拿了一个PS3摄像头,把它拆开,把它安装在LED灯上,现在有一个设备,它是免费的,你可以自己组装,我们免费发布了代码,你",
+      "sBLEU": 61.5,
+      "XCOMET": 0.6176,
+      "QE": 0.5534
+    },
+    "hibiki_w02": {
+      "text": "我们拿了一个PS3摄像头,把它拆开了,把它安装在了一个LED灯上,现在有一个设备,它是免费的,你自己就可以动手制作,我们已经免费发布了代码,你",
+      "sBLEU": 42.1,
+      "XCOMET": 0.6045,
+      "QE": 0.5885
+    },
+    "wordalign_w02": {
+      "text": "我们拆开了一台PS3摄像头,把它安装在了一个LED灯上。现在,有一个设备,它是免费的。你可以自己动手制作。我们已经免费公开了代码。",
+      "sBLEU": 39.1,
+      "XCOMET": 0.8873,
+      "QE": 0.6353
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 507,
+    "doc": "ted_1131.wav",
+    "src": "We branch off of a common ancestor to modern chimpanzees about six or eight million years ago.",
+    "ref": "我们分支来自一个共同的祖先,到现代黑猩猩,大约六百万或八百万年前。",
+    "v5_w02": {
+      "text": "我们从一个共同的祖先分支出来,与现代黑猩猩大约在六百万或八百万年前。",
+      "sBLEU": 59.3,
+      "XCOMET": 0.6671,
+      "QE": 0.5362
+    },
+    "v4_w02": {
+      "text": "我们从一个共同的祖先分支出来,与现代黑猩猩大约在六百万到八百万年前分道扬镳。",
+      "sBLEU": 41.9,
+      "XCOMET": 0.6013,
+      "QE": 0.5363
+    },
+    "hibiki_w02": {
+      "text": "我们与现代黑猩猩大约在六到八百万年前从一个共同祖先分道扬镳。年前。",
+      "sBLEU": 35.8,
+      "XCOMET": 0.3137,
+      "QE": 0.4566
+    },
+    "wordalign_w02": {
+      "text": "我们从一个共同祖先分化出来,成为现代黑猩猩,大约在六百万到八百万年前。",
+      "sBLEU": 47.6,
+      "XCOMET": 0.9325,
+      "QE": 0.6411
+    }
+  },
+  {
+    "category": "bleu_high_comet_loses",
+    "compare": "wordalign_w02",
+    "index": 574,
+    "doc": "ted_1131.wav",
+    "src": "I call it neo-evolution, the new evolution that is not simply natural but guided and chosen by us as individuals in the choices that we will make.",
+    "ref": "我称之为新进化,这种新进化不仅仅是自然的,而是在我们将要做出的选择中,由我们个人引导和决定的。",
+    "v5_w02": {
+      "text": "我称之为新进化,即新的进化,它不仅仅是自然的,而是被引导和选择的。由我们作为个体,在我们所做的选择中。",
+      "sBLEU": 45.6,
+      "XCOMET": 0.6837,
+      "QE": 0.6395
+    },
+    "v4_w02": {
+      "text": "我称之为新进化,即新的进化,它不是简单的自然进化,而是由指导和选择的。由我们个人在我们将做出的选择中。",
+      "sBLEU": 41.1,
+      "XCOMET": 0.5715,
+      "QE": 0.5795
+    },
+    "hibiki_w02": {
+      "text": "我称之为新进化,即一种并非单纯自然的进化,而是由人为引导和选择的。由我们个人在将要做出的选择中决定。",
+      "sBLEU": 44.7,
+      "XCOMET": 0.9246,
+      "QE": 0.833
+    },
+    "wordalign_w02": {
+      "text": "我将其称为新进化,即一种并非单纯由自然驱动的进化,而是受到引导和选择的进化。我们个人在做出选择时,会引导和决定这种进化。",
+      "sBLEU": 22.3,
+      "XCOMET": 0.9461,
+      "QE": 0.9554
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 1398,
+    "doc": "ted_1330.wav",
+    "src": "And it turns out that making it feel more concrete can actually be a very positive tool to use in getting people to save more.",
+    "ref": "结果是,让它感觉更具体实际上可以成为一个非常积极的工具,用于让人们更多地储蓄。",
+    "v5_w02": {
+      "text": "事实证明,让它感觉更具体实际上是一种非常积极的工具,可以帮助人们储蓄更多。",
+      "sBLEU": 50.0,
+      "XCOMET": 0.9528,
+      "QE": 0.7435
+    },
+    "v4_w02": {
+      "text": "结果发现,让它感觉更具体实际上可以成为一种非常积极的工具,帮助人们储蓄更多。",
+      "sBLEU": 62.9,
+      "XCOMET": 0.9598,
+      "QE": 0.7572
+    },
+    "hibiki_w02": {
+      "text": "而且事实证明,让事情感觉更具体,实际上可以成为一种非常有效的工具,帮助人们存下更多钱。",
+      "sBLEU": 34.3,
+      "XCOMET": 0.895,
+      "QE": 0.8512
+    },
+    "wordalign_w02": {
+      "text": "事实证明,让事情感觉更具体,实际上可以成为促使人们多储蓄的一个非常有效的工具。因此,我们与施洛米·本阿尔茨和亚历山德罗·普里维特罗合作开展了一项研究。",
+      "sBLEU": 19.1,
+      "XCOMET": 0.2536,
+      "QE": 0.0359
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 2786,
+    "doc": "ted_1381.wav",
+    "src": "They're using their hands.",
+    "ref": "他们在使用自己的手。",
+    "v5_w02": {
+      "text": "他们在用自己的双手行动。",
+      "sBLEU": 32.6,
+      "XCOMET": 0.9163,
+      "QE": 0.9188
+    },
+    "v4_w02": {
+      "text": "他们正在使用他们的双手。",
+      "sBLEU": 19.2,
+      "XCOMET": 0.9166,
+      "QE": 0.922
+    },
+    "hibiki_w02": {
+      "text": "他们正在用自己的双手行动。",
+      "sBLEU": 25.5,
+      "XCOMET": 0.8709,
+      "QE": 0.8638
+    },
+    "wordalign_w02": {
+      "text": "他们来说,发声是习以为常的。",
+      "sBLEU": 6.8,
+      "XCOMET": 0.2656,
+      "QE": 0.2733
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 2103,
+    "doc": "ted_1368.wav",
+    "src": "No had never been an option.",
+    "ref": "不从来不是一个选项",
+    "v5_w02": {
+      "text": "不,从来就不是一个选项。",
+      "sBLEU": 48.3,
+      "XCOMET": 0.984,
+      "QE": 0.9498
+    },
+    "v4_w02": {
+      "text": "不,从未有过选择。",
+      "sBLEU": 6.3,
+      "XCOMET": 0.8663,
+      "QE": 0.8681
+    },
+    "hibiki_w02": {
+      "text": "诺亚从未考虑过放弃。",
+      "sBLEU": 4.2,
+      "XCOMET": 0.7988,
+      "QE": 0.854
+    },
+    "wordalign_w02": {
+      "text": "诺亚从未是选项。她只是说,",
+      "sBLEU": 7.3,
+      "XCOMET": 0.4807,
+      "QE": 0.4645
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 271,
+    "doc": "ted_1114.wav",
+    "src": "I don't know, like, I like really nice clothes.",
+    "ref": "我不知道,比如说,我喜欢非常漂亮的衣服。",
+    "v5_w02": {
+      "text": "我不知道。好吧,我穿得很漂亮的衣服。",
+      "sBLEU": 38.8,
+      "XCOMET": 0.8388,
+      "QE": 0.7479
+    },
+    "v4_w02": {
+      "text": "我不知道,就像,我喜欢非常漂亮的衣服。",
+      "sBLEU": 75.1,
+      "XCOMET": 0.9433,
+      "QE": 0.7734
+    },
+    "hibiki_w02": {
+      "text": "我不知道,就像,我喜欢非常漂亮的衣服。",
+      "sBLEU": 75.1,
+      "XCOMET": 0.9433,
+      "QE": 0.7734
+    },
+    "wordalign_w02": {
+      "text": "我不知道。我写得非常好。",
+      "sBLEU": 13.9,
+      "XCOMET": 0.347,
+      "QE": 0.2498
+    }
+  },
+  {
+    "category": "v5_both_win",
+    "compare": "wordalign_w02",
+    "index": 1468,
+    "doc": "ted_1337.wav",
+    "src": "Moneyball is about to come out, and it's all about statistics and using statistics to build a great baseball team.",
+    "ref": "《点球成金》即将上映,它完全是关于统计数据的,并使用统计数据来建立一支伟大的棒球队。",
+    "v5_w02": {
+      "text": "《魔球》即将上映,它完全关于统计数据,并使用统计数据来组建一支伟大的棒球队。",
+      "sBLEU": 67.1,
+      "XCOMET": 0.7311,
+      "QE": 0.6606
+    },
+    "v4_w02": {
+      "text": "《魔球》即将上映,它完全关于统计数据,并使用统计数据来打造一支伟大的棒球队。",
+      "sBLEU": 66.7,
+      "XCOMET": 0.7876,
+      "QE": 0.7076
+    },
+    "hibiki_w02": {
+      "text": "《点球成金》即将上映,全都是关于统计学和利用统计学来打造一支伟大的棒球队。",
+      "sBLEU": 53.9,
+      "XCOMET": 0.7592,
+      "QE": 0.5638
+    },
+    "wordalign_w02": {
+      "text": "有成百上千个,就像《点球成金》(Moneyball)中提到的那样。这部电影即将上映,讲述的正是统计数据以及如何运用它们打造一支伟大的棒球队。",
+      "sBLEU": 30.2,
+      "XCOMET": 0.2594,
+      "QE": 0.2288
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 934,
+    "doc": "ted_1165.wav",
+    "src": "I was asked to come to Tegucigalpa and talk again on January 4th and 5th.",
+    "ref": "我被邀请前往特古西加尔巴,并于1月4日和5日再次进行讨论。",
+    "v5_w02": {
+      "text": "我被邀请于1月4日前往特古西加尔巴再次发言,1月5日。",
+      "sBLEU": 48.9,
+      "XCOMET": 0.6951,
+      "QE": 0.6586
+    },
+    "v4_w02": {
+      "text": "我被要求前往特古西加尔巴,在1月4日和5日再次进行演讲。",
+      "sBLEU": 64.5,
+      "XCOMET": 0.9698,
+      "QE": 0.9421
+    },
+    "hibiki_w02": {
+      "text": "我被邀请前往特古西加尔巴,在一月四日和五日再次发言。",
+      "sBLEU": 50.1,
+      "XCOMET": 0.9537,
+      "QE": 0.9119
+    },
+    "wordalign_w02": {
+      "text": "我被邀请前往特古西加尔巴,于1月4日和5日再次发表演讲。",
+      "sBLEU": 73.2,
+      "XCOMET": 0.9899,
+      "QE": 0.9827
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 2027,
+    "doc": "ted_1366.wav",
+    "src": "And magic and technology can come closer together.",
+    "ref": "而且魔法和科技可以更紧密地结合在一起。",
+    "v5_w02": {
+      "text": "魔法和科技也可以更加接近,在那里,",
+      "sBLEU": 26.2,
+      "XCOMET": 0.7411,
+      "QE": 0.7367
+    },
+    "v4_w02": {
+      "text": "魔法和技术也可以更加接近,在那里,",
+      "sBLEU": 13.7,
+      "XCOMET": 0.7575,
+      "QE": 0.72
+    },
+    "hibiki_w02": {
+      "text": "魔法与科技可以更加紧密地结合在一起,",
+      "sBLEU": 59.3,
+      "XCOMET": 0.9863,
+      "QE": 0.9669
+    },
+    "wordalign_w02": {
+      "text": "魔法与科技可以更紧密地结合在一起,",
+      "sBLEU": 69.6,
+      "XCOMET": 0.9869,
+      "QE": 0.9652
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 736,
+    "doc": "ted_1144.wav",
+    "src": "So now, let's just quickly jump into the MoMA, again in New York.",
+    "ref": "那么现在,让我们快速进入现代艺术博物馆,再次来到纽约。",
+    "v5_w02": {
+      "text": "所以现在,让我们快速跳到MOMA,再次在纽约。",
+      "sBLEU": 34.4,
+      "XCOMET": 0.7226,
+      "QE": 0.6066
+    },
+    "v4_w02": {
+      "text": "所以现在,让我们快速跳入,现代艺术博物馆,再次,在纽约。",
+      "sBLEU": 61.7,
+      "XCOMET": 0.6744,
+      "QE": 0.5897
+    },
+    "hibiki_w02": {
+      "text": "那么,我们再快速进入一下现代艺术博物馆。再次在纽约。",
+      "sBLEU": 41.4,
+      "XCOMET": 0.8314,
+      "QE": 0.7493
+    },
+    "wordalign_w02": {
+      "text": "现在,让我们快速进入纽约的现代艺术博物馆。",
+      "sBLEU": 56.5,
+      "XCOMET": 0.9465,
+      "QE": 0.8475
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 997,
+    "doc": "ted_1166.wav",
+    "src": "In the fetal life those testes are pumping out testosterone.",
+    "ref": "在胎儿时期,那些睾丸会分泌睾酮。",
+    "v5_w02": {
+      "text": "因此,在胎儿生命中,这些睾丸正在泵出睾酮。",
+      "sBLEU": 15.8,
+      "XCOMET": 0.7836,
+      "QE": 0.7591
+    },
+    "v4_w02": {
+      "text": "在胎儿期,这些睾丸会分泌睾酮。",
+      "sBLEU": 64.5,
+      "XCOMET": 0.9943,
+      "QE": 0.9194
+    },
+    "hibiki_w02": {
+      "text": "在胎儿时期,这些睾丸就会分泌睾酮。",
+      "sBLEU": 64.2,
+      "XCOMET": 0.994,
+      "QE": 0.9169
+    },
+    "wordalign_w02": {
+      "text": "因此,在胎儿期,这些睾丸会分泌睾酮。",
+      "sBLEU": 56.3,
+      "XCOMET": 0.9943,
+      "QE": 0.9541
+    }
+  },
+  {
+    "category": "v5_both_lose",
+    "compare": "wordalign_w02",
+    "index": 2152,
+    "doc": "ted_1371.wav",
+    "src": "So we're going to talk a little bit today about how videos go viral and then why that even matters.",
+    "ref": "所以我们要谈谈今天稍微谈一下关于视频如何走红以及为什么这很重要",
+    "v5_w02": {
+      "text": "所以今天我们要聊一聊视频是如何走红的,然后为什么这甚至很重要。",
+      "sBLEU": 25.7,
+      "XCOMET": 0.7584,
+      "QE": 0.7757
+    },
+    "v4_w02": {
+      "text": "所以,今天我们来谈一谈视频是如何走红的,以及为什么这很重要。",
+      "sBLEU": 42.4,
+      "XCOMET": 0.9658,
+      "QE": 0.9216
+    },
+    "hibiki_w02": {
+      "text": "今天我们要谈一谈视频是如何病毒式传播的,然后解释为什么这甚至重要。",
+      "sBLEU": 20.0,
+      "XCOMET": 0.8041,
+      "QE": 0.8868
+    },
+    "wordalign_w02": {
+      "text": "今天我们要聊一聊视频是如何走红的,以及为什么这很重要。",
+      "sBLEU": 41.2,
+      "XCOMET": 0.9638,
+      "QE": 0.9191
+    }
+  }
+]

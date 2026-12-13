@@ -6,13 +6,13 @@ sources:
   - ../codes/gigaspeech/future_sampling/scripts/minp/
   - ../codes/gigaspeech/future_sampling/scripts/topk/
 created: 2026-06-01
-updated: 2026-06-07
+updated: 2026-11-04
 ---
 
 # Min-p / Top-k Sampling
 
 Diversity-control ablations for the base model's future candidate set in [[future-sampling]] and
-[[consensus-decoding]]. Min-p sweeps thresholds (1e-3, 5e-3, 1e-2, 5e-2, 0.1, 0.3); a parallel
+[[consensus-timing]]. Min-p sweeps thresholds (1e-3, 5e-3, 1e-2, 5e-2, 0.1, 0.3); a parallel
 top-k family exists. The candidate set feeds the consensus / min-p selection of the committed
 token.
 
@@ -24,7 +24,7 @@ Files: `../codes/gigaspeech/future_sampling/scripts/minp/` (sweep infra, `run_mi
 MetricX QE sbatches), `scripts/topk/`.
 
 ## Related
-- [[future-sampling]], [[consensus-decoding]], [[metricx]], [[2026-06-consensus-axis5-vs-futures200]].
+- [[future-sampling]], [[consensus-timing]], [[metricx]], [[2026-06-consensus-axis5-vs-futures200]].
 
 ## Sources
 - code: `../codes/gigaspeech/future_sampling/scripts/minp/`, `scripts/topk/`

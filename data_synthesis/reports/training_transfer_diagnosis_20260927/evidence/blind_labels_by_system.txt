@@ -1,0 +1,12 @@
+Blind labels of 120 XCOMET major spans (>= 2 chars) per system, ACL all chunk sizes, 'other_major' sentences
+label                  consensus  word-align      Hibiki
+reference_mismatch            66          64          68
+meaning                       12          12           9
+term                           9          11           8
+literal_unnatural              6           8           7
+omission                       6           3           6
+structure                      5           6           3
+addition                       4           1           1
+name_or_example                3           4           1
+other                          9          11          17
+real errors                   36          35          28

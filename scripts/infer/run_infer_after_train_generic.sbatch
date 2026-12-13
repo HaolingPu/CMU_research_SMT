@@ -78,9 +78,7 @@ fi
 
 EVAL_JID=$(sbatch --parsable \
   --dependency=afterok:${INFER_JID} \
-  --partition="${CHILD_PARTITION}" \
-  --qos="${CHILD_GPU_QOS}" \
-  --requeue \
+  "${CHILD_SBATCH_ARGS[@]}" \
   --export="ALL,CKPTS_FILE=${CKPTS_FILE}" \
   run_eval_all_ckpts.sbatch)
 echo "eval: ${EVAL_JID} (afterok:${INFER_JID})"
@@ -108,9 +106,7 @@ if [[ "${RUN_SIMULTST}" == "1" ]]; then
 
   TST_EVAL_JID=$(sbatch --parsable \
     --dependency=afterok:${TST_INFER_JID} \
-    --partition="${CHILD_PARTITION}" \
-    --qos="${CHILD_GPU_QOS}" \
-    --requeue \
+    "${CHILD_SBATCH_ARGS[@]}" \
     --export="ALL,CKPTS_FILE=${CKPTS_SIMULTST_FILE}" \
     run_eval_all_ckpts_simultst.sbatch)
   echo "simultst eval: ${TST_EVAL_JID} (afterok:${TST_INFER_JID})"

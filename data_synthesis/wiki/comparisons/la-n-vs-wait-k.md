@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/rule-based-SMT/
   - scripts/train/convert2swift_LA.py
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-11-04
 ---
 
 # LA-N vs Wait-k
@@ -26,7 +26,7 @@ plots).
 - Synthesis-time BLEU does not predict trained-model eval BLEU — rank by COMET ([[comet-vs-bleu-ranking]]).
 
 ## Related
-- [[east]], [[consensus-decoding]], [[latency-quality-tradeoff]].
+- [[east]], [[consensus-timing]], [[latency-quality-tradeoff]].
 
 ## Sources
 - code: `../codes/gigaspeech/rule-based-SMT/`, `scripts/train/convert2swift_{LA,PA}.py`

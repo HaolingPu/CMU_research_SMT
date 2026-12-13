@@ -6,7 +6,7 @@ sources:
   - ../codes/metricx/
   - scripts/infer/eval_all_ckpts.sh
 created: 2026-06-01
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # COMET vs BLEU for Ranking
@@ -15,7 +15,7 @@ When ranking synthesis configs / checkpoints, prefer **COMET** over BLEU/chrF.
 
 - Synthesis-time BLEU does not predict trained-model eval BLEU.
 - On ACL 6060 dev ([[acl-6060]]), BLEU/chrF is biased toward set-intersection's conservative
-  surface forms, so it unfairly favors ref-based methods over [[consensus-decoding]] (ref-free).
+  surface forms, so it unfairly favors ref-based methods over [[consensus-timing]] (ref-free).
 - Rule of thumb: rank by COMET; ignore BLEU gaps of ≤2–3 points when COMET is tied.
 
 In practice COMET (`Unbabel/XCOMET-XL`) is computed in [[checkpoint-evaluation]] alongside BLEU,
@@ -27,6 +27,18 @@ while ref-free `consensus-top5-axis5` leads ref-free COMET (~0.817) at lower BLE
 The BLEU gap is not a tuning artifact you can edit away: [[2026-06-consensus-post-edit-bleu]]
 shows three LLM post-edit attempts (soft-vote, re-translation, polish) all fail to lift consensus
 BLEU — it is structural (consensus never sees the future), so COMET is the metric that credits it.
+
+## 2026-09 update: the sign of the BLEU bias has flipped, the rule stands
+
+Since the probe moved to Qwen3.6-35B (v4/v5, [[consensus-method-evolution]]), consensus **leads** corpus BLEU
+by 3–7 over hibiki and 6–11 over word-align at every latency on both sets while XCOMET stays within ±0.01.
+[[2026-09-bleu-xcomet-gap-analysis]] decomposes it: 76–90 % of the extra 4-gram matches involve the 40 most
+frequent grammar characters (的/是/在/所以/和), reference-free XCOMET puts consensus equal or slightly behind, and
+per-sentence XCOMET wins/losses are balanced. The translator ([[2026-09-hibiki-qwen36-translator-control]]) and the
+corpus slice ([[2026-09-wordalign-matched-utterances]]) each explain only 1–4 of those BLEU points. So the
+"BLEU ≠ quality" rule holds in both directions: do not sell the BLEU lead as better translation. Also note that all
+our BLEU is **corpus** BLEU (OmniSTEval `corpus_score`), and the pre-2026-09-14 numbers carried an NFKC asymmetry
+([[checkpoint-evaluation]]). An [[llm-as-a-judge]] run is the next independent check.
 
 **Caveat (2026-07-11): vs hibiki specifically, COMET is tied, not won.** At matched latency the
 hibiki word-align checkpoint scores COMET 0.780/0.812/0.814/0.820 (seg960–3840) vs consensus
@@ -47,8 +59,11 @@ BLEU deficit is structural and un-recoverable no longer holds; it was a property
 distribution, as [[2026-07-consensus-register-forensics]] argued.
 
 ## Related
-- [[scoreboard]], [[la-n-vs-wait-k]], [[consensus-decoding]], [[metricx]], [[checkpoint-evaluation]],
+- [[scoreboard]], [[la-n-vs-wait-k]], [[consensus-timing]], [[metricx]], [[checkpoint-evaluation]],
   [[2026-06-consensus-post-edit-bleu]], [[2026-06-consensus-axis5-vs-futures200]].
 
 ## Sources
 - code: `../codes/metricx/`, `scripts/infer/eval_all_ckpts.sh`
+
+## Updates
+- 2026-10-16: monotone EAST / SALAMI outputs tie the best Simul-tst BLEU (45.1) but have the lowest XCOMET (.78 / .79), because phrase n-grams survive English word order. See [[2026-10-east-simulmustc-v3c-diagnosis]].
