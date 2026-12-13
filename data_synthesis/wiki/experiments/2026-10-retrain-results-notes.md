@@ -500,7 +500,7 @@ Script `~/slurm_runs/signif_v4_20261030/earlywrite_v4.py` (BABEL; reviewed, run 
 ## Sources
 - [[2026-10-v3c-retrain-results]]
 - retrain results page, versions up to 52 (2026-10-28)
-- `CMU_research_SMT/HANDOFF_2026-10-28_retrain_eval.md` §6 (job ids, run dirs, rescues)
+- `CMU_research_SMT/archive/HANDOFF_2026-10-28_retrain_eval.md` §6 (job ids, run dirs, rescues)
 
 ## See also
 - [[2026-11-hard-set-v6-pipeline]] — v5 vs v4 on the final audio (2026-11-18): v5 ST same XCOMET, 5-10 points lower sense on clean 222 → v6 rebuild
