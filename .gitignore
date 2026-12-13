@@ -17,7 +17,7 @@ data_synthesis/datasets/
 data_synthesis/models/
 data_synthesis/outputs/
 data_synthesis/MFA_backup/
-outputs/
+/outputs/
 debug_output/
 
 # ===== Logs / temp =====
@@ -30,7 +30,7 @@ slurm_logs/
 # ===== Misc =====
 test.txt
 ANLP/
-models/
+/models/
 vllm_requirements.txt
 
 .codex

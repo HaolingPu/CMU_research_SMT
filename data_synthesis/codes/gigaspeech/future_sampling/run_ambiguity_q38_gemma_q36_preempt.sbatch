@@ -14,8 +14,7 @@
 #SBATCH --exclude=babel-o9-24,babel-q9-32,babel-t5-28
 #SBATCH -o /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/slurm_logs/amb40k_%A_%a.out
 #SBATCH -e /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/slurm_logs/amb40k_%A_%a.err
-#SBATCH --mail-type=FAIL
-#SBATCH --mail-user=haolingp@andrew.cmu.edu
+#SBATCH --mail-type=NONE
 
 set -euo pipefail
 exec bash /home/haolingp/slurm_runs/consensus_think_20261006/code/data_synthesis/codes/gigaspeech/future_sampling/run_ambiguity_q38_gemma_q36_worker.sh

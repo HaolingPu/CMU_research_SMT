@@ -8,9 +8,9 @@ This repo holds the consensus decoder, the training script, a few files live job
 
 | path | what |
 |---|---|
-| `data_synthesis/codes/gigaspeech/future_sampling/` | The consensus decoder (`consensus_decoding_token_id_level_instruct.py`, v3 R8 ST) and its helpers (`ambiguity_list.py`, `ambiguity_sampler_prompt.py`, `sentence_boundary_helpers.py`). Also the BABEL runner `run_ambiguity_q38_gemma_q36_{preempt.sbatch,worker.sh}`, the two model servers it starts (`scripts/qwen36/`, `scripts/qwen38/`), and `tests/` |
+| `data_synthesis/codes/gigaspeech/future_sampling/` | The consensus decoder (`consensus_decoding_token_id_level_instruct.py`, v3 R8 ST) and its helpers (`ambiguity_list.py`, `ambiguity_sampler_prompt.py`, `sentence_boundary_helpers.py`). Also the BABEL runner `run_ambiguity_q38_gemma_q36_{preempt.sbatch,worker.sh}` and the two model servers it starts (`scripts/qwen36/`, `scripts/qwen38/`); the runner's `REPO` points at the frozen code snapshot `~/slurm_runs/consensus_think_20261006/code`, not at this checkout. Tests in `tests/` (run them from `future_sampling/`) |
 | `data_synthesis/codes/gigaspeech/fix_llm_raw.py` | Moves or inserts Chinese segment-end punctuation to match the English; imported by the EAST trajectory builders |
-| `data_synthesis/codes/metricx/` | Vendored google-research MetricX-24; the score jobs run it from here |
+| `data_synthesis/codes/metricx/` | Vendored google-research MetricX (versions 23 and 24); the score jobs run it from here |
 | `data_synthesis/simul_tst_common/` | How the Simul-tst COMMON test set was built (scripts, NAIST edits in `repo/`, references) |
 | `data_synthesis/wiki/` | The project wiki: concepts, experiments, comparisons (rules in `wiki/WIKI.md`) |
 | `data_synthesis/reports/` | September reports (consensus versions, training audits, BLEU/XCOMET and transfer diagnoses) |
@@ -65,7 +65,7 @@ The removed code includes:
 To read or restore a file:
 
 ```bash
-git show archive/mac-feature-home-checkout-20261212:data_synthesis/codes/gigaspeech/salami/README.md
+git show archive/mac-feature-home-checkout-20261212:data_synthesis/codes/gigaspeech/salami/pipeline.sh
 git checkout archive/mac-feature-home-checkout-20261212 -- scripts/infer/eval_all_ckpts.sh
 ```
 

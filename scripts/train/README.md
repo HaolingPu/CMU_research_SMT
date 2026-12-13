@@ -1,6 +1,6 @@
 # Training
 
-`train_v6f5sUsil_consensus-ST_s_2gpu.sh` trains the main system: Qwen3-Omni on the Usil rows with consensus-ST targets, on 2 GPUs (80 GB or more), for 2 hours at most. Submit it from this folder with `sbatch`; its logs go to `slurm_logs/`.
+`train_v6f5sUsil_consensus-ST_s_2gpu.sh` trains the main system: Qwen3-Omni on the Usil rows with consensus-ST targets, on 2 GPUs (80 GB or more), for 2 hours at most. Submit it from this folder with `sbatch`; its logs go to `slurm_logs/`, which git ignores, so in a fresh clone run `mkdir -p slurm_logs` first.
 
 Each baseline of the paper uses this same script with only two lines changed:
 
