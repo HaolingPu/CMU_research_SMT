@@ -442,3 +442,26 @@ synthesis) and every ablation. Finding: pages stop at 2026-11-18 except [[2026-1
   lag 2 / 0, EAST, Simul-MuST-C), seed and decode noise (checks_20261209), the long-row plan;
 - test sets: hard test v2 (dropped 2026-12-12), GigaSpeech hard v3, the clean-222 audit, MuST-C dropped, speech-only YAAL.
 Proposed fix: one page per item above plus index / Key findings; waits for Haoling's go.
+
+## [2026-12-13] lint | fact check of the six new pages against their sources
+About 280 numbers checked on [[timing-pipeline]], [[2026-11-decoder-ablation-v4]], [[ambiguity-data-synthesis]],
+[[2026-11-hard-set-v6-pipeline]] (sections added 12-13), [[2026-11-hard-set-v5]] and [[2026-11-test-sets-and-eval-rules]].
+Fixed: final-stage cost vs canary (15.6 vs about 14 GPU-h per 1,000 rows, not "twice"); arm D's cue rule (.7 instead of .8,
+.5 bit instead of .3); what `--draw-first` does; reserved ids 1,855 -> 1,857 after two rows were added; the 38 % detection-list
+share is of same-sentence early rows. Source paths not changed (many folders moved to archive/ the same day).
+
+## [2026-12-13] ingest | backfill: both pipelines, v5, v6, ablations, test sets, German, ideas (Haoling: "Yes, fill them in")
+Fills every gap of the 2026-12-13 lint entry. Six writers, then two fact checkers (about 650 numbers checked, 16 fixed).
+- new concepts: [[timing-pipeline]], [[ambiguity-data-synthesis]], [[idea-log]]
+- new experiments: [[2026-11-decoder-ablation-v4]], [[2026-11-hard-set-v5]], [[2026-11-test-sets-and-eval-rules]],
+  [[2026-12-data-composition-ablation]], [[2026-12-long-rows]], [[2026-12-baselines-on-v6]], [[2026-12-seed-and-decode-noise]],
+  [[2026-12-german-v6]]
+- updated: [[2026-11-hard-set-v6-pipeline]] (D10-D32, the arms, version C chosen 2026-11-30, v6t, near quality, bug hunt;
+  old claims marked, not deleted), [[consensus-timing]] and [[synthesis-pipeline]] (pointers to the current pipelines),
+  [[2026-12-v6-results-notes]] (see-also links), index.md (new "start here" line under Key findings; 11 new entries)
+- contradictions flagged on the pages, not resolved: Usil-long's "reference" removals 937 (rows whose only flag is "reference",
+  Usillong_report.md) vs 938 (grown rows flagged "reference", why_filtered); a seed-0 rerun said to repeat the draw in older
+  notes but shares only 2-9 % of sentences (checks_20261209); score_exclude_20261130 excludes a broken node, not items.
+- open, not decided: whether Usil is the paper's main system; which ρ Haoling picked (not recorded).
+- paths: 54 finished folders moved to CMU_research_SMT/archive/<name> on 2026-12-12 (archive/README.md); 145 local paths
+  in 10 pages now point there. BABEL paths keep their old form.

@@ -12,7 +12,7 @@ sources:
   - ../../results_page_20261210/build_view_UsilES.py
   - ../../ablation_composition_20261206/report_UsilES/UsilES_report.md
 created: 2026-12-08
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # v6 results, full notes (Chinese)
@@ -133,6 +133,11 @@ Later additions, each a copy of the script before it with the same checks (page 
 - 2026-12-12: `build_view_drop_hardv2.py` removes the two hard test v2 sets and the "not run on hard test v2" notes (Haoling:
   "把那个删了得了"; new systems no longer run hard test v2 since 2026-12-10). Nothing else changes (checked). Published as
   version 1797096836-2f53 (results_v6.html sha256 6c18db71cf5db20c).
+
+## See also
+- How each arm on this page was built and compared: [[2026-12-data-composition-ablation]], [[2026-12-long-rows]],
+  [[2026-12-baselines-on-v6]]; how big a gap must be to count: [[2026-12-seed-and-decode-noise]]; test-set rules:
+  [[2026-11-test-sets-and-eval-rules]].
 
 ## Sources
 - [[2026-11-hard-set-v6-pipeline]]

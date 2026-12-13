@@ -3,6 +3,11 @@
 Master catalog. See [[WIKI.md]] for conventions.
 
 ## Key findings
+- **Start here for the current work (added 2026-12-13):** the two pipelines as run now, [[ambiguity-data-synthesis]] (data side) and
+  [[timing-pipeline]] (timing side); the v6 set and why version C (12,000 rows) was chosen, [[2026-11-hard-set-v6-pipeline]];
+  the December ablations, [[2026-12-data-composition-ablation]] (S / H / U / silence: Usil is the best arm) and
+  [[2026-12-long-rows]] (H-long, Usil-long, Usil-xl running); baselines on the same rows, [[2026-12-baselines-on-v6]]; how big
+  a difference must be, [[2026-12-seed-and-decode-noise]]; every idea with its outcome, [[idea-log]].
 - **2026-10-16 direction:** GigaSpeech reference-free line (LLM-written targets, MetricX QE filter) paused; work only on the hard-ambiguity dataset, all methods reference-based → no QE layer; MetricX-24 kept as an evaluation metric. See [[2026-10-east-simulmustc-v3c-diagnosis]].
 - [[consensus-v5-oracle-recipe]] — **canonical (paper) consensus recipe, decided by Haoling 2026-09-28**: v5 timing step WITH `--oracle-future-vote` and probe sampling 0.6/0.95/20, all 18 timing settings, filters, training and eval settings; check a per_utt decoder_settings after every launch
 - [[data-quality-and-domain-transfer]] — **(B): consensus's better training data survives training in-domain (held-out GigaSpeech: XCOMET 0.520 vs 0.495 / 0.484, significant at every chunk) and is lost only on talk-style speech (ACL / Simul-tst tie on meaning).** Not training erasing it (A); ~400 ms latency caveat. Marked important by Haoling 2026-09-26.
@@ -10,7 +15,7 @@ Master catalog. See [[WIKI.md]] for conventions.
 - [[2026-10-even-mix-method-comparison]] (20k section, 2026-10-05) — **first meaning-level win for consensus: on near-cue ambiguity items (cue 1–3 s after the ambiguous word) it waits and picks the right sense more often (.589 vs .523 / .519), also at equal latency**; more training data (20k) does not widen the talk-set gap
 - [[2026-10-disagreement-wait-mining]] — consensus data waits a lot (47 % of chunks are disagreement READs; 67 % of rows have a ≥ 2.9 s wait; 72 % of those waits are consensus-only vs word-align), but by hand count only ~1 in 6 long waits is about word sense, ~6 in 10 are Chinese word order; upweighting must target sense waits (2026-10-04)
 
-- [[2026-11-hard-set-v6-pipeline]] — **hard ambiguity dataset v6 (2026-11-18, running)**: v5 ST = v4 ST on XCOMET but 5–10 points lower sense on clean 222 → rebuild with the cross-sentence timing fix, new detection prompt, no prefix judge, uncommon pairs, D8 single post-timing check; zh ≥ 12.5k rows, two sources (Qwen3.6-written + mined GigaSpeech), stop at timing
+- [[2026-11-hard-set-v6-pipeline]] — **hard ambiguity dataset v6 (2026-11-18; version C, 12,000 rows, chosen 2026-11-30)**: v5 ST = v4 ST on XCOMET but 5–10 points lower sense on clean 222 → rebuild with the cross-sentence timing fix, new detection prompt, no prefix judge, uncommon pairs, D8 single post-timing check; zh ≥ 12.5k rows, two sources (Qwen3.6-written + mined GigaSpeech), stop at timing
 
 - [[2026-10-ambiguity-sampler-v3]] — **design v3 (2026-10-10, in progress)**: the model finds the ambiguous word itself from the chunked source trajectory (few-shot, budgeted thinking: 76 % per sample / 87 % over 3), Qwen3.8 writes per-reading futures of the whole prefix plus ~6 natural ones (Gemma dropped: it rarely blocks anything useful); sense coverage of the futures V0 64 % → V6 95 % (word given) → U2u 82 %
 
@@ -27,6 +32,9 @@ Master catalog. See [[WIKI.md]] for conventions.
 - [[segale-alignment]] — token-to-segment alignment for prefix truncation
 - [[min-p-sampling]] — min-p/top-k diversity-control ablations
 - [[ambiguity-future-set]] — generic plausible+contrastive future prompt, two instruction-tuned samplers, post-filter (2026-09 production sampler)
+- [[ambiguity-data-synthesis]] — **current data pipeline (v6, as run)**: lexicon, synthesized sentences + TTS, GigaSpeech mining, cue / gap rules, translation, must guess, Claude review, MFA, timing, filters, caps, release; yields per stage; German differences
+- [[timing-pipeline]] — **current timing pipeline (v6 final stage)**: detection list, consensus timing with the cross-sentence fix and the settings in effect, word-align / Hibiki on the same rows, every filter (D8, filter D, stall, the rule "reference", still waits), cost, known failures
+- [[idea-log]] — dated table of ideas Sep-Dec 2026: adopted, dropped, negative, open, each with its evidence
 - [[oracle-future-vote]] — method v5: true source continuation votes as future N+1 (+ audit mode), probe distribution sampled 0.6/0.95/20 instead of greedy
 
 ### Training / inference / eval
@@ -59,7 +67,15 @@ Master catalog. See [[WIKI.md]] for conventions.
 - [[infinisst-omni]] — the streaming agent + trained checkpoint family
 
 ## Experiments
-- [[2026-11-hard-set-v6-pipeline]] — v6 hard-ambiguity dataset: why (v5 < v4 on sense), decisions D1–D9, two-source pipeline, launch state, yield estimate
+- [[2026-12-long-rows]] — grown multi-sentence rows: H-long (no gain), Usil-long (GigaSpeech v3 +1.5 / +2.6 Gemma, not Holm-clear, slower), why the rule "reference" drops long rows, the 2026-12-12 plan and the 12-13 change, Usil-xl (10,292 rows, 30-58 s, building)
+- [[2026-12-data-composition-ablation]] — arms C, B, S, H, T, U and the silence arms: silence works only with the last target moved; real speech helps real-speech sets; Usil = Hsil quality and faster
+- [[2026-12-baselines-on-v6]] — word-align, Hibiki lag 2 / 0, EAST, Simul-MuST-C on C's and Usil's rows: consensus-ST leads the sentence sets on Gemma but writes later; no overall same-latency claim
+- [[2026-12-seed-and-decode-noise]] — SD of a difference of two decodes per talk set (Gemma ACL 1.70 / Simul-tst 0.18 / RealSI 1.17), why talks get no sentence-level test, the 2.5x reading rule
+- [[2026-12-german-v6]] — German v4 and the German Usil build (waves w_deu1-4, timing split with Wilson), next steps; Japanese status (paused)
+- [[2026-11-test-sets-and-eval-rules]] — clean 222, hard test v2 (dropped 2026-12-12), GigaSpeech hard v3, MuST-C not usable, final audio and pad rule, speech-only YAAL, which sets new systems run
+- [[2026-11-hard-set-v5]] — v5 design to eval: funnel per part, freeze at 10,400 rows, why v5 < v4 on sense (led to v6)
+- [[2026-11-decoder-ablation-v4]] — natural futures / epsilon / min-futures and the detection check (2026-11-04): no setting changed
+- [[2026-11-hard-set-v6-pipeline]] — v6 hard-ambiguity dataset: why (v5 < v4 on sense), decisions D1–D32, two-source pipeline, the arms (v6s, D, D14k, swap), version C (12,000 rows) chosen 2026-11-30, v6t far top-ups, near quality, bug hunt
 - [[2026-10-simulsense-free-case-study]] — SimulSense-Free (unitfree5) is the weakest v3c baseline (ACL .650 / Simul-tst .691 / RealSI .503): not punctuation or English but adequacy (100-row case study: −1 point vs EAST / Simul-MuST-C); early commitment on a short prefix gives wrong senses, invented completions, early-closed clauses; unitfree6 / unitfree7 fixes did not help; what the paper does and does not say
 - [[2026-10-v3c-retrain-results]] — v3c retrain at 960 ms: ST > WT > WA-hold > word-align on every set; XCOMET / BLEU / latency, cleaned hard-222 (sense, before cue, after cue, truncation), control, and MetricX-24 (ST best: ACL 2.80, hard 2.67, control 1.98; how to read the 0–25 scale)
 - [[2026-10-v3-retired]] — v3 / v3c hard-ambiguity data retired 2026-10-29 (956 lemmas vs v4's 3,521; zh 1,759 / de 1,825 / ja 1,868 used); v3 / v3c, seed-1, ta12k and pre-word-cut German checkpoints deleted (list with sizes), data kept

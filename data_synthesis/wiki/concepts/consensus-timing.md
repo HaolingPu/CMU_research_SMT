@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/consensus_decoding.py
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
 created: 2026-06-01
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 
 # Consensus Timing
@@ -128,6 +128,14 @@ full table with every latency is [[consensus-method-evolution]]:
 5. **oracle vote + sampled probe** (`v3json-oracle-probe-35k`, 2026-09-12, running): the true source
    continuation votes as future N+1 and the probe distribution is sampled (0.6 / 0.95 / 20). See
    [[oracle-future-vote]], [[2026-09-oracle-and-probe-pilots]], [[2026-09-v3json-oracle-probe-35k]].
+
+## Current pipeline (2026-12-13)
+The version lineage above stops at 2026-09. The timing step as it runs now (Nov-Dec 2026: detection → `list_settled.tsv` →
+anchored ratio vote with the true continuation as yardstick, arm SX with the cross-sentence fix; word-align and Hibiki on
+the same rows; the timing rules, filter D, the silence limit, D8 and the "still waits" check; cost and known failures) is
+on [[timing-pipeline]]. The 2026-11-04 test of its settings (natural futures, ε, min-futures) and of detection accuracy is
+[[2026-11-decoder-ablation-v4]]. Note: the v6 design first used D8 alone after timing, but from v6f5 (2026-11-26) the
+v5 timing rules came back as filters.
 
 ## Sources
 - code: `../codes/gigaspeech/future_sampling/consensus_decoding*.py`

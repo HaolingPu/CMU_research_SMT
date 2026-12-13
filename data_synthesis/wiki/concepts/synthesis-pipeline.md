@@ -6,10 +6,14 @@ sources:
   - ../codes/gigaspeech/east/pipeline.sh
   - ../codes/gigaspeech/salami/pipeline.sh
 created: 2026-06-01
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 
 # Synthesis Pipeline
+
+> **Note (2026-12-13).** This page describes the older EAST / SALAMI / future pipeline over a GigaSpeech manifest.
+> The hard-ambiguity data used now (v6, version C) is built by a different pipeline: LLM-written and mined sentences,
+> translation, review, timing and filters. See [[ambiguity-data-synthesis]].
 
 The end-to-end offline data-synthesis pipeline that turns a [[gigaspeech]] manifest into
 streaming simultaneous-translation training data. Shared shape across [[east]], [[salami]], and
