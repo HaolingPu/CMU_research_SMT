@@ -1,7 +1,7 @@
 # External code the jobs depend on (not vendored in full)
 
 These live on Babel outside this repo; jobs reference them by absolute path (see
-`data_synthesis/migration/BABEL_PATHS.md`). Pinned versions as of 2026-08-28:
+`data_synthesis/migration/BABEL_PATHS.md`, now in tag `archive/mac-feature-home-checkout-20261212`). Pinned versions as of 2026-08-28:
 
 | Path on Babel | Upstream | Commit | Local changes |
 |---|---|---|---|

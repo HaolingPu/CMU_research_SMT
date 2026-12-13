@@ -33,8 +33,18 @@ ANLP/
 models/
 vllm_requirements.txt
 
-data_synthesis/codes-refactored/viz_out/
 .codex
 CLAUDE.md
 launch.json
-.aux/.log/.out
+*.aux
+.DS_Store
+**/.claude/*.lock
+
+# ===== Mac-only working folders (experiments, run log, archive) =====
+# Experiments live in dated folders <name>_YYYYMMDD/ next to this repo's code and on BABEL ~/slurm_runs.
+/*_20[0-9][0-9][01][0-9][0-3][0-9]/
+/*_20[0-9][0-9][01][0-9][0-3][0-9][a-z]/
+data_synthesis/simul_tst_common/*_build_20[0-9][0-9][01][0-9][0-3][0-9]/
+/archive/
+/pipeline_demo/
+/RUN_BOARD.md
