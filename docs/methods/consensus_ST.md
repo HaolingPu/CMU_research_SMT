@@ -1,5 +1,7 @@
 # Consensus ST — the decoding method
 
+This note describes the v5 arm on `code_v27`. The v6 data ran `code_v31` (cross-sentence fixes added); see `data_synthesis/wiki/concepts/timing-pipeline.md`.
+
 Input: an English utterance cut into 960 ms source chunks, and a fixed Chinese reference translation.
 Output: a target trajectory — one Chinese string per chunk whose concatenation is exactly the reference.
 Consensus decides only WHEN each reference token is written; the text never changes.

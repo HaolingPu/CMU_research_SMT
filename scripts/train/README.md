@@ -1,12 +1,12 @@
 # Training
 
-`train_v6f5sUsil_consensus-ST_s_2gpu.sh` trains the main system: Qwen3-Omni on the Usil rows with consensus-ST targets, on 2 GPUs (80 GB or more), for 2 hours at most. Submit it from this folder with `sbatch`; its logs go to `slurm_logs/`, which git ignores, so in a fresh clone run `mkdir -p slurm_logs` first.
+`train_v6f5sUsil_consensus-ST_s_2gpu.sh` trains consensus-ST on the Usil rows (the best arm of the December composition ablation): Qwen3-Omni with consensus-ST targets, on 2 GPUs (80 GB or more), for 2 hours at most. Submit it from this folder with `sbatch`; its logs go to `slurm_logs/`, which git ignores, so in a fresh clone run `mkdir -p slurm_logs` first.
 
 Each baseline of the paper uses this same script with only two lines changed:
 
 | model | `EXP_NAME` | `TRAIN_DATASET` (under `/data/group_data/li_lab/haolingp/data_synthesis/gigaspeech/v6/`) |
 |---|---|---|
-| consensus-ST (main) | `gigaspeech-zh-v6f5sUsil-consensus-ST-m1-s-bsz4` | `train_s_zh-v6f5sUsil-consensus-ST.jsonl` |
+| consensus-ST (the method) | `gigaspeech-zh-v6f5sUsil-consensus-ST-m1-s-bsz4` | `train_s_zh-v6f5sUsil-consensus-ST.jsonl` |
 | word-align | `gigaspeech-zh-v6f5sUsil-wordalign-m1-s-bsz4` | `train_s_zh-v6f5sUsil-wordalign.jsonl` |
 | Hibiki, lag 2 | `gigaspeech-zh-v6f5sUsil-hibiki-m1-s-bsz4` | `train_s_zh-v6f5sUsil-hibiki.jsonl` |
 | Hibiki, lag 0 | `gigaspeech-zh-v6f5sUsil-hibikilag0-m1-s-bsz4` | `train_s_zh-v6f5sUsil-hibikilag0.jsonl` |
