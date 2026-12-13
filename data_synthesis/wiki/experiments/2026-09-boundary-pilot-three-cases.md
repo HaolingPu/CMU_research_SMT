@@ -54,7 +54,7 @@ anchor without modifying the frozen 40k method, training, or existing outputs.
 
 Five runs per case, in order: baseline; sentence_end; sentence_anchor; both;
 baseline_repeat. The repeated baseline uses the same sampler seed 1015 and is
-a reproducibility check, not a fifth method. Total: 15 decoded case outputs.
+a reproducibility check, not a fifth method. Total: 15 timed case outputs.
 
 - `sentence_end`: `--sentence-end-completion --sentence-end-boundary-mode conservative`.
 - `sentence_anchor`: `--future-source-window-mode sentence-anchor`.
@@ -67,7 +67,7 @@ a reproducibility check, not a fifth method. Total: 15 decoded case outputs.
   digit-final periods. It deliberately misses some true boundaries; record
   this limitation rather than calling it an exact sentence parser.
 - Same teacher and samplers as the existing single-case harness, 20 futures
-  per sampler, strict min-voters-ratio 1.0, one decoding case at a time.
+  per sampler, strict min-voters-ratio 1.0, one timing case at a time.
 - Pin runtime files with SHA-256 hashes. Preserve completed per-case JSONs and
   verbose traces on resume. Model servers are loaded once for the whole job.
 
@@ -95,8 +95,8 @@ latest check: RUNNING (startup), not completed.
 The runtime manifest is `run_manifest.json` in that run directory; it contains
 the four runtime file SHA-256 hashes, variant flags, exclusions and row IDs.
 The remote checkout was pulled with `--ff-only` before staging isolated runtime
-copies. Local decoder changes are uncommitted on top of `1a31f57`; no production
-decoder file on BABEL was overwritten.
+copies. Local timing changes are uncommitted on top of `1a31f57`; no production
+timing file on BABEL was overwritten.
 
 GPU-cap guard: EAST eval launcher 10329386 retains its original dependencies
 on 10329385 and 10329241, plus `afterany:10335059`. This prevents the new

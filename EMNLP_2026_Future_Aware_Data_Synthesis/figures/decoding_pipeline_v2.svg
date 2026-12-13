@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 314" role="img" aria-label="Consensus decoding builds a streaming training target from a verified reference: after each 960 ms chunk, futures vote on the next reference tokens; a token that some future makes much less likely than the true continuation is blocked, so the sense word of an ambiguous word is written only once its cue is heard, later than word-align writes it." font-family="Arial, Helvetica, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="12" fill="#1b1b1b">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="314" fill="#ffffff"/>
+
+  <!-- (a) streaming input: five 960 ms chunks (equal width = equal time) over the English source; the reference below -->
+  <text x="0" y="13" font-weight="700">(a) Streaming input: 960 ms chunks and the reference</text>
+  <g font-size="10" fill="#5f6368">
+    <text x="88" y="29">chunk 1</text>
+    <text x="223" y="29">chunk 2 <tspan fill="#c05a00">(ambiguous word)</tspan></text>
+    <text x="357" y="29">chunk 3</text>
+    <text x="492" y="29">chunk 4 <tspan fill="#c05a00">(cue)</tspan></text>
+    <text x="627" y="29">chunk 5</text>
+  </g>
+  <text x="0" y="49" fill="#5f6368">Source</text>
+  <g fill="#f5f5f5" stroke="#b9bdc2">
+    <rect x="87.5" y="33" width="131.8" height="24" rx="3"/>
+    <rect x="222.3" y="33" width="131.8" height="24" rx="3"/>
+    <rect x="357.1" y="33" width="131.8" height="24" rx="3"/>
+    <rect x="491.9" y="33" width="131.8" height="24" rx="3"/>
+    <rect x="626.7" y="33" width="131.8" height="24" rx="3"/>
+  </g>
+  <g text-anchor="middle" font-size="11.5">
+    <text x="153.4" y="49">I walked down</text>
+    <text x="288.2" y="49">to the <tspan fill="#c05a00" font-weight="700" text-decoration="underline">bank</tspan></text>
+    <text x="423" y="49">early that morning</text>
+    <text x="557.8" y="49">and watched the <tspan fill="#c05a00" font-weight="700">ducks</tspan></text>
+    <text x="692.6" y="49">swim past.</text>
+  </g>
+  <text x="0" y="77" fill="#5f6368">Reference</text>
+  <text x="88" y="77">那天一早，我走到<tspan fill="#c05a00" font-weight="700" text-decoration="underline">河岸边</tspan>，看着鸭子游过。</text>
+  <text x="760" y="77" font-size="10" fill="#5f6368" font-style="italic" text-anchor="end">translated offline, checked · also timed by word-align and Hibiki</text>
+  <line x1="0" y1="88" x2="760" y2="88" stroke="#dadce0"/>
+
+  <!-- (b) one decoding step after chunk 3 -->
+  <text x="0" y="104" font-weight="700">(b) One decoding step, after chunk 3</text>
+  <text x="390" y="108" font-size="10" fill="#5f6368" text-anchor="middle">futures f and the true continuation</text>
+
+  <rect x="0" y="114" width="128" height="108" rx="4" fill="#ffffff" stroke="#9aa0a6"/>
+  <text x="8" y="130" font-weight="700">Heard (chunks 1–3)</text>
+  <text x="8" y="147">I walked down to</text>
+  <text x="8" y="162">the <tspan fill="#c05a00" font-weight="700">bank</tspan> early that</text>
+  <text x="8" y="177">morning</text>
+  <text x="8" y="199" font-weight="700">Written so far</text>
+  <text x="8" y="214" fill="#5f6368">(nothing)</text>
+
+  <rect x="140" y="114" width="138" height="46" rx="4" fill="#f5f5f5" stroke="#9aa0a6"/>
+  <text x="148" y="130" font-weight="700">① Open words <tspan font-size="10" font-weight="400" fill="#5f6368">(offline)</tspan></text>
+  <text x="148" y="145"><tspan fill="#c05a00" font-weight="700">bank</tspan>: 河岸 or 银行?</text>
+  <text x="148" y="156" font-size="10" fill="#5f6368">settles at chunk 4</text>
+
+  <rect x="140" y="176" width="138" height="46" rx="4" fill="#f5f5f5" stroke="#9aa0a6"/>
+  <text x="148" y="192" font-weight="700">② Sample futures</text>
+  <text x="148" y="206" font-size="11.5">6 natural</text>
+  <text x="148" y="218" font-size="11.5">+ 2 targeted / reading</text>
+
+  <line x1="128" y1="137" x2="138" y2="137" stroke="#5f6368" marker-end="url(#arr)"/>
+  <line x1="128" y1="199" x2="138" y2="199" stroke="#5f6368" marker-end="url(#arr)"/>
+  <line x1="209" y1="160" x2="209" y2="174" stroke="#5f6368" marker-end="url(#arr)"/>
+
+  <g font-size="11.5">
+    <g fill="#ffffff" stroke="#c4c7cc">
+      <rect x="290" y="114" width="200" height="18" rx="2"/>
+      <rect x="290" y="135" width="200" height="18" rx="2"/>
+      <rect x="290" y="156" width="200" height="18" rx="2"/>
+      <rect x="290" y="177" width="200" height="18" rx="2"/>
+    </g>
+    <g font-size="10">
+      <text x="296" y="127" fill="#5f6368">natural</text>
+      <text x="296" y="148" fill="#5f6368">natural</text>
+      <text x="296" y="169" fill="#c05a00">river</text>
+      <text x="296" y="190" fill="#c05a00">money</text>
+    </g>
+    <text x="343" y="127">… and fed the ducks.</text>
+    <text x="343" y="148">… before work.   ⋯</text>
+    <text x="343" y="169">… the water had risen.</text>
+    <text x="343" y="190">… to deposit a check.</text>
+    <line x1="290" y1="200" x2="490" y2="200" stroke="#c4c7cc" stroke-dasharray="3 3"/>
+    <rect x="290" y="204" width="200" height="18" rx="2" fill="#e8f0fb" stroke="#9db8dc"/>
+    <text x="296" y="217" font-size="10" fill="#1f5fa8">true cont.</text>
+    <text x="343" y="217">… and watched the ducks</text>
+  </g>
+  <line x1="278" y1="199" x2="288" y2="170" stroke="#5f6368" marker-end="url(#arr)"/>
+
+  <rect x="502" y="114" width="130" height="108" rx="4" fill="#f5f5f5" stroke="#9aa0a6"/>
+  <text x="510" y="130" font-weight="700">③ Scorer</text>
+  <text x="510" y="146" font-size="10" fill="#5f6368">y: next reference token</text>
+  <text x="510" y="168">P<tspan dy="3" font-size="9">f</tspan><tspan dy="-3">(y) ≥ ρ</tspan><tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> · P</tspan><tspan dy="3" font-size="9">true</tspan><tspan dy="-3">(y)</tspan></text>
+  <text x="510" y="185" font-size="10" fill="#5f6368">for every sampled f</text>
+  <text x="510" y="203" font-size="10" fill="#5f6368">targeted f carry</text>
+  <text x="510" y="215" font-size="10" fill="#5f6368">a reading note</text>
+  <line x1="490" y1="170" x2="500" y2="170" stroke="#5f6368" marker-end="url(#arr)"/>
+
+  <text x="644" y="130" font-weight="700">④ Decide</text>
+  <rect x="644" y="137" width="116" height="31" rx="3" fill="#e8f0fb" stroke="#9db8dc"/>
+  <text x="650" y="151" fill="#1f5fa8" font-weight="700">那天一早，我走到</text>
+  <text x="650" y="163" font-size="10" fill="#1f5fa8">WRITE: all f pass</text>
+  <rect x="644" y="173" width="116" height="31" rx="3" fill="#fdf0e4" stroke="#e6b98f"/>
+  <text x="650" y="187" fill="#c05a00" font-weight="700">河岸边 <tspan font-size="10">BLOCK</tspan></text>
+  <text x="650" y="199" font-size="10" fill="#c05a00">money futures fail</text>
+  <text x="644" y="218" font-size="10" fill="#5f6368">→ READ chunk 4</text>
+  <line x1="632" y1="170" x2="642" y2="170" stroke="#5f6368" marker-end="url(#arr)"/>
+  <line x1="0" y1="230" x2="760" y2="230" stroke="#dadce0"/>
+
+  <!-- (c) resulting target timing; columns line up with the chunks of (a) -->
+  <text x="0" y="246" font-weight="700">(c) Resulting target timing (the training target)</text>
+  <rect x="491.9" y="251" width="131.8" height="61" fill="#fdf0e4"/>
+  <g font-size="10" fill="#5f6368" text-anchor="middle">
+    <text x="153.4" y="262">chunk 1</text>
+    <text x="288.2" y="262">chunk 2</text>
+    <text x="423" y="262">chunk 3</text>
+    <text x="557.8" y="262" fill="#c05a00">chunk 4 (cue)</text>
+    <text x="692.6" y="262">chunk 5</text>
+  </g>
+  <line x1="87.5" y1="267" x2="760" y2="267" stroke="#c4c7cc"/>
+  <text x="0" y="284" fill="#5f6368">word-align</text>
+  <g text-anchor="middle" font-size="11.5">
+    <text x="153.4" y="284" fill="#9aa0a6">–</text>
+    <text x="288.2" y="284" fill="#9aa0a6">–</text>
+    <text x="423" y="284">那天一早，我走到<tspan fill="#b3261e" font-weight="700" text-decoration="underline">河岸边</tspan></text>
+    <text x="557.8" y="284">，看着鸭子</text>
+    <text x="692.6" y="284">游过。</text>
+  </g>
+  <line x1="87.5" y1="292" x2="760" y2="292" stroke="#eceef0"/>
+  <text x="0" y="307" fill="#1f5fa8" font-weight="700">M<tspan font-size="9.6">ETHOD</tspan><tspan dx="4" font-size="10" font-weight="400">(ours)</tspan></text>
+  <g text-anchor="middle" font-size="11.5">
+    <text x="153.4" y="307" fill="#9aa0a6">–</text>
+    <text x="288.2" y="307" fill="#9aa0a6">–</text>
+    <text x="423" y="307" fill="#1f5fa8">那天一早，我走到</text>
+    <text x="557.8" y="307"><tspan fill="#c05a00" font-weight="700" text-decoration="underline">河岸边</tspan>，看着鸭子</text>
+    <text x="692.6" y="307">游过。</text>
+  </g>
+</svg>

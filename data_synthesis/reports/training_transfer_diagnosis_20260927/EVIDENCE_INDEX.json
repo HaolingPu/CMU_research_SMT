@@ -1,0 +1,149 @@
+{
+  "remote_hashes_verified": {
+    "manifest_audit.json": "93bfad6761ba0b0c2a2d60c1539bc3b4bee987fe255a6ff7d85736361661289c",
+    "indomain_scores.tsv": "f5adad2dcfd47dd45909baa5a5edc4fb7c0d752d10108b73a9756f9ff1a0aac7",
+    "indomain_significance.tsv": "b42e091eca7f28716ae5374a6f9d217656db2b8bd89b4528bc40f9df763c2cfb",
+    "significance.tsv": "56c0b207d96d6da8bb10e3218eea8ddb0e29b35116fa9809445d895e8c37ea7d",
+    "significance_metricx_ref.tsv": "64440a56f8cf9069304b6e35dfcd00cc9e2e7377ca3383ecfa2351a7dcd3e13f",
+    "corpus_scores.tsv": "9eeb51a48be6445f68b6f41b9ace96fe1fbf1722846640c2ce68f9e9b04992cc",
+    "original_training_audit.txt": "409cf6adc631c098dbf0c53ccb464e6fc9ea480fb8d32e6f4884d1546c9ec10a",
+    "shared_training_latency.txt": "07ccb27553275101d12d1e9b1d3ab38027777b41c7055ac68b00032963d37ffe"
+  },
+  "job": "10590175: COMPLETED, exit 0:0, 2 seconds",
+  "reviewed_wiki": [
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-training-data-xcomet-scoring.md",
+      "sha256": "ca195ef4f625169a3e17db8cc1067bec8218d1eeccf6954bad3813c2c92b5ca7"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-trained-model-significance.md",
+      "sha256": "4793107a73f1a30017e57bb0ba7387a17b2069b97a2799d38760596f3001f690"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-gigaspeech-indomain-check.md",
+      "sha256": "52018fa5112853a5c4f9457e6084a3831b8438d72e72cbc0be1ad86b3b5b94ef"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-bleu-xcomet-gap-analysis.md",
+      "sha256": "f2762315861b409dd87a9a207f29806f7e5ed987dee15b8a2f81dad0166253a5"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-hibiki-qwen36-matched.md",
+      "sha256": "d24593056df3664a50e4942d8bfd6cb4ccfb97caa1c87e739aedc2117e73f7c2"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-realsi-eval.md",
+      "sha256": "2071768635108440c7fcd95503b0c806427d66077af3d467581b1966703d6192"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-talk-error-analysis.md",
+      "sha256": "514d6ad08a81db1920f5b61415398e277d55b7d8760dff6c68656bcdb94a2e6c"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/experiments/2026-09-train-test-horizon-gap.md",
+      "sha256": "84f65da06225c242ab24de1afc92326aeff0a74604d7501df288fb79d7397f63"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/concepts/data-quality-and-domain-transfer.md",
+      "sha256": "897bf6bfa573e8b920c44c088a4251c68b71c2f5c3f725b0453bb03e4ae33021"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/concepts/checkpoint-evaluation.md",
+      "sha256": "432414b87d64084caf4fe48e93c94cc7d03d21c4d276777e913f4878cf93962c"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/entities/metricx.md",
+      "sha256": "2f4107200fd02bb728927ca34815c8fbd6bc2629891cfd90182decf483a28f70"
+    },
+    {
+      "path": "/Users/haolingpu/Desktop/research/CMU_research_SMT/data_synthesis/wiki/entities/megatron-swift.md",
+      "sha256": "b9426cf539768d2f197522d8005161e61c35ad54df6be694dfc1d68e22056e1d"
+    }
+  ],
+  "artifacts": {
+    "REPORT.md": {
+      "bytes": 24067,
+      "sha256": "f0c4d92ea3d81f0d2f2b99dc27bfe7a63f02f4736a46aab0c09394d5d656f2e4"
+    },
+    "analyze_taser.py": {
+      "bytes": 2877,
+      "sha256": "3bd0527013b9f7320ed6ac0d0f9992c342b7182339ac3a024c4029030c22e24b"
+    },
+    "audit_manifests.py": {
+      "bytes": 3776,
+      "sha256": "d65cdd9143aeec7f48b0a24e5ac64c4664fe7034f3d164544546945a6728e996"
+    },
+    "evidence/audit_job.txt": {
+      "bytes": 107,
+      "sha256": "11c83d12cd8a5757f5f3ff41a3613839827e324571e64a10b37364dd8d40f9f0"
+    },
+    "evidence/blind_labels_by_system.txt": {
+      "bytes": 736,
+      "sha256": "089feb1ad4a7125d2c8c7c59bc97c886b02cefb96181ba71d8ab0bdbab74b309"
+    },
+    "evidence/corpus_scores.tsv": {
+      "bytes": 48554,
+      "sha256": "9eeb51a48be6445f68b6f41b9ace96fe1fbf1722846640c2ce68f9e9b04992cc"
+    },
+    "evidence/eval_scores.tsv": {
+      "bytes": 17920,
+      "sha256": "eb804b27c6cd55fe997d36480ff2fab4bcd4eda2e2128c950d8d2e915c92b17f"
+    },
+    "evidence/indomain_scores.tsv": {
+      "bytes": 1020,
+      "sha256": "f5adad2dcfd47dd45909baa5a5edc4fb7c0d752d10108b73a9756f9ff1a0aac7"
+    },
+    "evidence/indomain_significance.tsv": {
+      "bytes": 2584,
+      "sha256": "b42e091eca7f28716ae5374a6f9d217656db2b8bd89b4528bc40f9df763c2cfb"
+    },
+    "evidence/manifest_audit.json": {
+      "bytes": 34071,
+      "sha256": "93bfad6761ba0b0c2a2d60c1539bc3b4bee987fe255a6ff7d85736361661289c"
+    },
+    "evidence/original_training_audit.txt": {
+      "bytes": 6356,
+      "sha256": "409cf6adc631c098dbf0c53ccb464e6fc9ea480fb8d32e6f4884d1546c9ec10a"
+    },
+    "evidence/quick_latency_similarity_noise.txt": {
+      "bytes": 3723,
+      "sha256": "7fd6a01632c6f39b5828f87b43b58016da5034300fa56967a7f3e40a5ea5f70e"
+    },
+    "evidence/shared_training_latency.txt": {
+      "bytes": 716,
+      "sha256": "07ccb27553275101d12d1e9b1d3ab38027777b41c7055ac68b00032963d37ffe"
+    },
+    "evidence/significance.tsv": {
+      "bytes": 2781,
+      "sha256": "56c0b207d96d6da8bb10e3218eea8ddb0e29b35116fa9809445d895e8c37ea7d"
+    },
+    "evidence/significance_metricx_ref.tsv": {
+      "bytes": 2772,
+      "sha256": "64440a56f8cf9069304b6e35dfcd00cc9e2e7377ca3383ecfa2351a7dcd3e13f"
+    },
+    "evidence/span_classes.txt": {
+      "bytes": 3571,
+      "sha256": "7136202d055a1e362bc88c170bf8e84de3ea77fb90b9370da8f803f778253c92"
+    },
+    "evidence/taser_comparison_pairwise.csv": {
+      "bytes": 545,
+      "sha256": "ef62b6a965f14edbee4fb42a1c6f67d418ae7132a6535bd773dcaa9c399b9666"
+    },
+    "evidence/taser_comparison_segments.csv": {
+      "bytes": 671971,
+      "sha256": "3445be41ffe1a30f8fef2efce856379d18564db76be6624b7df1861a68cc45ed"
+    },
+    "evidence/taser_comparison_stats.json": {
+      "bytes": 2037,
+      "sha256": "ed5f8774c4f6dfae794f4273c3e12d73af9619702fb61f62065799d20692d6f5"
+    },
+    "evidence/taser_comparison_summary.csv": {
+      "bytes": 293,
+      "sha256": "7451c7c9b2530e38400323c0c944da846fb4aa0f36ff2c6feea6fb9d1c9a43b4"
+    },
+    "taser_talk_sensitivity.json": {
+      "bytes": 3575,
+      "sha256": "e6878a36e19ccaabab343094d4f11d31f5bc514c571cc8c03deafcafda9afe50"
+    }
+  }
+}

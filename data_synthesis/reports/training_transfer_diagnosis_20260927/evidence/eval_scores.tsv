@@ -1,0 +1,337 @@
+system	test_set	chunk	metric	value
+consensus_v5	acl_6060	960	metric	value
+consensus_v5	acl_6060	960	BLEU	45.5673
+consensus_v5	acl_6060	960	chrF	38.4479
+consensus_v5	acl_6060	960	COMET	0.7901
+consensus_v5	acl_6060	960	LongYAAL (CU)	1901.7412
+consensus_v5	acl_6060	960	LongAL (CU)	1725.7078
+consensus_v5	acl_6060	960	LongLAAL (CU)	1859.5995
+consensus_v5	acl_6060	960	LongAP (CU)	0.8047
+consensus_v5	acl_6060	960	LongDAL (CU)	2917.9006
+consensus_v5	acl_6060	960	LongYAAL (CA)	75435.3927
+consensus_v5	acl_6060	960	LongAL (CA)	93435.7055
+consensus_v5	acl_6060	960	LongLAAL (CA)	93437.0346
+consensus_v5	acl_6060	960	LongAP (CA)	20.1336
+consensus_v5	acl_6060	960	LongDAL (CA)	95228.3781
+consensus_v5	acl_6060	1920	metric	value
+consensus_v5	acl_6060	1920	BLEU	47.5450
+consensus_v5	acl_6060	1920	chrF	41.0790
+consensus_v5	acl_6060	1920	COMET	0.8003
+consensus_v5	acl_6060	1920	LongYAAL (CU)	2257.5547
+consensus_v5	acl_6060	1920	LongAL (CU)	2130.9026
+consensus_v5	acl_6060	1920	LongLAAL (CU)	2244.8876
+consensus_v5	acl_6060	1920	LongAP (CU)	0.8870
+consensus_v5	acl_6060	1920	LongDAL (CU)	3387.6174
+consensus_v5	acl_6060	1920	LongYAAL (CA)	59012.3277
+consensus_v5	acl_6060	1920	LongAL (CA)	68544.7336
+consensus_v5	acl_6060	1920	LongLAAL (CA)	68547.5260
+consensus_v5	acl_6060	1920	LongAP (CA)	14.9989
+consensus_v5	acl_6060	1920	LongDAL (CA)	70132.1240
+consensus_v5	acl_6060	2880	metric	value
+consensus_v5	acl_6060	2880	BLEU	48.5511
+consensus_v5	acl_6060	2880	chrF	41.6829
+consensus_v5	acl_6060	2880	COMET	0.8070
+consensus_v5	acl_6060	2880	LongYAAL (CU)	3242.2457
+consensus_v5	acl_6060	2880	LongAL (CU)	3087.7217
+consensus_v5	acl_6060	2880	LongLAAL (CU)	3196.0679
+consensus_v5	acl_6060	2880	LongAP (CU)	1.0538
+consensus_v5	acl_6060	2880	LongDAL (CU)	4537.5428
+consensus_v5	acl_6060	2880	LongYAAL (CA)	52532.8639
+consensus_v5	acl_6060	2880	LongAL (CA)	60211.9152
+consensus_v5	acl_6060	2880	LongLAAL (CA)	60214.5846
+consensus_v5	acl_6060	2880	LongAP (CA)	13.1014
+consensus_v5	acl_6060	2880	LongDAL (CA)	61865.2559
+consensus_v5	acl_6060	3840	metric	value
+consensus_v5	acl_6060	3840	BLEU	48.6692
+consensus_v5	acl_6060	3840	chrF	41.5462
+consensus_v5	acl_6060	3840	COMET	0.8086
+consensus_v5	acl_6060	3840	LongYAAL (CU)	3279.7048
+consensus_v5	acl_6060	3840	LongAL (CU)	3080.9951
+consensus_v5	acl_6060	3840	LongLAAL (CU)	3172.2158
+consensus_v5	acl_6060	3840	LongAP (CU)	1.0781
+consensus_v5	acl_6060	3840	LongDAL (CU)	4721.3257
+consensus_v5	acl_6060	3840	LongYAAL (CA)	67590.4896
+consensus_v5	acl_6060	3840	LongAL (CA)	81318.2782
+consensus_v5	acl_6060	3840	LongLAAL (CA)	81319.1049
+consensus_v5	acl_6060	3840	LongAP (CA)	17.2243
+consensus_v5	acl_6060	3840	LongDAL (CA)	83340.9812
+consensus_v5	simul_tst_common	960	metric	value
+consensus_v5	simul_tst_common	960	BLEU	42.8019
+consensus_v5	simul_tst_common	960	chrF	36.7367
+consensus_v5	simul_tst_common	960	COMET	0.8575
+consensus_v5	simul_tst_common	960	LongYAAL (CU)	1500.4349
+consensus_v5	simul_tst_common	960	LongAL (CU)	1410.1016
+consensus_v5	simul_tst_common	960	LongLAAL (CU)	1570.1490
+consensus_v5	simul_tst_common	960	LongAP (CU)	0.9663
+consensus_v5	simul_tst_common	960	LongDAL (CU)	2382.4983
+consensus_v5	simul_tst_common	960	LongYAAL (CA)	96343.4124
+consensus_v5	simul_tst_common	960	LongAL (CA)	120068.5170
+consensus_v5	simul_tst_common	960	LongLAAL (CA)	120071.0141
+consensus_v5	simul_tst_common	960	LongAP (CA)	48.7462
+consensus_v5	simul_tst_common	960	LongDAL (CA)	121237.3533
+consensus_v5	simul_tst_common	1920	metric	value
+consensus_v5	simul_tst_common	1920	BLEU	44.7898
+consensus_v5	simul_tst_common	1920	chrF	37.9007
+consensus_v5	simul_tst_common	1920	COMET	0.8700
+consensus_v5	simul_tst_common	1920	LongYAAL (CU)	1988.0420
+consensus_v5	simul_tst_common	1920	LongAL (CU)	1951.0024
+consensus_v5	simul_tst_common	1920	LongLAAL (CU)	2056.6657
+consensus_v5	simul_tst_common	1920	LongAP (CU)	1.1109
+consensus_v5	simul_tst_common	1920	LongDAL (CU)	2979.0991
+consensus_v5	simul_tst_common	1920	LongYAAL (CA)	100827.8453
+consensus_v5	simul_tst_common	1920	LongAL (CA)	127352.4953
+consensus_v5	simul_tst_common	1920	LongLAAL (CA)	127354.9550
+consensus_v5	simul_tst_common	1920	LongAP (CA)	50.7438
+consensus_v5	simul_tst_common	1920	LongDAL (CA)	128662.9907
+consensus_v5	simul_tst_common	2880	metric	value
+consensus_v5	simul_tst_common	2880	BLEU	45.7858
+consensus_v5	simul_tst_common	2880	chrF	38.9400
+consensus_v5	simul_tst_common	2880	COMET	0.8678
+consensus_v5	simul_tst_common	2880	LongYAAL (CU)	2501.4423
+consensus_v5	simul_tst_common	2880	LongAL (CU)	2463.4132
+consensus_v5	simul_tst_common	2880	LongLAAL (CU)	2566.3873
+consensus_v5	simul_tst_common	2880	LongAP (CU)	1.3390
+consensus_v5	simul_tst_common	2880	LongDAL (CU)	3656.7835
+consensus_v5	simul_tst_common	2880	LongYAAL (CA)	70256.5170
+consensus_v5	simul_tst_common	2880	LongAL (CA)	81560.8172
+consensus_v5	simul_tst_common	2880	LongLAAL (CA)	81564.6481
+consensus_v5	simul_tst_common	2880	LongAP (CA)	33.8612
+consensus_v5	simul_tst_common	2880	LongDAL (CA)	82746.0418
+consensus_v5	simul_tst_common	3840	metric	value
+consensus_v5	simul_tst_common	3840	BLEU	46.2183
+consensus_v5	simul_tst_common	3840	chrF	39.0486
+consensus_v5	simul_tst_common	3840	COMET	0.8715
+consensus_v5	simul_tst_common	3840	LongYAAL (CU)	2998.2912
+consensus_v5	simul_tst_common	3840	LongAL (CU)	2999.2976
+consensus_v5	simul_tst_common	3840	LongLAAL (CU)	3073.2699
+consensus_v5	simul_tst_common	3840	LongAP (CU)	1.5000
+consensus_v5	simul_tst_common	3840	LongDAL (CU)	4277.5063
+consensus_v5	simul_tst_common	3840	LongYAAL (CA)	64885.9399
+consensus_v5	simul_tst_common	3840	LongAL (CA)	74433.6466
+consensus_v5	simul_tst_common	3840	LongLAAL (CA)	74436.4623
+consensus_v5	simul_tst_common	3840	LongAP (CA)	31.4279
+consensus_v5	simul_tst_common	3840	LongDAL (CA)	75712.7561
+wordalign_matched	acl_6060	960	metric	value
+wordalign_matched	acl_6060	960	BLEU	46.4529
+wordalign_matched	acl_6060	960	chrF	39.4074
+wordalign_matched	acl_6060	960	COMET	0.7839
+wordalign_matched	acl_6060	960	LongYAAL (CU)	1454.9107
+wordalign_matched	acl_6060	960	LongAL (CU)	1241.4690
+wordalign_matched	acl_6060	960	LongLAAL (CU)	1411.8964
+wordalign_matched	acl_6060	960	LongAP (CU)	0.7258
+wordalign_matched	acl_6060	960	LongDAL (CU)	2126.2612
+wordalign_matched	acl_6060	960	LongYAAL (CA)	73803.6827
+wordalign_matched	acl_6060	960	LongAL (CA)	88958.0833
+wordalign_matched	acl_6060	960	LongLAAL (CA)	88958.5656
+wordalign_matched	acl_6060	960	LongAP (CA)	19.5205
+wordalign_matched	acl_6060	960	LongDAL (CA)	90725.3041
+wordalign_matched	acl_6060	1920	metric	value
+wordalign_matched	acl_6060	1920	BLEU	49.0401
+wordalign_matched	acl_6060	1920	chrF	41.9978
+wordalign_matched	acl_6060	1920	COMET	0.8108
+wordalign_matched	acl_6060	1920	LongYAAL (CU)	2023.4553
+wordalign_matched	acl_6060	1920	LongAL (CU)	1783.3847
+wordalign_matched	acl_6060	1920	LongLAAL (CU)	1936.7828
+wordalign_matched	acl_6060	1920	LongAP (CU)	0.8562
+wordalign_matched	acl_6060	1920	LongDAL (CU)	2976.2436
+wordalign_matched	acl_6060	1920	LongYAAL (CA)	58514.7158
+wordalign_matched	acl_6060	1920	LongAL (CA)	67333.9087
+wordalign_matched	acl_6060	1920	LongLAAL (CA)	67335.5787
+wordalign_matched	acl_6060	1920	LongAP (CA)	14.8298
+wordalign_matched	acl_6060	1920	LongDAL (CA)	69051.6132
+wordalign_matched	acl_6060	2880	metric	value
+wordalign_matched	acl_6060	2880	BLEU	50.3897
+wordalign_matched	acl_6060	2880	chrF	43.6559
+wordalign_matched	acl_6060	2880	COMET	0.8159
+wordalign_matched	acl_6060	2880	LongYAAL (CU)	2513.6139
+wordalign_matched	acl_6060	2880	LongAL (CU)	2220.8829
+wordalign_matched	acl_6060	2880	LongLAAL (CU)	2334.5228
+wordalign_matched	acl_6060	2880	LongAP (CU)	0.9469
+wordalign_matched	acl_6060	2880	LongDAL (CU)	3686.2903
+wordalign_matched	acl_6060	2880	LongYAAL (CA)	53165.9025
+wordalign_matched	acl_6060	2880	LongAL (CA)	60801.0223
+wordalign_matched	acl_6060	2880	LongLAAL (CA)	60801.5554
+wordalign_matched	acl_6060	2880	LongAP (CA)	13.3016
+wordalign_matched	acl_6060	2880	LongDAL (CA)	62649.2919
+wordalign_matched	acl_6060	3840	metric	value
+wordalign_matched	acl_6060	3840	BLEU	51.3613
+wordalign_matched	acl_6060	3840	chrF	44.1925
+wordalign_matched	acl_6060	3840	COMET	0.8169
+wordalign_matched	acl_6060	3840	LongYAAL (CU)	2999.2902
+wordalign_matched	acl_6060	3840	LongAL (CU)	2678.8758
+wordalign_matched	acl_6060	3840	LongLAAL (CU)	2791.3860
+wordalign_matched	acl_6060	3840	LongAP (CU)	1.0663
+wordalign_matched	acl_6060	3840	LongDAL (CU)	4358.1161
+wordalign_matched	acl_6060	3840	LongYAAL (CA)	49238.9811
+wordalign_matched	acl_6060	3840	LongAL (CA)	55858.3884
+wordalign_matched	acl_6060	3840	LongLAAL (CA)	55859.5296
+wordalign_matched	acl_6060	3840	LongAP (CA)	12.4060
+wordalign_matched	acl_6060	3840	LongDAL (CA)	57799.6522
+wordalign_matched	simul_tst_common	960	metric	value
+wordalign_matched	simul_tst_common	960	BLEU	44.9224
+wordalign_matched	simul_tst_common	960	chrF	38.3867
+wordalign_matched	simul_tst_common	960	COMET	0.8496
+wordalign_matched	simul_tst_common	960	LongYAAL (CU)	1267.0924
+wordalign_matched	simul_tst_common	960	LongAL (CU)	1101.2603
+wordalign_matched	simul_tst_common	960	LongLAAL (CU)	1247.9293
+wordalign_matched	simul_tst_common	960	LongAP (CU)	0.9069
+wordalign_matched	simul_tst_common	960	LongDAL (CU)	1930.2616
+wordalign_matched	simul_tst_common	960	LongYAAL (CA)	96186.8508
+wordalign_matched	simul_tst_common	960	LongAL (CA)	119149.2839
+wordalign_matched	simul_tst_common	960	LongLAAL (CA)	119152.9798
+wordalign_matched	simul_tst_common	960	LongAP (CA)	48.5159
+wordalign_matched	simul_tst_common	960	LongDAL (CA)	120533.8200
+wordalign_matched	simul_tst_common	1920	metric	value
+wordalign_matched	simul_tst_common	1920	BLEU	46.6955
+wordalign_matched	simul_tst_common	1920	chrF	39.8621
+wordalign_matched	simul_tst_common	1920	COMET	0.8637
+wordalign_matched	simul_tst_common	1920	LongYAAL (CU)	1785.3571
+wordalign_matched	simul_tst_common	1920	LongAL (CU)	1618.2345
+wordalign_matched	simul_tst_common	1920	LongLAAL (CU)	1737.2177
+wordalign_matched	simul_tst_common	1920	LongAP (CU)	1.0561
+wordalign_matched	simul_tst_common	1920	LongDAL (CU)	2668.4160
+wordalign_matched	simul_tst_common	1920	LongYAAL (CA)	79457.1978
+wordalign_matched	simul_tst_common	1920	LongAL (CA)	94241.8534
+wordalign_matched	simul_tst_common	1920	LongLAAL (CA)	94244.6814
+wordalign_matched	simul_tst_common	1920	LongAP (CA)	38.6903
+wordalign_matched	simul_tst_common	1920	LongDAL (CA)	95641.2174
+wordalign_matched	simul_tst_common	2880	metric	value
+wordalign_matched	simul_tst_common	2880	BLEU	46.6493
+wordalign_matched	simul_tst_common	2880	chrF	39.7894
+wordalign_matched	simul_tst_common	2880	COMET	0.8697
+wordalign_matched	simul_tst_common	2880	LongYAAL (CU)	2313.3408
+wordalign_matched	simul_tst_common	2880	LongAL (CU)	2149.6015
+wordalign_matched	simul_tst_common	2880	LongLAAL (CU)	2249.5005
+wordalign_matched	simul_tst_common	2880	LongAP (CU)	1.2244
+wordalign_matched	simul_tst_common	2880	LongDAL (CU)	3368.6520
+wordalign_matched	simul_tst_common	2880	LongYAAL (CA)	69402.5424
+wordalign_matched	simul_tst_common	2880	LongAL (CA)	80079.7608
+wordalign_matched	simul_tst_common	2880	LongLAAL (CA)	80082.4121
+wordalign_matched	simul_tst_common	2880	LongAP (CA)	32.2402
+wordalign_matched	simul_tst_common	2880	LongDAL (CA)	81539.4297
+wordalign_matched	simul_tst_common	3840	metric	value
+wordalign_matched	simul_tst_common	3840	BLEU	47.0795
+wordalign_matched	simul_tst_common	3840	chrF	40.1116
+wordalign_matched	simul_tst_common	3840	COMET	0.8709
+wordalign_matched	simul_tst_common	3840	LongYAAL (CU)	2747.5235
+wordalign_matched	simul_tst_common	3840	LongAL (CU)	2562.7374
+wordalign_matched	simul_tst_common	3840	LongLAAL (CU)	2670.2464
+wordalign_matched	simul_tst_common	3840	LongAP (CU)	1.4243
+wordalign_matched	simul_tst_common	3840	LongDAL (CU)	3972.7961
+wordalign_matched	simul_tst_common	3840	LongYAAL (CA)	63344.3364
+wordalign_matched	simul_tst_common	3840	LongAL (CA)	71731.6901
+wordalign_matched	simul_tst_common	3840	LongLAAL (CA)	71735.3035
+wordalign_matched	simul_tst_common	3840	LongAP (CA)	30.0446
+wordalign_matched	simul_tst_common	3840	LongDAL (CA)	73244.1946
+hibiki_matched	acl_6060	960	metric	value
+hibiki_matched	acl_6060	960	BLEU	46.1177
+hibiki_matched	acl_6060	960	chrF	39.2056
+hibiki_matched	acl_6060	960	COMET	0.7838
+hibiki_matched	acl_6060	960	LongYAAL (CU)	1847.6041
+hibiki_matched	acl_6060	960	LongAL (CU)	1707.0684
+hibiki_matched	acl_6060	960	LongLAAL (CU)	1901.7612
+hibiki_matched	acl_6060	960	LongAP (CU)	0.8143
+hibiki_matched	acl_6060	960	LongDAL (CU)	2886.2849
+hibiki_matched	acl_6060	960	LongYAAL (CA)	104556.6219
+hibiki_matched	acl_6060	960	LongAL (CA)	142491.1570
+hibiki_matched	acl_6060	960	LongLAAL (CA)	142491.2557
+hibiki_matched	acl_6060	960	LongAP (CA)	30.8638
+hibiki_matched	acl_6060	960	LongDAL (CA)	144217.8165
+hibiki_matched	acl_6060	1920	metric	value
+hibiki_matched	acl_6060	1920	BLEU	50.6031
+hibiki_matched	acl_6060	1920	chrF	43.6433
+hibiki_matched	acl_6060	1920	COMET	0.8101
+hibiki_matched	acl_6060	1920	LongYAAL (CU)	2274.6828
+hibiki_matched	acl_6060	1920	LongAL (CU)	2143.7846
+hibiki_matched	acl_6060	1920	LongLAAL (CU)	2296.3376
+hibiki_matched	acl_6060	1920	LongAP (CU)	0.9254
+hibiki_matched	acl_6060	1920	LongDAL (CU)	3476.8386
+hibiki_matched	acl_6060	1920	LongYAAL (CA)	75606.3010
+hibiki_matched	acl_6060	1920	LongAL (CA)	92793.4838
+hibiki_matched	acl_6060	1920	LongLAAL (CA)	92793.6979
+hibiki_matched	acl_6060	1920	LongAP (CA)	20.0385
+hibiki_matched	acl_6060	1920	LongDAL (CA)	94329.2798
+hibiki_matched	acl_6060	2880	metric	value
+hibiki_matched	acl_6060	2880	BLEU	51.7294
+hibiki_matched	acl_6060	2880	chrF	44.6512
+hibiki_matched	acl_6060	2880	COMET	0.8127
+hibiki_matched	acl_6060	2880	LongYAAL (CU)	2793.0532
+hibiki_matched	acl_6060	2880	LongAL (CU)	2757.4083
+hibiki_matched	acl_6060	2880	LongLAAL (CU)	2869.5661
+hibiki_matched	acl_6060	2880	LongAP (CU)	1.0072
+hibiki_matched	acl_6060	2880	LongDAL (CU)	4216.3874
+hibiki_matched	acl_6060	2880	LongYAAL (CA)	62393.8213
+hibiki_matched	acl_6060	2880	LongAL (CA)	73852.1564
+hibiki_matched	acl_6060	2880	LongLAAL (CA)	73853.2427
+hibiki_matched	acl_6060	2880	LongAP (CA)	15.9526
+hibiki_matched	acl_6060	2880	LongDAL (CA)	75296.2812
+hibiki_matched	acl_6060	3840	metric	value
+hibiki_matched	acl_6060	3840	BLEU	51.9344
+hibiki_matched	acl_6060	3840	chrF	44.5987
+hibiki_matched	acl_6060	3840	COMET	0.8219
+hibiki_matched	acl_6060	3840	LongYAAL (CU)	3277.0476
+hibiki_matched	acl_6060	3840	LongAL (CU)	3235.7072
+hibiki_matched	acl_6060	3840	LongLAAL (CU)	3359.5870
+hibiki_matched	acl_6060	3840	LongAP (CU)	1.1216
+hibiki_matched	acl_6060	3840	LongDAL (CU)	4877.1424
+hibiki_matched	acl_6060	3840	LongYAAL (CA)	57106.3013
+hibiki_matched	acl_6060	3840	LongAL (CA)	66583.8750
+hibiki_matched	acl_6060	3840	LongLAAL (CA)	66586.1651
+hibiki_matched	acl_6060	3840	LongAP (CA)	14.3045
+hibiki_matched	acl_6060	3840	LongDAL (CA)	68039.8777
+hibiki_matched	simul_tst_common	960	metric	value
+hibiki_matched	simul_tst_common	960	BLEU	45.3827
+hibiki_matched	simul_tst_common	960	chrF	39.3856
+hibiki_matched	simul_tst_common	960	COMET	0.8508
+hibiki_matched	simul_tst_common	960	LongYAAL (CU)	1422.4010
+hibiki_matched	simul_tst_common	960	LongAL (CU)	1339.6859
+hibiki_matched	simul_tst_common	960	LongLAAL (CU)	1494.3417
+hibiki_matched	simul_tst_common	960	LongAP (CU)	0.9907
+hibiki_matched	simul_tst_common	960	LongDAL (CU)	2315.5644
+hibiki_matched	simul_tst_common	960	LongYAAL (CA)	132297.5736
+hibiki_matched	simul_tst_common	960	LongAL (CA)	180718.1719
+hibiki_matched	simul_tst_common	960	LongLAAL (CA)	180718.9931
+hibiki_matched	simul_tst_common	960	LongAP (CA)	71.5251
+hibiki_matched	simul_tst_common	960	LongDAL (CA)	181967.1338
+hibiki_matched	simul_tst_common	1920	metric	value
+hibiki_matched	simul_tst_common	1920	BLEU	46.9835
+hibiki_matched	simul_tst_common	1920	chrF	40.4903
+hibiki_matched	simul_tst_common	1920	COMET	0.8646
+hibiki_matched	simul_tst_common	1920	LongYAAL (CU)	2035.4814
+hibiki_matched	simul_tst_common	1920	LongAL (CU)	2027.0424
+hibiki_matched	simul_tst_common	1920	LongLAAL (CU)	2147.5774
+hibiki_matched	simul_tst_common	1920	LongAP (CU)	1.1647
+hibiki_matched	simul_tst_common	1920	LongDAL (CU)	3111.3831
+hibiki_matched	simul_tst_common	1920	LongYAAL (CA)	96642.0863
+hibiki_matched	simul_tst_common	1920	LongAL (CA)	121631.4322
+hibiki_matched	simul_tst_common	1920	LongLAAL (CA)	121633.6446
+hibiki_matched	simul_tst_common	1920	LongAP (CA)	47.9466
+hibiki_matched	simul_tst_common	1920	LongDAL (CA)	122771.3277
+hibiki_matched	simul_tst_common	2880	metric	value
+hibiki_matched	simul_tst_common	2880	BLEU	47.2109
+hibiki_matched	simul_tst_common	2880	chrF	40.8109
+hibiki_matched	simul_tst_common	2880	COMET	0.8699
+hibiki_matched	simul_tst_common	2880	LongYAAL (CU)	2495.5990
+hibiki_matched	simul_tst_common	2880	LongAL (CU)	2525.9887
+hibiki_matched	simul_tst_common	2880	LongLAAL (CU)	2635.6798
+hibiki_matched	simul_tst_common	2880	LongAP (CU)	1.3100
+hibiki_matched	simul_tst_common	2880	LongDAL (CU)	3735.5131
+hibiki_matched	simul_tst_common	2880	LongYAAL (CA)	106180.3908
+hibiki_matched	simul_tst_common	2880	LongAL (CA)	137717.6544
+hibiki_matched	simul_tst_common	2880	LongLAAL (CA)	137720.5096
+hibiki_matched	simul_tst_common	2880	LongAP (CA)	55.2935
+hibiki_matched	simul_tst_common	2880	LongDAL (CA)	138983.6639
+hibiki_matched	simul_tst_common	3840	metric	value
+hibiki_matched	simul_tst_common	3840	BLEU	48.0526
+hibiki_matched	simul_tst_common	3840	chrF	41.5084
+hibiki_matched	simul_tst_common	3840	COMET	0.8728
+hibiki_matched	simul_tst_common	3840	LongYAAL (CU)	2974.4915
+hibiki_matched	simul_tst_common	3840	LongAL (CU)	3061.6847
+hibiki_matched	simul_tst_common	3840	LongLAAL (CU)	3158.4630
+hibiki_matched	simul_tst_common	3840	LongAP (CU)	1.5366
+hibiki_matched	simul_tst_common	3840	LongDAL (CU)	4352.8801
+hibiki_matched	simul_tst_common	3840	LongYAAL (CA)	74236.8681
+hibiki_matched	simul_tst_common	3840	LongAL (CA)	87873.0648
+hibiki_matched	simul_tst_common	3840	LongLAAL (CA)	87876.0534
+hibiki_matched	simul_tst_common	3840	LongAP (CA)	35.3186
+hibiki_matched	simul_tst_common	3840	LongDAL (CA)	88988.7806

@@ -91,7 +91,7 @@ results and are never published.
 
 The first worker started on `babel-s5-32`; Qwen reported ready after 95 seconds,
 Gemma after another 62 seconds in the harness health sequence, and the
-translator was already ready. About 158 seconds elapsed before decoding.
+translator was already ready. About 158 seconds elapsed before timing.
 Real verbose logs began growing with v3 input auditing. This is a startup
 observation, not a completed 50-case result.
 
@@ -106,7 +106,7 @@ automation was created and no schedule change was made.
 ## Failure audit, 2026-09-07
 
 This pilot is NOT complete. An independent compute-node validation against the
-frozen TSV and decoder settings found 18 valid utterance JSONs, 32 missing, and
+frozen TSV and timing settings found 18 valid utterance JSONs, 32 missing, and
 zero invalid completed JSONs. Valid counts by logical worker0/1/2/3 are5/6/1/6.
 No `pilot_summary.json` or `review/READY.json` exists. Do not publish partial
 outputs as a completed 50-case comparison or compute a selected-subset headline.
@@ -136,7 +136,7 @@ logical work before report/publication can pass.
 
 ## Parser failure and resubmission (2026-09-07)
 
-All four decode tasks of `10345238` died with `Invalid future_set_v3_suffix_icl response
+All four timing tasks of `10345238` died with `Invalid future_set_v3_suffix_icl response
 from qwen38-sampler` after 18 of 50 cases (rows 6, 20, 25 and 27 were the crash points;
 row 27 failed identically on three requeues because the sampler seed is deterministic).
 No raw response was preserved by the old code, so the exact prefixes were re-queried with
@@ -155,7 +155,7 @@ manifest; old copies kept as `*.pre-<timestamp>`):
   the other heading, and a trailing empty group only when `finish_reason == "stop"`).
   It still raises on missing/repeated headings, candidates before a heading, prose inside a
   group, mixing `None` with items, duplicate numbers, over-budget groups, and truncation.
-- decoder: a malformed response is resampled up to `--targeted-parse-retries` (2) times with a
+- timing step: a malformed response is resampled up to `--targeted-parse-retries` (2) times with a
   shifted seed; every malformed response is written verbatim to
   `<verbose-dir>/malformed_sampler_responses.jsonl` (recovered or not) and to stderr; only if
   every attempt is malformed does the case fail.
@@ -170,7 +170,7 @@ cancelled. GPU budget unchanged: Simul generation 16 + pilot 8.
 
 ## Completed and published (2026-09-07 15:42 UTC)
 
-Generation `10345647` finished all 32 missing cases (tasks 0/1/3 decoded 20–32 min each; task 2
+Generation `10345647` finished all 32 missing cases (tasks 0/1/3 timed 20–32 min each; task 2
 found its rows already verified and skipped), report `10345648` validated 50/50 outputs and built
 the bundle. The retry path fired twice and recovered both times, so no case was lost; the raw
 responses are in `row_28/.../malformed_sampler_responses.jsonl` (Qwen3.8 heading garbled to
@@ -194,7 +194,7 @@ LAAL improved in 39, regressed in 10, tied in 1 (mean −0.61); both better in 1
 Largest BLEU regressions: `AUD0000000140_489` 57.3→39.0, `AUD0000000003_1015` 66.0→51.7,
 `AUD0000000086_115` 52.1→37.9. Against the historical baseline v3 is BLEU-neutral (−0.14, 22 up /
 26 down) and clearly earlier (LAAL −1.70, 42 up / 7 down). Reading: the v3 prompt (literal-suffix
-fit, fewer but stricter candidates, mean 9.5 per sampler instead of 20) makes the decoder commit
+fit, fewer but stricter candidates, mean 9.5 per sampler instead of 20) makes the timing step commit
 earlier, and on this set that costs synthesis-time BLEU relative to the v2 prompt with the same
 boundary fixes. Per the rank-by-COMET rule, synthesis BLEU is not the decision metric; inspect the
 regressions in the viewer before deciding whether v3 goes to a 40k run.
@@ -210,7 +210,7 @@ regression tests (42 tests pass):
   in `ambiguity_sampler_prompt.py`; every malformed response is written to
   `malformed_sampler_responses.jsonl` the moment it is rejected (`event=malformed`), followed by
   one `recovered` or `exhausted` line, so a later request exception cannot lose it.
-The decoder keeps the original exception on `--targeted-fail-on-api-error` and the
+The timing step keeps the original exception on `--targeted-fail-on-api-error` and the
 `Invalid <version> response from <model>` message. The pilot above ran with the earlier version
 (runtime hashes in the manifest); the fixed code is what any future pilot or 40k run stages.
 Decision unchanged: no v3 40k, no training-recipe change; next is a 200-case held-out comparison
@@ -228,7 +228,7 @@ Checks (no change to the frozen 40k method):
 - Probe `10349882` (same 84 prefixes as the text-format probes, both samplers): 80/80 replies
   parse, all `finish_reason=stop`, no HTTP errors. Candidates per reply: Qwen3.8 9.2 (text
   format 13.6), Gemma 5.3 (5.6). The schema does not pad, so Qwen's lists got shorter.
-- End-to-end decode of pilot rows 0–7 (`10349883`, 2 GPUs, 24 min, output root
+- End-to-end timing of pilot rows 0–7 (`10349883`, 2 GPUs, 24 min, output root
   `consensus_decoding_pilots/v3json-8cases-20260907T2035Z`): 8/8 cases complete, 0 failed,
   0 malformed replies. Same seed and flags as the text-format v3 arm.
 
@@ -253,7 +253,7 @@ trajectories at `http://127.0.0.1:8768/suffix_icl_v3json/index.html#case=<utt_id
 
 ## Combined changes test (2026-09-07 night, commit b1d54b1, job 10351383)
 
-Implemented as opt-in decoder flags, all off by default:
+Implemented as opt-in timing flags, all off by default:
 - `--probe-input-mode heard-guessed`: probe prompt `[TASK] Translate the [HEARD] English … [HEARD] observed
   … [IMPORTANT] translate only what was heard; the continuation is one plausible guess … [POSSIBLE
   CONTINUATION] future`. Shared text first, future last, so prefix caching covers everything but the
@@ -300,7 +300,7 @@ The predictions are literal, word-order-preserving translations committed chunk 
 `还有叉子飞进了十几块碎片。这个巨人甚至更愤怒比第一个，和词是刚刚来到殴打，当第三个巨人再次介入。`
 Mechanism (from the trajectories): telling the translator to "translate only what was heard" removes
 the signal that the sentence is still open. Every future then yields the same eager translation of
-the heard prefix, the vote is unanimous, and the decoder commits a calque at almost every chunk. The
+the heard prefix, the vote is unanimous, and the timing step commits a calque at almost every chunk. The
 joined input, where the future is glued on, was doing real work: it makes the probe treat the
 sentence as unfinished and produce fluent Chinese, and it is the disagreement between futures that
 gates commits. The voter floor cannot help when every future agrees (11.3 accepted per step ≥ 10).
@@ -308,7 +308,7 @@ Published as the partial arm `v3json_all_changes` on the comparison site for ins
 
 Measured time split (first run with `[Timing]`): sampling 1657 s over 179 steps (9.3 s/step, both
 samplers in parallel), probes 154 s over 615 batches (0.25 s/batch), completions 4 s. Sampler
-generation is 91 % of decode time; probes 8 %; completions negligible. `max_tokens` for completions
+generation is 91 % of timing-run time; probes 8 %; completions negligible. `max_tokens` for completions
 is irrelevant to speed; the only levers are sampler concurrency (production already runs 8 cases
 per worker) and sampler output length.
 
@@ -347,7 +347,7 @@ reference v3-JSON arm), `v3json_notes` (10352651, rows 0–9, shared-first + `--
 | D. notes vs reference, rows 0–9 | 1 / 10 | 49.62 vs 49.34 | 5.20 vs 5.40 |
 
 Findings:
-- **Reproducibility (B) is the real problem.** The identical configuration decoded twice agrees on
+- **Reproducibility (B) is the real problem.** The identical configuration timed twice agrees on
   2 of 10 predictions; per-case char-BLEU moves by up to 21 points (1015: 66.0 → 44.6) and the
   10-case mean by 4.25. The sampler side is seeded and byte-stable (raw candidate counts per
   sampler/group identical to one decimal in every run); the divergence comes from probe logprob
@@ -358,7 +358,7 @@ Findings:
 - **Speed.** Wall time per case 176 s vs 185 s (A) and 160 s vs 171 s (B): the 5–6 % gain is
   present with historical order too, so it comes from the concurrent Gemma/Qwen calls. The
   shared-first reorder gives no measurable probe gain (0.184 s/batch vs 0.163 s/batch historical
-  in B; probes are < 8 % of time). Sampling is 88 % of decode time in every run.
+  in B; probes are < 8 % of time). Sampling is 88 % of timing-run time in every run.
 - **Shared-first may improve reproducibility** (C: 7/10 identical across two runs vs 2/10 for
   historical order in B), plausibly because the uncached tail per probe prompt is shorter. n = 10,
   one pair each; needs a second historical repeat pair before it counts.
@@ -376,21 +376,21 @@ candidates in the arm have one. Compare at
 
 Config: v3 suffix-ICL prompt with vLLM JSON-schema output, source-only sampler context,
 sentence-anchor window, sentence-end completion (conservative, match-source punctuation), no
-`resolves` field, historical probe order; 35,000 rows, 24 decode tasks × 2 GPUs at 12 concurrent
+`resolves` field, historical probe order; 35,000 rows, 24 timing tasks × 2 GPUs at 12 concurrent
 (24-GPU cap), 16 cases per worker; SEGALE → MetricX QE ≤ 3.0 → length 0.7–1.5 → sample 12,500
 (seed 42) → train → ACL + Simul-tst eval. Commit b357879 on `feature/home-checkout`, pushed and
 pulled on BABEL. Smoke (job 10354000, 64 rows, 16 cases, one worker): 36 min, 0 failures, 0
 malformed replies, ≈106 rows/hour/worker (40k run: ≈40 at 8 cases).
 Pre-launch review (workflow, 3 lenses; 5 findings verified before a usage-limit stop) led to:
-decode gate (exact 35,000 distinct loadable JSONs with the v3 prompt version) before SEGALE,
+timing gate (exact 35,000 distinct loadable JSONs with the v3 prompt version) before SEGALE,
 training-count gate (exactly 12,500 rows, real counts appended to the manifest) before training,
-`--time-min 08:00:00`, current bad-node exclusions for decode and inference, pinned env values,
+`--time-min 08:00:00`, current bad-node exclusions for timing and inference, pinned env values,
 refusal on a dirty checkout or above the GPU cap, endpoint-attributed request failures, logged
-sampler outages, atomic per-utterance JSON writes. Jobs: decode 10356205, decode_gate 10356206,
+sampler outages, atomic per-utterance JSON writes. Jobs: timing 10356205, decode_gate 10356206,
 segale 10356207–10356209, qe 10356210–10356212, length 10356213, convert 10356214, train_gate
 10356215, train 10356216, eval_launcher 10356217. Manifest:
 `/home/haolingp/slurm_runs/v3json-boundary-q38-gemma-q36-strict-35k-20260908/run_manifest.txt`.
-A 3-hourly babysit is scheduled in the Claude session (repairs limited to resubmitting dead decode
+A 3-hourly babysit is scheduled in the Claude session (repairs limited to resubmitting dead timing
 tasks and re-chaining; gates are never bypassed).
 
 ## Boundary-completion failures in the 35k run are translator repetition loops (2026-09-09)
@@ -415,7 +415,7 @@ documented on Simul-tst-COMMON, here inside the *synthesis* translator rather th
 model, triggered by a subject-less sentence fragment (`Will consist in ...`) that the ASR split
 produced. The guard is behaving correctly: it refuses a degenerate completion instead of writing it.
 
-Options (decision pending, no method change made): accept 34,999 of 35,000 rows and let the decode
+Options (decision pending, no method change made): accept 34,999 of 35,000 rows and let the timing
 gate allow that one named row; or add a repetition brake (presence/frequency penalty) to the
 completion call only, which is a synthesis-method change and would need its own validation.
 

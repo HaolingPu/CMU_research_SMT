@@ -6,7 +6,7 @@ sources:
   - user-provided results table (Haoling, 2026-09-05; pre-2026-06 training runs, 12.5K instances each)
   - ckpts/infinisst-omni/gigaspeech-zh-consensus-ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831-s-bsz4/v0-20260906-013823-hf/evaluation/*/en-zh/seg*/scores.tsv
 created: 2026-09-05
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Chunk-level BLEU / StreamLAAL scoreboard (ACL 6060 dev, en→zh)
@@ -50,7 +50,7 @@ not reported; latency is StreamLAAL / LongYAAL(CU).
 | Word-Alignment (InfiniSST) | 960 / 1920 / 2880 / 3840 | 1180 / 1808 / 2251 / 2615 | 42.33 / 45.60 / 48.19 / 48.48 |
 | Hibiki | 960 / 1920 / 2880 / 3840 | 1506 / 2210 / 2828 / 3319 | 46.08 / 49.17 / 51.17 / **51.85** |
 
-## Consensus family ([[consensus-decoding]])
+## Consensus family ([[consensus-timing]])
 
 | system | chunk ms | StreamLAAL / LongYAAL(CU) ms | chunk BLEU |
 |---|---|---|---|
@@ -76,6 +76,21 @@ flagship's chunk-level BLEU is not in this table either; its longform numbers ar
   before drawing conclusions. The ambiguity run also trained on 17,306 instances vs 12.5K here.
 
 ## Related
-- [[scoreboard]], [[checkpoint-evaluation]], [[comet-vs-bleu-ranking]], [[consensus-decoding]],
+- [[scoreboard]], [[checkpoint-evaluation]], [[comet-vs-bleu-ranking]], [[consensus-timing]],
   [[east]], [[salami]], [[infinisst-omni]], [[acl-6060]], [[2026-09-ambiguity-fsetv2-40k]],
   [[2026-06-consensus-axis5-vs-futures200]].
+
+## The StreamLAAL column cannot be filled for new runs (verified 2026-09-11)
+
+The `StreamLAAL (ms)` script is disabled in `infer_slurm.sh`, so no run after that change has the
+number. It cannot be substituted from `scores.tsv`: SimulEval's own `LAAL` column there is
+unreliable on long-form audio and is **not** the same quantity — hibiki @seg960 Simul-tst reads
+**−1502 ms** and `ambiguity/w0.5` @seg960 ACL reads **92,565 ms** in that file. Use
+`LongYAAL (CU)` / `LongLAAL (CU)` from `segmentation_output/scores.tsv` instead, and leave
+StreamLAAL blank rather than filling it with the `scores.tsv` LAAL.
+
+`StreamLAAL-BLEU` *is* the chunk-level BLEU from `scores.tsv` and remains reproducible.
+
+One caution when reading the shared results sheet: a `LongYAAL` value of **1241** for a row labelled
+`EAST-latency2mult` is `LongLAAL (CU)` of the **EAST-even** checkpoint (1240.99), not
+`LongYAAL (CU)` (1260.58) and not that checkpoint — those cells mix two runs in one row.

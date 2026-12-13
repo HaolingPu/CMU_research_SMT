@@ -9,14 +9,14 @@ sources:
   - ../codes/gigaspeech/future_sampling/scripts/qwen35/
   - measured DONE.txt + per-case usage, outputs/gigaspeech/consensus_decoding_debug/qwen35/ (2026-06-17..28, 2026-07-11)
 created: 2026-07-10
-updated: 2026-07-11
+updated: 2026-11-04
 ---
 
 # Qwen3.5-122B Future Sampler
 
 `Qwen3.5-122B-A10B-FP8` (MoE, 10B active, hybrid Gated-DeltaNet attention; weights ~116 GB)
 served by [[vllm]] as the **local replacement for the paid GPT/DeepSeek future sampler** in
-[[consensus-decoding]] / [[future-sampling]]. Decoder path: `--sampler-backend chat` in
+[[consensus-timing]] / [[future-sampling]]. Timing path: `--sampler-backend chat` in
 `consensus_decoding_token_id_level_gpt.py`; run scripts in `scripts/qwen35/`.
 **Thinking must stay ON** (the prompt asks for adversarial futures); server needs
 `--reasoning-parser qwen3` so CoT lands in `reasoning_content` and `content` stays parseable.
@@ -31,8 +31,8 @@ All paths relative to `../codes/gigaspeech/future_sampling/`:
 | serve the 122B sampler | `serve_qwen35_122b.sbatch` (4×L40S TP=4) / `serve_qwen35_122b_a100.sbatch` (2×A100) — vLLM, port 8300, `--reasoning-parser qwen3`, MAX_LEN default 16384 |
 | client sbatch (test) | `scripts/qwen35/run_qwen35_general.sbatch` — pass `LABEL`, `TOTAL_ROWS`, `SAMPLER_API_BASE` |
 | client sbatch (40k) | `scripts/qwen35/run_qwen35_40k_array.sbatch` — 8-task array, endpoint auto-discovery |
-| orchestration + all hyperparams | `scripts/qwen35/run_qwen35_common.sh` — env-var defaults at lines 42–71, serves the local 1-GPU instruct translator, preflights the sampler, builds the decoder CMD (lines 171–195), writes DONE.txt |
-| decoder | `consensus_decoding_token_id_level_gpt.py` |
+| orchestration + all hyperparams | `scripts/qwen35/run_qwen35_common.sh` — env-var defaults at lines 42–71, serves the local 1-GPU instruct translator, preflights the sampler, builds the timing CMD (lines 171–195), writes DONE.txt |
+| timing step | `consensus_decoding_token_id_level_gpt.py` |
 | **the LLM call** | `sample_source_futures_chat()` at `consensus_decoding_token_id_level_gpt.py:1102` — POSTs `{SAMPLER_API_BASE}/chat/completions`; futures prompt built by `build_gpt_future_sampling_input()`, numbered output parsed by `parse_method_a_output()` |
 | max_tokens math | `compute_gpt_sampler_max_output_tokens()` at `:857` — reasoning budget by effort (minimal 1k / low 2k / **medium 6k** / high 20k) + visible `max(ft·nf·6, 200·nf+400)`; truncation retry doubles, clamped by `clamp_sampler_max_tokens()` (`:881`) to env `SAMPLER_MAX_MODEL_LEN` (default 16384) |
 
@@ -54,13 +54,13 @@ All paths relative to `../codes/gigaspeech/future_sampling/`:
 
 ## FOOTGUN: server max-model-len must be ≥ 16384
 
-The chat decoder requests `max_tokens ≈ 10.4k` per futures call (6000 reasoning budget +
+The chat timing step requests `max_tokens ≈ 10.4k` per futures call (6000 reasoning budget +
 visible, nf=20/ft=20). If the server's `--max-model-len` is below that (old default was 8192),
-**every sampler call 400s and the decoder silently falls back to futureless instruct-only
-decoding** — outputs still look plausible and DONE.txt still writes, but
+**every sampler call 400s and the timing step silently falls back to futureless instruct-only
+timing** — outputs still look plausible and DONE.txt still writes, but
 `gpt_sampler_usage.calls=0` (a 100-row "run" finished in 203 s this way on 2026-07-11).
 Fixes now in place: all three serve scripts default `MAX_LEN=16384`, and
-`scripts/qwen35/run_qwen35_common.sh` preflights a real request at the decoder's full
+`scripts/qwen35/run_qwen35_common.sh` preflights a real request at the timing step's full
 max_tokens and hard-fails on non-200. **Validity check for any run:** confirm
 `gpt_sampler_usage.calls > 0` in the output JSONs before trusting it.
 
@@ -137,5 +137,5 @@ Follow [[babel-cluster]] rules: `--time` ≤ partition MaxTime, task-id-based po
 short finalize steps off preempt.
 
 ## Sources
-- [[future-sampling]], [[consensus-decoding]], [[vllm]], [[babel-cluster]], [[gigaspeech]]
+- [[future-sampling]], [[consensus-timing]], [[vllm]], [[babel-cluster]], [[gigaspeech]]
 - code: `../codes/gigaspeech/future_sampling/serve_qwen35_122b*.sbatch`, `scripts/qwen35/`

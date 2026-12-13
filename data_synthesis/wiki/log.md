@@ -3,13 +3,13 @@
 Append-only. See [[WIKI.md]] for format.
 
 ## [2026-06-01] init | wiki bootstrapped
-- added: [[future-sampling]], [[consensus-decoding]], [[gigaspeech]], [[la-n-vs-wait-k]], [[comet-vs-bleu-ranking]]
+- added: [[future-sampling]], [[consensus-timing]], [[gigaspeech]], [[la-n-vs-wait-k]], [[comet-vs-bleu-ranking]]
 - seeded from existing memory facts
 
 ## [2026-06-01] ingest | codes/gigaspeech (synthesis side)
 - source: `../codes/gigaspeech/` (synthesis methods + pipeline), mapped via read-only scan
 - added: [[synthesis-pipeline]], [[east]], [[salami]], [[thinking-policy]], [[majority-vote]], [[segale-alignment]], [[min-p-sampling]], [[metricx]], [[mfa]], [[vllm]]
-- updated: [[future-sampling]] (b1/b2/final/thinking variants), [[consensus-decoding]] (dualbase, token-id-level variants), [[gigaspeech]] (manifest + downstream links)
+- updated: [[future-sampling]] (b1/b2/final/thinking variants), [[consensus-timing]] (dualbase, token-id-level variants), [[gigaspeech]] (manifest + downstream links)
 - contradictions: none
 
 ## [2026-06-01] ingest | scripts/ (training/inference/eval side)
@@ -27,7 +27,7 @@ Append-only. See [[WIKI.md]] for format.
 ## [2026-06-07] ingest | Consensus "other approaches" — 5-axis vs soft-vote vs scaling vs futures=200
 - source: trained ACL6060 en-zh eval of `consensus-{topk5, top5-axis5, top5-axis5-sv, fut100, fut100_n100}` ckpts; `scripts/train/convert2swift_consensus.py` (baseline provenance: futures200-segale qe3-lr-aligned-full → topk5)
 - added: [[2026-06-consensus-axis5-vs-futures200]]
-- updated: [[consensus-decoding]], [[future-sampling]], [[scoreboard]], [[comet-vs-bleu-ranking]], [[min-p-sampling]], [[majority-vote]], [[latency-quality-tradeoff]], [[2026-06-consensus-post-edit-bleu]]; index.md Experiments section (also indexed the previously-unlisted post-edit page)
+- updated: [[consensus-timing]], [[future-sampling]], [[scoreboard]], [[comet-vs-bleu-ranking]], [[min-p-sampling]], [[majority-vote]], [[latency-quality-tradeoff]], [[2026-06-consensus-post-edit-bleu]]; index.md Experiments section (also indexed the previously-unlisted post-edit page)
 - contradictions: none. Finding: directed diversity (5-axis, 20 futures) is the consensus quality lever — beats 200 undirected futures; soft-vote (looser commit) and 100-future scaling both fail to help.
 
 ## [2026-06-20] ingest | Babel HPC Cluster (SLURM usage + job submission)
@@ -39,7 +39,7 @@ Append-only. See [[WIKI.md]] for format.
 ## [2026-06-27] ingest | new-asr regression + period-fix ablation
 - source: ckpts `consensus-FULL40k-win3[-nopfix]`, `top5-axis5[-qwenasr[-fixed]]`; codes `period_fix_traj_nested.py`, `submit_J40k_post.sh`, `convert2swift_consensus.py`
 - added: [[2026-06-qwenasr-asr-regression-periodfix]]
-- updated: [[consensus-decoding]], [[2026-06-consensus-axis5-vs-futures200]], [[scoreboard]], [[segale-alignment]], [[metricx]], [[dataset-conversion-pipeline]], [[gigaspeech]], [[infinisst-omni]], [[index]]
+- updated: [[consensus-timing]], [[2026-06-consensus-axis5-vs-futures200]], [[scoreboard]], [[segale-alignment]], [[metricx]], [[dataset-conversion-pipeline]], [[gigaspeech]], [[infinisst-omni]], [[index]]
 - key facts: 5-axis `top5-axis5` = canonical OLD-asr+QE baseline; new qwenasr regresses -4..-6 BLEU / -0.05 COMET across win3 AND 5-axis methods; controlled period-fix ablation (identical 12,446 instances) = +1.2 BLEU avg only; QE-MAX rescues collapse but not the ASR gap
 - contradictions: corrects the earlier working hypothesis that the chunk-start 。 artifact was the regression's main driver — ablation shows it is minor; ASR/segmentation data quality is the root cause
 
@@ -78,25 +78,25 @@ Append-only. See [[WIKI.md]] for format.
 
 ## [2026-07-11] ingest | Sentence-level forensics: consensus vs hibiki on Simul-tst-COMMON
 - added: (section in) [[2026-07-simul-tst-common-rescore]]
-- updated: [[consensus-decoding]] (refinement: gap ≈ candidate-style, not only future-blindness)
+- updated: [[consensus-timing]] (refinement: gap ≈ candidate-style, not only future-blindness)
 - contradictions: partially contradicts the pure "structural future-blind cost" framing — both claims kept; post-edit negative results stand, in-loop canonical prior is the new untested lever
 
 ## [2026-07-11] ingest | Deep register forensics: root cause of consensus BLEU deficit
 - added: [[2026-07-consensus-register-forensics]]
-- updated: [[consensus-decoding]] (root-cause section), index.md
+- updated: [[consensus-timing]] (root-cause section), index.md
 - contradictions: refines (does not overturn) the "structural future-blind cost" claim — post-edit negatives stand; the deficit is now attributed to the soft-vote's formal-register selection + off-manifold prefix drift, with a concrete in-loop fix proposed (rank-by-present)
 
 ## [2026-07-12] ingest | Anchor-and-veto smoke sweep results (A/B/C/D)
 - added: [[2026-07-anchor-smoke500-sweep]]
-- updated: [[2026-07-consensus-register-forensics]], [[consensus-decoding]], [[future-sampling]], [[synthesis-pipeline]], [[latency-quality-tradeoff]], [[scoreboard]], index.md (6 content pages — fewer than 15 relevant exist for this narrow result)
+- updated: [[2026-07-consensus-register-forensics]], [[consensus-timing]], [[future-sampling]], [[synthesis-pipeline]], [[latency-quality-tradeoff]], [[scoreboard]], index.md (6 content pages — fewer than 15 relevant exist for this narrow result)
 - contradictions: none — confirms forensics fix plan #1's prediction (strict gate: char-BLEU 60→67, target 65+ met; 4-gram 0.58 vs target 0.6 near-miss); new caveat logged: anchor LAAL +1.8 vs consensus track, latency-matching deferred to trained-model eval
 
 ## [2026-09-05] ingest | Ambiguity future-set 40k run (decode 40k → SEGALE → QE → train → eval on ACL 6060 + Simul-tst-COMMON)
 - source: run manifest `slurm_runs/ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831/run_manifest.txt`; ckpt `…-ambiguity-…-s-bsz4/v0-20260906-013823-hf/evaluation/`; `ambiguity_sampler_prompt.py`; 100-case viewer bundle + verbose logs `_1059`, `_1011`, `_1125`
 - added: [[2026-09-ambiguity-fsetv2-40k]], [[ambiguity-future-set]]
-- updated: [[scoreboard]] (zh rows + new Simul-tst table), [[consensus-decoding]], [[future-sampling]], [[simul-tst-common]], [[comet-vs-bleu-ranking]], [[2026-07-consensus-register-forensics]], [[2026-07-present-propose-gate]], [[2026-07-anchor-smoke500-sweep]], [[synthesis-pipeline]], [[acl-6060]], [[latency-quality-tradeoff]], index.md
+- updated: [[scoreboard]] (zh rows + new Simul-tst table), [[consensus-timing]], [[future-sampling]], [[simul-tst-common]], [[comet-vs-bleu-ranking]], [[2026-07-consensus-register-forensics]], [[2026-07-present-propose-gate]], [[2026-07-anchor-smoke500-sweep]], [[synthesis-pipeline]], [[acl-6060]], [[latency-quality-tradeoff]], index.md
 - key facts: BLEU 37.0/45.7/47.2/47.8 (ACL) and 20.8†/42.8/45.0/45.9 (tst); XCOMET .748/.787/.796/.798 and .769†/.840/.857/.860; QE survivors 17,326, length filter 17,306, trained on all 17,306; tst seg960 degenerate
-- contradictions: FLAGGED — "BLEU deficit is structural / honest cost of future-blindness" ([[2026-06-consensus-post-edit-bleu]], [[consensus-decoding]]) vs this run closing the gap while ref-free and future-blind; both claims kept, the narrower "not recoverable post-hoc" survives
+- contradictions: FLAGGED — "BLEU deficit is structural / honest cost of future-blindness" ([[2026-06-consensus-post-edit-bleu]], [[consensus-timing]]) vs this run closing the gap while ref-free and future-blind; both claims kept, the narrower "not recoverable post-hoc" survives
 
 ## [2026-09-05] ingest | Chunk-level BLEU / StreamLAAL results table (user-provided) + ambiguity-run SimulEval scores
 - source: Haoling's results table (EAST, Refined-EAST, Simul-MuST-C, Word-Alignment, Hibiki, Consensus top-k 5/10; 12.5K, ACL 6060 dev); `<ckpt>/evaluation/*/en-zh/seg*/scores.tsv` of the ambiguity run
@@ -110,3 +110,335 @@ Append-only. See [[WIKI.md]] for format.
 - updated: [[2026-09-ambiguity-fsetv2-40k]] (new Profiling section)
 - key facts: 15/169 sentence-end commits end on a comma; 73 carry-over events → 62 grounded / 8 next-sentence / 3 ungrounded (`_1015` 碎了一地, `_1169` 全部招认, `_1186` 陷入极度焦虑之中); vote strength does not predict the failure, an unclosed sentence does
 - contradictions: none
+
+## [2026-09-07] ingest | Completed EAST Qwen3.6 teacher control on both test sets
+- added: [[2026-09-east-qwen36-teacher-results]] with all 24 score rows for historical EAST, new EAST and corrected ambiguity, plus teacher deltas and empty counts.
+- updated: index.md; root and child BABEL run manifests; existing three-hour monitor.
+- verified: 12,500 rows, 4,166/4,166/4,168 strata, unchanged training-script hash, complete raw recordings and matched reference hashes for both sets.
+- key facts: new EAST BLEU improves at larger chunks, not 960ms; XCOMET decreases at all eight points. Teacher pipeline retained 6,386 template rows and replaced 6,114 after unchanged filtering, so this is not a fixed-training-ID causal ablation.
+- operations: Simul generation raised to 16 after EAST finished; exact-ID coverage gate 10344933 replaces old count/schema gate 10331846; prepare rewired safely. No historical scores overwritten or Google Sheet edits.
+- contradictions: the strong claim that the teacher alone explains ambiguity BLEU is not established by this comparison; dataset membership and method remain confounded.
+
+## [2026-09-07] experiment | Same-50-case suffix-ICL prompt rerun
+- added: [[2026-09-suffix-icl-v3-50cases]], immutable old bundle archive (416 SHA256-verified files), isolated v3 runtime and submission10345238/report10345239.
+- updated: trajectory viewer with Experiments tab, same-ID aligned chunk deltas/actual prefixes/futures and full score table; existing three-hour monitor also publishes new results after verification.
+- preserved: old data/raw/audio, fixed input selection, models, boundary settings and training recipe. Missing new results are explicitly pending, never zero scores.
+- validation: prompt-version resume guard, strict publication checks, desktop/mobile and negative-score browser fixtures. No new 40K or training job.
+
+## [2026-09-07] audit | Ref-based results and pending scheduling recheck
+- updated: [[2026-09-east-qwen36-teacher-results]] with a fresh compute-node audit, all computation-aware latency values, raw schema/MetricX selection counts, and pending Simul progress.
+- verified: all 24 score-file hashes, 12,500-row training-manifest hash and training-script hash unchanged; no reference/recording/timing consistency errors. Simul has 565,640 unique input IDs and 294,687 raw files at the snapshot, not final validated results.
+- repaired: stale pending MetricX/train exclusions and propagation to both scoring jobs; launcher10345373 replaces pending10344232, gate10329394 safely rewired. No training/procedure/score changes; both test sets retained; cap24 preserved.
+- limitations: XCOMET regresses at all eight EAST points, final training rows are not all matched, CA latency remains high, and no new Simul-MuST-C final results exist yet.
+
+## [2026-09-11] query | Why does repetition survive the turn-end fix — data, training, or inference?
+- added: [[2026-09-train-test-horizon-gap]]
+- updated: [[megatron-swift]], [[consensus-method-evolution]], [[chunk-bleu-streamlaal-scoreboard]]
+- key facts: training data is NOT the cause (0 whole-row degenerate rows in both v2 and v4; v4's
+  boundary flags cut the longest target turn 175→117 chars without changing the loop rate; target
+  emission rate 4.35–4.43 chars/audio-second matches the test reference's 4.37). Cause is a
+  horizon mismatch: `src_trajectory` is hard-capped at 30 turns / 28.8 s audio while evaluation
+  runs 88–1481 decode steps over 3.6–23.7 min, and the KV-cache trim at `infinisst_omni.py:362`
+  fires at step 60, never reached in training. Two repetition modes separated: ① opening runaway
+  (char 0, 2.9–9.6 s, ×1250–8526) is eliminated by the fix; ② long-horizon runaway (79–97 % of the
+  reference, ×24–176) survives it. Cache-trim-as-trigger hypothesis tested and REJECTED (onset
+  distance from last trim scattered 1–27; 26–30/30 steps before onset were emitting). hibiki gained
+  only +0.33 BLEU because total output = steps × chars-per-step and the fix only touches the first:
+  all no-fix models speak on 83–86 % of steps, but hibiki commits 5.5 chars/step (p90 11) against
+  consensus's 8.2 (p90 20, 9.4 % of steps cut off at the `--max-new-tokens 30` wall, 9.8 % of steps
+  carrying 36.4 % of output) — hibiki's ratio was already 1.04 and had nothing to repair.
+  `w0.2` now beats `w0.5` on Simul-tst longform BLEU at all four latencies (supersedes the earlier
+  reading). `v3json-boundary` is 1st in only 4 of 16 cells, all at seg960. `35k`/`40k` in
+  checkpoint names are decode-pool sizes, not training sizes.
+- contradictions: (a) the earlier "w0.5 is the better weight" conclusion is reversed on this corpus
+  — recorded in [[megatron-swift]]; (b) `choose_consensus_token`'s `min_voters_ratio` default is
+  **0.75** and `_run_J_40k_common.sh` passes `${MIN_VOTERS_RATIO:-0.75}`, while the wiki records
+  production as 1.0 strict intersection — which value `top5-axis5` actually ran is UNRESOLVED, it
+  needs the run manifest; (c) `entities/acl-6060.md` says "TED-talk derived" but the talk ids are
+  ACL Anthology papers (`2022.acl-long.117`) — it is ACL 2022 conference recordings, not TED.
+
+## [2026-09-12] ingest | Method lineage (five versions) + oracle-vote / probe-sampling pilots + running v5 35k run
+- source: BABEL run manifests `oracle-future-audit-50cases-20260910`, `oracle-n1-50cases-20260911{,r2}`, `oracle-5veto-20260911`, `probe500-20260911s`, `v3json-oracle-probe-35k-20260912` (+ `logs/babysit_notes.md`, `~/submit35k.sh`); per-utterance JSONs and verbose logs on `/data` (via browse node); local decoder diff (`--oracle-future-vote`, `--probe-temperature/top-p/top-k`, BABEL commit cb8503f); prior-session analysis (`an500.py`, `cmp_ab5.py`); v1 config `scripts/topk/run_topk5_25k_futures200_half.sbatch`, v2 config `_run_J_40k_common.sh`; mentor doc rev 2 (Google Doc 1U1so3q4…) for the five-axis definitions
+- added: [[oracle-future-vote]], [[2026-09-oracle-and-probe-pilots]], [[2026-09-v3json-oracle-probe-35k]]
+- updated: [[consensus-method-evolution]] (rewritten as the five-version lineage with the all-latency table, Change 0 and Change 3, the five axes spelled out), [[consensus-timing]] (lineage section), [[ambiguity-future-set]] (v3 prompt / JSON / resolves / oracle successors), index.md
+- key facts: v1 samplers were base `gemma-4-E2B` + `Qwen3-4B-Base` (200 futures = 100+100, top-k 5, probe Qwen3-30B-A3B-Instruct-2507-FP8); v2 samplers were instruct `gemma-4-E2B-it` + `Qwen3-30B-A3B-Instruct-2507-FP8` via targeted prefill (not base models); oracle audit 5/2,141 = 0.23 % would-veto; probe sampling 500 rows −0.03 char-BLEU (CI −0.54…+0.49), 0/491 repetition both arms; v5 35k decode 16,027/35,000 at 14:20 EDT; first 300 utts write rate 48.1 % vs 48.7 % (v4)
+- contradictions: (a) the mentor doc rev 2 says the five-axis run used "the same two base models" as futures-200 — the shared worker script shows instruct models (`gemma4-it` + `qwen3-instruct`), recorded in the lineage table; (b) `oracle-future-audit-50cases-20260910` job 10387570 completed in 2 s and its JSONs carry no audit — the usable audit is the `probesample` arm of `oracle-n1-50cases-20260911`; (c) `oracle-5veto-20260911` arms were unseeded and are retired in favour of `ab5veto-20260911`; (d) v2 `min_voters_ratio` production value still unresolved (0.75 in `_run_J_40k_common.sh` default vs 1.0 in the wiki), carried forward from the 2026-09-11 entry
+
+## [2026-09-23] ingest | 2026-09-14 → 23 session: BLEU/XCOMET gap analysis, word-align retrain, Hibiki-Qwen3.6 control, matched word-align, training-data scoring, LLM judge
+- source: BABEL run manifests `wordalign_turnend_20260914`, `hibiki_qwen36_control_20260920`, `wordalign_matched_20260922`, `data_quality_20260922`, `llm_judge_20260923`; `scripts/analysis/case_profiler/` (corpus_scores.py, per-sentence XCOMET ref-based + QE, gap diagnostics, profiler artifact v4); `scripts/analysis/llm_judge/`; OmniSTEval editable checkout + lab PR #70; Open-LiveTranslate `data/scripts/s2t/build_word_alignment.py`; Lavie et al. WMT25 findings (2025.wmt-1.24); the run board `RUN_BOARD.md`
+- added: [[2026-09-bleu-xcomet-gap-analysis]], [[2026-09-wordalign-turnend-retrain]], [[2026-09-hibiki-qwen36-translator-control]], [[2026-09-wordalign-matched-utterances]], [[2026-09-training-data-xcomet-scoring]], [[llm-as-a-judge]]
+- updated: [[comet-vs-bleu-ranking]] (sign of the BLEU bias flipped, rule unchanged), [[2026-07-consensus-register-forensics]] (follow-up), [[2026-09-east-qwen36-teacher-results]] (teacher effect does not transfer to hibiki), [[checkpoint-evaluation]] (NFKC fix, corpus BLEU, uniform re-scoring, SoftSegmenter), [[metricx]] (filter asymmetry), [[gigaspeech]] (row regions per training set, frozen reference provenance), [[acl-6060]] (468 slots), [[simul-tst-common]] (current results), [[megatron-swift]] (finished-then-preempted export), [[infinisst-omni]] (new checkpoint families), [[consensus-method-evolution]], [[scoreboard]], [[babel-cluster]] (rules 6–12), index.md
+- key facts: every stored BLEU is corpus BLEU; NFKC asymmetry cost 4–8 BLEU per system before 2026-09-14; consensus v5 w0.2 leads hibiki by +4.0/+5.7/+6.1/+6.7 (Simul-tst) and +3.3/+2.8/+2.9/+2.6 (ACL) corpus BLEU with XCOMET within ±0.01, 76–90 % of the extra 4-grams carry grammar characters, reference-free XCOMET −0.002 (Simul-tst) / −0.009 (ACL); Hibiki-Qwen3.6 gains only +0.8…+1.2 / −0.2…+1.6; word-align matched on the consensus ids gains +2.6…+4.0 on ACL; training-data XCOMET (QE) consensus 0.626 vs hibiki 0.579 paired; LLM judge $15.4 per 1,000 calls at API defaults (thinking ~1,500 tok/call), pilot mean 75.8 / median 95
+- contradictions: (a) [[comet-vs-bleu-ranking]] said BLEU is biased *against* consensus — reversed since the Qwen3.6 probe, recorded in place; (b) [[scoreboard]] "hibiki tops zh BLEU" predates the fix and the v5 probe — annotated; (c) [[2026-07-consensus-register-forensics]] attributed the July deficit to the decode procedure, not the model — the 2026-09 control confirms the model is not the lever in either direction; (d) the published word-align arm's utterances came from the whole corpus, not the head, so all earlier word-align comparisons were confounded by corpus slice — recorded in [[gigaspeech]]; (e) Notion interview page section 8 lists Qwen3-30B for the GigaSpeech EAST LLM step from the script default; Haoling says that is wrong and the actual model is unconfirmed
+
+## [2026-09-24] ingest | Significance on XCOMET + MetricX, Hibiki matched rebuild, EAST/Simul-MuST-C pool regeneration, judge status, TODO merge
+- source: BABEL run manifests `significance_20260924`, `hibiki_qwen36_matched_20260924`, `east_simulmustc_pool35k_20260923`; `scripts/analysis/llm_judge/scores/`; `RUN_BOARD.md`
+- added: [[2026-09-trained-model-significance]], [[2026-09-hibiki-qwen36-matched]], [[2026-09-east-simulmustc-pool-regeneration]]
+- updated: [[llm-as-a-judge]] (consensus result, Hibiki partial + stopped, word-align running, key spend limit), [[2026-09-training-data-xcomet-scoring]] (data XCOMET vs trained XCOMET)
+- key facts: per-sentence XCOMET reproduces the official corpus COMET to 0.00005. XCOMET: consensus > Hibiki-Qwen3.6 / word-align matched on Simul-tst (+0.004 / +0.003, Holm p 0.001 / 0.008), entirely at seg960/1920; ACL n.s. MetricX-24 ref: consensus worse than word-align matched on ACL (+0.118, Holm p 0.016, at seg2880/3840); Simul-tst within 0.04. No quality effect replicates across metrics; consensus's robust edge is BLEU. The expected MetricX bias toward consensus (its data was MetricX-QE-selected) did not appear. EAST teacher-r2 lost 94 % of rejections to parallel-array length mismatch and ran with thinking on; the pair schema gives 0 mismatches; EAST low latency passes QE ≤ 5 for ~5 % of rows, so EAST reads rows 0–84,999. `preempt_qos` enforces 24 GPUs and 100 queued jobs per user. RESEARCH_TODO.md merged into RUN_BOARD.md (archive in docs/archive/).
+- contradictions: none new; the "all tied within 0.01" reading of trained XCOMET is refined — Simul-tst low-latency XCOMET gaps are significant but do not replicate on MetricX.
+
+## [2026-09-24] update | Training data: three methods on identical utterances
+- source: `/home/haolingp/slurm_runs/data_quality_20260922/report.txt` (job 10554457)
+- updated: [[2026-09-training-data-xcomet-scoring]] (three-way block), [[2026-09-hibiki-qwen36-matched]] (data built: 12,400 rows)
+- key facts: on 12,400 identical utterances reference-free XCOMET is consensus 0.633 > Hibiki matched 0.606 > word-align matched 0.583; Hibiki's data XCOMET rises 0.535 → 0.606 when moved onto the consensus utterances (utterance choice was part of consensus's lead).
+
+## [2026-09-26] ingest | In-domain GigaSpeech check (does the data advantage survive training?)
+- source: `/home/haolingp/slurm_runs/gigaspeech_indomain_20260926/` (report.txt, run_manifest.txt), dataset `/data/user_data/haolingp/datasets/gigaspeech_heldout300/`
+- added: [[2026-09-gigaspeech-indomain-check]]
+- key facts: 300 held-out audiobook utterances from 196 recordings disjoint from training; in-domain XCOMET QE consensus 0.520 > Hibiki matched 0.495 > word-align matched 0.484 (all pairs significant), MetricX QE 4.251 / 4.388 / 4.429; relative to the offline translation consensus keeps +0.036 of its +0.050 data lead over word-align and +0.025 of +0.027 over Hibiki → the data advantage survives training in-domain and does not transfer to talk test sets. Consensus ~400 ms slower; latency-matched it ties Hibiki at 2.0 s and leads by +0.015–0.025 from 2.5 s.
+- contradictions: refines [[2026-09-trained-model-significance]] "training absorbs the data gap" — the gap is preserved in-domain; the tie is domain transfer.
+
+## [2026-09-26] update | Key finding recorded: (B) data advantage survives training, lost on talk-style speech
+- added: [[data-quality-and-domain-transfer]] (concept page; also a "Key findings" section at the top of index.md)
+- updated: [[2026-09-gigaspeech-indomain-check]] (conclusion box), [[2026-09-training-data-xcomet-scoring]] (two earlier "training erases it" readings struck through and marked superseded), [[2026-09-trained-model-significance]] (audit section points to the resolution)
+- key facts: Haoling asked to keep this as an important conclusion: training preserved consensus's data advantage (in-domain it holds), and it is lost only when moving to talk-style speech (ACL 60/60, Simul-tst).
+- contradictions: resolved — the earlier reading "better training text does not buy better meaning" is superseded.
+
+## [2026-09-26] ingest | RealSI en2zh eval of the three matched models
+- source: `/home/haolingp/slurm_runs/realsi_eval_20260926/` (significance_report.txt, run_manifest.txt)
+- added: [[2026-09-realsi-eval]]; updated: [[data-quality-and-domain-transfer]] (RealSI follow-up)
+- key facts: XCOMET avg consensus .725 / word-align matched .733 / Hibiki matched .725; MetricX ref 3.68 / 3.43 / 3.63 (word-align significantly best); BLEU 28.2–28.9 / 26.6–29.5 / 26.6–27.8; word-align lowest latency. Consensus's advantage does not transfer to spontaneous speech, not even as BLEU.
+
+## [2026-09-27] ingest | Talk-domain error analysis (XCOMET spans, latency, blind labels)
+- source: `/home/haolingp/slurm_runs/xcomet_error_analysis_20260927/` (results/, labels/, run_manifest.txt); TASER ACL 1920 result from Haoling (Hibiki matched 81.78 / word-align matched 81.21 / consensus 81.01, n.s.)
+- added: [[2026-09-talk-error-analysis]]; updated: [[data-quality-and-domain-transfer]] (latency factor)
+- key facts: consensus training targets lag +0.54 s vs word-align, +0.22 s vs Hibiki; its model is 450–730 ms slower on ACL and trails at equal latency by 0.01–0.017 XCOMET; per-sentence deltas correlate ~0.1 across chunk sizes (noise); English-term errors ~1/3 of ACL lost points, equal for all; blind labels: ~2/3 of major spans not real errors, real errors 36 / 35 / 28 of 120.
+- contradictions: none; refines the (B) reading — on talks the tie also reflects latency and metric noise, not only domain.
+
+## [2026-09-28] ingest | Even-mix model stall / English-collapse profiling
+- source: `/home/haolingp/slurm_runs/consensus_v5_even3src_20260928/profiling/REPORT.md` (workflow wf_cb052201-8d8)
+- added: [[2026-09-even-mix-stall-profiling]]
+- key facts: ACL stalls > 10 s even_mix 28 vs consensus_v5 3 (seg960+1920: 25 vs 2); pauses start before Latin terms in both consensus models but only even_mix fails to resume (MH p=1.1e-4); even_mix POD/YOU targets: mid-row waits >= 7.68 s 163 vs 52 rows; one English lock-in (0 Chinese in context after 55 empty calls); vLLM engine seed is 0 (driver seed never reaches it); no truncation, no training instability.
+- contradictions: none; talk-level evidence is weak (5 talks, one decode each).
+
+## [2026-09-28] update | Canonical recipe: consensus v5 oracle
+- added: [[consensus-v5-oracle-recipe]] (Haoling: the v5 oracle version is the default for every consensus run and the paper)
+- key facts: the 2026-09-26 podcast + YouTube decode lacked --oracle-future-vote and probe sampling (per-utterance settings oracle_future_vote false, probe_temperature 0.0); re-decoded as consensus-v5oracle-podyou-26k-20260928.
+
+## [2026-09-28] update | The Latin hold (verbose trace of the consensus targets)
+- added: [[2026-09-latin-hold-ascii-filter]]; follow-up sections in [[2026-09-even-mix-stall-profiling]] and a known-issue note in [[consensus-v5-oracle-recipe]]
+- key facts: ASCII-letter probe tokens are removed before the vote → English terms can never be committed by the vote; podcast/YouTube long waits are mostly these holds; the oracle re-decode has the same rate (paired); even_mix also stalls more on TED once shared audio pauses are removed
+- contradictions: corrects "even_mix does not stall more on TED" (board §12, 2026-09-28 16:47)
+
+## [2026-09-29] update | English tokens allowed by default; all three styles re-decoded
+- updated: [[2026-09-latin-hold-ascii-filter]] (§4d), [[consensus-v5-oracle-recipe]] (block_latin_tokens false is now canonical; Latin hold marked fixed)
+- key facts: BABEL commit 4de99ed; smoke writes CDC / B1 in the chunk that hears them; full runs consensus-v5oracle-latin-aud-35k-20260929 and consensus-v5oracle-latin-podyou-26k-20260929 submitted with an automatic chain to the even-mix model
+
+## [2026-09-30] update | P1 retrain test supports the Latin hold
+- updated: [[2026-09-latin-hold-ascii-filter]] (§4c': latinswap ACL silences > 10 s 2/0/0/0 vs randswap 15/4/6/2, even-mix 19/6/2/1, v5 2/0/1/0)
+- key facts: removing only the 713 Latin-hold rows gives v5-like stalls and latency; removing 713 random rows does not; one seed
+
+## [2026-10-03] update | v5 + English-terms even-mix model on Simul-tst; baselines rebuilt on its utterances
+- updated: [[2026-09-latin-hold-ascii-filter]] (§4e: Simul-tst XCOMET .8625 / .8733 / .8775 / .8775, above consensus v5 at every chunk at the same latency; BLEU 1.2–2.3 lower; Simul-tst gaps > 10 s alike for every system)
+- key facts: word-align and Hibiki-Qwen3.6 rebuilt on the same 12,500 utterances with the consensus rows' audio clips and multipliers (BABEL slurm_runs/wordalign_v5latin_even3src_20261003, hibiki_qwen36_v5latin_even3src_20261003, compare_v5latin_even3src_20261003); fixed multiplier 1 ablation in consensus_v5latin_even3src_mult1_20261003
+
+## [2026-10-03] create | Method comparison on the even-mix utterances + fixed-multiplier ablation
+- created: [[2026-10-even-mix-method-comparison]]
+- key facts: identical audio clips and multipliers for consensus / Hibiki-Qwen3.6 / word-align (12,500 / 12,391 / 12,500 rows); consensus − word-align Simul-tst XCOMET avg +.0112 (every chunk significant), ACL tie; consensus − Hibiki Simul-tst XCOMET avg +.0030 (p .003), MetricX n.s., ACL mixed (Hibiki stalls on ACL talk 0 at 1920, wins 3840); BLEU consensus highest everywhere; multiplier fixed at 1: no overall gain (better at 960, worse at 2880 / 3840)
+
+## [2026-10-03] update | Hibiki pipeline audit: no English filter; the argmax-of-gain + cumulative-max rule holds English names
+- updated: [[2026-10-even-mix-method-comparison]] (pipeline audit, token-level debug of two holds, dose-response table: holds ending in English per 1,000 rows vs model ACL gaps)
+- key facts: Hibiki holds ~3 % of English terms in old and new data (word-align 0.3 %, consensus with English allowed 1.4 %, consensus with the Latin ban 19 %); a certain BPE piece of a copied name gets gain ±0.02 at every step so argmax picks noise, and transliterated names never jump; the even mix has 10x more English terms, hence the ACL stalls
+
+## [2026-10-04] create | Disagreement-wait mining in the consensus training data
+- created: [[2026-10-disagreement-wait-mining]]
+- key facts: 21,615 v5 oracle + English-terms survivors; 22,915 long waits (≥ 3 disagreement READs) in 14,529 rows, length mean 3.70 / SD 1.20 / CV 0.32; 47 % start a sentence or utterance; vs word-align 72 % consensus-only; hand labels of 40 consensus-only waits: word order 23, word sense 7, synonyms 5, guessing 3, syntax 2; next step proposed (LLM-judge labels → sense-targeted swap/oversample → consensus-only training), not started
+
+## [2026-10-04] update | In-domain test on three GigaSpeech sources
+- updated: [[2026-10-even-mix-method-comparison]] (new section: 300 held-out utterances per source, reference-free)
+- key facts: all 900 XCOMET-QE consensus .6055 / Hibiki .5961 / word-align .5743 (consensus − word-align +.031, − Hibiki +.009, both Holm-significant; MetricX consensus − Hibiki n.s.); consensus clearly best on audiobook (also latency-matched), ties Hibiki on podcast / YouTube and trails it at matched latency at 2880; even mix did not hurt consensus on audiobook
+
+## [2026-10-05] update | 20k training rows for all three methods + future-aware v2 (near-cue) results
+- updated: [[2026-10-even-mix-method-comparison]] (20k section)
+- key facts: more data does not widen the talk-set gap (Simul-tst XCOMET consensus − word-align +.0112 → +.0045, − Hibiki +.0030 → +.0034; BLEU still +4–6); one repetition loop (consensus 20k, Simul-tst 1920, talk 7) breaks that cell; loops are rare (2 in 48 runs); v2 near-cue sense accuracy consensus 20k .589 vs word-align .523 / Hibiki .519 (Holm-7 .10 / .043; within-trio .033 / .018), it writes the sense word before a near cue less often and still wins at equal latency; far cue: no differences
+
+## [2026-10-05] create | Investigation: why no meaning gain, why loops, training setup audit
+- created: [[2026-10-investigation-why-no-meaning-gain]]
+- key facts: setup consistent (prompt, template, loss plugin, no dropped rows, normal convergence); inference contexts up to 115-230 s vs ≤ 29 s training rows; loops self-copy at the 30-token cap with no repetition penalty; consensus training targets: 0 structural defects but more literal-sense errors (14 vs 9 / 13 of 60 rows); Simul-tst XCOMET differences ≈ noise, BLEU lead on XCOMET-tied sentences; hard-set near-cue errors ~35 % timing / ~40 % knowledge
+
+## [2026-10-05] update | 20k trio: second sampled run (seed 1) and 2-run means
+- updated: [[2026-10-even-mix-method-comparison]] (20k section, "Two sampled runs")
+- key facts: consensus Simul-tst 1920 talk-7 loop recurs with seed 1 (different unit, list-like speech); 2-run Simul-tst XCOMET consensus − word-align +.0061 *, − Hibiki +.0037 *; ACL 4-chunk tie (−.0010 / +.0012), consensus ahead at 960, behind at 2880 / 3840; BLEU lead +4–6 unchanged; matched latency: Simul-tst ahead, ACL level to slightly behind
+
+## [2026-10-05] update | Compare per latency, not on chunk averages (Haoling)
+- updated: [[2026-10-even-mix-method-comparison]] ("Two sampled runs" rewritten: matched-latency table first, per-chunk tests second, 4-chunk averages only for the record; note under the seed-0 20k table)
+- key facts: at matched latency all XCOMET gaps on the talk sets are within ±.008 (Simul-tst +.003 to +.007, ACL −.008 to +.005) = no practical meaning difference; BLEU +3.4 to +6.2 is the only consistent separation. Hard-set sense accuracy must be read the same way (matched latency, not the chunk average).
+
+## [2026-10-05] create | Our Hibiki baseline vs the Hibiki paper
+- created: [[hibiki-baseline-vs-paper]]
+- key facts: core rule identical (argmax of log-likelihood gain, same model translates and scores, no quality filter — the paper avoids filtering); differences: no 2 s minimum lag (ours ~2 s more aggressive), no spike removal (cumulative max carries spikes → the English-term holds), MADLAD-3B → Qwen3.6, per-sentence 960 ms chunks instead of utterance-level words; open choices: per-token argmax + word max, first-chunk baseline log p = 0
+
+## [2026-10-06] update | Control set: is consensus's delay ambiguity-specific?
+- updated: [[2026-10-investigation-why-no-meaning-gain]] (follow-up section)
+- key facts: consensus waits ~0.2–0.4 s longer on ambiguous than unambiguous words at 2880 (all four consensus models; word-align ~0), but the consensus-vs-baseline difference is inconsistent across chunk sizes and n.s.; most of consensus's extra delay is general; the near-cue sense lead cannot be claimed as ambiguity-targeted waiting
+
+## [2026-10-06] update | Loop guard on all six models
+- updated: [[2026-10-investigation-why-no-meaning-gain]] (loop-guard follow-up)
+- key facts: fixes the 20k consensus Simul-tst 1920 loop (XCOMET .8616 → .8751, BLEU 46.1 → 52.1, LongYAAL 4,174 → 2,052 ms); all other cells within noise (A6000-vs-L40S runs differ by GPU numerics alone); ≥3× trigger also cuts faithful repetitions → use a stricter trigger for all methods, mentor's OK needed
+
+## [2026-10-06] update | Rows vs steps control (final)
+- updated: [[2026-10-investigation-why-no-meaning-gain]] (rows-vs-steps follow-up)
+- key facts: only 20k×1,033 loops (talk 7) — neither more rows nor more steps alone does; talk-set XCOMET unchanged by either; more steps raise near-cue sense (+.05–.08 at 2880/3840) and BLEU a little, more rows do not
+
+## [2026-10-06] update | Paper-consistent Hibiki: final numbers; RealSI as a standard test set
+- updated: [[hibiki-baseline-vs-paper]] (rebuild section), [[2026-09-realsi-eval]] (8-model section)
+- key facts: new Hibiki is +0.3–1.0 s slower; best near-cue sense but no ambiguity-specific wait (control set); behind every system at matched latency (XCOMET −.001 to −.034) and worst at 2880 / 3840 on every set; drops its last ~2 s (no end signal); word-align best on RealSI at 2880 / 3840
+
+## [2026-10-06] update | Padded hard set: the new Hibiki's cut endings are the missing end signal
+- updated: [[hibiki-baseline-vs-paper]] (endings bullet)
+- key facts: 2 s of appended silence → new Hibiki XCOMET +.10 (960) / +.055–.069 (2880 / 3840), unfinished outputs 28–61 % → 1–4 %; other six models unchanged; still behind at matched latency where curves overlap
+
+## [2026-10-10] ingest | Ambiguity-aware future sampling, design v3
+- created: [[2026-10-ambiguity-sampler-v3]]
+- key facts: vote tests V0–V6 (thinking buys sense only by end-dumping); futures' sense coverage V0 64 % / V5 59 % / V6 95 % / U2u 82 %; finding the word without an inventory: chunked trajectory + few-shot + 3,000-token thinking budget then forced answer lists it in 76 % of samples (87 % over 3) with 0.36 extra words per sentence; Gemma natural futures rarely block anything useful → Qwen3.8 natural ×6; v3 wired into the decoder (--future-roles list), 50-case decode arms and the 12.5k detection running overnight
+
+## [2026-10-10] update | Design v3 in the decoder: reference-anchored ratio vote (R8) chosen
+- updated: [[2026-10-ambiguity-sampler-v3]] (decode table L1–L11, R1–R9; causes of the end-dump; ratio vote; decision)
+- key facts: better futures alone ≈ V0 (the non-thinking probe ignores them); a reading note to the probe makes the decoder wait at the ambiguous word, but the word must be closed when resolved (separate greedy per-chunk check); writing the verified reference with the true continuation as the yardstick (P(token | future) ≥ 0.05 · P(token | oracle), floor 0.02) gives correct+waited .62 (V0 .26, ta12k V1 .36), sense .92, last-step .338, LAAL 5.9 s, no anticipation; full 12.5k re-decode launched
+
+## [2026-10-10] update | Full 12.5k re-decode with R8 finished
+- updated: [[2026-10-ambiguity-sampler-v3]] (section 6, open items)
+- key facts: 12,500 / 12,500 rows, same reference text as word-align / Hibiki v3 (timing-only difference); last-step .383 (old ta12k consensus .501, Hibiki .382, word-align .200); anticipation 0.29 %; training waits for Haoling
+
+## [2026-10-10] update | v3 evals, slow release after the cue → H4, full H4 decode
+- updated: [[2026-10-ambiguity-sampler-v3]] (sections 7, 8, open items)
+- key facts: trained on the same R8 text, consensus ≈ Hibiki quality at half the latency (padded hard set .792 / 1.47 s vs .798 / 2.98 s), word-align fastest but guesses the ambiguous word (sense .392); late release came from the "still possible" check question and the ratio floor; H4 (decide check + no floor) cuts last-chunk-only rows 16 → 2 and LAAL 7.4 → 5.5 s; full 12.5k H4 decode launched 15:33; short eval sets get 2 s trailing silence
+
+## [2026-10-15] ingest | Hibiki paper §3.2 (data synthesis), walkthrough
+- added: [[hibiki-contextual-alignment-walkthrough]]
+- updated: [[hibiki-baseline-vs-paper]] (link only), index.md
+- contradictions: none (the paper's 2 s lag, 25 % spike rule, argmax of the log-likelihood increase and our +2-chunk implementation agree with the existing page; the paper gives no reason for 2 s beyond "to reduce the impact of errors")
+
+## [2026-10-16] ingest | EAST / Simul-MuST-C v3c diagnosis, both papers' data sections, punctuation-fix rerun
+- added: [[2026-10-east-simulmustc-v3c-diagnosis]]
+- updated: [[east]], [[salami]], [[metricx]], [[comet-vs-bleu-ranking]], [[simul-tst-common]], [[synthesis-pipeline]], [[2026-09-east-simulmustc-pool-regeneration]], [[2026-09-east-qwen36-teacher-results]], [[2026-10-ambiguity-sampler-v3]], index.md (9 related pages; no others found relevant)
+- contradictions: [[2026-09-east-simulmustc-pool-regeneration]] (2026-09-23) regenerated the baselines "with each method's own QE filter"; the papers (EAST arXiv 2504.09570 §3.1, Simul-MuST-C EMNLP 2024 §3) use no QE filter, and the 2026-10-16 decision is no QE filter for v3c. Both kept, newer decision noted on the old page.
+
+## [2026-10-16] update | Why no QE on the hard set; MetricX added as an evaluation metric
+- updated: [[2026-10-east-simulmustc-v3c-diagnosis]] (QE section), [[metricx]]
+- key facts: GigaSpeech era kept the MetricX QE filter because the method was reference-free (LLM-written targets); the hard-ambiguity methods are reference-based (target = the cleaned reference), so no QE layer; baselines follow their papers (no QE). The v3c pipeline has no MetricX filter. MetricX-24 now scored on all test sets for the v3c systems (array 10831272).
+
+## [2026-10-16] update | Project direction: GigaSpeech reference-free line paused, hard dataset only, no QE
+- updated: [[2026-10-east-simulmustc-v3c-diagnosis]] (QE section), index.md (Key findings)
+- key facts: Haoling pauses the GigaSpeech line (reference-free, MetricX QE-filtered targets); all current work is on the hard-ambiguity dataset with reference-based methods, so the pipeline has no QE layer.
+
+## [2026-10-16] ingest | v3c retrain results with MetricX-24
+- added: [[2026-10-v3c-retrain-results]]
+- updated: [[metricx]], [[2026-10-ambiguity-sampler-v3]], [[2026-10-east-simulmustc-v3c-diagnosis]], [[scoreboard]], [[consensus-timing]], [[hibiki-baseline-vs-paper]], index.md (6 related pages)
+- contradictions: none
+
+## [2026-10-17] update | Punctuation-fixed EAST / Simul-MuST-C results
+- updated: [[2026-10-east-simulmustc-v3c-diagnosis]], [[2026-10-v3c-retrain-results]]
+- key facts: Simul-MuST-C + punct fix ACL .727 / Simul-tst .807 / RealSI .658 / hard .716 / control .834 (+.017 to +.026); EAST + punct fix ≈ unchanged (.702 / .777 / .622 / .672 / .791); both still last; results page now reports the fixed rows
+
+## [2026-10-21] ingest | SimulSense-Free case study (100 training rows) + paper check
+- added: [[2026-10-simulsense-free-case-study]]
+- updated: [[2026-10-v3c-retrain-results]] (link), index.md
+- contradictions: none; corrects the earlier in-chat hypothesis that "guessing ahead" was the main cause (run-ahead rows 0.5 %); the main cause is adequacy loss from early commitment on short prefixes
+
+## [2026-10-21] update | SimulSense: training uses ground-truth references
+- updated: [[2026-10-simulsense-free-case-study]] (correction section)
+- contradictions: earlier claim "SimulSense is reference-free" corrected — inference only; training on ground-truth parallel data, units only on the source side; unitref is the faithful adaptation, unitfree resembles the EASiST-style interleaved data the paper criticises
+
+## [2026-10-28] ingest | Retrain results page, detailed notes moved to the wiki
+- added: [[2026-10-retrain-results-notes]]
+- updated: index.md
+- contradictions: none (text moved unchanged from the results page, version 44)
+
+## [2026-10-29] update | Chinese v4 supplementary audio + Gemma on the talks; Japanese hard set
+- updated: [[2026-10-retrain-results-notes]] (new section "Chinese v4: Gemma on the talk sets, + 2 s silence and TED intro cut"; Japanese hard-set table; stale "no Gemma on talks / Japanese" lines replaced)
+- key facts: ranking unchanged under + 2 s and intro cut; + 2 s only moves Hibiki where it was truncated (control Gemma 46.5 → 83.4, still below ST 85.0); intro cut mostly lowers latency; Japanese hard set (216) ST .802 / sense .560 > word-align .760 / .431, Hibiki truncates 106 (padded: best sense .704, XCOMET .793 < ST .806). Same numbers as results page v52.
+- contradictions: none
+
+## [2026-10-29] update | German final audio on tst-COMMON / Simul-tst
+- updated: [[2026-10-retrain-results-notes]] (German section: final-audio table, intro cut + 2 s in one run, all five systems with MetricX and Gemma; the replaced separate + 2 s and intro-cut-only rows kept in a second table; Hibiki / EAST added to the intro-cut table)
+- key facts: the final audio removes the English start on the intro music (word-align 10 → 1 of 27 talks, Simul-MuST-C 6 → 0; Simul-MuST-C tst-COMMON XCOMET .767 → .873, 17.9 → 1.8 s); Hibiki > ST on every metric at 2.4× ST's latency; Hibiki ACL + 2 s MetricX 3.08 / Gemma 67.1. Same numbers as results page v66. EAST / Simul-MuST-C are still the unfixed-punctuation models.
+- contradictions: none
+
+## [2026-10-29] create | v3 / v3c retired, disk cleanup
+- created: [[2026-10-v3-retired]] (why v4 replaces v3: 956 vs 3,521 lemmas; what v3c showed; what was deleted on 2026-10-29 with paths and sizes, what was kept)
+- updated: index.md (new entry)
+- key facts: cleanup job 10980487 deleted 23 v3 / v3c, 5 German pre-word-cut / v3, 4 seed-1 and 3 ta12k checkpoints, Qwen3.5-122B, 848 GB of git tmp_pack files, the September oracle-probe checkpoint and YODAS-Granary (622 GB); v3 / v3c data kept (about 6 GB). User data 91 % → 59 %, group data 100 % → 89 %.
+- contradictions: none
+
+## [2026-10-29] update | Japanese EAST / Simul-MuST-C with the punctuation fix
+- updated: [[2026-10-retrain-results-notes]] (Japanese section: punctuation-fixed EAST / Simul-MuST-C scores, punctuation check, unfixed rows kept for comparison; the "missing punctuation" explanation corrected)
+- key facts: the fix raised sentence-final marks in the outputs (17 % → 62–70 %) but not the scores (Simul-MuST-C XCOMET ACL .578 → .550, Simul-tst .684 → .708, hard .679 → .670, sense .407 → .407); the cause is English word order (verb before object) in the chunk-by-chunk targets. Results page v67.
+- contradictions: the 10:10 note "Japanese Simul-MuST-C is low because its outputs have almost no punctuation" was wrong; corrected in place.
+
+## [2026-10-30] update | Japanese Simul-MuST-C-punct hard + 2 s; exit-time requeue rescue
+- updated: [[2026-10-retrain-results-notes]] (Simul-MuST-C-punct hard + 2 s: XCOMET .672, sense .398, Gemma 53.4; Simul-tst final finished 27/27, requeued at exit, output checked and backed up)
+- key facts: results page v68; the Simul-tst final cell follows once its scoring and metrics finish.
+- contradictions: none
+
+## [2026-10-30] update | Japanese results complete
+- updated: [[2026-10-retrain-results-notes]] (Simul-MuST-C-punct Simul-tst final: XCOMET .703, MetricX 5.77, Gemma 51.5)
+- key facts: results page v69 has every Japanese cell for all five systems (original + final audio, four metrics).
+- contradictions: none
+
+## [2026-10-30] update | Japanese Simul-tst BLEU vs reference reordering
+- updated: [[2026-10-retrain-results-notes]] (why the Salami BLEU advantage appears in Chinese but not Japanese: chunk order kept in 78 % of Chinese vs 40 % of Japanese references)
+- key facts: results page v71 (Japanese key point added; Chinese BLEU-reversal key point added in v70).
+- contradictions: none
+
+## [2026-10-30] update | ST hard-set noise check (+ 2 s drop)
+- updated: [[2026-10-retrain-results-notes]] (three runs per audio: page run, seed-0 rerun, seed 1; the + 2 s sense drop is run-to-run noise, Chinese XCOMET at most a small drop; seed 0 deterministic on the original audio but not on the + 2 s audio, under check)
+- key facts: zh sense + 2 s .613 / .653 / .658 vs original .631 (x3); ja sense .537 / .574 / .593 vs .560 / .560 / .588; not on the results page.
+- contradictions: none
+
+## [2026-10-30] update | Japanese baseline target timing
+- updated: [[2026-10-retrain-results-notes]] (profile_ja_punct.txt: Japanese EAST / Simul-MuST-C timing matches the Chinese v4 data; Japanese word-align holds 39 % of characters to the last step)
+- key facts: last-step share EAST .236 (zh .229), Simul-MuST-C .285 (zh .256), word-align .386 (zh .208, de .153).
+- contradictions: none
+
+## [2026-11-04] lint | rename the data-synthesis step "decode" to "timing" (Haoling: "rename this process to timing … in the wiki as well")
+- renamed: `consensus-decoding` -> [[consensus-timing]] (new "Name" section: since design v3 the step times the fixed reference and generates no target text; before it was a real reference-free decoder); every link updated, including the link targets in older log entries (their text is unchanged)
+- updated: prose in 54 pages (251 lines): decode / decoded / re-decode / decoder -> timing / timed / re-time / timing step; `updated` set on the 47 pages with frontmatter (5 experiment pages have none); WIKI.md gets a Terminology section
+- kept: "decode" for model inference (eval decoding, decode steps, loop guard), LLM text generation (JSON-guided / structured / greedy decoding, Hibiki's translation), the July register comparison of text-generation modes, `UnicodeDecodeError`, a quoted commit message; code, path, flag and job names unchanged
+- contradictions: none
+
+## [2026-11-18] ingest | hard ambiguity dataset v6 pipeline (DESIGN.md, V5_CHAIN_MAP.md, hard_set_v6_build_20261118, RUN_BOARD 11-18)
+- added: [[2026-11-hard-set-v6-pipeline]]
+- updated: [[consensus-timing]], [[2026-10-ambiguity-sampler-v3]], [[2026-10-retrain-results-notes]], [[2026-10-v3-retired]], [[2026-10-31-dev-set-audit]], [[hibiki-baseline-vs-paper]], [[synthesis-pipeline]], [[gigaspeech]], [[mfa]], [[babel-cluster]], [[llm-as-a-judge]], [[vllm]] (See also links)
+- key facts: v5 ST vs v4 ST on final audio, clean 222: XCOMET .809 vs .803, sense .559 vs .613–.658; control set equal (.871 vs .868). v6 = 119,110 writer requests (160 shards; half 1 = 0–79 on Haoling's account), mining pass 2.4 %; decisions D1–D9; next: items → translate → must-guess → B2 → audio → merge → detection code_v31 → timing SX → D8 → caps.
+- contradictions: the wiki had no v4 / v5 hard-set pages; [[2026-10-ambiguity-sampler-v3]] still reads "in progress" (superseded by v4 / v5 builds, not edited); an 11-17 test found no gain from the code_v31 detection prompt, Haoling chose it anyway (noted on the page).
+
+## [2026-11-18] update | v6 pipeline: measured yield + design review
+- updated: [[2026-11-hard-set-v6-pipeline]] (yield 0.262 gate items per request on 8 finished shards, corrected estimate ~11k synthetic rows; review section)
+- key facts: retry 0.048 vs first try 0.119 items per ending call; 25 % of items are minimal pairs; 20 % of common-pair items on a v5-SAME sense pair; far rows ~5 % estimated.
+- contradictions: the page's first estimate (13–14k synthetic rows) used the pair screen's 0.33 rate; replaced.
+
+## [2026-11-18] update | v6 cue = settle word (D15)
+- updated: [[2026-11-hard-set-v6-pipeline]] (new section "Cue rule since 2026-11-18 noon")
+- key facts: cue = first word from which P(intended) stays ≥ .8 to its sentence end, both sources; 2,108 → 2,486 rows on 11 shards (0.303 per request); labelled cue ≠ settle word in 37 % (v5) / 47 % (v6 pilot) of rows.
+- contradictions: replaces D3's "cue at the biggest jump + half the rise" on the same page (kept in the Decisions list as history).
+
+## [2026-11-18] update | v6 pilot review; B2 = Opus 5.5, no major error, score ≥ 85 (D17)
+- updated: [[2026-11-hard-set-v6-pipeline]] (step 7 row; new section "Pilot review, 2026-11-18 afternoon")
+- key facts: 1,919 pilot rows, three tries: 749 pass with "> 90" (39.0 %), 986 with "≥ 90" (51.4 %) → about 12,100 vs 16,000 synthetic rows before audio / gap / caps; on the same 240 rows Sonnet high passes 30.8 % and v5's Opus 44.6 %, so the lower rate is the reviewer's score scale.
+- contradictions: three earlier choices of the same afternoon are superseded (Sonnet high "> 90", Sonnet high "≥ 90", Opus "> 90"); the Yield section's "~11k synthetic rows" used v5's B2 rate of 50 %, the new rule passes about 70 %.
+
+## [2026-12-08] update | results page simplified; its notes moved here
+- added: [[2026-12-v6-results-notes]]
+- updated: index.md
+- contradictions: none
+
+## [2026-12-12] update | results page: EAST and Simul-MuST-C on Usil rows added
+- updated: [[2026-12-v6-results-notes]] (model table now lists Hibiki lag 0 (Usil), v6 Usil-long, EAST (Usil), Simul-MuST-C (Usil); build section lists the three later build scripts)
+- contradictions: the page notes said "three Usil models"; there are now seven on the page (four baselines + three consensus)
+- [2026-12-12] update | results page: hard test v2 removed (7 sets left); [[2026-12-v6-results-notes]] says so, old scores stay in the reports and results.html
+
+## [2026-12-13] lint | coverage gaps since 2026-11-18 (report only, nothing edited)
+Haoling asked whether the wiki holds the current state, earlier ideas, both pipelines (consensus timing; ambiguous-data
+synthesis) and every ablation. Finding: pages stop at 2026-11-18 except [[2026-12-v6-results-notes]]. Not in the wiki:
+- timing pipeline as run now: the v6 final stage (detection + consensus timing), the timing rule "reference", the filters
+  (decoder_rules_v5 / candidates / stall / D8), the "still waits" check; the decoder ablation (natural futures, epsilon,
+  min-futures, 2026-11-04) and the detection ablation;
+- synthesis pipeline as run now: hard set v5 (design, screens, far / mid / low-frequency runs, why v5 < v4 on sense),
+  real-speech mining from GigaSpeech, v6 decisions D10-D32 (DESIGN.md), v6t, version C chosen 2026-11-30, top-ups, near quality,
+  German waves (w_deu1-4) and Japanese status;
+- ablations: data composition (S, H, U, silence arms, Usil, H-long, Usil-long), baselines on C and on Usil (word-align, Hibiki
+  lag 2 / 0, EAST, Simul-MuST-C), seed and decode noise (checks_20261209), the long-row plan;
+- test sets: hard test v2 (dropped 2026-12-12), GigaSpeech hard v3, the clean-222 audit, MuST-C dropped, speech-only YAAL.
+Proposed fix: one page per item above plus index / Key findings; waits for Haoling's go.

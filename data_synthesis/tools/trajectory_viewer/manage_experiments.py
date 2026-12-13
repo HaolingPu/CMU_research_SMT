@@ -132,12 +132,22 @@ def validate_arm_cases(root, bundle, registry, prompt_version):
 def add_arm(root, args):
     path = root / "experiments.json"
     registry = read(path)
-    if any(e["id"] == args.id for e in registry["experiments"]) or (root / args.id).exists():
-        raise FileExistsError(f"Arm {args.id} already exists; do not overwrite a published experiment")
+    existing = next((e for e in registry["experiments"] if e["id"] == args.id), None)
+    if existing is not None or (root / args.id).exists():
+        # A partial arm may be superseded by a larger run of the same recipe; complete arms are frozen.
+        if not (args.replace_partial and existing and existing.get("status") == "partial"):
+            raise FileExistsError(f"Arm {args.id} already exists; do not overwrite a published experiment")
     count = validate_arm_cases(root, args.incoming, registry, args.prompt_version)
+    if existing is not None and count < existing.get("cases", 0):
+        raise ValueError(f"Replacement covers {count} cases, fewer than the published {existing['cases']}")
     status = "complete" if count == len(registry["case_ids"]) else "partial"
     temporary = Path(tempfile.mkdtemp(prefix=".publishing-", dir=root))
     shutil.copytree(args.incoming, temporary / args.id)
+    if existing is not None:
+        retired = root / f".retired-{args.id}-{existing.get('cases', 0)}cases"
+        shutil.rmtree(retired, ignore_errors=True)
+        (root / args.id).rename(retired)
+        registry["experiments"].remove(existing)
     (temporary / args.id).rename(root / args.id)
     temporary.rmdir()
     registry["experiments"].append({
@@ -162,6 +172,7 @@ def main():
     parser.add_argument("--description", default="", help="add-arm: one-line description")
     parser.add_argument("--run-name", default="", help="add-arm: decode run name")
     parser.add_argument("--prompt-version", default="future_set_v3_suffix_icl", help="add-arm: expected sampler prompt version")
+    parser.add_argument("--replace-partial", action="store_true", help="add-arm: supersede an existing partial arm with a larger bundle of the same id")
     args = parser.parse_args()
     path = args.root / "experiments.json"
     if args.command == "add-arm":

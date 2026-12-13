@@ -1,0 +1,180 @@
+Mon Sep 14 11:21:25 EDT 2026
+                 JOBID                                         NAME        STATE         TIME NODELIST(REASON)
+        10439328_[2,4]                      infer_slurm_simultst.sh      PENDING         0:00 (Priority)
+              10439330             verify_simultst_simulmustc_nofix      PENDING         0:00 (Dependency)
+              10439329                                eval_simultst      PENDING         0:00 (JobHeldUser)
+            10439328_3                      infer_slurm_simultst.sh      RUNNING        22:45 babel-n9-32
+            10439328_1                      infer_slurm_simultst.sh      RUNNING        33:33 babel-u5-28
+              10394528                                       browse      RUNNING     22:49:15 babel-w9-22
+run_tag=v3json-oracle-probe-35k-20260912
+created=2026-09-12T01:02:31-04:00
+git_commit=cb8503f98e4daf9c86bc0b4f68496ecaa84e5517
+git_branch=feature/home-checkout
+git_dirty_tracked_files=0
+prompt_version=future_set_v3_suffix_icl
+sampler_output=json_schema_structured_outputs
+extra_decoder_args=--targeted-sampler-context source-only --future-source-window-mode sentence-anchor --sentence-end-completion --sentence-end-boundary-mode conservative --sentence-end-punctuation match-source --targeted-prompt-version future_set_v3_suffix_icl --oracle-future-vote --probe-temperature 0.6 --probe-top-p 0.95 --probe-top-k 20
+decoder_settings_source=per-utterance JSON decoder_settings (authoritative; extra_decoder_args is the request)
+decode_exclude=babel-o9-24,babel-q9-32,babel-t5-28,babel-v9-28,babel-p5-24,babel-o5-28,babel-p5-20,babel-o5-24,babel-q5-16,babel-q5-20,babel-n5-32,babel-p9-32,babel-p9-28,babel-m5-32
+decode_time_min=08:00:00
+infer_exclude=babel-p9-32,babel-p9-28,babel-m5-32,babel-o5-24,babel-q5-16,babel-q5-20,babel-n5-32,babel-o5-16,babel-n5-28,babel-q5-32,babel-s5-24,babel-q5-24,babel-o5-28,babel-p5-20,babel-p5-24,babel-o9-24,babel-o9-28,babel-q9-32,babel-t5-28,babel-v9-28,babel-o5-32,babel-o5-20,babel-p5-28,babel-q5-28,babel-p5-16,babel-o9-20
+prefix_normalization=case-insensitive-word-boundary
+validation_pilot=suffix-icl-v3-50cases-20260907-130701 (text) + v3json-speed-50cases-20260908T0204Z (JSON)
+sampler_1=gemma-4-E2B-it
+sampler_2=Qwen3.8-27B-FP8
+translator_probe=Qwen3.6-35B-A3B-FP8
+input_tsv=/data/group_data/li_lab/haolingp/consensus_handoff/train_xl_case_robust_asr_filtered_frozen_llm_reference.tsv
+total_rows=35000
+num_decode_tasks=24
+decode_concurrency=12
+decode_gpu_peak=24
+num_concurrent_cases=16
+targeted_num_futures=20
+plausible_per_sampler=10
+contrastive_per_sampler=10
+max_raw_candidates_per_prefix=40
+min_voters_ratio=1.0
+future_source_window=1
+num_post_shards=24
+post_concurrency=24
+qe_threshold=3.0
+length_ratio_ref=0.7:1.5
+train_sample_target=12500
+sample_seed=42
+quality_metrics=BLEU,Unbabel/XCOMET-XL
+eval_sets=acl_6060_dev,simul_tst_common
+decode_root=/data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/v3json-oracle-probe-35k-20260912
+post_root=/data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/v3json-oracle-probe-35k-20260912-segale
+length_filtered=/data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/v3json-oracle-probe-35k-20260912-segale/qe3-aligned-max-len
+experiment=gigaspeech-zh-consensus-v3json-oracle-probe-35k-20260912-s-bsz4
+decode=10410093
+decode_gate=10410094
+segale_prepare=10410095
+segale_align=10410096
+segale_merge=10410097
+qe_prepare=10410098
+qe_predict=10410099
+qe_finalize=10410100
+length_filter=10410101
+convert=10410102
+train_gate=10410103
+train=10410104
+eval_launcher=10410105
+decode_gate_superseded=10410094 (cancelled 2026-09-12 ~14:55; submitted without INPUT_TSV/ALLOW_MISSING_UTTS and afterok would never fire once task 17 exits 1)
+decode_gate_resubmitted=10416108 (dependency=afterany:10410093; ALLOW_MISSING_UTTS=AUD0000000233_363; INPUT_TSV passed explicitly)
+decode_gate_allow_missing_reason=task_17 row 942 AUD0000000233_363 dropped: Boundary completion missing or token-truncated (approved by user 2026-09-12)
+segale_prepare_dependency=afterok:10416108
+decode_gate_superseded_2=10416108 (cancelled 2026-09-12 ~22:25; allow list covered only task_17)
+decode_gate_resubmitted_2=10419435 (dependency=afterany:10410093; ALLOW_MISSING_UTTS=AUD0000000233_363,AUD0000000003_673,AUD0000000003_675,AUD0000000003_676,AUD0000000003_677,AUD0000000003_678,AUD0000000003_679,AUD0000000003_68,AUD0000000003_682,AUD0000000003_683; INPUT_TSV passed explicitly; segale_prep 10410095 rewired to afterok:10419435)
+decode_gate_allow_missing_reason_2=task_00 rows 385-393 dropped 2026-09-12 20:01-20:08 with InterruptedError [Errno 4] Interrupted system call; user approved dropping these 9 rows 2026-09-12
+decode_expected_utts=35000
+decode_files=34999
+decode_unique_utts=34999
+decode_duplicates=0
+decode_unreadable=0
+decode_wrong_prompt=0
+decode_unexpected_utts=0
+decode_missing_utts=1
+decode_missing_list=AUD0000000233_363
+decode_allowed_missing=AUD0000000233_363
+decode_gate=PASSED
+survivor_pool=15728
+train_rows_actual=12500
+training_manifest=/data/group_data/li_lab/siqiouya/datasets/gigaspeech/manifests/train_s_zh-consensus-v3json-oracle-probe-35k-20260912.jsonl
+--- 2026-09-13 10:44 training failure; retrain on lilab at w0.5 and w0.2 (user-approved) ---
+train_failed=10410104_2 on babel-o9-32 after 14:19: NCCL /dev/shm segment attach failure at the first broadcast (rank 2 UnicodeDecodeError decoding the garbled segment name, rank 3 ncclSystemError); same fault as babel-o9-28 on 2026-09-09
+train_failed_data_check=training manifest 12500 rows valid UTF-8, audio/turn counts consistent, 0 of 1980 sampled clips missing
+train_failed_loss_scale=default (submit_v3json_35k.sh never set LOSS_SCALE; the v4 comparison checkpoint used empty_turn_end_w0.5)
+eval_launcher_superseded=10410105 (DependencyNeverSatisfied; its EXP had no loss-scale suffix)
+train_w05=10424388 partition=lilab qos=lilab_qos gres=A6000:4 loss_scale=empty_turn_end_w0.5
+eval_launcher_w05=10424389 exp=gigaspeech-zh-consensus-v3json-oracle-probe-35k-20260912-s-bsz4-empty_turn_end_w0.5 dependency=afterok:10424388 ckpts_file=/home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/ckpts_w05.txt child_exclude+=babel-o9-32
+train_w02=10424390 partition=lilab qos=lilab_qos gres=A6000:4 loss_scale=empty_turn_end_w0.2
+eval_launcher_w02=10424391 exp=gigaspeech-zh-consensus-v3json-oracle-probe-35k-20260912-s-bsz4-empty_turn_end_w0.2 dependency=afterok:10424390 ckpts_file=/home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/ckpts_w02.txt child_exclude+=babel-o9-32
+infer=10425030
+comet_eval=10425031
+comet_model=Unbabel/XCOMET-XL
+simultst_infer=10425032
+simultst_eval=10425033
+simultst_ckpts_file=/home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/ckpts_w05_simultst.txt
+simultst_refs=diagnostic_grade_2026-07-11_rebuild
+--- 2026-09-13 13:15 eval repair: vLLM model-inspection crash ---
+cause=10425030 (all 4 ACL tasks) and 10425032 tasks 2-4 exited in under 2 min: vLLM re-inspected Qwen3-Omni in a subprocess because its ~/.cache/vllm model-info entry was deleted in the 2026-09-12 home cleanup, and the subprocess died on mkl-service "MKL_THREADING_LAYER=INTEL is incompatible with libgomp" (infinisst_omni.py imports numpy before torch)
+fix=re-created ~/.cache/vllm/modelinfos/...Qwen3OmniMoeThinkerForConditionalGeneration.json with a one-off CPU job (MKL_THREADING_LAYER=GNU for that job only); inference jobs run unchanged and read the cache
+superseded=10425030 (failed) 10425031 10425032 10425033 (cancelled)
+acl_infer_w05=10426376 acl_eval_w05=10426377 simultst_infer_w05=10426378 simultst_eval_w05=10426379
+infer=10426928
+comet_eval=10426929
+comet_model=Unbabel/XCOMET-XL
+simultst_infer=10426930
+simultst_eval=10426931
+simultst_ckpts_file=/home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/ckpts_w02_simultst.txt
+simultst_refs=diagnostic_grade_2026-07-11_rebuild
+--- 2026-09-13 20:51 Simul-tst completeness guard ---
+reason=v4 w0.2 task 10425716_3 was preempted twice; its third attempt failed vLLM engine start on babel-u5-28 but exited 0 because instances.log still held the previous attempt's lines (infer_slurm_simultst.sh only retries when instances.log is empty), so a requeued task can end COMPLETED on a partial instances.log and the afterok eval would score it
+guard=Simul-tst evals held; a CPU verify job afterok on each inference array releases its eval only when all 4 segs hold 27 distinct instances
+simultst_w05: eval 10426379 held, verify 10431693
+simultst_w02: eval 10426931 held, verify 10431694
+reason=w0.5 under-generates on ACL for this corpus (61% of stock chars at seg960, -11.97 BLEU) while winning big on Simul-tst
+w02_train=10386978 exp=gigaspeech-zh-consensus-ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831-n12500-seed42-s-bsz4-empty_turn_end_w0.2
+w02_eval_launcher=10386979 (ACL + Simul-tst)
+controls_unchanged=stock (v2-20260906-174211-hf) and w0.5 (v0-20260910-053754-hf)
+w02_moved_to_lilab=10387200 eval=10387201 (replaces preempt 10386978/10386979; preempt est. start 2026-09-10T18:36)
+infer=10387538
+comet_eval=10387539
+comet_model=Unbabel/XCOMET-XL
+simultst_infer=10387540
+simultst_eval=10387541
+simultst_ckpts_file=/home/haolingp/slurm_runs/turnend_retrain_20260909/ckpts_consensus12500_w02_simultst.txt
+simultst_refs=diagnostic_grade_2026-07-11_rebuild
+--- 2026-09-14 01:00 w0.2 baselines (user-authorized: start any missing train-infer-eval loop) ---
+reason=hibiki, EAST-even and Simul-MuST-C had only empty_turn_end_w0.5 checkpoints; the consensus runs have both weights
+code=cb8503f; baseline train scripts and plugins unchanged on disk since 2026-09-09 14:49, before the w0.5 runs
+eval_guard=/home/haolingp/refactor_check_20260913/guard_arm_evals.sh holds each arm's evals; verify_release_simultst.sh releases them only when every seg has all talks (5 ACL, 27 Simul-tst)
+train_hibiki_w02=10434334 script=train_hibiki_repro_s.sh partition=lilab qos=lilab_qos gres=A6000:4 loss_scale=empty_turn_end_w0.2 exp=gigaspeech-zh-hibiki-s-bsz4-empty_turn_end_w0.2
+eval_launcher_hibiki_w02=10434335 dependency=afterok:10434334 pipeline_file=/home/haolingp/slurm_runs/turnend_retrain_20260909/pipeline_hibiki_w02.txt child_exclude+=babel-o9-32
+eval_guard_hibiki_w02=10434336 dependency=afterok:10434335
+train_east_even_w02=10434337 script=train_EAST-even_s.sh partition=lilab qos=lilab_qos gres=A6000:4 loss_scale=empty_turn_end_w0.2 exp=gigaspeech-zh-EAST-even-s-bsz4-empty_turn_end_w0.2
+eval_launcher_east_even_w02=10434338 dependency=afterok:10434337 pipeline_file=/home/haolingp/slurm_runs/turnend_retrain_20260909/pipeline_east_even_w02.txt child_exclude+=babel-o9-32
+eval_guard_east_even_w02=10434339 dependency=afterok:10434338
+train_simulmustc_w02=10434340 script=train_Simul-MuST-C_s.sh partition=lilab qos=lilab_qos gres=A6000:4 loss_scale=empty_turn_end_w0.2 exp=gigaspeech-zh-Simul-MuST-C-fixed-v2-s_origin-bsz4-empty_turn_end_w0.2
+eval_launcher_simulmustc_w02=10434341 dependency=afterok:10434340 pipeline_file=/home/haolingp/slurm_runs/turnend_retrain_20260909/pipeline_simulmustc_w02.txt child_exclude+=babel-o9-32
+eval_guard_simulmustc_w02=10434342 dependency=afterok:10434341
+--- 2026-09-14 02:17 w0.2 baselines check ---
+train_hibiki_w02=10434334 COMPLETED 00:56:10 on babel-w9-28; export gigaspeech-zh-hibiki-s-bsz4-empty_turn_end_w0.2/v0-20260914-130309-hf; launcher 10434335 -> ACL infer 10434793, eval 10434794 (held), Simul-tst infer 10434795, eval 10434796 (held); verify 10434812 (ACL), 10434813 (Simul-tst)
+args_check=all three w0.2 runs vs their w0.5 runs: 7 of 302 args.json keys differ; real differences are loss_scale, save, tensorboard_dir, wandb_exp_name; model_meta, megatron_model_meta and extra_args differ only in function memory addresses (compare_w02_w05_args.sh, compare_nested_args.sh)
+east_even_w02_speed=14.1 s/iter on babel-n5-20 (w0.5 run took 38 min in total); still progressing (260/405 at 1h02m), left running
+--- 2026-09-14 06:01 w0.2 baselines check ---
+simulmustc_w02=done on both test sets (ACL eval 10435453, Simul-tst eval 10435455; every seg has 5 / 27 instances)
+east_even_w02_simultst_seg1920=task 10435671_2 wrote all 27 talks on babel-q9-20 (instances.log 05:52), was preempted at 05:52:12, and its requeue on babel-n5-24 died at vLLM startup (NCCL error: unhandled system error); the wrapper saw a non-empty instances.log and exited 0 (COMPLETED 00:00:49). Output checked: 27 lines, 27 distinct talks, so no rerun
+bad_node=babel-n5-24 (NCCL unhandled system error at WorkerProc start); exclude it on any resubmission
+exclude_update_on_running_tasks= 10435671_1:rc=1 10435671_4:rc=1 10434795_3:rc=1 10434793_1:rc=1 (adds babel-n5-24 for any later requeue)
+exclude_update_correction=not applied: Slurm only changes ExcNodeList on pending jobs (all four were running); add babel-n5-24 when resubmitting or when a task sits pending after a requeue
+--- 2026-09-14 08:23 w0.2 baselines DONE ---
+all_three_arms=scored on ACL 6060 (5/5 instances every seg) and Simul-tst COMMON (27/27 every seg) at 960/1920/2880/3840
+hibiki_w02=ACL eval 10434794 (06:08); Simul-tst eval 10434796, run history PREEMPTED|00:06:32|babel-t5-24|2026-09-14T07:56:51|2026-09-14T08:03:23;PREEMPTED|00:11:11|babel-m5-24|2026-09-14T08:05:52|2026-09-14T08:17:03;COMPLETED|00:00:05|babel-o9-16|2026-09-14T08:19:07|2026-09-14T08:19:12; scores.tsv written 08:00-08:15, after verify 10434813 passed at 07:56, and the final 5 s run skipped all four segs as already scored
+east_even_w02=ACL eval 10435670 (04:56); Simul-tst eval 10435672 (06:42)
+simulmustc_w02=ACL eval 10435453 (04:15); Simul-tst eval 10435455 (05:45)
+exports=gigaspeech-zh-hibiki-s-bsz4-empty_turn_end_w0.2/v0-20260914-130309-hf gigaspeech-zh-EAST-even-s-bsz4-empty_turn_end_w0.2/v0-20260914-130613-hf gigaspeech-zh-Simul-MuST-C-fixed-v2-s_origin-bsz4-empty_turn_end_w0.2/v0-20260914-135918-hf
+monitoring=hourly check stopped
+--- 2026-09-14 10:47 Simul-MuST-C-v2 no-fix: missing Simul-tst eval (user-authorized: start any missing loop) ---
+reason=the results sheet has no-fix rows on both test sets for Hibiki and EAST-even, but Simul-MuST-C-v2 no-fix (gigaspeech-zh-Simul-MuST-C-fixed-v2-s_origin-bsz4/v1-20260601-005257-hf) was only evaluated on ACL 6060; its ACL scores match the sheet rows
+simultst_infer=10439328 infer_slurm_simultst.sh /data/user_data/haolingp/ckpts/infinisst-omni/gigaspeech-zh-Simul-MuST-C-fixed-v2-s_origin-bsz4/v1-20260601-005257-hf/ Standard, exclude=infer_exclude+babel-o9-32+babel-n5-24
+simultst_eval=10439329 (held) run_eval_all_ckpts_simultst.sbatch CKPTS_FILE=/home/haolingp/slurm_runs/turnend_retrain_20260909/ckpts_simulmustc_nofix_simultst.txt
+verify_simultst=10439330 verify_release_simultst.sh gigaspeech-zh-Simul-MuST-C-fixed-v2-s_origin-bsz4/v1-20260601-005257-hf simul_tst_common 27, dependency=afterok:10439328
+pipeline_file=/home/haolingp/slurm_runs/turnend_retrain_20260909/pipeline_simulmustc_nofix_simultst.txt
+JobID|State|ExitCode|End
+10424388_2|COMPLETED|0:0|2026-09-13T11:41:15
+10424390_2|COMPLETED|0:0|2026-09-13T13:45:53
+10426377|COMPLETED|0:0|2026-09-13T16:24:15
+10426379|COMPLETED|0:0|2026-09-13T22:46:54
+10426929|COMPLETED|0:0|2026-09-13T19:57:15
+10426931|COMPLETED|0:0|2026-09-14T00:08:15
+10434334|COMPLETED|0:0|2026-09-14T01:58:51
+10434337|COMPLETED|0:0|2026-09-14T03:06:47
+10434340|COMPLETED|0:0|2026-09-14T02:45:48
+10434794|COMPLETED|0:0|2026-09-14T06:08:01
+10435453|COMPLETED|0:0|2026-09-14T04:15:44
+10435455|COMPLETED|0:0|2026-09-14T05:45:21
+10435670|COMPLETED|0:0|2026-09-14T04:56:14
+10435672|COMPLETED|0:0|2026-09-14T06:42:13
+10434796|COMPLETED|0:0|2026-09-14T08:19:12

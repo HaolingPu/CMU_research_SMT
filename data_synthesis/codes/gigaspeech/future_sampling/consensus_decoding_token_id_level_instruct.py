@@ -149,6 +149,17 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--contrastive-notes", action="store_true",
                    help="v3 JSON only: each contrastive item must also name the reading it resolves "
                         "(object with suffix and resolves); the note is kept in the audit, not in the future.")
+    p.add_argument("--oracle-future-vote", action="store_true",
+                   help="Let the true source continuation cast a vote as future N+1 (implies "
+                        "--oracle-future-audit). NOTE: with --min-voters-ratio 1.0 this gives one "
+                        "draw the same veto power as the whole sampled set.")
+    p.add_argument("--probe-temperature", type=float, default=0.0,
+                   help="Sampling temperature on the probe /completions request. 0.0 (default) "
+                        "keeps the historical greedy/unscaled distribution.")
+    p.add_argument("--probe-top-p", type=float, default=0.0,
+                   help="top_p on the probe request; 0 = omit.")
+    p.add_argument("--probe-top-k", type=int, default=0,
+                   help="top_k on the probe request; 0 = omit.")
     p.add_argument("--oracle-future-audit", action="store_true",
                    help="Audit only, never changes a commit: probe the TRUE source continuation "
                         "alongside the sampled futures and record whether it would have vetoed the "
@@ -1407,6 +1418,9 @@ def batch_get_next_token_distributions(
     api_timeout: float = 120.0,
     target_lang: str = "Chinese",
     min_logprobs: int = 0,
+    probe_temperature: float = 0.0,
+    probe_top_p: float = 0.0,
+    probe_top_k: int = 0,
     shared_first: bool = False,
 ) -> List[Tuple[Dict[int, float], Dict[str, Any]]]:
 # Step 1: 用 chat template 把翻译指令编码成 token IDs
@@ -1435,11 +1449,19 @@ def batch_get_next_token_distributions(
         "model": api_model,
         "prompt": prompts,
         "max_tokens": 1,
-        "temperature": 0.0,
+        "temperature": probe_temperature,
         "logprobs": logprobs_n,
         "return_tokens_as_token_ids": True,
         "return_token_ids": True,
     }
+    # Only sent when explicitly asked for, so the historical request shape is unchanged
+    # by default. These reshape the *reported distribution* the consensus vote reads --
+    # they do not make the probe "sample", because max_tokens=1 and the code consumes
+    # top_logprobs, never the drawn token.
+    if probe_top_p and probe_top_p > 0:
+        payload["top_p"] = probe_top_p
+    if probe_top_k and probe_top_k > 0:
+        payload["top_k"] = probe_top_k
     data = _http_json(f"{normalize_api_base(api_base)}/completions", payload=payload, timeout=api_timeout) #call instruct model，传token ID列表，只生成1个token，拿top-k logprobs分布
     choices = data.get("choices", []) #vllm做batch处理，每个choice对应一个future的next-token分布
     results: List[Tuple[Dict[int, float], Dict[str, Any]]] = []
@@ -1693,6 +1715,10 @@ def extend_pending_tokens(
     future_join_mode: str = "space",
     probe_shared_first: bool = False,
     oracle_future: str = "",
+    oracle_votes: bool = False,
+    probe_temperature: float = 0.0,
+    probe_top_p: float = 0.0,
+    probe_top_k: int = 0,
 ) -> Tuple[List[int], List[Dict[str, Any]]]:
     pending_token_ids: List[int] = []
     grow_logs: List[Dict[str, Any]] = []
@@ -1707,6 +1733,11 @@ def extend_pending_tokens(
         n_voting = len(full_sources)
         if oracle_future:
             full_sources.append(join_future_to_source(source_observed, oracle_future, future_join_mode))
+            if oracle_votes:
+                # The oracle is future N+1: it counts toward num_futures, so under
+                # min_voters_ratio=1.0 the true continuation must also agree before a
+                # token can commit.
+                n_voting = len(full_sources)
         probe_started = time.perf_counter()
 
         batch_results = batch_get_next_token_distributions(
@@ -1722,23 +1753,36 @@ def extend_pending_tokens(
             target_lang=target_lang,
             min_logprobs=soft_vote_top_k,
             shared_first=probe_shared_first,
+            probe_temperature=probe_temperature,
+            probe_top_p=probe_top_p,
+            probe_top_k=probe_top_k,
         )
 
-        oracle_result = batch_results[n_voting] if oracle_future and len(batch_results) > n_voting else None
+        if oracle_future and oracle_votes:
+            oracle_result = batch_results[n_voting - 1] if len(batch_results) >= n_voting else None
+        else:
+            oracle_result = batch_results[n_voting] if oracle_future and len(batch_results) > n_voting else None
         batch_results = batch_results[:n_voting]
 
         distributions: List[Dict[int, float]] = []
         per_future: List[Dict[str, Any]] = []
+        # When the oracle votes it is voter N+1, so batch_results is one longer than
+        # `futures`. Label by position against a list that includes it, or `futures[i]`
+        # runs off the end on the last voter.
+        voter_labels = list(futures)
+        if oracle_future and oracle_votes:
+            voter_labels.append(f"[oracle] {oracle_future}")
         for i, (dist, dist_debug) in enumerate(batch_results):
+            label = voter_labels[i] if i < len(voter_labels) else f"[voter {i}]"
             if not dist:
                 grow_logs.append({"step": step_idx, "stop": "empty_distribution",
-                                  "future": futures[i], "dist_debug": dist_debug})
+                                  "future": label, "dist_debug": dist_debug})
                 return pending_token_ids, grow_logs
             distributions.append(dist)
             # select 3 policies: topk, topp, minp
             candidate_ids = _select_candidates(dist, top_p=top_p, min_p=min_p, top_k=soft_vote_top_k)
             per_future.append({
-                "future": futures[i],
+                "future": label,
                 "candidate_texts": [_single_token_text(instruct_tokenizer, t) for t in candidate_ids],
                 "candidate_probs": [dist.get(t, 0.0) for t in candidate_ids],
                 "num_candidates": len(candidate_ids),
@@ -1760,7 +1804,8 @@ def extend_pending_tokens(
         oracle_audit: Optional[Dict[str, Any]] = None
         if oracle_result is not None:
             odist = oracle_result[0] or {}
-            oracle_audit = {"oracle_future": oracle_future, "has_dist": bool(odist)}
+            oracle_audit = {"oracle_future": oracle_future, "has_dist": bool(odist),
+                            "voted": bool(oracle_votes)}
             if odist:
                 ocands = set(_select_candidates(odist, top_p=top_p, min_p=min_p, top_k=soft_vote_top_k))
                 otop = max(odist, key=odist.get)
@@ -2170,9 +2215,25 @@ def run_one_utterance(
             for line in format_raw_future_groups(future_audit):
                 _vlog(verbose_log_file, line)
         _vlog(verbose_log_file, f"[Step 1-2] future_sampling total={len(futures)}")
+        # The true source continuation. Computed here (not inline at the probe call) so the
+        # verbose log can list it alongside the sampled futures -- the review bundle builds
+        # its future list by parsing these group lines, so anything not logged here is
+        # invisible downstream even when it voted.
+        oracle_future_text = (
+            oracle_future_suffix(source_units, source_observed_full)
+            if (getattr(args, "oracle_future_audit", False)
+                or getattr(args, "oracle_future_vote", False))
+            else ""
+        )
         if verbose_log_file is not None:
             for line in format_selected_future_groups(futures, future_infos):
                 _vlog(verbose_log_file, line)
+            if oracle_future_text:
+                mode = "oracle"
+                _vlog(verbose_log_file,
+                      f"[Selected candidates] [ORACLE] source continuation | {mode} | "
+                      f"model=oracle mode={mode} count=1")
+                _vlog(verbose_log_file, f"  01. {oracle_future_text!r}")
 
         if len(futures) <= 3: #future太少无法做共识，等待更多源语言输入
             target_deltas.append("")
@@ -2200,8 +2261,11 @@ def run_one_utterance(
             soft_vote_threshold=args.soft_vote_threshold,
             min_voters_ratio=args.min_voters_ratio,
             probe_shared_first=args.probe_prompt_order == "shared-first",
-            oracle_future=(oracle_future_suffix(source_units, source_observed_full)
-                           if getattr(args, "oracle_future_audit", False) else ""),
+            oracle_future=oracle_future_text,
+            oracle_votes=getattr(args, "oracle_future_vote", False),
+            probe_temperature=args.probe_temperature,
+            probe_top_p=args.probe_top_p,
+            probe_top_k=args.probe_top_k,
         )
         _vlog(verbose_log_file, f"[Timing] probe_batches={sum(1 for g in grow_logs if 'elapsed_s' in g)} "
                                 f"total={sum(g.get('elapsed_s', 0.0) for g in grow_logs):.2f}s")
@@ -2244,6 +2308,11 @@ def run_one_utterance(
                         probs = pf.get("candidate_probs", [])
                         pairs = ", ".join(f"{t!r}:{p:.3f}" for t, p in zip(texts, probs))
                         _vlog(verbose_log_file, f"    future[{idx}] candidates={len(texts)}: [{pairs}]")
+                oa = gl.get("oracle_audit")
+                if oa:
+                    # One machine-parseable line per step so the audit can be aggregated
+                    # without re-parsing the human-readable block above.
+                    _vlog(verbose_log_file, f"  [ORACLE] {json.dumps({'step': step, **oa}, ensure_ascii=False)}")
 
         new_committed, delta, committed_delta_token_ids, finalize_meta = finalize_external_commit( #修剪pending tokens，只提交解码后没有乱码的前缀部分
             tokenizer=instruct_tokenizer,
@@ -2287,6 +2356,11 @@ def run_one_utterance(
             "sentence_end_completion": args.sentence_end_completion,
             "sentence_end_boundary_mode": args.sentence_end_boundary_mode,
             "sentence_end_punctuation": args.sentence_end_punctuation,
+            "oracle_future_audit": bool(getattr(args, "oracle_future_audit", False)),
+            "oracle_future_vote": bool(getattr(args, "oracle_future_vote", False)),
+            "probe_temperature": args.probe_temperature,
+            "probe_top_p": args.probe_top_p,
+            "probe_top_k": args.probe_top_k,
         },
         "boundary_audit": boundary_audit,
         "sampling_audit": sampling_audit,

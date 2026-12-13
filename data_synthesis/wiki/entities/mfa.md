@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/find_bad_json_gigaspeech.py
   - ../outputs/mfa_corpus/
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-11-18
 ---
 
 # MFA (Montreal Forced Aligner)
@@ -24,3 +24,6 @@ Distinct from [[segale-alignment]] (token-to-segment) — MFA is audio-to-text.
 
 ## Sources
 - code: `../codes/gigaspeech/find_bad_json_gigaspeech.py`; outputs `../outputs/mfa_*`
+
+## See also
+- [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): word end times for TTS audio and mined clips (chunk gap from END times)

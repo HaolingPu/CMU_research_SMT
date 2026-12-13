@@ -1,0 +1,429 @@
+<title>Consensus Case Profiler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F5F6F8; --panel:#FFFFFF; --panel-2:#EEF0F3; --ink:#1A1D24; --muted:#5D6673; --faint:#8A929D;
+  --line:#DCE0E6; --line-strong:#B9C0C9; --focus:#1A1D24;
+  --ins-bg:#E6F1FB; --ins-ink:#0C447C; --miss:#D85A30;
+  --sp1-bg:#FBE7B3; --sp1-ink:#633806; --sp2-bg:#F5C4B3; --sp2-ink:#712B13; --sp3-bg:#F09595; --sp3-ink:#501313;
+  --ok:#0F6E56; --warn:#BA7517;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",Menlo,Consolas,monospace;
+  --zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --radius:6px;
+  --c-v5:#d62728; --c-v4:#9467bd; --c-hibiki:#1f77b4; --c-wordalign:#8c564b; --c-smc:#2ca02c; --c-east:#ff7f0e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#14161A; --panel:#1C1F25; --panel-2:#252930; --ink:#E7E9EE; --muted:#A0A8B3; --faint:#7A8390;
+    --line:#2B3038; --line-strong:#3E4650; --focus:#E7E9EE;
+    --ins-bg:#0C2E4F; --ins-ink:#B5D4F4; --miss:#F0997B; --ok:#5DCAA5; --warn:#EF9F27;
+    --sp1-bg:#4A3A10; --sp1-ink:#FAC775; --sp2-bg:#5A2A1A; --sp2-ink:#F5C4B3; --sp3-bg:#6A1F1F; --sp3-ink:#F7C1C1;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#14161A; --panel:#1C1F25; --panel-2:#252930; --ink:#E7E9EE; --muted:#A0A8B3; --faint:#7A8390;
+  --line:#2B3038; --line-strong:#3E4650; --focus:#E7E9EE;
+  --ins-bg:#0C2E4F; --ins-ink:#B5D4F4; --miss:#F0997B; --ok:#5DCAA5; --warn:#EF9F27;
+  --sp1-bg:#4A3A10; --sp1-ink:#FAC775; --sp2-bg:#5A2A1A; --sp2-ink:#F5C4B3; --sp3-bg:#6A1F1F; --sp3-ink:#F7C1C1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.zh{font-family:var(--zh);font-size:15px;line-height:1.8}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 20px 12px}
+.bar-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.bar h1{font-size:16px;font-weight:500;margin:0;letter-spacing:.01em}
+.bar h1 small{color:var(--muted);font-weight:400;margin-left:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin-top:10px}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctl label,.ctl .lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ctl select,.ctl input[type=text],.ctl input[type=number]{background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);padding:5px 8px;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;width:max-content}
+.seg button{background:var(--panel);border:0;padding:5px 10px;border-right:1px solid var(--line-strong)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.seg button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:5px;vertical-align:middle}
+.seg button[aria-pressed=true] .dot{background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{--c:var(--muted);display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px 3px 8px;font-size:12.5px}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.35}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 14%,var(--panel))}
+.chip[aria-pressed=true]::before{opacity:1}
+.chip .w{font-family:var(--mono);color:var(--muted);font-size:11.5px}
+.row2{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.summary{padding:14px 20px 4px;display:grid;gap:12px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:900px){.summary{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0;overflow-x:auto}
+.panel h2{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th,table.t td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t th{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;vertical-align:bottom}
+table.t th small{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:var(--faint)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t tr:last-child td{border-bottom:0}
+table.t td.sep,table.t th.sep{border-left:1px solid var(--line)}
+.sys{--c:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.sys::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+.sys .w{font-family:var(--mono);color:var(--muted);font-size:11.5px}
+.wtl{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.wtl div{display:flex;flex-direction:column}
+.wtl b{font-weight:500;font-size:20px;font-family:var(--mono)}
+.wtl span{font-size:11.5px;color:var(--muted)}
+.tagcounts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);border-radius:999px;padding:1px 9px;font-size:12px;background:var(--panel-2)}
+.tag .n{font-family:var(--mono);color:var(--muted)}
+.tag[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.tag[aria-pressed=true] .n{color:var(--panel)}
+main{padding:10px 20px 40px;display:flex;flex-direction:column;gap:12px}
+.status{color:var(--muted);font-size:13px;padding:2px 20px}
+.status .warnline{color:var(--warn)}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px 10px}
+.case-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.case-h .id{font-family:var(--mono);color:var(--ink);font-weight:500}
+.case-h .sp{flex:1}
+.case-h button{background:transparent;border:1px solid var(--line-strong);border-radius:var(--radius);padding:2px 8px;font-size:12px;color:var(--muted)}
+.src{max-width:78ch;margin:0 0 4px;font-size:14px;color:var(--ink)}
+.ref{max-width:78ch;margin:0 0 10px}
+.ref .k{display:inline-block;min-width:86px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-family:var(--sans);vertical-align:top;padding-top:3px}
+.hyps{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
+.hyp{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:10px;align-items:start}
+@media (max-width:1080px){.hyp{grid-template-columns:1fr}.hyp .m{justify-self:start}.hyp .who{flex-direction:row;gap:8px}}
+.hyp .who{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.hyp .who .exp{font-size:11px;color:var(--faint);font-family:var(--mono)}
+.hyp .txt{max-width:78ch;min-width:0}
+.hyp .m{display:grid;grid-template-columns:repeat(5,auto);gap:2px 14px;font-family:var(--mono);font-size:12.5px;white-space:nowrap;padding-top:3px}
+.hyp .m span{display:flex;flex-direction:column}
+.hyp .m i{font-style:normal;font-family:var(--sans);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.hyp .m .lead{font-weight:500}
+.hyp .m .best{color:var(--ok)}
+.hyp .m .worst{color:var(--warn)}
+.hyp.focusA .txt,.hyp.focusB .txt{padding-left:8px;box-shadow:inset 3px 0 0 var(--c)}
+mark{border-radius:2px;padding:0 1px}
+mark.ins{background:var(--ins-bg);color:var(--ins-ink)}
+mark.s1{background:var(--sp1-bg);color:var(--sp1-ink)}
+mark.s2{background:var(--sp2-bg);color:var(--sp2-ink)}
+mark.s3{background:var(--sp3-bg);color:var(--sp3-ink);text-decoration:underline;text-underline-offset:3px}
+.notes{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:none;gap:8px;flex-direction:column}
+.notes.open{display:flex}
+.notes .tags{display:flex;flex-wrap:wrap;gap:6px}
+.notes textarea{width:100%;max-width:78ch;min-height:56px;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);padding:6px 8px;resize:vertical}
+.notes .act{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.notes .act button{background:var(--ink);color:var(--panel);border:0;border-radius:var(--radius);padding:5px 12px}
+.notes .act button.sec{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.casetags{display:flex;gap:4px;flex-wrap:wrap}
+.casetags .tag{padding:0 8px;font-size:11.5px}
+.more{align-self:center;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);padding:7px 16px;margin-top:6px}
+.legend{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.65}
+.legend mark{font-family:var(--zh)}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+</style>
+
+<header class="bar">
+  <div class="bar-top">
+    <h1>Consensus Case Profiler<small>en→zh · per-sentence XCOMET-XL with its error spans · same reference sentences across systems</small></h1>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="test">Test set</label>
+      <select id="test"><option value="simul_tst_common">Simul-tst COMMON (27 talks, 2,853 sentences)</option><option value="acl_6060">ACL 60/60 dev (5 talks, 468 sentences)</option></select></div>
+    <div class="ctl"><span class="lbl">Chunk size</span>
+      <div class="seg" id="segs"><button data-seg="960" aria-pressed="false">960 ms</button><button data-seg="1920" aria-pressed="true">1920 ms</button><button data-seg="2880" aria-pressed="false">2880 ms</button><button data-seg="3840" aria-pressed="false">3840 ms</button></div></div>
+    <div class="ctl"><label for="sort">Sort cases by</label>
+      <select id="sort">
+        <option value="xcAB">XCOMET gap, A minus B (largest first)</option>
+        <option value="xcBA">XCOMET gap, B minus A (largest first)</option>
+        <option value="xcALow">XCOMET of A, lowest first</option>
+        <option value="xcAHigh">XCOMET of A, highest first</option>
+        <option value="chrfAB">chrF gap, A minus B (largest first)</option>
+        <option value="chrfBA">chrF gap, B minus A (largest first)</option>
+        <option value="laalA">LAAL of A, slowest first</option>
+        <option value="refLong">reference length, longest first</option>
+        <option value="index">talk order</option>
+      </select></div>
+    <div class="ctl"><label for="diff">Highlight</label>
+      <select id="diff"><option value="spans">XCOMET error spans</option><option value="ref">text not in the reference</option><option value="A">text not in system A's output</option><option value="none">nothing</option></select></div>
+  </div>
+  <div class="row2">
+    <div class="ctl"><span class="lbl">Systems shown · click to toggle</span><div class="chips" id="chips"></div></div>
+    <div class="ctl"><label for="fa">A</label><select id="fa"></select></div>
+    <div class="ctl"><label for="fb">B</label><select id="fb"></select></div>
+    <div class="ctl"><label for="q">Search text</label><input id="q" type="text" placeholder="source, reference or hypothesis" size="26"></div>
+    <div class="ctl"><label for="doc">Talk</label><select id="doc"><option value="all">all talks</option></select></div>
+    <div class="ctl"><label for="minlen">Min. reference chars</label><input id="minlen" type="number" min="0" value="0" style="width:90px"></div>
+    <div class="ctl"><span class="lbl">Tagged</span><div class="seg" id="tagged"><button data-v="all" aria-pressed="true">all</button><button data-v="yes" aria-pressed="false">only tagged</button><button data-v="no" aria-pressed="false">untagged</button></div></div>
+    <div class="ctl"><span class="lbl">Export</span><div><button class="more" id="copytsv" style="margin:0;padding:5px 12px">Copy visible cases as TSV</button></div></div>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="panel"><h2>Systems at this test set and chunk size</h2><div id="sumtable"></div>
+    <div class="legend">Corpus BLEU is computed once over the whole test set, the way the results tables report it, so it ignores the filters. Everything else is a mean over the filtered sentences. XCOMET-XL is scored per sentence with the reference; averaged over all sentences it reproduces the corpus XCOMET. Reference-free XCOMET judges each output against the English source alone, available at 1920 ms. Sentence BLEU is not shown: it is unreliable on single sentences.<br>Error spans marked by XCOMET: <mark class="s1">minor</mark> <mark class="s2">major</mark> <mark class="s3">critical</mark>. With a text comparison selected, <mark class="ins">marked</mark> text is what the output contains that the comparison text does not.</div></div>
+  <div class="panel"><h2 id="wtlh">A against B, per sentence</h2><div class="wtl" id="wtl"></div><h2 style="margin-top:12px">Tags in this selection · click to filter</h2><div class="tagcounts" id="tagcounts"></div><div id="dbstate" class="legend"></div></div>
+</section>
+<div class="status" id="status"></div>
+<main id="cases"></main>
+
+<script>
+(function(){
+const FAMILY = {"Consensus v5":"--c-v5","Consensus v4":"--c-v4","Hibiki":"--c-hibiki","Word-align":"--c-wordalign","Simul-MuST-C":"--c-smc","EAST-even":"--c-east"};
+const ALL_SYSTEMS = [
+  {key:"v5_w02",family:"Consensus v5",weight:"w0.2"},{key:"v5_w05",family:"Consensus v5",weight:"w0.5"},
+  {key:"v4_w02",family:"Consensus v4",weight:"w0.2"},{key:"v4_w05",family:"Consensus v4",weight:"w0.5"},
+  {key:"hibiki_w02",family:"Hibiki",weight:"w0.2"},{key:"hibiki_w05",family:"Hibiki",weight:"w0.5"},
+  {key:"wordalign_w02",family:"Word-align",weight:"w0.2"},{key:"wordalign_w05",family:"Word-align",weight:"w0.5"},
+  {key:"smc_w02",family:"Simul-MuST-C",weight:"w0.2"},{key:"smc_w05",family:"Simul-MuST-C",weight:"w0.5"},
+  {key:"east_w02",family:"EAST-even",weight:"w0.2"},{key:"east_w05",family:"EAST-even",weight:"w0.5"}];
+const DEFAULT_TAGS = ["word choice / register","word order","omission","addition / hallucination","meaning inverted","segmentation / punctuation","entity / number","repetition / loop","empty output","good match"];
+const PAGE = 40;
+const state = {test:"simul_tst_common",seg:1920,shown:new Set(["v5_w02","hibiki_w02","wordalign_w02"]),A:"v5_w02",B:"hibiki_w02",sort:"xcAB",diff:"spans",q:"",doc:"all",minLen:0,tagged:"all",tagFilter:"",page:1};
+let data = null, notes = {}, db = null, dbReady = false;
+const $ = (s)=>document.querySelector(s);
+const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sysMeta = (k)=>ALL_SYSTEMS.find(s=>s.key===k);
+const colorVar = (k)=>"var("+FAMILY[sysMeta(k).family]+")";
+const caseId = (i)=>state.test+"_"+state.seg+"_"+i;
+const hasX = (k)=>!!(data && data.xcomet && data.xcomet[k]);
+const hasQ = (k)=>!!(data && data.qe && data.qe[k]);
+
+function loadData(test, seg){
+  const key = test+"/"+seg;
+  window.CASEDATA = window.CASEDATA || {};
+  if (window.CASEDATA[key]) return Promise.resolve(window.CASEDATA[key]);
+  return new Promise((resolve,reject)=>{
+    const s = document.createElement("script");
+    s.src = "data/"+test+"_"+seg+".js";
+    s.onload = ()=> window.CASEDATA[key] ? resolve(window.CASEDATA[key]) : reject(new Error("The data file loaded but held no cases."));
+    s.onerror = ()=> reject(new Error("Could not load data/"+test+"_"+seg+".js."));
+    document.head.appendChild(s);
+  });
+}
+
+function lcsMask(a, b){
+  const n=a.length, m=b.length;
+  if(!n) return [];
+  if(!m) return new Array(n).fill(false);
+  const W=m+1, dp=new Uint16Array((n+1)*W);
+  for(let i=1;i<=n;i++){const ai=a[i-1];for(let j=1;j<=m;j++){dp[i*W+j]= ai===b[j-1] ? dp[(i-1)*W+j-1]+1 : Math.max(dp[(i-1)*W+j],dp[i*W+j-1]);}}
+  const mask=new Array(n).fill(false); let i=n,j=m;
+  while(i>0&&j>0){ if(a[i-1]===b[j-1]){mask[i-1]=true;i--;j--;} else if(dp[(i-1)*W+j]>=dp[i*W+j-1]) i--; else j--; }
+  return mask;
+}
+function renderRuns(chars, cls){
+  let out="", cur="";
+  for(let i=0;i<chars.length;i++){
+    const c=cls[i]||"";
+    if(c!==cur){ if(cur) out+="</mark>"; if(c) out+='<mark class="'+c+'">'; cur=c; }
+    out+=esc(chars[i]);
+  }
+  if(cur) out+="</mark>";
+  return out;
+}
+function highlightDiff(text, base){
+  const chars=[...text]; const mask=lcsMask(chars,[...base]);
+  return renderRuns(chars, chars.map((c,i)=> (!mask[i] && !/[\s,.，。、！？!?:;；：“”"'()（）\-—]/.test(c)) ? "ins" : ""));
+}
+function highlightSpans(text, spans){
+  const chars=[...text]; const sev=new Array(chars.length).fill(0);
+  for(const [s,e,v] of spans||[]) for(let i=s;i<e&&i<chars.length;i++) sev[i]=Math.max(sev[i],v);
+  return renderRuns(chars, sev.map(v=> v? "s"+v : ""));
+}
+
+function shownSystems(){ return data.systems.filter(s=>state.shown.has(s.key)); }
+function primary(k,i){ return hasX(k)? data.xcomet[k][i] : null; }
+function filtered(){
+  const q=state.q.trim().toLowerCase(); const shown=shownSystems();
+  const out=[];
+  for(let i=0;i<data.n;i++){
+    if(state.doc!=="all" && data.doc[i]!==+state.doc) continue;
+    if(data.ref[i].length<state.minLen) continue;
+    const nt=notes[caseId(i)]; const has = !!(nt && ((nt.tags&&nt.tags.length)||(nt.note&&nt.note.trim())));
+    if(state.tagged==="yes"&&!has) continue;
+    if(state.tagged==="no"&&has) continue;
+    if(state.tagFilter && !(nt&&nt.tags&&nt.tags.includes(state.tagFilter))) continue;
+    if(q){
+      let hit=data.src[i].toLowerCase().includes(q)||data.ref[i].includes(q);
+      if(!hit) for(const s of shown){ if((data.hyp[s.key][i]||"").includes(q)){hit=true;break;} }
+      if(!hit) continue;
+    }
+    out.push(i);
+  }
+  const A=state.A, B=state.B;
+  const useX = hasX(A)&&hasX(B);
+  const g=(k,i,m)=> m==="x" ? (hasX(k)? data.xcomet[k][i] : data.chrf[k][i]/100) : (data[m][k]? data[m][k][i] : 0);
+  const cmp = {
+    xcAB:(x,y)=>(g(A,y,"x")-g(B,y,"x"))-(g(A,x,"x")-g(B,x,"x")),
+    xcBA:(x,y)=>(g(B,y,"x")-g(A,y,"x"))-(g(B,x,"x")-g(A,x,"x")),
+    xcALow:(x,y)=>g(A,x,"x")-g(A,y,"x"),
+    xcAHigh:(x,y)=>g(A,y,"x")-g(A,x,"x"),
+    chrfAB:(x,y)=>(g(A,y,"chrf")-g(B,y,"chrf"))-(g(A,x,"chrf")-g(B,x,"chrf")),
+    chrfBA:(x,y)=>(g(B,y,"chrf")-g(A,y,"chrf"))-(g(B,x,"chrf")-g(A,x,"chrf")),
+    laalA:(x,y)=>((data.laal[A]&&data.laal[A][y])||-1e9)-((data.laal[A]&&data.laal[A][x])||-1e9),
+    refLong:(x,y)=>data.ref[y].length-data.ref[x].length,
+    index:(x,y)=>x-y }[state.sort];
+  out.sort(cmp);
+  out.usedChrfFallback = state.sort.startsWith("xc") && !useX;
+  return out;
+}
+
+function mean(arr){ const v=arr.filter(x=>x!=null&&!Number.isNaN(x)); return v.length? v.reduce((a,b)=>a+b,0)/v.length : null; }
+function fmt(x,d){ return x==null?"–":x.toFixed(d); }
+
+function renderSummary(idx){
+  const shown=shownSystems();
+  let h='<table class="t"><thead><tr><th>system</th><th>corpus BLEU<small>whole test set</small></th><th class="sep">XCOMET<small>mean, filtered</small></th><th>XCOMET no ref<small>mean, filtered</small></th><th>chrF<small>mean, filtered</small></th><th>LAAL ms</th><th>length</th><th>empty</th></tr></thead><tbody>';
+  for(const s of shown){
+    const k=s.key, c=(data.corpus||{})[k];
+    const xc = hasX(k)? mean(idx.map(i=>data.xcomet[k][i])) : null;
+    const qe = hasQ(k)? mean(idx.map(i=>data.qe[k][i])) : null;
+    const chrf=mean(idx.map(i=>data.chrf[k][i])), laal=mean(idx.map(i=>data.laal[k][i]));
+    const len=mean(idx.map(i=>data.ref[i].length? data.hyp[k][i].length/data.ref[i].length : null));
+    const empty=idx.filter(i=>!data.hyp[k][i].trim()).length;
+    h+='<tr><td><span class="sys" style="--c:'+colorVar(k)+'">'+esc(s.family)+' <span class="w">'+esc(s.weight)+'</span></span></td><td class="num">'+(c?c.bleu.toFixed(1):"–")+'</td><td class="num sep">'+fmt(xc,4)+'</td><td class="num">'+fmt(qe,4)+'</td><td class="num">'+fmt(chrf,1)+'</td><td class="num">'+(laal==null?"–":Math.round(laal))+'</td><td class="num">'+fmt(len,2)+'</td><td class="num">'+empty+'</td></tr>';
+  }
+  h+='</tbody></table>';
+  $("#sumtable").innerHTML = shown.length? h : '<div class="empty">No systems selected. Turn one on above.</div>';
+  const A=state.A,B=state.B; let w=0,t=0,l=0;
+  const useX=hasX(A)&&hasX(B);
+  for(const i of idx){
+    const d = useX? data.xcomet[A][i]-data.xcomet[B][i] : (data.chrf[A][i]-data.chrf[B][i])/100;
+    const m = useX? 0.02 : 0.01;
+    if(d>m) w++; else if(d<-m) l++; else t++;
+  }
+  const nm=(k)=>{const m=sysMeta(k);return esc(m.family)+" "+esc(m.weight);};
+  $("#wtlh").textContent = useX? "A against B on XCOMET, per sentence" : "A against B on chrF, per sentence";
+  $("#wtl").innerHTML='<div><b>'+w+'</b><span>A better (by '+(useX?"0.02 XCOMET":"1 chrF")+' or more)</span></div><div><b>'+t+'</b><span>within that margin</span></div><div><b>'+l+'</b><span>B better</span></div><div><span>A = '+nm(A)+'<br>B = '+nm(B)+'<br>'+idx.length+' of '+data.n+' sentences</span></div>';
+  const counts={};
+  for(const i of idx){ const nt=notes[caseId(i)]; if(nt&&nt.tags) for(const tg of nt.tags) counts[tg]=(counts[tg]||0)+1; }
+  const tags=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  $("#tagcounts").innerHTML = tags.length? tags.map(tg=>'<button class="tag" data-tag="'+esc(tg)+'" aria-pressed="'+(state.tagFilter===tg)+'">'+esc(tg)+' <span class="n">'+counts[tg]+'</span></button>').join("") : '<span class="legend">No tags yet. Open a case with "Tag / note".</span>';
+  $("#tagcounts").querySelectorAll("button").forEach(b=>b.onclick=()=>{state.tagFilter = state.tagFilter===b.dataset.tag? "" : b.dataset.tag; state.page=1; render();});
+}
+
+function metricCell(label, val, cls){ return '<span><i>'+label+'</i><b class="'+(cls||"")+'" style="font-weight:'+(cls&&cls.includes("lead")?500:400)+'">'+val+'</b></span>'; }
+function renderCase(i){
+  const shown=shownSystems();
+  const anyX = shown.some(s=>hasX(s.key));
+  const vals=shown.map(s=> anyX? (hasX(s.key)? data.xcomet[s.key][i] : null) : data.chrf[s.key][i]).filter(v=>v!=null);
+  const best=Math.max(...vals), worst=Math.min(...vals);
+  const nt=notes[caseId(i)]||{}; const tags=nt.tags||[];
+  let h='<article class="case" data-i="'+i+'"><div class="case-h"><span class="id">#'+i+'</span><span>'+esc(data.docs[data.doc[i]]||("talk "+data.doc[i]))+' · sentence '+data.sid[i]+'</span><span class="num">'+(data.src_ms[i]/1000).toFixed(1)+' s</span><span class="num">ref '+data.ref[i].length+' chars</span><span class="casetags">'+tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</span>'+(nt.note&&nt.note.trim()? '<span title="'+esc(nt.note)+'">note</span>':'')+'<span class="sp"></span><button data-act="note">Tag / note</button></div>';
+  h+='<p class="src">'+esc(data.src[i])+'</p>';
+  h+='<p class="ref zh"><span class="k">reference</span>'+esc(data.ref[i])+'</p><div class="hyps">';
+  for(const s of shown){
+    const k=s.key, hyp=data.hyp[k][i], la=data.laal[k][i];
+    const xc = hasX(k)? data.xcomet[k][i] : null, qe = hasQ(k)? data.qe[k][i] : null, c=data.chrf[k][i];
+    const len=data.ref[i].length? (hyp.length/data.ref[i].length).toFixed(2):"–";
+    const cls = k===state.A?"focusA": k===state.B?"focusB":"";
+    let body;
+    if(!hyp.trim()) body='<span style="color:var(--miss)">(empty output)</span>';
+    else if(state.diff==="spans") body = hasX(k)? highlightSpans(hyp, data.spans[k][i]) : esc(hyp);
+    else if(state.diff==="ref") body = highlightDiff(hyp, data.ref[i]);
+    else if(state.diff==="A" && k!==state.A && data.hyp[state.A]) body = highlightDiff(hyp, data.hyp[state.A][i]);
+    else body = esc(hyp);
+    const score = anyX? xc : c;
+    const mark = shown.length>1 && score!=null ? (score===best?"best":(score===worst?"worst":"")) : "";
+    h+='<div class="hyp '+cls+'" style="--c:'+colorVar(k)+'"><div class="who"><span class="sys" style="--c:'+colorVar(k)+'">'+esc(s.family)+' <span class="w">'+esc(s.weight)+'</span></span>'+(k===state.A?'<span class="exp">A</span>':k===state.B?'<span class="exp">B</span>':'')+'</div>';
+    h+='<div class="txt zh">'+body+'</div>';
+    h+='<div class="m">'+metricCell("XCOMET",xc==null?"–":xc.toFixed(3),"lead "+(anyX?mark:""))+metricCell("no ref",qe==null?"–":qe.toFixed(3))+metricCell("chrF",c.toFixed(1),anyX?"":mark)+metricCell("LAAL",la==null?"–":la)+metricCell("length",len)+'</div></div>';
+  }
+  h+='</div><div class="notes" id="notes-'+i+'"><div class="tags">'+DEFAULT_TAGS.concat(tags.filter(t=>!DEFAULT_TAGS.includes(t))).map(t=>'<button class="tag" data-tag="'+esc(t)+'" aria-pressed="'+tags.includes(t)+'">'+esc(t)+'</button>').join("")+'<input type="text" placeholder="new tag, press Enter" data-newtag style="border:1px solid var(--line-strong);border-radius:999px;padding:1px 9px;font-size:12px;background:var(--panel)"></div><textarea data-note placeholder="What differs here? Meaning, word choice, order, what XCOMET flagged, what the reference expects…">'+esc(nt.note||"")+'</textarea><div class="act"><button data-act="save">Save</button><button class="sec" data-act="clear">Clear</button><span data-msg></span></div></div></article>';
+  return h;
+}
+
+function bindCase(el){
+  const i=+el.dataset.i, panel=el.querySelector(".notes");
+  el.querySelector('[data-act="note"]').onclick=()=>panel.classList.toggle("open");
+  panel.querySelectorAll(".tag").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"));
+  const newtag=panel.querySelector("[data-newtag]");
+  newtag.onkeydown=(e)=>{ if(e.key==="Enter"&&newtag.value.trim()){ const t=newtag.value.trim(); newtag.value=""; const b=document.createElement("button"); b.className="tag"; b.dataset.tag=t; b.setAttribute("aria-pressed","true"); b.textContent=t; b.onclick=()=>b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"); newtag.before(b);} };
+  panel.querySelector('[data-act="save"]').onclick=async()=>{
+    const tags=[...panel.querySelectorAll(".tag[aria-pressed=true]")].map(b=>b.dataset.tag);
+    const note=panel.querySelector("[data-note]").value;
+    await saveNote(caseId(i),{tags,note,test:state.test,seg:state.seg,index:i,updated:new Date().toISOString()}, panel.querySelector("[data-msg]"));
+    render(false);
+  };
+  panel.querySelector('[data-act="clear"]').onclick=async()=>{ await saveNote(caseId(i),null,panel.querySelector("[data-msg]")); render(false); };
+}
+
+let current=[];
+function render(reset){
+  if(!data) return;
+  if(reset!==false) state.page=1;
+  current=filtered();
+  renderSummary(current);
+  const main=$("#cases"); const upto=Math.min(current.length,state.page*PAGE);
+  let h=""; for(let n=0;n<upto;n++) h+=renderCase(current[n]);
+  if(!current.length) h='<div class="empty">No sentences match these filters. Clear the search or lower the minimum length.</div>';
+  if(upto<current.length) h+='<button class="more" id="more">Show '+Math.min(PAGE,current.length-upto)+' more · '+upto+' of '+current.length+'</button>';
+  main.innerHTML=h;
+  main.querySelectorAll(".case").forEach(bindCase);
+  const more=$("#more"); if(more) more.onclick=()=>{state.page++; render(false); more.scrollIntoView({block:"start"});};
+  const noX = !data.systems.some(s=>hasX(s.key));
+  $("#status").innerHTML = esc(data.label)+" · "+state.seg+" ms · "+current.length+" sentences after filters · sorted by "+esc($("#sort").selectedOptions[0].textContent)
+    + (noX? ' · <span class="warnline">XCOMET not computed yet at this chunk size, so XCOMET sorts fall back to chrF</span>' : (current.usedChrfFallback? ' · <span class="warnline">A or B has no XCOMET here, so the sort uses chrF</span>' : ""));
+}
+
+function buildControls(){
+  const chips=$("#chips"); chips.innerHTML="";
+  for(const s of ALL_SYSTEMS){
+    const avail = data && data.systems.some(x=>x.key===s.key);
+    const b=document.createElement("button"); b.className="chip"; b.style.setProperty("--c",colorVar(s.key)); b.setAttribute("aria-pressed", String(avail&&state.shown.has(s.key)));
+    b.innerHTML=esc(s.family)+' <span class="w">'+esc(s.weight)+'</span>'; b.disabled=!avail; b.title=avail?(hasX(s.key)?"":"no per-sentence XCOMET at this chunk size"):"not evaluated at this chunk size";
+    b.onclick=()=>{ if(state.shown.has(s.key)) state.shown.delete(s.key); else state.shown.add(s.key); b.setAttribute("aria-pressed",String(state.shown.has(s.key))); render(); };
+    chips.appendChild(b);
+  }
+  for(const id of ["#fa","#fb"]){ const sel=$(id); sel.innerHTML=""; for(const s of ALL_SYSTEMS){ if(data&&!data.systems.some(x=>x.key===s.key)) continue; const o=document.createElement("option"); o.value=s.key; o.textContent=s.family+" "+s.weight+(hasX(s.key)?"":" (no XCOMET)"); sel.appendChild(o);} sel.value = id==="#fa"? state.A : state.B; if(!sel.value){ sel.selectedIndex=0; if(id==="#fa") state.A=sel.value; else state.B=sel.value; } }
+  const doc=$("#doc"); doc.innerHTML='<option value="all">all talks</option>'; if(data) data.docs.forEach((d,j)=>{const o=document.createElement("option"); o.value=String(j); o.textContent=d; doc.appendChild(o);}); doc.value=state.doc;
+}
+
+async function switchData(){
+  $("#status").textContent="Loading "+state.test+" at "+state.seg+" ms…"; $("#cases").innerHTML="";
+  try{ data = await loadData(state.test,state.seg); }
+  catch(e){ $("#status").textContent=e.message; return; }
+  for(const k of [...state.shown]) if(!data.hyp[k]) state.shown.delete(k);
+  if(!data.hyp[state.A]) state.A=data.systems[0].key; if(!data.hyp[state.B]) state.B=(data.systems[1]||data.systems[0]).key;
+  buildControls(); render();
+}
+
+async function initNotes(){
+  try{ const local=JSON.parse(localStorage.getItem("notes")||"{}"); notes=local; }catch(e){}
+  try{ db = await claude.use("db"); }catch(e){ db=null; }
+  if(db){
+    try{ const snap=await db.collection("notes").get(); snap.docs.forEach(d=>{ notes[d.id]=d.data(); }); dbReady=true; $("#dbstate").textContent="Tags and notes save to this page's database and are shared with anyone who can open it."; }
+    catch(e){ $("#dbstate").textContent="The database is unavailable ("+(e.code||"error")+"), so tags stay in this browser."; }
+  } else { $("#dbstate").textContent="Tags stay in this browser in this view."; }
+  render(false);
+}
+async function saveNote(id, body, msgEl){
+  if(body) notes[id]=body; else delete notes[id];
+  try{ localStorage.setItem("notes",JSON.stringify(notes)); }catch(e){}
+  if(db&&dbReady){ try{ if(body) await db.doc("notes/"+id).set(body); else await db.doc("notes/"+id).delete(); if(msgEl) msgEl.textContent="Saved."; } catch(e){ if(msgEl) msgEl.textContent="Saving to the database failed ("+(e.code||"error")+"); kept in this browser."; } }
+  else if(msgEl) msgEl.textContent="Kept in this browser.";
+}
+
+$("#test").onchange=(e)=>{state.test=e.target.value; state.doc="all"; switchData();};
+$("#segs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ $("#segs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); state.seg=+b.dataset.seg; switchData(); });
+$("#sort").onchange=(e)=>{state.sort=e.target.value; render();};
+$("#diff").onchange=(e)=>{state.diff=e.target.value; render(false);};
+$("#fa").onchange=(e)=>{state.A=e.target.value; render();};
+$("#fb").onchange=(e)=>{state.B=e.target.value; render();};
+let qt; $("#q").oninput=(e)=>{clearTimeout(qt); qt=setTimeout(()=>{state.q=e.target.value; render();},200);};
+$("#doc").onchange=(e)=>{state.doc=e.target.value; render();};
+$("#minlen").onchange=(e)=>{state.minLen=+e.target.value||0; render();};
+$("#tagged").querySelectorAll("button").forEach(b=>b.onclick=()=>{ $("#tagged").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); state.tagged=b.dataset.v; render(); });
+$("#copytsv").onclick=async()=>{
+  if(!data) return; const shown=shownSystems();
+  const head=["index","talk","source","reference"].concat(shown.flatMap(s=>{const n=s.family+" "+s.weight; return [n, n+" XCOMET", n+" XCOMET no ref", n+" chrF", n+" LAAL"];})).concat(["tags","note"]);
+  const rows=[head.join("\t")];
+  for(const i of current){ const nt=notes[caseId(i)]||{}; rows.push([i,data.docs[data.doc[i]],data.src[i],data.ref[i]].concat(shown.flatMap(s=>{const k=s.key; return [data.hyp[k][i], hasX(k)?data.xcomet[k][i]:"", hasQ(k)?data.qe[k][i]:"", data.chrf[k][i], data.laal[k][i]==null?"":data.laal[k][i]];})).concat([(nt.tags||[]).join("; "),(nt.note||"").replace(/\s+/g," ")]).join("\t")); }
+  try{ await navigator.clipboard.writeText(rows.join("\n")); $("#copytsv").textContent="Copied "+current.length+" sentences"; }catch(e){ $("#copytsv").textContent="Clipboard blocked; select and copy from the page"; }
+  setTimeout(()=>$("#copytsv").textContent="Copy visible cases as TSV",2500);
+};
+buildControls(); switchData(); initNotes();
+})();
+</script>

@@ -7,12 +7,12 @@ sources:
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
   - ../codes/gigaspeech/future_sampling/scripts/qwen38/serve_qwen38_gemma_colocated.sh
 created: 2026-09-05
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Ambiguity Future Set
 
-Successor to the 5-axis sampler in [[consensus-decoding]] / [[future-sampling]]. Instead of
+Successor to the 5-axis sampler in [[consensus-timing]] / [[future-sampling]]. Instead of
 five hand-written narrative axes, one generic prompt (`future_set_v2_two_groups`) asks an
 instruction-tuned sampler for a *coordinated* numbered list: N/2 **plausible** continuations
 (the strongest local reading) and N/2 **contrastive** ones (realistic continuations that resolve
@@ -44,8 +44,19 @@ Keep rates: Gemma-4-E2B 70 % plausible / 72 % contrastive (mostly `too_short`), 
 cue-carrying futures (e.g. 9 "her/she" futures vs 0 from Gemma in `AUD0000000003_1125`),
 which is the capacity argument for a larger second sampler (Gemma-4 12B or 31B-it).
 
+## Successors (2026-09)
+- `future_set_v3_suffix_icl` (v4): prefix treated as immutable speech to continue, literal
+  suffix fit, five in-context ambiguity demonstrations (bank / her / with / knew-clause /
+  reduced passive), groups may be shorter than 10, response requested as a vLLM JSON schema
+  `{"plausible": [...], "contrastive": [...]}` after the text format broke on short prefixes
+  ([[2026-09-suffix-icl-v3-50cases]], [[2026-09-future-suffix-icl-prompt]]). Sampler context is
+  source-only and anchored at the current sentence (fixes the reset problem above).
+- Optional `resolves` note per contrastive item (`--contrastive-notes`): implemented, quality-
+  neutral on 10 cases, shrinks Qwen's contrastive group 3.8 → 2.0; **not** used in any production run.
+- v5 adds the true source continuation as one more voter next to these futures: [[oracle-future-vote]].
+
 ## Related
-- [[2026-09-ambiguity-fsetv2-40k]] (production run), [[consensus-decoding]], [[future-sampling]],
+- [[2026-09-ambiguity-fsetv2-40k]] (production run), [[consensus-timing]], [[future-sampling]],
   [[min-p-sampling]], [[majority-vote]], [[2026-06-consensus-axis5-vs-futures200]].
 
 ## Sources

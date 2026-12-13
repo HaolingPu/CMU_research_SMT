@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/scripts/segale/prepare_segale_shards.py
   - ../codes/gigaspeech/future_sampling/scripts/segale/merge_aligned_shards.py
 created: 2026-06-01
-updated: 2026-06-26
+updated: 2026-11-04
 ---
 
 # SeGALE Alignment
@@ -19,7 +19,7 @@ Files: `../codes/gigaspeech/future_sampling/scripts/segale/prepare_segale_shards
 `merge_aligned_shards.py` (merge), plus 8/24-GPU run scripts. Related word-level aligner:
 awesome-align / simalign (see [[future-sampling]]).
 
-It is also stage 2 of the canonical post-decode QE pipeline (`submit_J40k_post.sh`): align →
+It is also stage 2 of the canonical post-timing QE pipeline (`submit_J40k_post.sh`): align →
 per-sentence [[metricx]] QE-MAX≤3 → length filter, the filtering used in
 [[2026-06-qwenasr-asr-regression-periodfix]] (which found QE filtering rescues a collapsed new-asr
 seg960 from BLEU 6.9 → ~30, but cannot close the old↔new ASR gap).

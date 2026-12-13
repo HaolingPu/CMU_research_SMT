@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/experimental/consensus_decoding_present_rank.py
   - ../codes/gigaspeech/future_sampling/experimental/run_present_rank_smoke500.sbatch
 created: 2026-07-19
-updated: 2026-07-19
+updated: 2026-11-04
 status: NEGATIVE — smoke500 killed at -2.15 paired char-BLEU (2026-07-19)
 ---
 
@@ -29,7 +29,7 @@ that both the frozen reference and hibiki's targets live on. Fix plan **#2
 
 ## Design (fully ref-free)
 
-Decoder `experimental/consensus_decoding_present_rank.py` (monkeypatch of the flagship
+Timing step `experimental/consensus_decoding_present_rank.py` (monkeypatch of the flagship
 module, CLI-identical):
 - **Gate unchanged** — strict intersection of every future's top-6 candidates, exactly
   the J_40k prod config (verbose header `num_futures=20, top_k=6, min_p=0.0`; old
@@ -94,8 +94,8 @@ and the gate is the intersection of exactly those distributions.
 → Successor: [[2026-07-present-propose-gate]] — invert the roles: present
 distribution PROPOSES the candidate set, futures only VERIFY (majority support).
 
-If smoke passes: 40k decode (clone `_run_J_40k_common.sh` with the experimental
-decoder) → SEGALE + QE → convert (SAMPLE_N=12500 seed 42) → train → eval vs top5-axis5
+If smoke passes: 40k timing (clone `_run_J_40k_common.sh` with the experimental
+timing step) → SEGALE + QE → convert (SAMPLE_N=12500 seed 42) → train → eval vs top5-axis5
 + hibiki on [[acl-6060]] + Simul-tst-COMMON. Success bar unchanged: trained BLEU ≥ +2
 over top5-axis5, COMET and LAAL held.
 
@@ -111,5 +111,5 @@ over top5-axis5, COMET and LAAL held.
 
 ## Related
 [[2026-07-consensus-register-forensics]], [[2026-07-refsel-bestof5]],
-[[consensus-decoding]], [[scoreboard]], [[synthesis-bleu-not-predictive]],
+[[consensus-timing]], [[scoreboard]], [[synthesis-bleu-not-predictive]],
 [[comet-vs-bleu-ranking]].

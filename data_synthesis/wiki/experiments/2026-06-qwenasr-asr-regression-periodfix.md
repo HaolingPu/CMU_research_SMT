@@ -14,7 +14,7 @@ sources:
   - ../codes/gigaspeech/split_src_text_full_spacy.py
   - ../codes/gigaspeech/split_src_text_full_punct.py
 created: 2026-06-26
-updated: 2026-06-30
+updated: 2026-11-04
 ---
 
 # New qwenasr ASR regresses vs the old-asr 5-axis baseline; period-fix is not the cure
@@ -33,23 +33,23 @@ help on the margin but cannot make the new ASR match the old.
 
 ## ASR lineage (what "old" vs "new" mean here)
 - **OLD ASR** = `train_xl_case_robust_asr_filtered_frozen_llm_reference.tsv` (original non-Qwen ASR).
-  Decoded as the prod root `consensus_decoding_prod/J_40k` (window=1), QE-filtered via
+  Timed as the prod root `consensus_decoding_prod/J_40k` (window=1), QE-filtered via
   [[segale-alignment]]+[[metricx]] to `J_40k-segale-p24/qe3-aligned-max-full` (18,599 survivors) →
   trained as **`consensus-top5-axis5`**. **This 5-axis checkpoint IS the canonical old-asr+QE
   baseline** the user compares everything against. (Gotcha: the *current* default INPUT_TSV in
   `_run_J_40k_common.sh` is `qwenasr_filtered`, but that default was changed *after* J_40k was
-  decoded — J_40k's actual audio source is the old asr. Do not infer J_40k's ASR from the live
+  timed — J_40k's actual audio source is the old asr. Do not infer J_40k's ASR from the live
   script default.)
 - **NEW ASR** = `train_xl_case_robust_qwenasr_sentsplit_frozen_llm_reference.tsv` (Qwen-ASR + spaCy
-  sub-sentence split). Decoded as `J_40k_qwenasr_sentsplit_win3_FULL40k` (window=3, win3 dualbase),
-  the full canonical pipeline (decode 40k → period-fix → SEGALE QE-MAX≤3 → length filter → sample
-  12.5k → train), see [[consensus-decoding]] and [[dataset-conversion-pipeline]].
+  sub-sentence split). Timed as `J_40k_qwenasr_sentsplit_win3_FULL40k` (window=3, win3 dualbase),
+  the full canonical pipeline (timing 40k → period-fix → SEGALE QE-MAX≤3 → length filter → sample
+  12.5k → train), see [[consensus-timing]] and [[dataset-conversion-pipeline]].
 - The new sentsplit ASR introduces a **chunk-start period artifact**: a `target_trajectory` delta
   begins with `。！？` (3.47% of deltas), an artifact of the sub-sentence boundaries.
 
 ## The three configs (all QE-filtered)
 
-| config | checkpoint | decode | ASR |
+| config | checkpoint | timing | ASR |
 |---|---|---|---|
 | ① old asr + QE | `consensus-top5-axis5` | 5-axis, win1 | old (asr_filtered) |
 | ② new asr + QE + **pfix** | `consensus-FULL40k-win3` | win3 | new (qwenasr sentsplit) |
@@ -73,7 +73,7 @@ help on the margin but cannot make the new ASR match the old.
 The original qwenasr sub-sentence split (`split_src_text_full_spacy.py`) cut BEFORE every
 coordinating conjunction on a comma, leaving 1-content-word garbage fragments (`Editor,`, `and.`,
 `so.`). Hypothesis: this over-segmentation, not transcription, drives the residual gap. The fix
-(`_merge_short(min_words=2)`) folds sub-2-content-word fragments into a neighbour, then re-decodes
+(`_merge_short(min_words=2)`) folds sub-2-content-word fragments into a neighbour, then re-times
 the **identical** 40k rows through the **identical** win3 + pfix + QE-MAX≤3 + length + sample-12.5k
 + train pipeline. So ④ vs ② isolates the split alone (QE survivors 16,783; checkpoint
 `consensus-FULL40k-win3-splitfix`).
@@ -93,7 +93,7 @@ A pure sentence-split (⑤) was clean but coarser than old asr (3.93 vs 5.48 uni
 **clause-level** splitter (`split_src_text_full_punct.py --mode clause`, no spaCy): split on
 sentence-final punct `[.!?;。！？；]` with abbreviation/decimal guards, then at comma+clause-conjunction
 junctions, keeping the comma with the left clause — old-asr style. This matched old asr almost
-exactly: **5.3 vs 5.1 units/utt, 11.9 vs 12.3 words/unit, 1-word frags 0.01% vs 1.05%.** Re-decoded
+exactly: **5.3 vs 5.1 units/utt, 11.9 vs 12.3 words/unit, 1-word frags 0.01% vs 1.05%.** Re-timed
 the identical 40k rows through the identical win3 + pfix + QE-MAX≤3 + length + sample-12.5k + train
 pipeline (checkpoint `consensus-FULL40k-win3-clausesplit`, HF `v0-20260630-060135`).
 
@@ -112,7 +112,7 @@ config. Cleaning the split further did not recover anything; it cost BLEU. → *
 regression is NOT explained by segmentation boundary/granularity at all.** The boundary-leakage audit
 (below) correctly measured that new asr cuts mid-clause, but *fixing* that (④→⑤b) does not move eval,
 so leakage is at most a minor contributor, not the root cause. The remaining suspects are **non-split**
-factors: the decode window (**win3 vs the baseline's win1** — see open question), the qwenasr
+factors: the timing window (**win3 vs the baseline's win1** — see open question), the qwenasr
 transcription *content* itself, or the frozen-reference pairing.
 
 **Caution on ④'s seg3840 = 36.7.** That single cell now looks like an outlier: it beat ② by +2.5 and
@@ -167,7 +167,7 @@ differ → enough signal.
 
 ## Same-method corroboration (rules out "it's the win3 method's fault")
 
-①(5-axis@win1) vs ②③(win3) confounds ASR source with decode method. The **5-axis method was also
+①(5-axis@win1) vs ②③(win3) confounds ASR source with timing method. The **5-axis method was also
 run on qwenasr**, isolating ASR within one method:
 
 | 5-axis, same method | seg960 | seg1920 | seg2880 | seg3840 |
@@ -177,14 +177,14 @@ run on qwenasr**, isolating ASR within one method:
 | qwenasr no-pfix (`…-qwenasr`) | 29.5 / .732 | 32.3 / .749 | 32.9 / .746 | 32.7 / .755 |
 
 Switching to qwenasr drops **−3 to −7 BLEU** under the *same* 5-axis method — same magnitude as the
-win3 drop. → the regression travels with the **ASR data**, not the decode method. Period-fix again
+win3 drop. → the regression travels with the **ASR data**, not the timing method. Period-fix again
 buys ~+2–4 BLEU but doesn't close it. (Note: the `-qwenasr` 5-axis runs use `qwenasr_filtered`, not
 `sentsplit`; the win3 runs use `sentsplit`. Both qwenasr variants regress.)
 
 ## Findings
 
 1. **The new qwenasr ASR is the regression root cause** — a structural −4–6 BLEU / −0.05 COMET data
-   penalty vs old asr, reproduced across two decode methods (win3 and 5-axis).
+   penalty vs old asr, reproduced across two timing methods (win3 and 5-axis).
 2. **Period-fix is NOT the cure.** The 句号 artifact it removes is worth only ~+1.2 BLEU / ~0 COMET.
    It's a real, cheap polish (keep it on), but it does not explain or fix the regression. This
    **corrects the earlier hypothesis** that the period artifact was the main driver.
@@ -203,27 +203,27 @@ buys ~+2–4 BLEU but doesn't close it. (Note: the `-qwenasr` 5-axis runs use `q
    This **corrects finding-6-as-written**: cleaning the split further was the wrong lever.
 6. **Segmentation is not the root cause.** Across ④(spaCy merge) and ⑤b(clause), the split changed a
    lot and eval barely moved (and moved the *wrong* way on BLEU). The −5–7 BLEU regression is
-   **decode-window or transcription-content driven, not split-driven.** ④'s lone seg3840=36.7 is best
+   **timing-window or transcription-content driven, not split-driven.** ④'s lone seg3840=36.7 is best
    read as noise (⑤b did not reproduce it under a cleaner same-granularity split).
-7. **Sharpened open question — win1 vs win3 (the last uncontrolled confound).** ① baseline decodes at
-   **win1** (`--future-source-window-chunks=1`); every new-asr config (②③④⑤b) decodes at **win3**.
+7. **Sharpened open question — win1 vs win3 (the last uncontrolled confound).** ① baseline times at
+   **win1** (`--future-source-window-chunks=1`); every new-asr config (②③④⑤b) times at **win3**.
    Now that split is ruled out, the window is the largest un-isolated variable between ① and the new
-   runs. The clean test: re-decode a fixed new-asr manifest (⑤b clausesplit) at **win1** and compare
+   runs. The clean test: re-time a fixed new-asr manifest (⑤b clausesplit) at **win1** and compare
    to its win3 self — if win1 recovers a big slice, win3 was a real confound; if not, the residual is
    pure qwenasr transcription content. See "Open: win1 vs win3" below.
 
 ## Open: win1 vs win3 (in progress)
 
 The one variable never isolated between ① (34.9–40.1 BLEU) and every regressed new-asr run is the
-**consensus decode future-source window**: ① used `win1`, ②③④⑤b all used `win3`
-(`--future-source-window-chunks`, see [[consensus-decoding]]). The same-method 5-axis corroboration
+**consensus timing future-source window**: ① used `win1`, ②③④⑤b all used `win3`
+(`--future-source-window-chunks`, see [[consensus-timing]]). The same-method 5-axis corroboration
 (above) rules out win3-vs-5-axis *method* but NOT win1-vs-win3 *window* — both qwenasr 5-axis runs and
 all win3 runs regress, yet none of them is a win1 run on qwenasr, and ① is the only win1 run and also
 the only old-asr run, so ASR-source and window are still perfectly confounded at win1.
 
-**Test being run:** re-decode the fixed ⑤b clausesplit manifest at **win1**, identical downstream
+**Test being run:** re-time the fixed ⑤b clausesplit manifest at **win1**, identical downstream
 (pfix → QE≤3 → length → sample 12.5k → train → 4-seg eval), so `win1-clausesplit − ⑤b(win3)` isolates
-the window alone on new asr. Outcomes: (a) win1 ≫ win3 → the "regression" was substantially a decode
+the window alone on new asr. Outcomes: (a) win1 ≫ win3 → the "regression" was substantially a timing
 setting, revisit whether new asr is actually worse; (b) win1 ≈ win3 → window is neutral and the
 residual is qwenasr transcription content (frozen-reference pairing), and split/window are both dead
 ends. Result pending.
@@ -231,15 +231,15 @@ ends. Result pending.
 ## Caveats
 - Trained eval only (synthesis-time BLEU is non-predictive — memory
   `feedback_synthesis_bleu_not_predictive`).
-- ① vs ② mixes ASR source + decode method (win1/5-axis vs win3); the same-method 5-axis triple is
+- ① vs ② mixes ASR source + timing method (win1/5-axis vs win3); the same-method 5-axis triple is
   the clean ASR isolation and agrees.
 - The win1/win3 window was never isolated (see "Open: win1 vs win3"). The same-method 5-axis triple
   isolates ASR *within the 5-axis method* but leaves win1-vs-win3 confounded with ASR source, since ①
   is the only win1 run and the only old-asr run. Attacking it from the qwenasr side (qwenasr@win1) is
-  cheaper than an old-asr@win3 decode and gives the same isolation.
+  cheaper than an old-asr@win3 timing and gives the same isolation.
 - en→zh only. Standard prompt, [[checkpoint-evaluation]].
 
 ## Sources
-- [[consensus-decoding]], [[2026-06-consensus-axis5-vs-futures200]], [[segale-alignment]],
+- [[consensus-timing]], [[2026-06-consensus-axis5-vs-futures200]], [[segale-alignment]],
   [[metricx]], [[dataset-conversion-pipeline]], [[scoreboard]], [[gigaspeech]],
   [[comet-vs-bleu-ranking]], [[infinisst-omni]], [[acl-6060]]

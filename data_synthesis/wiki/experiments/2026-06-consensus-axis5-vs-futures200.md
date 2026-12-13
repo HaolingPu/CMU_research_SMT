@@ -7,12 +7,12 @@ sources:
   - scripts/train/convert2swift_consensus.py
   - ckpts/infinisst-omni/gigaspeech-zh-consensus-top5-axis5-s-bsz4/
 created: 2026-06-07
-updated: 2026-06-26
+updated: 2026-11-04
 ---
 
 # Consensus "other approaches" — 5-axis vs soft-vote vs scaling vs the futures=200 baseline
 
-**Question.** Starting from the naive [[consensus-decoding]] baseline (200 undirected futures, hard
+**Question.** Starting from the naive [[consensus-timing]] baseline (200 undirected futures, hard
 token-intersection), which modification actually improves trained quality on [[acl-6060]] en→zh?
 Three levers were tried: **directed future diversity** (5-axis), **looser commitment** (soft-vote),
 and **brute-force scaling** (more futures). All trained end-to-end and evaluated — not synthesis-time.
@@ -88,6 +88,6 @@ how much you sample or how loosely you commit.** See [[future-sampling]], [[min-
 - Figure: `scripts/debug/consensus_vs_futures200.png` (BLEU + COMET vs latency, all four).
 
 ## Sources
-- [[consensus-decoding]], [[future-sampling]], [[scoreboard]], [[comet-vs-bleu-ranking]],
+- [[consensus-timing]], [[future-sampling]], [[scoreboard]], [[comet-vs-bleu-ranking]],
   [[min-p-sampling]], [[majority-vote]], [[2026-06-consensus-post-edit-bleu]],
   [[2026-06-qwenasr-asr-regression-periodfix]], [[acl-6060]], [[infinisst-omni]]

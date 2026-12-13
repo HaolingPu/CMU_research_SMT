@@ -5,13 +5,13 @@ tags: [synthesis, ensemble]
 sources:
   - ../codes/gigaspeech/future_sampling/llm_future_sampling_majority_vote.py
 created: 2026-06-01
-updated: 2026-06-07
+updated: 2026-11-04
 ---
 
 # Majority Vote
 
 Simple ensemble selection inside [[future-sampling]]: sample multiple LLM outputs per chunk and
-commit the most common translation. A baseline alternative to [[consensus-decoding]]'s
+commit the most common translation. A baseline alternative to [[consensus-timing]]'s
 distribution-level agreement and to the [[thinking-policy]] judge.
 
 Relaxing consensus's hard token-intersection into a majority vote (the `soft-vote` variant,
@@ -21,7 +21,7 @@ see [[2026-06-consensus-axis5-vs-futures200]]. Looser commitment does not help.
 Files: `../codes/gigaspeech/future_sampling/llm_future_sampling_majority_vote.py` and a `_v2`.
 
 ## Related
-- [[future-sampling]], [[consensus-decoding]], [[2026-06-consensus-axis5-vs-futures200]].
+- [[future-sampling]], [[consensus-timing]], [[2026-06-consensus-axis5-vs-futures200]].
 
 ## Sources
 - code: `../codes/gigaspeech/future_sampling/llm_future_sampling_majority_vote*.py`

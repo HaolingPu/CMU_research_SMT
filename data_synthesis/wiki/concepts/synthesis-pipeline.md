@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/east/pipeline.sh
   - ../codes/gigaspeech/salami/pipeline.sh
 created: 2026-06-01
-updated: 2026-09-05
+updated: 2026-11-18
 ---
 
 # Synthesis Pipeline
@@ -33,11 +33,11 @@ The committed token chunks rest on a ~960ms grid (15360 samples @ 16kHz); see
 ## Method differences
 - [[east]]: English-only, no `fix_llm_raw`.
 - [[salami]]: adds `fix_llm_raw` (`--sync_zh_punct`) + salami→offline mapping + `--allow-one-word`.
-- Future methods ([[future-sampling]], [[consensus-decoding]]) replace stage 1's segmentation
+- Future methods ([[future-sampling]], [[consensus-timing]]) replace stage 1's segmentation
   with online READ/WRITE decisions; current prod variant: [[ambiguity-future-set]]
   ([[2026-09-ambiguity-fsetv2-40k]]). Before SEGALE, verify exactly 40,000 unique utt_ids and,
   if task dirs overlap, build the one-JSON-per-utt symlink view with
-  `future_sampling/external_runner/dedupe_decode_root.py`; resubmit the post-decode chain with
+  `future_sampling/external_runner/dedupe_decode_root.py`; resubmit the post-timing chain with
   `scripts/resubmit_ambiguity_40k_post.sh` (SEGALE → QE → filter → convert → train → eval on
   [[acl-6060]] + [[simul-tst-common]]).
 
@@ -45,3 +45,9 @@ The committed token chunks rest on a ~960ms grid (15360 samples @ 16kHz); see
 - code: `../codes/gigaspeech/east/pipeline.sh`, `../codes/gigaspeech/salami/pipeline.sh`
 - outputs land under `../outputs/gigaspeech/train_xl_*`
 - every stage is an sbatch array on [[babel-cluster]] (8/24-GPU shards; mind partition MaxTime + preempt eviction)
+
+## Updates
+- 2026-10-16: the `fix_llm_raw.py --sync_zh_punct --zh_punct_allow_insert` punctuation step was skipped in the first v3c EAST / SALAMI reproduction and added back in `build_trajectories_punct.py`. See [[2026-10-east-simulmustc-v3c-diagnosis]].
+
+## See also
+- [[2026-11-hard-set-v6-pipeline]] — hard lexical-ambiguity dataset v6 (2026-11): two-source pipeline (LLM-written + mined speech)

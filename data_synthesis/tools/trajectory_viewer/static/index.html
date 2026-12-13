@@ -20,6 +20,11 @@
         </div>
       </header>
 
+      <nav id="experiment-navigation" hidden aria-label="Review pages">
+        <a id="trajectory-tab" href="index.html" aria-current="page">Trajectory</a>
+        <a id="experiments-tab" href="../experiments.html">Experiments / 新旧实验对比</a>
+      </nav>
+
       <div class="review-layout">
         <aside class="case-sidebar" aria-label="Generated case index">
           <div class="sidebar-heading">
@@ -53,6 +58,10 @@
             <p id="case-position" class="eyebrow"></p>
             <h2 id="case-id"></h2>
             <p id="source-full" class="source-full"></p>
+            <div class="source-units-card">
+              <p class="card-label">src_text_full / ORIGINAL SOURCE UNITS</p>
+              <ol id="source-units" class="source-units"></ol>
+            </div>
           </div>
           <div id="metric-grid" class="metric-grid"></div>
         </section>
@@ -73,15 +82,24 @@
             </div>
             <label class="compact-toggle">
               <input id="show-cumulative" type="checkbox">
-              <span>Show cumulative text</span>
+              <span>Show observed-source history</span>
             </label>
           </div>
 
-          <div class="column-headings" aria-hidden="true">
-            <div>Source ASR chunks</div>
-            <div>Committed translation</div>
+          <p id="table-guide" class="table-guide">逐行查看真实输入和增量：绿色表示新增文字，黄色表示采样前缀重置。未采样的 chunk 会注明原因，不把预先计算的窗口显示成实际输入。中文累计列是本步之后的结果；展开 LLM inputs 可查看本步之前的中文、精确输入字符串和句末标点修正。</p>
+          <div class="trajectory-scroll" tabindex="0" role="region" aria-label="Step-by-step LLM inputs and translation changes">
+            <table class="trajectory-table" aria-describedby="table-guide">
+              <thead><tr>
+                <th scope="col">Chunk</th>
+                <th scope="col">新增英文<br>New source chunk</th>
+                <th scope="col">采样器实际输入<br>Sampler source prefix</th>
+                <th scope="col">翻译器上下文<br>Translator input</th>
+                <th scope="col">中文新增量<br>Chinese delta</th>
+                <th scope="col">本步之后累计中文<br>Committed so far</th>
+              </tr></thead>
+              <tbody id="trajectory" class="trajectory"></tbody>
+            </table>
           </div>
-          <div id="trajectory" class="trajectory"></div>
         </section>
 
         <section class="outcome-grid">
@@ -99,29 +117,29 @@
     </div>
 
     <template id="step-template">
-      <article class="trajectory-row">
-        <div class="source-cell">
-          <div class="cell-topline">
-            <span class="step-number"></span>
-            <span class="source-label mobile-label">SOURCE</span>
-          </div>
+      <tr class="trajectory-row">
+        <td class="step-cell"><span class="step-number"></span><span class="action-pill"></span></td>
+        <td class="source-cell">
           <p class="source-chunk"></p>
           <p class="source-cumulative cumulative-text"></p>
+        </td>
+        <td class="sampler-cell"><span class="prefix-status"></span><p class="sampler-prefix"></p></td>
+        <td class="translator-cell"><p class="translator-source"></p><p class="translator-mode"></p></td>
+        <td class="delta-cell"><p class="translation-delta" lang="zh"></p></td>
+        <td class="committed-cell"><p class="translation-cumulative" lang="zh"></p></td>
+      </tr>
+      <tr class="step-details-row">
+        <td colspan="6">
+          <details class="llm-details"><summary>LLM inputs and futures</summary><div class="llm-inputs"></div>
           <details class="future-details">
             <summary></summary>
             <p class="future-prefix"></p>
             <div class="future-groups"></div>
           </details>
-        </div>
-        <div class="translation-cell">
-          <div class="cell-topline">
-            <span class="action-pill"></span>
-            <span class="translation-label mobile-label">TRANSLATION</span>
-          </div>
-          <p class="translation-delta" lang="zh"></p>
-          <p class="translation-cumulative cumulative-text" lang="zh"></p>
-        </div>
-      </article>
+          <div class="translation-cell"></div>
+          </details>
+        </td>
+      </tr>
     </template>
 
     <script src="app.js"></script>

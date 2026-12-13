@@ -6,7 +6,7 @@ sources:
   - ../codes/../simul_tst_common/
   - https://github.com/naist-nlp/Simul-tst-COMMON
 created: 2026-07-11
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Simul-tst-COMMON (monotonic SMT eval set)
@@ -17,7 +17,7 @@ references** (Salami-technique GPT-4o translation, then professional-interpreter
 Purpose here: re-score existing zh checkpoints to test whether the consensus-vs-hibiki
 BLEU gap on [[acl-6060]] is a **reference-style artifact** (offline references reward
 reordering that ref-based methods like hibiki can mimic but future-blind
-[[consensus-decoding]] cannot; see [[comet-vs-bleu-ranking]]).
+[[consensus-timing]] cannot; see [[comet-vs-bleu-ranking]]).
 
 ## Our rebuild (2026-07-11)
 
@@ -59,10 +59,20 @@ diagnostic, Qwen-122B futures.
 top5-axis5 32.1/34.1/34.2), COMET .840/.857/.860 (vs .861/.866/.869 and .859/.867/.872). Seg960 is
 degenerate (len ratio 1.89, LongYAAL 15.5 s) — TED non-speech over-generation, exclude it.
 
+## Results (2026-09-14 → 23) — turn-end-fixed arms, uniform corpus scoring
+2,853 resegmented sentences over 27 talks. With every arm at `empty_turn_end_w0.2`: consensus v5 49.7 / 52.3 / 53.3 /
+53.7 BLEU at 960 / 1920 / 2880 / 3840, hibiki 45.7 / 46.6 / 47.2 / 47.0, hibiki-Qwen3.6 46.0 / 47.4 / 48.1 / 48.2,
+word-align 40.1 / 42.7 / 42.7 / 43.5, with XCOMET within ±0.01 among the top three. See
+[[2026-09-bleu-xcomet-gap-analysis]], [[2026-09-hibiki-qwen36-translator-control]], [[2026-09-wordalign-turnend-retrain]].
+
 ## Related
-- [[acl-6060]], [[comet-vs-bleu-ranking]], [[consensus-decoding]], [[scoreboard]],
+- [[acl-6060]], [[comet-vs-bleu-ranking]], [[consensus-timing]], [[scoreboard]],
   [[salami]], [[mfa]], [[checkpoint-evaluation]].
 
 ## Sources
 - build: `data_synthesis/simul_tst_common/` (scripts + logs); repo clone in `repo/`
 - upstream: https://github.com/naist-nlp/Simul-tst-COMMON
+
+## Updates
+- 2026-10-16: BLEU here barely penalises monotone (English-order) Chinese; EAST / SALAMI v3c reach 45.1 BLEU at XCOMET .78 / .79. See [[2026-10-east-simulmustc-v3c-diagnosis]].
+- 2026-10-27: the German "tst-COMMON" of the v4 German runs is NOT this set: it uses the official MuST-C v2 en-de offline references (Hugging Face ftshijt/must_c_v2_mt). The NAIST repo also ships en-de QC edits (388, vs 1,894 for zh); no German monotonic build exists yet.

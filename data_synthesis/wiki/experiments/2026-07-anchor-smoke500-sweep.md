@@ -8,7 +8,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/analyze_anchor_smoke.py
   - ../outputs/gigaspeech/consensus_decoding_prod/anchor_smoke500/
 created: 2026-07-12
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Anchor-and-veto smoke sweep (500 utts, A/B/C/D) — strict gate wins
@@ -16,7 +16,7 @@ updated: 2026-09-05
 Executes the validation protocol of [[2026-07-consensus-register-forensics]] fix plan #1
 (propose-from-present, futures-verify). Four dual-track smoke runs (SLURM 9229259/9229317/
 9229318/9230169), each 500 utts of the **old-ASR** frozen-reference TSV (the flagship
-top5-axis5 data), anchor and vanilla consensus decoded on the SAME futures. Paired analysis
+top5-axis5 data), anchor and vanilla consensus timed on the SAME futures. Paired analysis
 via `analyze_anchor_smoke.py`.
 
 ## Results (mean over 500; paired anchor − consensus)
@@ -47,7 +47,7 @@ via `analyze_anchor_smoke.py`.
 
 ## Decision (2026-07-12)
 
-Anchor judged helpful → launched **anchor_40k** production decode with variant A params on the
+Anchor judged helpful → launched **anchor_40k** production timing with variant A params on the
 old-ASR TSV (40k rows, 16 tasks × 2500): SLURM arrays 9239309 (preempt 0-11) + 9239310
 (general 12-15), scripts `run_anchor_40k_{preempt,general}.sbatch` + `_run_anchor_40k_common.sh`
 (mirrors the J_40k structure). Next: old pipeline downstream (convert/QE/segale) → train →
@@ -55,7 +55,7 @@ compare BLEU/COMET/LAAL vs the top5-axis5 baseline on [[acl-6060]] + [[simul-tst
 
 ## Production follow-through (2026-07-17)
 
-anchor_40k decode finished 40,000/40,000 (Jul 13); segale-p24 + MetricX QE completed Jul 15
+anchor_40k timing finished 40,000/40,000 (Jul 13); segale-p24 + MetricX QE completed Jul 15
 (`anchor_40k-segale-p24/qe3-aligned-max`, 18,937 kept). Length-ratio filter (0.7–1.5 ref)
 kept **18,932 / 18,937** — median ratio 1.036, mean 1.042 (the old consensus's long-ratio
 tail is gone; the anchor is length-canonical by construction). Training chain launched:
@@ -111,7 +111,7 @@ individually falsified. The hybrid's LAAL +1.25 despite identical commit budgets
 boundary-trimming deferral (anchor_trim_to_boundary re-defers trimmed tokens).
 
 **Decision: method closed.** No 40k, no training run. The remaining ~7 BLEU gap vs hibiki on
-this axis is the honest cost of ref-free decoding; further consensus quality work should
+this axis is the honest cost of ref-free timing; further consensus quality work should
 target the vote itself (e.g. context window, voter quality), not post-hoc reword/re-time.
 
 ## Recurrence (2026-09-05)
@@ -120,6 +120,6 @@ The TED non-speech over-generation reappeared at seg960 only in
 segments are clean.
 
 ## Related
-- [[2026-07-consensus-register-forensics]] (parent fix plan), [[consensus-decoding]],
+- [[2026-07-consensus-register-forensics]] (parent fix plan), [[consensus-timing]],
   [[future-sampling]], [[latency-quality-tradeoff]], [[synthesis-pipeline]], [[scoreboard]],
   [[comet-vs-bleu-ranking]], [[gigaspeech]].

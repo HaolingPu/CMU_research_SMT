@@ -12,12 +12,12 @@ sources:
   - /home/haolingp/slurm_runs/ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831/run_manifest.txt
   - ckpts/infinisst-omni/gigaspeech-zh-consensus-ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831-s-bsz4/v0-20260906-013823-hf/evaluation/
 created: 2026-09-05
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Ambiguity future-set 40k run — BLEU up, COMET down
 
-**Question.** Replace the hand-written 5-axis future sampler of [[consensus-decoding]] with a
+**Question.** Replace the hand-written 5-axis future sampler of [[consensus-timing]] with a
 generic [[ambiguity-future-set]] prompt (10 plausible + 10 contrastive continuations per
 sampler, planned jointly), swap in newer samplers and probe, keep the strict 100 % gate.
 Does trained quality move, and in which metric?
@@ -43,13 +43,13 @@ and the probe/sampler swap are both unresolved confounds.
 | consensus | `min_voters_ratio=1.0`, top-k 6, min-p 0, future window 1 sentence unit, min horizon 2 |
 | source | old-ASR frozen TSV, rows 0–39,999 |
 | post-processing | SEGALE 24 shards → MetricX QE-MAX ≤ 3.0 → length ratio 0.7–1.5 → convert (all survivors) → LoRA on [[qwen3-omni]] via [[megatron-swift]] |
-| decode git commit | `13e1135` (chain rebuilt at `0874330`) |
+| timing git commit | `13e1135` (chain rebuilt at `0874330`) |
 
 ## Pipeline counts
 
 | stage | result |
 |---|---|
-| decode | 40,000 / 40,000 unique utterances (verifier: 0 missing, 0 unreadable); 1,793 duplicate copies from released main tasks 0/1 excluded via a symlink view (`-dedup`) |
+| timing | 40,000 / 40,000 unique utterances (verifier: 0 missing, 0 unreadable); 1,793 duplicate copies from released main tasks 0/1 excluded via a symlink view (`-dedup`) |
 | SEGALE align | 146,907 sentence rows, 24/24 shards |
 | MetricX QE-MAX ≤ 3.0 | 17,326 kept (43.3 %; flagship pool was 18,599 = 46 %) |
 | length ratio 0.7–1.5 | 17,306 kept (11 short, 9 long; median ratio 1.03) |
@@ -134,7 +134,7 @@ within baseline hygiene, so the BLEU gain is real surface-form change, not infla
    targets teach slightly larger bursts (max commit per chunk should be measured).
 
 **Contradiction flagged (not overwritten).** [[2026-06-consensus-post-edit-bleu]] and
-[[consensus-decoding]] state the ~7 BLEU gap is "structural, the honest cost of being
+[[consensus-timing]] state the ~7 BLEU gap is "structural, the honest cost of being
 future-blind". This run closes the gap while remaining ref-free and future-blind, so the
 structural claim is falsified as stated; what survives is the narrower claim that the gap
 cannot be recovered by *post-hoc* editing, selection, or re-timing.
@@ -187,7 +187,7 @@ next-token trace per step (`data/consensus/<utt>.json`, commit `db57a69`).
 
 ## Single-case A/B of the boundary fixes (2026-09-06, job 10333550, `AUD0000000003_1015`)
 
-Decoder commit `3077644` adds three flags; `experimental/run_single_case_ab.sbatch` decodes one
+Timing-code commit `3077644` adds three flags; `experimental/run_single_case_ab.sbatch` times one
 TSV row under several flag sets with the production samplers/probe loaded once, all variants
 sharing `--targeted-sampler-seed 1015` (seed + crc32 of prefix|committed|model, so futures are
 identical across variants until the trajectories diverge). Outputs:
@@ -367,7 +367,7 @@ training turns with non-speech audio and empty targets.
   sentence, until-closed) and test on a stratified pilot, not on the frozen 40k method.
 
 ## Related
-- [[ambiguity-future-set]], [[consensus-decoding]], [[future-sampling]], [[scoreboard]],
+- [[ambiguity-future-set]], [[consensus-timing]], [[future-sampling]], [[scoreboard]],
   [[comet-vs-bleu-ranking]], [[simul-tst-common]], [[acl-6060]], [[latency-quality-tradeoff]],
   [[2026-06-consensus-axis5-vs-futures200]], [[2026-07-consensus-register-forensics]],
   [[2026-07-present-propose-gate]], [[2026-07-anchor-smoke500-sweep]], [[synthesis-pipeline]],

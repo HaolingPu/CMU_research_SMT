@@ -6,7 +6,7 @@ sources:
   - scripts/infer/infinisst_omni.py
   - scripts/infer/ckpts.txt
 created: 2026-06-01
-updated: 2026-06-27
+updated: 2026-09-23
 ---
 
 # InfiniSST-Omni (agent + checkpoints)
@@ -28,6 +28,14 @@ New-asr regression runs (2026-06): `gigaspeech-zh-consensus-FULL40k-win3[-nopfix
 ~22 trained experiments live under `ckpts/infinisst-omni/<exp>/v<N>-<date>-hf/`; each holds the
 HF weights plus an `evaluation/acl_6060/` tree of `scores.tsv`. Measured performance for all of
 them is tabulated in the **[[scoreboard]]**.
+
+## Checkpoint families added 2026-09-14 → 23
+- `gigaspeech-zh-s_origin-bsz4-empty_turn_end_w{0.5,0.2}` — word-align, turn-end fix ([[2026-09-wordalign-turnend-retrain]])
+- `gigaspeech-zh-hibiki-qwen36-n12500-seed42-s-bsz4-empty_turn_end_w0.2` — Hibiki with a Qwen3.6 translator
+  ([[2026-09-hibiki-qwen36-translator-control]])
+- `gigaspeech-zh-wordalign-matched-s-bsz4-empty_turn_end_w0.2` — word-align on the consensus utterances
+  ([[2026-09-wordalign-matched-utterances]])
+All under `/data/user_data/haolingp/ckpts/infinisst-omni/`, scored uniformly in [[2026-09-bleu-xcomet-gap-analysis]].
 
 ## Related
 - [[scoreboard]], [[streaming-inference]], [[checkpoint-evaluation]], [[megatron-swift]],

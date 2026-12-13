@@ -1,0 +1,38 @@
+
+==== acl_6060: 468 sentences, lost points = sum of (1 - XCOMET) per class, averaged over the 4 chunk sizes and divided by the number of sentences (so a column sums to 1 - mean XCOMET)
+class                    consensus            word-align                Hibiki   cons-wa  cons-hib
+                      share / lost          share / lost          share / lost
+empty               0.0%   0.0000        0.1%   0.0000        0.4%   0.0008   +0.0000   -0.0008
+shifted             0.7%   0.0026        0.7%   0.0031        0.9%   0.0038   -0.0005   -0.0013
+short               1.1%   0.0023        1.0%   0.0023        1.1%   0.0040   -0.0001   -0.0017
+long                0.4%   0.0012        0.6%   0.0020        0.5%   0.0011   -0.0008   +0.0001
+latin              22.0%   0.0618       22.0%   0.0628       22.8%   0.0635   -0.0010   -0.0017
+number              1.2%   0.0027        1.1%   0.0028        1.5%   0.0038   -0.0002   -0.0012
+other_major        49.7%   0.1187       46.0%   0.1069       45.2%   0.1055   +0.0117   +0.0132
+minor_only         16.9%   0.0062       18.3%   0.0076       19.1%   0.0079   -0.0014   -0.0017
+clean               8.0%   0.0031       10.1%   0.0057        8.4%   0.0025   -0.0025   +0.0007
+total                      0.1985               0.1931               0.1928   +0.0054   +0.0056
+  (cons-wa / cons-hib > 0 means consensus loses MORE points in that class)
+-- spans per sentence by severity, share of output characters inside a span (all chunks)
+  consensus   minor 0.51  major 1.66  critical 0.00  chars in spans 47.2%  output/ref length 0.98
+  word-align  minor 0.54  major 1.54  critical 0.01  chars in spans 47.0%  output/ref length 0.99
+  Hibiki      minor 0.61  major 1.57  critical 0.00  chars in spans 46.6%  output/ref length 1.00
+
+==== simul_tst_common: 2853 sentences, lost points = sum of (1 - XCOMET) per class, averaged over the 4 chunk sizes and divided by the number of sentences (so a column sums to 1 - mean XCOMET)
+class                    consensus            word-align                Hibiki   cons-wa  cons-hib
+                      share / lost          share / lost          share / lost
+empty               0.5%   0.0002        0.6%   0.0002        0.5%   0.0001   +0.0000   +0.0001
+shifted             1.2%   0.0033        1.2%   0.0033        1.1%   0.0033   +0.0000   -0.0000
+short               1.5%   0.0056        2.0%   0.0066        1.7%   0.0057   -0.0010   -0.0001
+long                1.0%   0.0026        1.1%   0.0023        1.2%   0.0030   +0.0003   -0.0004
+latin               4.2%   0.0103        3.8%   0.0091        4.1%   0.0102   +0.0012   +0.0001
+number              0.7%   0.0016        0.4%   0.0010        0.9%   0.0019   +0.0006   -0.0003
+other_major        43.6%   0.0936       43.8%   0.0965       42.6%   0.0943   -0.0029   -0.0007
+minor_only         29.6%   0.0112       29.4%   0.0116       30.7%   0.0119   -0.0004   -0.0007
+clean              17.8%   0.0047       17.8%   0.0059       17.2%   0.0050   -0.0012   -0.0002
+total                      0.1333               0.1365               0.1355   -0.0032   -0.0022
+  (cons-wa / cons-hib > 0 means consensus loses MORE points in that class)
+-- spans per sentence by severity, share of output characters inside a span (all chunks)
+  consensus   minor 0.66  major 1.09  critical 0.01  chars in spans 34.2%  output/ref length 1.00
+  word-align  minor 0.66  major 1.08  critical 0.01  chars in spans 33.9%  output/ref length 0.99
+  Hibiki      minor 0.69  major 1.10  critical 0.01  chars in spans 33.4%  output/ref length 1.01

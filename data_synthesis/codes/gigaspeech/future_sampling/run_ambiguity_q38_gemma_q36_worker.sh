@@ -13,6 +13,10 @@ SAMPLER_SERVER="${FS}/scripts/qwen38/serve_qwen38_gemma_colocated.sh"
 TRANSLATOR_SERVER="${FS}/scripts/qwen36/serve_qwen36_35b.sh"
 DECODER="${FS}/consensus_decoding_token_id_level_instruct.py"
 
+# Per-future next-token distributions are only written when compact verbose is OFF.
+# Default keeps the historical (compact) behaviour; set COMPACT_VERBOSE=0 to keep them.
+COMPACT_VERBOSE="${COMPACT_VERBOSE:-1}"
+if [[ "${COMPACT_VERBOSE}" == "0" ]]; then COMPACT_VERBOSE_FLAG=""; else COMPACT_VERBOSE_FLAG="--compact-verbose"; fi
 QWEN38_MODEL="${QWEN38_MODEL:-/data/user_data/haolingp/models/Qwen3.8-27B-FP8}"
 GEMMA_MODEL="${GEMMA_MODEL:-/data/user_data/haolingp/models/gemma-4-E2B-it}"
 QWEN36_MODEL="${QWEN36_MODEL:-/data/user_data/haolingp/models/Qwen3.6-35B-A3B-FP8}"
@@ -138,7 +142,7 @@ start_ts=$(date +%s)
   --max-dropped-rows "${MAX_DROPPED_ROWS}" \
   --skip-existing \
   --output-jsonl "${TASK_DIR}/per_utt/_.jsonl" \
-  --verbose --compact-verbose --verbose-dir "${TASK_DIR}/verbose" \
+  --verbose ${COMPACT_VERBOSE_FLAG} --verbose-dir "${TASK_DIR}/verbose" \
   ${EXTRA_DECODER_ARGS:-} \
   2>&1 | tee -a "${TASK_DIR}/run.log"
 

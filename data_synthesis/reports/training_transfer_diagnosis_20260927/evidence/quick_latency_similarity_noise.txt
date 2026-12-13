@@ -1,0 +1,42 @@
+== 1. same chunk size: LongYAAL (CU, ms) / XCOMET
+acl_6060
+  consensus   1902 / 0.7901 | 2258 / 0.8003 | 3242 / 0.8070 | 3280 / 0.8086
+  word-align  1455 / 0.7839 | 2023 / 0.8108 | 2514 / 0.8159 | 2999 / 0.8169
+  Hibiki      1848 / 0.7838 | 2275 / 0.8101 | 2793 / 0.8127 | 3277 / 0.8219
+simul_tst_common
+  consensus   1500 / 0.8575 | 1988 / 0.8700 | 2501 / 0.8678 | 2998 / 0.8715
+  word-align  1267 / 0.8496 | 1785 / 0.8637 | 2313 / 0.8697 | 2748 / 0.8709
+  Hibiki      1422 / 0.8508 | 2035 / 0.8646 | 2496 / 0.8699 | 2974 / 0.8728
+== 1b. XCOMET interpolated at equal latency (only inside each system's measured range)
+acl_6060
+  1500 ms: consensus —  word-align 0.7860  Hibiki —
+  2000 ms: consensus 0.7929  word-align 0.8097  Hibiki 0.7932
+  2500 ms: consensus 0.8019  word-align 0.8158  Hibiki 0.8112
+  3000 ms: consensus 0.8054  word-align —  Hibiki 0.8166
+  3500 ms: consensus —  word-align —  Hibiki —
+simul_tst_common
+  1500 ms: consensus —  word-align 0.8559  Hibiki 0.8525
+  2000 ms: consensus 0.8699  word-align 0.8661  Hibiki 0.8638
+  2500 ms: consensus 0.8678  word-align 0.8702  Hibiki 0.8699
+  3000 ms: consensus —  word-align —  Hibiki —
+  3500 ms: consensus —  word-align —  Hibiki —
+== 2. chrF between systems (higher = more alike) and each system vs the human reference
+  acl_6060 960: between: consensus~Hibiki 50.6; consensus~word-align 50.5; word-align~Hibiki 51.1 | vs ref: consensus 38.4; word-align 39.4; Hibiki 39.2
+  acl_6060 1920: between: consensus~Hibiki 56.8; consensus~word-align 54.7; word-align~Hibiki 58.8 | vs ref: consensus 41.1; word-align 42.0; Hibiki 43.6
+  acl_6060 3840: between: consensus~Hibiki 60.0; consensus~word-align 55.6; word-align~Hibiki 59.9 | vs ref: consensus 41.5; word-align 44.2; Hibiki 44.6
+  simul_tst_common 960: between: consensus~Hibiki 48.7; consensus~word-align 46.3; word-align~Hibiki 46.3 | vs ref: consensus 36.7; word-align 38.4; Hibiki 39.4
+  simul_tst_common 1920: between: consensus~Hibiki 50.5; consensus~word-align 49.2; word-align~Hibiki 50.0 | vs ref: consensus 37.9; word-align 39.9; Hibiki 40.5
+  simul_tst_common 3840: between: consensus~Hibiki 51.5; consensus~word-align 49.6; word-align~Hibiki 52.2 | vs ref: consensus 39.0; word-align 40.1; Hibiki 41.5
+  in-domain 960: between: consensus~Hibiki 42.9; consensus~word-align 40.3; word-align~Hibiki 40.7 | vs offline translation: consensus 36.7; word-align 36.0; Hibiki 34.7
+  in-domain 1920: between: consensus~Hibiki 47.2; consensus~word-align 44.1; word-align~Hibiki 44.2 | vs offline translation: consensus 39.3; word-align 39.5; Hibiki 37.1
+  in-domain 3840: between: consensus~Hibiki 47.3; consensus~word-align 45.3; word-align~Hibiki 44.9 | vs offline translation: consensus 41.1; word-align 41.7; Hibiki 38.3
+== 3. per-sentence delta (consensus - baseline): correlation of the delta between chunk sizes; same for a
+   baseline pair; and how much of each system's score varies by sentence (shared difficulty)
+  acl_6060 consensus-Hibiki: delta corr across chunks 0.04 0.15 0.12 0.09; |delta|>0.2 at 1920: 3.6%
+  acl_6060 consensus-word-align: delta corr across chunks 0.13 0.09 0.09 0.11; |delta|>0.2 at 1920: 5.6%
+  acl_6060 word-align-Hibiki: delta corr across chunks 0.09 0.10 0.05 0.10
+  acl_6060 score corr between systems at 1920 (same sentences): 0.82 0.78 0.83
+  simul_tst_common consensus-Hibiki: delta corr across chunks 0.05 0.13 0.08 0.05; |delta|>0.2 at 1920: 5.9%
+  simul_tst_common consensus-word-align: delta corr across chunks 0.11 0.17 0.14 0.08; |delta|>0.2 at 1920: 5.4%
+  simul_tst_common word-align-Hibiki: delta corr across chunks 0.06 0.11 0.05 0.07
+  simul_tst_common score corr between systems at 1920 (same sentences): 0.75 0.75 0.77

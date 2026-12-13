@@ -1,0 +1,152 @@
+[DIFF] dataset
+        consensus_v5       ["/data/group_data/li_lab/siqiouya/datasets/gigaspeech/manifests/train_s_zh-consensus-v3json-oracle-probe-35k-20260912.jsonl"]
+        wordalign_matched  ["/data/group_data/li_lab/haolingp/data_synthesis/gigaspeech/wordalign_matched/train_s_zh-wordalign-matched.jsonl"]
+        hibiki_matched     ["/data/group_data/li_lab/haolingp/data_synthesis/gigaspeech/hibiki_qwen36_matched_20260924/train_s_zh-hibiki-qwen36-matched.jsonl"]
+[SAME] loss_scale
+        consensus_v5       "empty_turn_end_w0.2"
+        wordalign_matched  "empty_turn_end_w0.2"
+        hibiki_matched     "empty_turn_end_w0.2"
+[SAME] external_plugins
+        consensus_v5       ["/home/haolingp/CMU_research_SMT/scripts/train/plugins/assistant_turn_end.py", "/home/haolingp/CMU_research_SMT/scripts/train/plugins/weighted_turn_e
+        wordalign_matched  ["/home/haolingp/CMU_research_SMT/scripts/train/plugins/assistant_turn_end.py", "/home/haolingp/CMU_research_SMT/scripts/train/plugins/weighted_turn_e
+        hibiki_matched     ["/home/haolingp/CMU_research_SMT/scripts/train/plugins/assistant_turn_end.py", "/home/haolingp/CMU_research_SMT/scripts/train/plugins/weighted_turn_e
+[SAME] load
+        consensus_v5       "/data/user_data/haolingp/ckpts/pretrained/llm/Qwen3-Omni-30B-A3B-Instruct-mcore"
+        wordalign_matched  "/data/user_data/haolingp/ckpts/pretrained/llm/Qwen3-Omni-30B-A3B-Instruct-mcore"
+        hibiki_matched     "/data/user_data/haolingp/ckpts/pretrained/llm/Qwen3-Omni-30B-A3B-Instruct-mcore"
+[SAME] train_type
+        consensus_v5       "lora"
+        wordalign_matched  "lora"
+        hibiki_matched     "lora"
+[SAME] lora_rank
+        consensus_v5       32
+        wordalign_matched  32
+        hibiki_matched     32
+[SAME] lora_alpha
+        consensus_v5       32
+        wordalign_matched  32
+        hibiki_matched     32
+[SAME] target_modules
+        consensus_v5       ["all-linear"]
+        wordalign_matched  ["all-linear"]
+        hibiki_matched     ["all-linear"]
+[SAME] freeze_llm
+        consensus_v5       false
+        wordalign_matched  false
+        hibiki_matched     false
+[SAME] freeze_vit
+        consensus_v5       true
+        wordalign_matched  true
+        hibiki_matched     true
+[SAME] freeze_aligner
+        consensus_v5       true
+        wordalign_matched  true
+        hibiki_matched     true
+[SAME] packing
+        consensus_v5       true
+        wordalign_matched  true
+        hibiki_matched     true
+[SAME] max_length
+        consensus_v5       2048
+        wordalign_matched  2048
+        hibiki_matched     2048
+[SAME] truncation_strategy
+        consensus_v5       "delete"
+        wordalign_matched  "delete"
+        hibiki_matched     "delete"
+[SAME] lr
+        consensus_v5       0.0001
+        wordalign_matched  0.0001
+        hibiki_matched     0.0001
+[SAME] min_lr
+        consensus_v5       1e-05
+        wordalign_matched  1e-05
+        hibiki_matched     1e-05
+[SAME] lr_warmup_fraction
+        consensus_v5       0.05
+        wordalign_matched  0.05
+        hibiki_matched     0.05
+[SAME] weight_decay
+        consensus_v5       0.01
+        wordalign_matched  0.01
+        hibiki_matched     0.01
+[SAME] max_epochs
+        consensus_v5       1
+        wordalign_matched  1
+        hibiki_matched     1
+[SAME] micro_batch_size
+        consensus_v5       1
+        wordalign_matched  1
+        hibiki_matched     1
+[SAME] global_batch_size
+        consensus_v5       4
+        wordalign_matched  4
+        hibiki_matched     4
+[SAME] split_dataset_ratio
+        consensus_v5       0.01
+        wordalign_matched  0.01
+        hibiki_matched     0.01
+[SAME] load_from_cache_file
+        consensus_v5       false
+        wordalign_matched  false
+        hibiki_matched     false
+[SAME] seed
+        consensus_v5       42
+        wordalign_matched  42
+        hibiki_matched     42
+[SAME] data_seed
+        consensus_v5       42
+        wordalign_matched  42
+        hibiki_matched     42
+[SAME] dataset_shuffle
+        consensus_v5       true
+        wordalign_matched  true
+        hibiki_matched     true
+[SAME] template
+        consensus_v5       "qwen3_omni"
+        wordalign_matched  "qwen3_omni"
+        hibiki_matched     "qwen3_omni"
+[SAME] model
+        consensus_v5       "/data/user_data/haolingp/models/Qwen3-Omni-30B-A3B-Instruct"
+        wordalign_matched  "/data/user_data/haolingp/models/Qwen3-Omni-30B-A3B-Instruct"
+        hibiki_matched     "/data/user_data/haolingp/models/Qwen3-Omni-30B-A3B-Instruct"
+[SAME] streaming
+        consensus_v5       false
+        wordalign_matched  false
+        hibiki_matched     false
+[SAME] lazy_tokenize
+        consensus_v5       false
+        wordalign_matched  false
+        hibiki_matched     false
+[SAME] loss_type
+        consensus_v5       null
+        wordalign_matched  null
+        hibiki_matched     null
+[SAME] train_iters
+        consensus_v5       null
+        wordalign_matched  null
+        hibiki_matched     null
+[DIFF] latest_iteration
+        consensus_v5       "742"
+        wordalign_matched  "745"
+        hibiki_matched     "739"
+[DIFF] iter_dirs
+        consensus_v5       ["iter_0000200", "iter_0000400", "iter_0000600", "iter_0000742"]
+        wordalign_matched  ["iter_0000200", "iter_0000400", "iter_0000600", "iter_0000745"]
+        hibiki_matched     ["iter_0000200", "iter_0000400", "iter_0000600", "iter_0000739"]
+[SAME] hf_export_exists
+        consensus_v5       true
+        wordalign_matched  true
+        hibiki_matched     true
+[DIFF] logging_rows
+        consensus_v5       79
+        wordalign_matched  79
+        hibiki_matched     78
+[DIFF] first_log
+        consensus_v5       {"lm loss": 1.38074768, "load_balancing_loss": 1.12509441, "grad_norm": 2.1935389, "learning_rate": 2.7e-06, "elapsed_time_per_iteration": 50.89170027
+        wordalign_matched  {"lm loss": 1.60552061, "load_balancing_loss": 1.1069665, "grad_norm": 2.18193817, "learning_rate": 2.68e-06, "elapsed_time_per_iteration": 38.1545422
+        hibiki_matched     {"lm loss": 1.7594676, "load_balancing_loss": 1.23598218, "grad_norm": 2.55946803, "learning_rate": 2.71e-06, "elapsed_time_per_iteration": 39.3168220
+[DIFF] last_log
+        consensus_v5       {"eval_lm loss": 0.66088432}
+        wordalign_matched  {"eval_lm loss": 0.70922321}
+        hibiki_matched     {"eval_lm loss": 0.74676847}

@@ -6,7 +6,7 @@ sources:
   - https://wiki.babel.cs.cmu.edu/index.php/BABEL
   - live config — sinfo / scontrol show partition / sacctmgr show qos (2026-06-20)
 created: 2026-06-20
-updated: 2026-06-20
+updated: 2026-11-18
 ---
 
 # Babel HPC Cluster (SLURM)
@@ -49,7 +49,7 @@ the `top5-axis5-qwenasr` QE rerun — fixed with `scontrol update jobid=<id> Tim
 
 `--gres=gpu:<type>:<n>`. Types present: **L40S** (most common here, 46 GB), L40, A6000, 6000Ada,
 RTX_PRO_6000, A100_40GB, A100_80GB, H200, H100. This project's runs use `gpu:L40S` (train 4×,
-synthesis/decode 2×, QE/MetricX 1× per shard).
+synthesis/timing 2×, QE/MetricX 1× per shard).
 
 ## Storage / quota (the AutoFS gotcha)
 
@@ -79,9 +79,39 @@ source manifests under `/data/group_data/li_lab/siqiouya/...` ([[gigaspeech]]).
    the failed shards, then `scontrol update jobid=<finalize> dependency=afterok:<rerun>` to release
    it (re-pointing keeps the rest of the chain intact).
 4. **Unique ports per co-located task**: base server ports on `SLURM_ARRAY_TASK_ID` (spaced ≥2),
-   not `JOB_ID%100` — adjacent array tasks sharing a node otherwise collide (bit the J40k decode).
+   not `JOB_ID%100` — adjacent array tasks sharing a node otherwise collide (bit the J40k timing).
 5. No interactive sessions on general/preempt/cpu/array — use `debug` (`srun`/`salloc`); no array
    jobs on `debug`.
+
+## Lessons from the 2026-09-14 → 23 runs (word-align retrain, Hibiki-Qwen3.6, word-align matched)
+
+6. **Exit-time preemption of a finished job.** Inference tasks and trainings regularly complete their output
+   (`instances.log` with all talks + `scores.tsv`; or the HF export) and are then preempted during process exit;
+   `--requeue` restarts them and the restart *truncates* the finished output (`infer_slurm_simultst.sh` retries only
+   when the log is empty; swift retrains from scratch). Recipe, in this order: `scontrol hold` the requeued task →
+   validate the output (distinct talk indices = 5 ACL / 27 Simul-tst, or the `-hf` checks in [[megatron-swift]]) →
+   copy to a `backup_*` dir and `cmp` → `scontrol update JobId=<downstream> Dependency=` on every job that named the
+   task (kill-on-invalid-dep would otherwise cancel them) → `scancel` the held task. Never release a guarded eval by
+   hand: run the `verify_release_simultst.sh` gate (it re-checks every segment) and let it release.
+7. **`scontrol update` on a running array task leaves a `RESIZING` accounting row**, which is not `COMPLETED`, so
+   `afterok:<array>` becomes unsatisfiable when the last task finishes and kill-on-invalid-dep cancels the chain.
+   Re-size only pending tasks, or resubmit the dependents without the array dependency.
+8. **Write shard outputs incrementally.** A shard that writes only at the end loses everything on each preemption
+   (the Hibiki alignment lost 75 min on one 92 %-done shard). Append per record (tmp + rename), skip existing records
+   on restart; then preemption costs minutes, not hours.
+9. **Preempt CPU queue stalls for hours** (`preempt_cpu_qos`, 60–70 pending CPU jobs, no backfill estimate). Short
+   CPU steps (launcher, guard, verify, manifest build) run at once on `lilab` when
+   `sbatch --test-only --partition=lilab --qos=lilab_qos` shows **no `Preempts:` line**; a lilab *GPU* request on a
+   full `babel-n5-20` evicts 4–6 other users' borrowed jobs, so check `--test-only` first and treat that as a
+   decision for Haoling. A 1-GPU job with a ≤ 2 h limit on preempt backfills within minutes, while the same script
+   with a 24 h limit is estimated days out — always lower inherited limits (`scontrol update TimeLimit=`).
+10. **`--export=ALL,VAR=a,b,c` splits on commas** — one value per job.
+11. **Account priority, not hardware, is the usual wait**: with fairshare at ~0.73 and ~40 of Haoling's own de/ja array
+    tasks ahead in the queue, a 4-GPU training sat 20+ h; widening the GPU constraint did not move the estimate.
+    `QOSMaxGRESPerUser` (24 GPUs) shows up as the reason only when the account itself is full.
+12. `babel-x9-20` (6000Ada): all 4 ranks died in the first `broadcast_object_list` with a UnicodeDecodeError
+    (2026-09-21) — added to the training exclude list. Runs there and on `babel-p9-32` (shared with `general`) were
+    preempted within minutes 12 times in one evening.
 
 ## Sources
 - [[megatron-swift]], [[synthesis-pipeline]], [[streaming-inference]], [[checkpoint-evaluation]],
@@ -125,14 +155,14 @@ queued behind GPU work rather than preempting.
 
 **Speed.** L40S is the stronger card on paper: same 48 GB, but ~864 vs ~768 GB/s of memory
 bandwidth and roughly 2.3x the BF16 tensor throughput, plus native FP8 that the A6000 lacks. Our
-decode is prefill-heavy (13 probe prompts of ~400 tokens per consensus step), which is the
+timing is prefill-heavy (13 probe prompts of ~400 tokens per consensus step), which is the
 compute-bound direction, so expect a noticeable slowdown per worker on A6000. Not yet measured
 end to end.
 
 **Where lilab clearly wins today:** interactive sessions with `/data` mounted, which the login
 nodes cannot give (`srun --partition=lilab --qos=lilab_qos --cpus-per-task=4 --mem=16G
---time=04:00:00 --pty bash`), and any stage that must not be preempted. The 24-GPU decode fan-out
-does not fit inside the 8-GPU cap, so large decodes stay on `preempt`.
+--time=04:00:00 --pty bash`), and any stage that must not be preempted. The 24-GPU timing fan-out
+does not fit inside the 8-GPU cap, so large timing runs stay on `preempt`.
 
 ## Bad nodes (2026-09-10 census)
 
@@ -164,3 +194,5 @@ These six are excluded in `scripts/infer/infer_slurm.sh`, `infer_slurm_simultst.
 `INFER_EXCLUDE` in `scripts/submit_v3json_35k.sh`. Worth reporting to `#babel-babble`: corrupt
 shared memory hits any multi-GPU job on the cluster, not only ours.
 
+## See also
+- [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): group-data package for a second account; /data invisible on the login node, so sbatch scripts live in home

@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/experimental/consensus_decoding_present_propose.py
   - ../codes/gigaspeech/future_sampling/experimental/run_present_propose_smoke500.sbatch
 created: 2026-07-19
-updated: 2026-09-05
+updated: 2026-11-04
 status: smoke500 launched (job 9370692)
 ---
 
@@ -55,9 +55,9 @@ J_40k per-utt jsons (`analyze_present_rank_smoke.py`, evaluation env). Gates:
   column (因此 9.9→~6, 将 63.8→~40, 把 35.3→~55 per 10k) and 4-gram recall 0.484→0.55+.
 - **Kill:** delta < +2 or hygiene fail. If killed with markers UNMOVED, the register
   is upstream of the candidate sets entirely (in the shared probe conditioning) and
-  the decode-time family is exhausted → accept [[comet-vs-bleu-ranking]] as the story.
+  the timing-step family is exhausted → accept [[comet-vs-bleu-ranking]] as the story.
 
-If smoke passes: 40k decode → SEGALE + QE → convert (SAMPLE_N=12500 seed 42) → train
+If smoke passes: 40k timing → SEGALE + QE → convert (SAMPLE_N=12500 seed 42) → train
 → eval vs top5-axis5 + hibiki. Success bar: trained BLEU ≥ +2 over top5-axis5, COMET
 and LAAL held.
 
@@ -77,4 +77,4 @@ closed the BLEU gap without changing the gate. Smoke500 output (job 9370692) rem
 
 ## Related
 [[2026-07-present-rank-winner]], [[2026-07-consensus-register-forensics]],
-[[consensus-decoding]], [[scoreboard]], [[comet-vs-bleu-ranking]].
+[[consensus-timing]], [[scoreboard]], [[comet-vs-bleu-ranking]].

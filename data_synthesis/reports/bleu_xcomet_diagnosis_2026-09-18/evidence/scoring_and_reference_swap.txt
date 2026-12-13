@@ -1,0 +1,214 @@
+ Note on provenance:
+     The implementations of AL, LAAL, AP and DAL latency scorers are adapted
+     from the SimulEval project (latency_scorer.py). See SimulEval for the
+     original implementations and licensing considerations; this file
+     documents that these algorithms were adapted for use in OmniSTEval.
+"""
+
+import logging
+import math
+from statistics import mean
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from sacrebleu.metrics.bleu import BLEU
+from sacrebleu.metrics.chrf import CHRF
+
+from .data import Instance
+
+logger = logging.getLogger(__name__)
+
+
+class SacreBLEUScorer:
+    """Corpus-level BLEU scorer using SacreBLEU."""
+
+    def __init__(self, tokenizer: str = "13a"):
+        self.tokenizer = tokenizer
+
+    def __call__(self, instances: Sequence[Instance]) -> float:
+        try:
+            return (
+                BLEU(tokenize=self.tokenizer)
+                .corpus_score(
+                    [ins.prediction for ins in instances],
+                    [[ins.reference for ins in instances]],
+                )
+                .score
+            )
+        except Exception as e:
+            logger.error(f"BLEU scoring failed: {e}")
+            return 0.0
+
+
+class ChrFScorer:
+    """Corpus-level chrF scorer using SacreBLEU."""
+
+    def __call__(self, instances: Sequence[Instance]) -> float:
+        try:
+            return (
+                CHRF()
+                .corpus_score(
+                    [ins.prediction for ins in instances],
+                    [[ins.reference for ins in instances]],
+                )
+                .score
+            )
+        except Exception as e:
+            logger.error(f"chrF scoring failed: {e}")
+            return 0.0
+
+
+class COMETScorer:
+    """
+    COMET scorer using the unbabel-comet library.
+
+    Requires the 'unbabel-comet' package and source sentences.
+    The model is loaded lazily on first use.
+    """
+
+    def __init__(self, model_name: str = "Unbabel/wmt22-comet-da"):
+        self.model_name = model_name
+        self.model = None
+        self.accelerator = 'cpu'
+
+    def _load_model(self):
+        if self.model is not None:
+            return
+        try:
+            import torch
+            self.accelerator = 'cuda' if torch.cuda.is_available() else 'cpu'
+
+            from comet import download_model, load_from_checkpoint # type: ignore
+            model_path = download_model(self.model_name)
+            self.model = load_from_checkpoint(model_path)
+        except ImportError:
+            raise ImportError(
+                "COMET requires the 'unbabel-comet' package. "
+                "Install with: pip install unbabel-comet"
+            )
+
+    def __call__(
+        self,
+        instances: Sequence[Instance],
+        source_sentences: List[str],
+    ) -> float:
+        self._load_model()
+        assert self.model is not None, "COMET model failed to load."
+        data = [
+            {
+                "src": src,
+                "mt": ins.prediction,
+                "ref": ins.reference,
+            }
+            for src, ins in zip(source_sentences, instances)
+        ]
+        output = self.model.predict(data, batch_size=8, accelerator=self.accelerator)
+        return output.system_score
+
+
+class ALScorer:
+    """Average Lagging (AL) scorer."""
+
+    def __init__(self, computation_aware: bool = False):
+        self.computation_aware = computation_aware
+
+    def get_delays_lengths(self, ins: Instance):
+        timestamp_type = "emission_ca" if self.computation_aware else "emission_cu"
+        delays = getattr(ins, timestamp_type, None)
+        assert delays
+        tgt_len = len(delays) if ins.reference is None else ins.reference_length
+        src_len = getattr(ins, "source_length", None)
+        return delays, src_len, tgt_len
+
+    def compute(self, ins: Instance) -> Optional[float]:
+        delays, source_length, target_length = self.get_delays_lengths(ins)
+        if source_length is None or source_length <= 0:
+            return None
+        if delays[0] > source_length:
+            return delays[0]
+
+        AL = 0.0
+        gamma = target_length / source_length
+        tau = 0
+        for t_minus_1, d in enumerate(delays):
+            AL += d - t_minus_1 / gamma
+            tau = t_minus_1 + 1
+
+            if d >= source_length:
+            logger.warning(
+                "Text-only hypothesis format does not support latency metrics. Disabling latency."
+            )
+            args.no_latency = True
+        
+        if args.hypothesis_format == "simulstream" and not args.simulstream_config_file:
+            parser.error("--simulstream_config_file is required when --hypothesis_format=simulstream.")
+
+        # Load inputs for resegmentation and run it
+        ref_words, hyp_words, segmentation, ref_sentences = load_resegmentation_inputs(
+            args.speech_segmentation,
+            args.text_segmentation,
+            args.ref_sentences_file,
+            args.hypothesis_file,
+            hypothesis_format=args.hypothesis_format,
+            char_level=args.char_level,
+            offset_delays=args.offset_delays,
+            fix_emission_ca_flag=args.fix_simuleval_emission_ca,
+            emission_cu_key=args.emission_cu_key,
+            emission_ca_key=args.emission_ca_key,
+            simulstream_config_file=args.simulstream_config_file,
+        )
+
+        if args.comet and source_sentences is not None:
+            assert len(source_sentences) == len(ref_sentences), (
+                f"Number of source sentences ({len(source_sentences)}) does not match number of reference segments ({len(ref_sentences)})"
+            )
+
+        instances, instances_dict_list = resegment(
+            ref_words=ref_words,
+            hyp_words=hyp_words,
+            segmentation=segmentation,
+            ref_sentences=ref_sentences,
+            char_level=args.char_level,
+            lang=args.lang,
+        )
+
+        if args.output_folder:
+            dump_instances_jsonl(instances_dict_list, args.output_folder)
+
+        mode = "resegmentation"
+
+    # Common evaluation and reporting
+    base = _build_base(mode, args)
+    settings = _build_settings(args, base)
+    title = "Longform evaluation (pre-resegmented)" if mode == "pre_resegmented" else "Longform evaluation (with resegmentation)"
+27 talks; original/monotonic reference length ratio per talk: min 0.83 median 1.01 max 1.16
+how different are the two reference styles? BLEU of monotonic refs scored against original refs, talk level: 32.6
+monotonic lines: 702 interpreter-corrected, 2151 raw GPT-4o
+
+=== seg 1920 ms: whole-talk scoring, 27 talk documents ===
+system          BLEU vs mono  BLEU vs orig  charF1 mono  charF1 orig
+Consensus v5            56.7          31.8         87.4         78.2
+Consensus v4            57.7          31.6         87.9         78.2
+Hibiki                  51.8          30.7         85.8         78.3
+Word-align              47.9          29.5         83.9         77.5
+Simul-MuST-C            54.5          29.7         87.2         77.0
+EAST-even               52.3          28.6         86.1         76.0
+--- sentence-level gap on interpreter-corrected vs raw GPT lines (mean sBLEU / chrF difference) ---
+   v5 minus Hibiki      on corrected lines (n=702): +2.91 sBLEU, +2.59 chrF
+   v5 minus Hibiki      on raw GPT   lines (n=2151): +6.15 sBLEU, +5.78 chrF
+   v5 minus Word-align  on corrected lines (n=702): +6.09 sBLEU, +5.51 chrF
+   v5 minus Word-align  on raw GPT   lines (n=2151): +9.74 sBLEU, +8.86 chrF
+
+=== seg 3840 ms: whole-talk scoring, 27 talk documents ===
+system          BLEU vs mono  BLEU vs orig  charF1 mono  charF1 orig
+Consensus v5            57.9          32.3         87.6         78.2
+Consensus v4            58.1          32.0         87.9         78.2
+Hibiki                  52.3          30.7         85.9         78.3
+Word-align              48.8          30.0         83.6         77.5
+Simul-MuST-C            55.2          30.0         87.4         77.2
+EAST-even               54.0          29.4         86.4         76.6
+--- sentence-level gap on interpreter-corrected vs raw GPT lines (mean sBLEU / chrF difference) ---
+   v5 minus Hibiki      on corrected lines (n=702): +4.99 sBLEU, +4.26 chrF
+   v5 minus Hibiki      on raw GPT   lines (n=2151): +6.56 sBLEU, +6.18 chrF
+   v5 minus Word-align  on corrected lines (n=702): +7.83 sBLEU, +7.20 chrF
+   v5 minus Word-align  on raw GPT   lines (n=2151): +10.90 sBLEU, +10.12 chrF
+

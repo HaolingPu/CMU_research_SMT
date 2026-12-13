@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/salami/llm_output_salami.py
   - ../codes/gigaspeech/salami/pipeline.sh
 created: 2026-06-01
-updated: 2026-06-01
+updated: 2026-10-16
 ---
 
 # SALAMI
@@ -26,3 +26,6 @@ Output: `../outputs/gigaspeech/train_xl_salami/`.
 
 ## Sources
 - code: `../codes/gigaspeech/salami/`
+
+## Updates
+- 2026-10-16: the paper's target is the joined `output`; our trajectories concatenate the segment translations, which drops most punctuation (61 % of v3c targets end in 。？！). Rerun with the `fix_llm_raw` punctuation sync, no row dropped. See [[2026-10-east-simulmustc-v3c-diagnosis]].

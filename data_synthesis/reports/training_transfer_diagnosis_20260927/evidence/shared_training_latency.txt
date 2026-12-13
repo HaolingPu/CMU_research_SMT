@@ -1,0 +1,18 @@
+consensus 12500 rows
+word-align 12500 rows
+Hibiki 12400 rows
+shared utterances 12400
+
+method          lag   first    tail   empty  chunk s  audio s  chars   (means over shared utterances)
+consensus     0.177   0.314   0.234   0.091     6.13    23.80  103.8
+word-align    0.153   0.293   0.200   0.034     6.17    23.80  104.9
+Hibiki        0.167   0.301   0.222   0.070     6.17    23.80  105.7
+
+lag in seconds (lag x audio length), median / mean:
+  consensus     3.88   3.88
+  word-align    3.34   3.33
+  Hibiki        3.66   3.65
+
+paired per utterance, consensus minus baseline (lag in seconds): mean, share of utterances where consensus lags more
+  vs word-align   +0.54 s  60.3%
+  vs Hibiki       +0.22 s  54.3%

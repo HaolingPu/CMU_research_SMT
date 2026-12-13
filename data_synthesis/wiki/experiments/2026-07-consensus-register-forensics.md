@@ -8,7 +8,7 @@ sources:
   - ../codes/gigaspeech/hibiki/code/translate_subsentences.py
   - ../outputs/gigaspeech/consensus_decoding_prod/J_40k/
 created: 2026-07-11
-updated: 2026-09-05
+updated: 2026-11-04
 ---
 
 # Why consensus loses ~7 BLEU — register/canonicality forensics
@@ -113,10 +113,18 @@ probe to Qwen3.6-35B and the futures to the [[ambiguity-future-set]] moved the c
 onto the canonical manifold — [[2026-09-ambiguity-fsetv2-40k]] gains +7.7 BLEU on ACL and +11.7
 on Simul-tst over top5-axis5, at a 0.01–0.04 COMET cost.
 
+## Follow-up (2026-09-23): the same mechanism, opposite sign
+With the Qwen3.6 probe the register moved *toward* the reference: consensus now leads BLEU by 3–7 (hibiki) / 6–11
+(word-align) at tied XCOMET, and 76–90 % of the lead sits in grammar-character n-grams — the mirror image of the
+所以→因此 catalog above. The "not the translator model" conclusion held up under a direct test: rebuilding hibiki
+with Qwen3.6 changed it by only ~1 BLEU ([[2026-09-hibiki-qwen36-translator-control]]). Full decomposition in
+[[2026-09-bleu-xcomet-gap-analysis]]; the data-level view (hibiki's fragment-wise translation splits sentences and
+adds connectives; consensus's data is closer to the reference profile) in [[2026-09-training-data-xcomet-scoring]].
+
 ## Related
 - **Validated**: [[2026-07-anchor-smoke500-sweep]] executed fix plan #1's smoke protocol —
   strict-gate variant A wins +6.98 paired char-BLEU, register normalized; anchor_40k launched.
-- [[consensus-decoding]], [[2026-07-simul-tst-common-rescore]],
+- [[consensus-timing]], [[2026-07-simul-tst-common-rescore]],
   [[2026-06-consensus-post-edit-bleu]], [[comet-vs-bleu-ranking]], [[scoreboard]],
   [[gigaspeech]], [[qwen3-omni]].
 

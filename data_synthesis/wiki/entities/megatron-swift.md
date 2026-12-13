@@ -6,7 +6,7 @@ sources:
   - scripts/train/train_EAST_s.sh
   - scripts/train/launch_container.sh
 created: 2026-06-01
-updated: 2026-09-09
+updated: 2026-09-23
 ---
 
 # Megatron-LM / SWIFT (training)
@@ -208,8 +208,59 @@ A decode-time repetition circuit-breaker (force `<|im_end|>` after N repeats of 
 the failure a weight cannot, but it lives in `scripts/infer/`, shared with the baselines, so it is
 a mentor decision -- see [[shared-pipeline-fairness]].
 
+### Superseded: on the 12.5k corpus `w0.2` beats `w0.5` everywhere (2026-09-11)
+
+With the Simul-tst longform pass finally complete (it took five preemptions), `w0.2` wins longform
+BLEU at **all four latencies** and is faster at three of them:
+
+| Simul-tst longform BLEU | `w0.5` | `w0.2` | Δ |
+|---|---|---|---|
+| seg960 | 41.03 | **42.70** | +1.67 |
+| seg1920 | 44.19 | **44.88** | +0.69 |
+| seg2880 | 45.44 | **45.86** | +0.42 |
+| seg3840 | 45.11 | **45.42** | +0.31 |
+
+LongLAAL @seg960 is **1719 ms vs 3006 ms**. COMET splits 2–2 within 0.005. On [[acl-6060]] `w0.2`
+also wins three of four — its only loss is the seg1920 cell where one talk loops ×474. This
+**reverses** the earlier reading (taken from the lab's own sweep) that `w0.5` was the better
+policy: on this corpus it is not. The weight is also **not transferable** — the same `w0.5`
+produces a 76.4 % wait rate on the 12.5k ambiguity corpus and 55.5 % on `v3json-boundary`, so the
+12.5k sweep does not settle the weight for the model we would actually submit.
+
+### The fix kills one repetition mode and leaves another (2026-09-11)
+
+Locating every loop onset from the per-character `delays` array separates two failures that the
+`loops n/27` count had been conflating:
+
+| | mode ① opening runaway | mode ② long-horizon runaway |
+|---|---|---|
+| onset | character **0**, step 1–5, **2.9–9.6 s** | 79–97 % of the reference, step 69–365 |
+| worst repeat | ×1250 – **8526** | ×24 – 176 |
+| after the fix | **gone — zero cases** | **still present** |
+
+Mode ① is this bug and the fix removes it outright. Mode ② is a train/test horizon problem: every
+training row is ≤30 decode steps over ≤28.8 s of audio, while evaluation runs 88–1481 steps over
+3.6–23.7 minutes, and the KV-cache trim at `scripts/infer/infinisst_omni.py:362` fires at step 60,
+which no training row ever reached. Full diagnosis, including the rejected cache-trim hypothesis
+and why hibiki gained only +0.33 BLEU where consensus gained +11.4, in
+[[2026-09-train-test-horizon-gap]].
+
+Two reporting consequences. The **training data is not the cause** — 0 whole-row degenerate rows in
+both the v2 and v4 corpora, and v4's boundary flags did shorten the longest target turn 175 → 117
+chars without changing the loop rate. And **`maxrep` is not a severity metric**: the same
+"one talk repeats hundreds of times" costs −26.8 BLEU on ACL's 5 talks and −0.95 BLEU on
+Simul-tst's 27.
+
+## Exit-time preemption after a finished export (2026-09)
+A training job that has written `Successfully saved HF model weights` can still be preempted during process exit,
+and Slurm's `--requeue` then retrains from scratch into a new version dir (swift reloads the pretrained model; there is
+no resume). Recipe: hold the requeued job, validate the `-hf` dir against a finished sibling (same 28 files, safetensors
+headers end at file size, 28,010 tensors = index, config/tokenizer md5 identical), clear `afterok` on the launcher
+*before* cancelling (kill-on-invalid-dep), cancel. Applied in [[2026-09-wordalign-turnend-retrain]],
+[[2026-09-hibiki-qwen36-translator-control]] and [[2026-09-wordalign-matched-utterances]]; details in [[babel-cluster]].
+
 ## Related
-- [[qwen3-omni]], [[infinisst-omni]], [[dataset-conversion-pipeline]], [[la-n-vs-wait-k]], [[babel-cluster]] (runs as 4×L40S `general` sbatch — mind the 2-day MaxTime).
+- [[qwen3-omni]], [[infinisst-omni]], [[dataset-conversion-pipeline]], [[la-n-vs-wait-k]], [[2026-09-train-test-horizon-gap]], [[babel-cluster]] (runs as 4×L40S `general` sbatch — mind the 2-day MaxTime).
 
 ## Sources
 - code: `scripts/train/train_*.sh`, `launch_container.sh`

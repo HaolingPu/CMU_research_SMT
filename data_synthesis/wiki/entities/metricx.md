@@ -7,7 +7,7 @@ sources:
   - ../codes/gigaspeech/filter_metricx_gigaspeech.py
   - ../codes/metricx/
 created: 2026-06-01
-updated: 2026-06-26
+updated: 2026-10-16
 ---
 
 # MetricX (QE)
@@ -28,9 +28,21 @@ passes ~43% (17,089/40,000) and is the single biggest lever rescuing the regress
 seg960 BLEU 6.9 → ~30) — but it does **not** close the old↔new ASR data-quality gap. See
 [[2026-06-qwenasr-asr-regression-periodfix]].
 
+## Filter asymmetry across baselines (2026-09-22)
+Consensus data is QE-filtered at ≤ 3.0 (plus a 0.7–1.5 length ratio) and word-align's converter reads the
+`metricx-qe3.0` align TSV, but Hibiki's converter reads the unfiltered `train_xl_case_robust_asr-filtered.tsv`.
+Any QE-based comparison of the training data therefore favours the filtered arms
+([[2026-09-training-data-xcomet-scoring]]); and a MetricX-family judge of the *models* is a hill-climbing risk, which
+is why the [[llm-as-a-judge]] uses a different model family.
+
 ## Related
 - [[synthesis-pipeline]], [[comet-vs-bleu-ranking]], [[min-p-sampling]], [[segale-alignment]],
   [[2026-06-qwenasr-asr-regression-periodfix]].
 
 ## Sources
 - code: `../codes/gigaspeech/convert_metricx_gigaspeech.py`, `filter_metricx_gigaspeech.py`, `../codes/metricx/`
+
+## Updates
+- 2026-10-16: the MetricX ≤ 3.0 QE filter is our own pipeline step, not part of the EAST or Simul-MuST-C papers; not applied to the v3c baselines. See [[2026-10-east-simulmustc-v3c-diagnosis]].
+- 2026-10-16: why no QE layer on the hard-ambiguity set (reference-based targets), and MetricX-24 added as an evaluation metric on ACL / Simul-tst / RealSI / hard-222 / control for the v3c systems. See [[2026-10-east-simulmustc-v3c-diagnosis]].
+- 2026-10-16: MetricX-24 results for all v3c systems on every test set, and how to read the 0–25 scale (≈1 per minor, ≈5 per major error): [[2026-10-v3c-retrain-results]].
