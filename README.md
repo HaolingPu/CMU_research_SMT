@@ -16,6 +16,7 @@ This repo holds the consensus decoder, the training script, a few files live job
 | `data_synthesis/reports/` | September reports (consensus versions, training audits, BLEU/XCOMET and transfer diagnoses) |
 | `scripts/train/` | The 2-GPU training script and its plugins and CA bundle; see `scripts/train/README.md` |
 | `scripts/infer/` | `infinisst_omni.py` (the SimulEval agent for streaming inference) and `normalize_instances.py` (re-expands per-character delays after NFKC normalization) |
+| `tools/` | Helpers the Mac's dated folders call: `modal_train.py` (training on Modal, 2 x H100; it runs the body of a BABEL training script), and `b2_input_v5.py` / `tts_items_v5.py` (the B2 review input and the TTS items of the v5 and v6 hard-set builds). Their old paths, `modal_train_20261125/modal_train.py` and `hard_set_v5_full_20261108/{b2_input_v5,tts_items_v5}.py`, are links to these files on the Mac |
 | `datasets/` | ACL 60/60 dev source (with the Japanese reference) and Simul-tst COMMON text (with the patched Chinese reference) |
 | `external/` | The local SEGALE patch and pinned versions of external tools |
 | `docs/` | Method note, prompts, and an archived TODO list |
