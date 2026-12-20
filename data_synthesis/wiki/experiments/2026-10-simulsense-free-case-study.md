@@ -7,12 +7,14 @@ sources:
   - BABEL /home/haolingp/slurm_runs/simulsense_full_20261011/ (simulsense_full.py, ../simulsense_pilot_20261011/simulsense_pilot.py, assemble_uf4.py, v3c_960_compare.py, diagnose_unitfree5_cause.py, case_study_100.py, uf6_without_drift.py, talk_check_uf6.py, run_manifest.txt)
   - CMU_research_SMT/RUN_BOARD.md §26
 created: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-20
 ---
 
 # SimulSense-Free (unitfree5): why it is the weakest baseline
 
-**Decision (Haoling, 2026-10-21):** the paper uses **unitfree5** as SimulSense-Free. unitfree6 / unitfree7 did not help.
+> **Dropped (note 2026-12-20):** unitfree5 / SimulSense-Free was dropped as a baseline on 2026-10-30 (Haoling: its source paper is not publicly released, so the paper cannot cite it; see [[idea-log]], RUN_BOARD line 44). This page is kept as history. It is also a v3c result: the v3 / v3c data was retired 2026-10-29, v4 replaces it ([[2026-10-v3-retired]]).
+
+**Decision (Haoling, 2026-10-21, reversed 2026-10-30):** the paper used **unitfree5** as SimulSense-Free. unitfree6 / unitfree7 did not help.
 
 ## What the method is (our adaptation)
 

@@ -1,6 +1,23 @@
+---
+title: Same-50-case suffix-ICL (v3) rerun, v3-JSON variant and the v4 35k submission
+type: experiment
+tags: [synthesis, consensus, prompt, suffix-icl, sentence-boundary, pilot, v4]
+sources:
+  - ../outputs/trajectory_reviews/archives/suffix-icl-v3-50cases-20260907-130701/pilot_summary.json
+  - ../outputs/trajectory_reviews/archives/suffix-icl-v3-50cases-20260907-130701/case_comparison.csv
+  - ../outputs/trajectory_reviews/archives/v3json-50cases-20260907/manifest.tsv
+  - ../codes/gigaspeech/future_sampling/ambiguity_sampler_prompt.py
+  - /home/haolingp/slurm_runs/suffix-icl-v3-50cases-20260907-130701/run_manifest.json
+  - /home/haolingp/slurm_runs/v3json-boundary-q38-gemma-q36-strict-35k-20260908/run_manifest.txt
+created: 2026-09-07
+updated: 2026-12-20
+---
+
 # Same-50-case suffix-ICL rerun and paired viewer
 
 **Status 2026-12-13: complete.** Results are in "Completed and published (2026-09-07 15:42 UTC)" below. The first run (10345238 / 10345239) failed on parser errors and was rerun as 10345647 / 10345648. The v3-JSON variant shipped as the v4 35k run.
+
+> **Outcome (added 2026-12-20):** the v4 35k run was trained and evaluated (ACL BLEU 45.03 / 46.75 / 48.95 / 48.40, COMET .7930 / .8005 / .8055 / .8091; [[consensus-method-evolution]], Change 2), then superseded by the v5 35k run [[2026-09-v3json-oracle-probe-35k]] (canonical recipe 2026-09-28). Naming: "v3" on this page is the prompt version `future_set_v3_suffix_icl`, not the retired v3 / v3c data release (retired 2026-10-29). The prompt text itself: [[2026-09-future-suffix-icl-prompt]] (design) and [[2026-09-future-suffix-icl-prompt-preview]] (rendered text format, superseded by the JSON schema below). Paths to `data_synthesis/tools/trajectory_viewer/` and `experimental/probe_v3_sampler_format.py` were removed from `main` on 2026-12-12; they resolve in tag `archive/mac-feature-home-checkout-20261212`. The present-tense job, monitor and viewer text below is the state at the time of writing (2026-09-07 to 2026-09-09).
 
 ## Scope
 
@@ -56,7 +73,7 @@ and serves the translator on the other. Same seed does not make vLLM probes
 bitwise deterministic. Treat differences as pilot diagnostics, not proof of
 downstream training improvement.
 
-Full prompt: [preview](2026-09-future-suffix-icl-prompt-preview.md).
+Full prompt: [[2026-09-future-suffix-icl-prompt-preview]] (text format; the shipped version asks for JSON, see below).
 
 ## Preservation and website
 
@@ -106,6 +123,8 @@ verify and publish this pilot as well as finish the Simul baseline; no duplicate
 automation was created and no schedule change was made.
 
 ## Failure audit, 2026-09-07
+
+*Historical (2026-09-07 morning); resolved by the resubmission in the next two sections (complete 15:42 UTC).*
 
 This pilot is NOT complete. An independent compute-node validation against the
 frozen TSV and timing settings found 18 valid utterance JSONs, 32 missing, and
@@ -198,7 +217,7 @@ Largest BLEU regressions: `AUD0000000140_489` 57.3→39.0, `AUD0000000003_1015` 
 26 down) and clearly earlier (LAAL −1.70, 42 up / 7 down). Reading: the v3 prompt (literal-suffix
 fit, fewer but stricter candidates, mean 9.5 per sampler instead of 20) makes the timing step commit
 earlier, and on this set that costs synthesis-time BLEU relative to the v2 prompt with the same
-boundary fixes. Per the rank-by-COMET rule, synthesis BLEU is not the decision metric; inspect the
+boundary fixes. Per the COMET-first rule of September (today: Gemma first, XCOMET second), synthesis BLEU is not the decision metric; inspect the
 regressions in the viewer before deciding whether v3 goes to a 40k run.
 
 ## Review fixes (2026-09-07, after the pilot)
@@ -215,7 +234,7 @@ regression tests (42 tests pass):
 The timing step keeps the original exception on `--targeted-fail-on-api-error` and the
 `Invalid <version> response from <model>` message. The pilot above ran with the earlier version
 (runtime hashes in the manifest); the fixed code is what any future pilot or 40k run stages.
-Decision unchanged: no v3 40k, no training-recipe change; next is a 200-case held-out comparison
+Decision unchanged: no v3 40k, no training-recipe change; next is (never run; still an open item in RUN_BOARD, the 35k run followed on 2026-09-08) a 200-case held-out comparison
 of v2-boundary vs v3 with XCOMET and step-level early-commit checks, candidate count controlled.
 
 ## JSON-schema sampler output (2026-09-07 evening, commit dbfac56)
@@ -417,7 +436,7 @@ documented on Simul-tst-COMMON, here inside the *synthesis* translator rather th
 model, triggered by a subject-less sentence fragment (`Will consist in ...`) that the ASR split
 produced. The guard is behaving correctly: it refuses a degenerate completion instead of writing it.
 
-Options (decision pending, no method change made): accept 34,999 of 35,000 rows and let the timing
+Options (decision pending when written; **outcome 2026-09-30: Haoling decided to exclude the row directly, see RUN_BOARD.md:1016, `ALLOW_MISSING_UTTS=AUD0000000233_363`; `--max-dropped-rows` is in the code**; no method change made): accept 34,999 of 35,000 rows and let the timing
 gate allow that one named row; or add a repetition brake (presence/frequency penalty) to the
 completion call only, which is a synthesis-method change and would need its own validation.
 
@@ -449,7 +468,7 @@ Simul-MuST-C, both of which are lower yet produce loop-free models (EAST is much
 Turns per example (6.8 vs 6.9) and characters per non-empty turn (20.0 vs 19.9) are likewise
 indistinguishable between consensus-ambiguity and hibiki.
 
-What remains unexplained is why consensus-trained checkpoints loop on non-speech audio while
+(Answered on 2026-09-11 by [[2026-09-train-test-horizon-gap]]: neither data nor training, a train/test horizon mismatch.) What remained unexplained on 2026-09-09 was why consensus-trained checkpoints loop on non-speech audio while
 alignment-trained ones do not, given near-identical surface statistics. A plausible but untested
 account: alignment targets tie each turn to words actually present in that audio chunk, whereas
 consensus targets are "safe continuations" agreed by the futures, so with no speech the model

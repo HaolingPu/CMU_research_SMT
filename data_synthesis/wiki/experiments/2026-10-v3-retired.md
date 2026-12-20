@@ -5,7 +5,7 @@ tags: [v3c, v4, hard-ambiguity, inventory, retired, disk]
 sources:
   - ../outputs/gigaspeech/eval_datasets/future_aware_ambiguity_draft/V4_HARD_AMBIGUITY.md
 created: 2026-10-29
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # Hard-ambiguity data v3 / v3c retired (v4 replaces it)
@@ -27,9 +27,12 @@ With only 956 words, more generation on v3 added repeats rather than new words, 
 ## What v3c showed (kept)
 
 The v3c numbers stay on the results page ("v3c + ablations" view) and in [[2026-10-v3c-retrain-results]]:
-ST > WT > WA-hold > word-align on every set; hard set (cleaned 222) sense correct ST .667 vs word-align .414; Hibiki ties ST on
-the talks at more than twice the latency and truncates 74 of 222 hard items; EAST / Simul-MuST-C last; unitfree5 lowest.
-The ranking carried over to v4 ([[2026-10-retrain-results-notes]]).
+ST > WT > WA-hold > word-align on the hard set (XCOMET, sense, MetricX) and on control XCOMET; on the three talk sets ST and WT
+keep that order, but WA-hold and word-align are within .001-.006 XCOMET and word-align is ahead on a few cells (RealSI XCOMET
+.693 vs .692 and BLEU 27.9 vs 27.4, ACL MetricX 3.01 vs 3.07; WA-hold also has the higher Simul-tst BLEU, 44.0 vs WT 43.5).
+Hard set (cleaned 222) sense correct ST .667 vs word-align .414; Hibiki ties ST on the talks at more than twice the latency
+and truncates 74 of 222 hard items; EAST / Simul-MuST-C last; unitfree5 lowest (that baseline was dropped 2026-10-30,
+[[2026-10-simulsense-free-case-study]]). The ranking carried over to v4 ([[2026-10-retrain-results-notes]]).
 
 ## Deleted (2026-10-29)
 
@@ -56,4 +59,4 @@ its own clips folder (`gigaspeech/v4/clips`, `de_hard_v4_v4_final3/clips`, `ja_h
 the delete. After the cleanup: user data 59 % used (4.2 TB free), group data 89 % (2.3 TB free; part of that was freed by others).
 
 ## See also
-- [[2026-11-hard-set-v6-pipeline]] — successor datasets: v5 (10,400 rows, 2026-11-16) and the v6 rebuild (2026-11-18)
+- [[2026-11-hard-set-v6-pipeline]] — successor datasets: v5 (10,400 rows, frozen 2026-11-15) and the v6 rebuild (2026-11-18)

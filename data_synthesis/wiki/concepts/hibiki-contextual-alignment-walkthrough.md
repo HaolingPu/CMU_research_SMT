@@ -4,10 +4,10 @@ type: concept
 tags: [hibiki, baseline, contextual-alignment, data-synthesis, walkthrough, offline]
 sources:
   - Hibiki paper, arXiv 2502.03382 v2 (Labiausse et al., Kyutai, 2025), §3.2 (p. 4), Eq. 5–6, Figure 3
-  - data_synthesis/codes/gigaspeech/hibiki/code/contextual_alignment_jieba.py (docstring, Steps 1–6)
+  - data_synthesis/codes/gigaspeech/hibiki/code/contextual_alignment_jieba.py (docstring, Steps 1–6; removed from the repo 2026-12-13 by commit 85a0750b, see `git show 85a0750b^:<path>` and BABEL)
   - BABEL /home/haolingp/slurm_runs/ta12k_train_20261007/collect_trajectories.py (`hibiki_paper()`)
 created: 2026-10-15
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Hibiki contextual alignment — the data-synthesis method, step by step
@@ -82,11 +82,12 @@ Mapping to chunks (src chunks `[I put] [the book] [on the] [table]`) and the lag
 | 把 | 1 | 3 |
 | 书 | 2 | 4 |
 | 放在 | 3 | 5 → capped to 4 |
-| 桌子上 | 4 | 4 |
+| 桌子上 | 4 | 6 → capped to 4 |
 
 Result: chunks 1–2 write nothing, chunk 3 writes 我把, chunk 4 writes 书放在桌子上. On a short sentence the +2 pushes almost
-everything to the last step; this is part of why Hibiki's targets have a high last-step share (.39 on the v3c set,
-vs .21 word-align, [[2026-10-ambiguity-sampler-v3]]).
+everything to the last step; this is part of why Hibiki's targets have a high last-step share (.437 for lag 2 vs .219
+word-align and .198 for lag 0 on arm C's rows, RUN_BOARD 5292, 2026-11-29; the v3 R8 rows had .382 vs .200,
+[[2026-10-ambiguity-sampler-v3]] section 6).
 
 ## 4. How our code maps it onto `src_trajectory` (chunks with several words)
 
@@ -98,11 +99,18 @@ vs .21 word-align, [[2026-10-ambiguity-sampler-v3]]).
 3. `assigned_chunk[j] = argmax_k (scores[j,k] − scores[j,k−1])`, so the argmax already is a chunk index; no word-to-chunk
    conversion is needed. (`deltas[j,0] = scores[j,0]`, i.e. log p_{j,0} is taken as 0, see [[hibiki-baseline-vs-paper]]
    row 8.)
-4. Cumulative max over j (a later word cannot come before an earlier one).
+4. Cumulative max over j (a later word cannot come before an earlier one). This is the docstring order of the original
+   script (the old baseline).
 5. Target words by jieba (zh); a word covering several tokens takes the **max** chunk of its tokens.
 6. `collect_trajectories.py::hibiki_paper()`: spike removal (a word whose time is > 1.25 × the mean of a centred 5-word
    window and later than both following words is pulled back), cumulative max, **+2 chunks (1.92 s)** capped at the last
    chunk, then `build_word_trajectory` puts each word into its chunk.
+
+> **Order of the rebuilt baseline (note 2026-12-20; RUN_BOARD 2324-2331, 2026-10-06).** In the baseline in use the order is:
+> word time = max over its tokens of the raw per-token argmax (the records keep the per-token argmax and the word units)
+> -> spike removal (a spike is replaced by the window mean) -> cumulative max -> +2 chunks, capped at the row's last chunk.
+> The step 4 cumulative max must not run before spike removal: after a cumulative max a spike is held by every later
+> word, so "later than both following words" can never hold and nothing would be removed.
 
 ## 5. Reference or self-translation, and the 2 s
 
@@ -111,7 +119,8 @@ vs .21 word-align, [[2026-10-ambiguity-sampler-v3]]).
   differ only in when each word is released ([[2026-10-ambiguity-sampler-v3]]).
 - **The 2 s is a paper rule, not a detail.** It is applied on audio timestamps in the paper and as +2 chunks (1.92 s)
   on the text side in ours. Keep it to imitate the paper; dropping it is a different variant ("no margin") and should
-  be named as one.
+  be named as one. (Done, 2026-11-29: **Hibiki lag 0** = `LAG_CHUNKS` 2 -> 0, run on arm C's and Usil's rows and below
+  consensus-ST on all 9 Usil sets; [[2026-12-baselines-on-v6]], [[hibiki-baseline-vs-paper]].)
 
 ## Related
 - [[hibiki-baseline-vs-paper]], [[latency-quality-tradeoff]], [[synthesis-pipeline]], [[consensus-timing]]

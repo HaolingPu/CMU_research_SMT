@@ -1,20 +1,22 @@
 ---
-title: Consensus v5 oracle — the canonical (paper) recipe
+title: Consensus v5 oracle — the Sept 2026 recipe (historical)
 type: concept
-tags: [consensus, v5, oracle-future-vote, canonical, paper, timing, training, evaluation, recipe]
+tags: [consensus, v5, oracle-future-vote, historical, timing, training, evaluation, recipe]
 sources:
   - /home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/run_manifest.txt (the reference run)
   - per-utterance decoder_settings of /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/v3json-oracle-probe-35k-20260912/
-  - /home/haolingp/slurm_runs/consensus-v5oracle-podyou-26k-20260928/ (podcast + YouTube re-decode with this recipe)
+  - /home/haolingp/slurm_runs/consensus-v5oracle-podyou-26k-20260928/ (podcast + YouTube re-timing with this recipe)
   - /home/haolingp/slurm_runs/consensus_v5latin_even3src_20260929/ (English tokens allowed; the new default)
 created: 2026-09-28
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
-# Consensus v5 oracle — the canonical recipe
+# Consensus v5 oracle — the canonical recipe as of 2026-09-28
+
+> **Superseded (note 2026-12-20):** Historical September 2026 recipe (method v5, not hard set v5); for the paper it was superseded by design v3 (2026-10-10) and the v6 timing step: see [[timing-pipeline]] and [[consensus-timing]]. Since design v3 the timing step writes a fixed, verified reference and the true continuation is only a yardstick, not a voter ([[oracle-future-vote]], update 2026-10-31). The MetricX QE filter and the 12,500 sample below belong to the GigaSpeech reference-free line, paused 2026-10-16 with no QE layer (index.md). Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows. The text below is kept as the record of 2026-09-28.
 
 **Decision (Haoling, 2026-09-28):** the v5 **oracle** version is the default consensus version. Every consensus run
-(timing, filters, conversion, training, evaluation) uses exactly these settings; this is the version for the paper.
+(timing, filters, conversion, training, evaluation) used exactly these settings; at that date this was the version for the paper.
 
 **Update (Haoling, 2026-09-29): English tokens are allowed by default.** The old ASCII-letter token filter (the "Latin
 hold", below) is off in the timing step since commit `4de99ed`; `--block-latin-tokens` restores it, and every row records
@@ -29,7 +31,7 @@ and the model trained on them stalled on ACL ([[2026-09-even-mix-stall-profiling
 `consensus-v5oracle-podyou-26k-20260928`. **Rule: after launching any timing, open one `per_utt/*.json` and check its
 `decoder_settings` against the table below.**
 
-## Timing step (per-utterance `decoder_settings`, all 18 keys, from the reference run)
+## Timing step (per-utterance `decoder_settings`: 18 keys in the reference run, 19 with `block_latin_tokens`)
 
 | key | value |
 |---|---|
@@ -60,8 +62,7 @@ future_set_v3_suffix_icl --oracle-future-vote --probe-temperature 0.6 --probe-to
 
 SEGALE alignment (24 shards) → MetricX-24 QE, **max per sentence ≤ 3.0** → length ratio vs reference **0.7–1.5** →
 `convert2swift_consensus.py` (chunk multiplier drawn from 1–12, seed 42; fresh audio clips) → training sample (12,500,
-seed 42). Proposed addition, pending the retrain test in [[2026-09-even-mix-stall-profiling]]: drop rows with a mid-row
-wait ≥ 7.68 s.
+seed 42). A proposed extra filter (drop rows with a mid-row wait ≥ 7.68 s, [[2026-09-even-mix-stall-profiling]]) was tested on 2026-09-28/29, did not help and was not adopted (Haoling 2026-09-28 17:25 "no long-wait filter - it did not help", RUN_BOARD.md:1785; nolongwait kept ~86 % of the Latin holds, [[2026-09-latin-hold-ascii-filter]]).
 
 ## Training (identical for every method)
 

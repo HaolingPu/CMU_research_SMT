@@ -6,10 +6,12 @@ sources:
   - scripts/debug/plot_latency_quality_3models.py
   - scripts/infer/plot_latency_quality_zh.py
 created: 2026-06-01
-updated: 2026-09-05
+updated: 2026-12-20
 ---
 
 # Latency–Quality Tradeoff
+
+> **Ranking rule superseded (2026-12-08):** the Gemma 4 judge (WMT26 GEMBA-ESA, no reasoning) leads every table, XCOMET second; compare at each latency, never averaged over chunk sizes; report mean / SD / CV. See [[2026-11-test-sets-and-eval-rules]].
 
 The core evaluation lens: quality (BLEU / COMET / chrF / BLEURT / TASER) plotted against latency
 (**LongYAAL**, character-level ms; legacy StreamLAAL) across the 4 segment sizes from

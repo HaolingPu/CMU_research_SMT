@@ -8,10 +8,12 @@ sources:
   - /home/haolingp/submit35k.sh
   - /home/haolingp/slurm_runs/v3json-oracle-probe-35k-20260912/run_manifest.txt
 created: 2026-09-12
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Oracle Future Vote and probe-distribution sampling (method version 5)
+
+> **Superseded in the current timing step (note 2026-12-20):** this page describes the September 2026 v5 vote. In the anchored ratio vote that the timing step has used since design v3 (ST, `code_v27`) the true continuation does not vote; it is only the yardstick max(P_true, ε) (see Updates 2026-10-31 and [[timing-pipeline]]).
 
 Two timing changes layered on top of the version-4 `v3json-boundary` method
 ([[consensus-method-evolution]]). Both are opt-in flags of
@@ -60,9 +62,8 @@ continuation is *atypical*, its veto punishes a commit that was the right bet gi
 and teaches the student to over-wait for bad luck it cannot see. The student only ever sees the
 prefix, so an oracle-justified wait is not predictable from its input. `RESEARCH_TODO.md`
 (2026-09-09) argued for keeping it a labeled diagnostic/ceiling arm; Haoling chose to let it vote
-in production anyway (2026-09-11), so the 35k run is a live test of whether the ≈ 0.2 % of vetoed
-commits matter downstream. A softer design (veto only when `committed_prob_under_oracle` < ε) was
-proposed and is not implemented.
+in production anyway (2026-09-11), so the 35k run was a live test of whether the ≈ 0.2 % of vetoed
+commits matter downstream. **Outcome (added 2026-12-20):** the 35k run finished and was evaluated; v5 vs v4 at w0.2 is small and mixed (ACL XCOMET .7901 / .8003 / .8070 / .8086 vs .7813 / .7982 / .8088 / .8039; Simul-tst .8575 / .8700 / .8678 / .8715 vs .8519 / .8638 / .8665 / .8645), and the flags stay confounded ([[2026-09-v3json-oracle-probe-35k]]). The softer design (veto only when `committed_prob_under_oracle` < ε) was never built as such; the later anchored ratio vote has an ε floor on the yardstick instead ([[timing-pipeline]], [[2026-11-decoder-ablation-v4]]).
 
 ## Change B — the probe distribution is sampled, not greedy (`--probe-temperature/top-p/top-k`)
 
@@ -82,14 +83,13 @@ both arms see identical futures: char-BLEU −0.03 (95 % CI −0.54…+0.49), wo
 length and turns unchanged, **repetition in the synthesized targets 0/491 in both arms**. The
 claim it was meant to test (greedy probe ⇒ repetition) is not visible in the synthesized data at
 all; the Simul-tst repetition loops are a train/test horizon issue
-([[2026-09-train-test-horizon-gap]]). Downstream effect after training: open, this is what the 35k
-run measures.
+([[2026-09-train-test-horizon-gap]]). Downstream effect after training: small and mixed, see the outcome note above.
 
 ## How the two combine ("both")
 
 `--oracle-future-vote --probe-temperature 0.6 --probe-top-p 0.95 --probe-top-k 20` on top of the
 full version-4 flag set. Five-case seeded A/B (the five audit cases where the oracle vetoed):
-control 41.28 / oraclevote 43.73 / both 45.02 mean char-BLEU, LAAL 4.60 / 5.12 / 4.81. n=5, chosen
+control 41.28 / oraclevote 43.73 / both 45.02 mean char-BLEU, LAAL 4.60 / 5.12 / 4.81 (the 09-12 notes file `data_synthesis/reports/consensus_method_versions_notes_2026-09-12.md` credits these to the seeded `ab5veto` run; [[2026-09-oracle-and-probe-pilots]] gives the same numbers to the retired unseeded `oracle-5veto`, see its note). n=5, chosen
 *because* they diverge, so this is a mechanism check, not an effect size.
 
 ## Related

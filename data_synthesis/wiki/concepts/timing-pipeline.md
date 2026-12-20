@@ -10,15 +10,22 @@ sources:
   - ../../ablation_composition_20261206/multisent_20261208/
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Timing pipeline (as run, Nov-Dec 2026)
 
 **Timing** is the data step that decides after which 960 ms source chunk each piece of a fixed, reviewed reference
 translation is written ([[consensus-timing]]; not "decoding"). This page is the whole timing side of the hard-ambiguity
-data as run from 2026-11-18 (v6) to 2026-12-13. The data side before timing is [[2026-11-hard-set-v6-pipeline]]; the
+data as run from 2026-11-18 (v6) to 2026-12-13; the recipe change of 2026-12-17 is in "Since 2026-12-17" below. The data
+side before timing is [[2026-11-hard-set-v6-pipeline]]; the
 timing-setting and detection ablations of 2026-11-04 are [[2026-11-decoder-ablation-v4]].
+
+> **Current recipe (note 2026-12-20).** Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has been the open alternative since
+> 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on,
+> last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`,
+> tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows. The SX arm described below (with
+> `--hold-across-sentences`) built every v6 arm up to 2026-12-16 (Usil among them).
 
 ## The chain in one list
 1. **Input table** (`<wave>_decode.tsv`): source chunks (`src_trajectory`) + reference per row; rows come in **waves**.
@@ -61,7 +68,13 @@ To jump to the votes: `grep -n "Step 4-5\|Step 6-7" verbose_<utt_id>.log`.
 | `w4`, `w5` | speech rows for the near bucket (`w5`: 5,094 gap-2 near rows; `w4` partly on the other account) | real | `w4`: not recorded; `w5`: 2026-12-04 |
 | `w6tfa`, `w6tfb` | far rows (8,752 together) | synthesized | 2026-12-05 |
 | `wft1`, `wft2` | far speech, tiers 1 and 2 | real | 2026-12-06 / 12-07 |
-| `wmg3` | grown long rows for Usil-xl ([[2026-12-long-rows]]) | real | 2026-12-13 |
+| `wmg1`, `wmg2` | grown long rows for H-long (`wmg1`, 3,478 rows) and Usil-long (`wmg2`, 3,253 rows) ([[2026-12-long-rows]]) | real | 2026-12-09 / 12-10 |
+| `wmg3` | grown long rows for Usil-xl ([[2026-12-long-rows]]); 7,535 rows timed, FINAL_REPORT 2026-12-14 00:17 | real | 2026-12-13 |
+| `wnoxc` | the 12,705 NoX rows re-timed with sentence-end completion (NoXCp; 12,389 trained after the finish step) | both | 2026-12-17 |
+| `wms1` | natural long GigaSpeech rows (3+ sentences, 15-29.5 s), timed with completion; 4,998 timed, 1,943 pass the filters | real | see RUN_BOARD (12-15 / 12-16) |
+| `wnat2` | natural arm NatCp: random GigaSpeech rows, 20,000 long + 15,000 short drawn; 12,000 trained (6,000 + 6,000); timing 325 tasks, done 2026-12-19 | real | 2026-12-17 |
+| `wv7r`, `wv7w` | new synthesized rows from the v7 writer; `wv7r` 1,136 rows, all timed 2026-12-20 10:56 EST; `wv7w` 2,692 rows merged (near 1,330 / mid 984 / far 378), detection + timing running 2026-12-20 | synthesized | 2026-12-20 |
+| part_a / part_b | GigaSpeech single-sentence detection scan for test top-up items (detection only, no timing) | real | see RUN_BOARD (12-16 / 12-17) |
 | `w_deu1`-`w_deu4` | German ([[2026-12-german-v6]]) | both | 2026-12 |
 
 ## Step 2: detection (the ambiguity list)
@@ -122,6 +135,30 @@ are not exactly reproducible (`archive/v4_vs_C_20261130/README.md`; `archive/dec
 - **Smoke test** (job 11188432, 24 v5 rows): 16 of 16 listed cross-sentence rows write the word at or after the cue (before
   0); 2 of 4 unlisted rows still write early; mean write chunk +0.45 (~430 ms). Left open: after the cue the rest of a
   finished sentence waits for the vote (of 20 rows: 13 finish in the cue chunk, 4 wait 1-2 chunks, 3 to the last chunk).
+- **The cost of the fix (found 2026-12-15, added 2026-12-20).** In `code_v31` the hold flag skips sentence-end completion for
+  every row (the condition is `sentence_end_completion and sentence_end and not hold_across_sentences`), cross-sentence rows
+  or not. A non-final English sentence is therefore finished at its own full stop in only 29.0 % of the sentence ends of
+  rows whose cue is in a later sentence, and 46.5 % of those of rows whose cue is in the word's sentence (word-align 99.8 %
+  / 99.5 %; one chunk later 55.9 % / 72.8 %), over 8,670 multi-sentence rows of the Usil release
+  (`trunc_sentence_check_20261215/sentence_end_finish.txt`; `completion_retime_20261217/DESIGN.md`).
+
+## Since 2026-12-17: completion on, last clip padded (NoX-Pad, NoXCp)
+Every v6 arm (S, H, U, Usil, T, NoX, NoXsil, NoXsil0, SwapX) was timed with `--hold-across-sentences`, so sentence-end
+completion was off in all of them. On 2026-12-17 Haoling asked for two changes, tested one at a time on the 12,705 NoX rows
+(Usil's rows without a cross-sentence cue):
+1. **Pad the last speech clip to 960 ms**, as inference pads the last piece of the test audio (78 % of NoX rows had a shorter
+   last clip, median 640 ms; in training such a clip got 2-10 audio tokens, at inference 12). Arm NoX-Pad
+   (`nox_pad_20261217/`), no silence step: not finished 1 chunk after the speech 2.5 % (NoX 22.6 %, Usil 8.9 %).
+2. **Sentence-end completion in timing** (`--hold-across-sentences` taken off, every other flag as Usil's rows; detection lists
+   reused) and a finish step that moves any unfinished sentence into the chunk where its English sentence ends. Wave `wnoxc`
+   (12,705 rows timed, 81.1 GPU-h), arm NoXCp (12,389 rows trained: 316 multi-sentence rows left out because the Chinese
+   sentence marks do not match the English sentences): first inner full stop on time on 296 of 380 items (NoX-Pad 247),
+   unfinished 4.6 %, but Gemma -1.75 against NoX-Pad (pooled, lower bound -2.70; no-cross -1.59, bound -2.65), so the
+   guardrail fails (`completion_retime_20261217/report_nocp/RESULTS.md`, `nocross_20261218/RESULTS.md`).
+
+NoXCp's timing recipe (completion on, last clip padded to 960 ms, no silence step) is nevertheless the recipe for new rows
+(Haoling 2026-12-19 ~23:15 PST): the natural arm (`wnat2`, NatCp), `wv7r`, `wv7w` and the gap-2 main set. The arms before 12-17
+(Usil among them) keep the SX timing described above. See [[2026-12-progress-since-1215-meeting]] for the results.
 
 ## Step 4: baseline timing on the same rows
 - **Word-align**: `build_wordalign.py` (SimAlign + LaBSE word alignment, the ta12k code with the v3 timing fix),
@@ -185,6 +222,8 @@ silence 2,049 → still waits (145 of 673 rows with a sentence before pass) → 
 | final stage, zh waves w1 / w2 / w3b (this account's shares) | 4,414 / 4,679 / 5,446 | 69.1 / 66.3 / 89.5 | 15.7 / 14.2 / 16.4 | RUN_BOARD 2026-11-29 ~01:00 |
 | final stage, wft1 / wft2 / w6tfb | 1,016 / 2,171 / 4,394 | 16.7 / 38.7 / 73.0 | 16.4 / 17.8 / 16.6 | RUN_BOARD 2026-12-06 22:42, 12-07 19:23, 12-07 04:56 |
 | final stage, German w_deu2 / w_deu3 | 5,115 / 7,712 | 85.4 / 81.0 | 16.7 / 10.5 | RUN_BOARD 2026-12-13 02:35 |
+| final stage, zh `wmg3` (grown rows up to 58 s) | 7,535 | 193.9 | 25.7 | RUN_BOARD 2026-12-14 00:17 |
+| final stage, zh `wnoxc` (NoX rows re-timed with completion; detection lists reused) | 12,705 | 81.1 | 6.4 | RUN_BOARD 2026-12-17 23:40 PST |
 
 In practice the whole final stage costs about 15.6 GPU-h per 1,000 rows (RUN_BOARD 2026-11-29), a little above the
 canary's about 14 (7 detection + 7 timing; `final_stage/README.md`). Why it is higher, why w_deu3 is lower, and word-align /
@@ -206,7 +245,9 @@ Hibiki cost: not recorded.
    16-20 27.0 %, 21-25 31.3 %, 26-30 33.1 %, 31+ 39.7 % (68 rows). The stall sits in the original clip in 436 of 711
    aligned removed rows, so the added sentences are not worse. The median stall blocks 10 chunks, all pointless, yet has
    0 pointless chunks before its own English sentence ends. A sentence-end release would keep a net 200-390 more rows
-   (upper bound; `joint_20261210/why_filtered/README.md`); adding it is open (`long_rows_plan_20261212/PLAN.md`, a / b).
+   (upper bound; `joint_20261210/why_filtered/README.md`). *Outcome (added 2026-12-20):* this grown-row release was not built;
+   the related sentence-end completion was run as NoXCp from 2026-12-17 (see "Since 2026-12-17"), and
+   `long_rows_plan_20261212/PLAN.md` options a / b were overtaken by the single-sentence pivot.
 5. **Long target silences teach the model to stop.** ST rows with a silence of 6+ chunks: v4 2.2 %, v5 2.2 %, v6 11.7 %,
    v6f5 5.0 %. Truncated outputs on hard clean-222: v4 0, v5 0, v6 12, v6f5 10. Most are far rows
    (`archive/stall_diag_20261127/DIAG_A.md`). This is why `candidates_stall.py` exists.
@@ -216,6 +257,9 @@ Hibiki cost: not recorded.
    not list the planned word in the origin short row either (`why_filtered_20261210/README.md`).
 8. **The filters are method-relative**: the timing rules read ST's stalls and word-align's write chunk. They are applied
    once and the same rows go to every method (above).
+9. **Unfinished sentences (found 2026-12-15).** With `--hold-across-sentences`, completion is off, so non-final sentences end
+   at their own full stop in only 29.0-46.5 % of sentence ends (word-align 99.5 %); see "The cost of the fix" and
+   "Since 2026-12-17".
 
 ## Sources
 Under `CMU_research_SMT/` (BABEL copies under `~/slurm_runs/`):

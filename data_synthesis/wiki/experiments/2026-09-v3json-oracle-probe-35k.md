@@ -9,14 +9,18 @@ sources:
   - scripts/submit_v3json_35k.sh
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py (BABEL commit cb8503f)
 created: 2026-09-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # 35k production run, method v5 (`v3json-oracle-probe-35k-20260912`) — done
 
 **Status 2026-12-13: done.** Trained at w0.2 (`v0-20260913-224729-hf`) and evaluated on ACL and Simul-tst (XCOMET averaged over the four chunks: ACL .8015, Simul-tst .8667, in [[2026-09-trained-model-significance]]); adopted as the canonical recipe [[consensus-v5-oracle-recipe]] on 2026-09-28. The two flags stay confounded (no one-flag ablation was run).
 
-**Status 2026-09-12 14:20 EDT: timing 16,027 / 35,000 utterances; 12 of 24 array tasks running
+> **Superseded (note 2026-12-20):** the canonical recipe built on this run, [[consensus-v5-oracle-recipe]], is historical; for the paper it was replaced by design v3 and the v6 timing step ([[timing-pipeline]], [[consensus-timing]]).
+
+> **Result (added 2026-12-20):** v5 vs the version-4 35k run at w0.2 (uniform `corpus_scores.tsv`): ACL XCOMET .7901 / .8003 / .8070 / .8086 vs .7813 / .7982 / .8088 / .8039, Simul-tst .8575 / .8700 / .8678 / .8715 vs .8519 / .8638 / .8665 / .8645 (960 / 1920 / 2880 / 3840): small and mixed, so the oracle vote and the sampled probe cannot be told apart (no one-flag ablation). The sections "What to compare against" and "Open questions" below are the pre-run plan.
+
+**History, status 2026-09-12 14:20 EDT: timing 16,027 / 35,000 utterances; 12 of 24 array tasks running
 (job 10410093, most with ~11–12 h elapsed); the 12 downstream jobs are PENDING on dependencies.**
 Submitted 2026-09-12 01:02 EDT from BABEL commit `cb8503f` ("Decoder: let the true source
 continuation vote, and make the probe distribution configurable"), clean tracked checkout. An
@@ -57,6 +61,8 @@ extra_decoder_args =
 
 Why not `lilab`: its A6000s are Ampere (sm_86) and all three models are FP8 (Ada/Hopper only), so
 the run is pinned to the 24 preempt L40S. Recorded in [[babel-cluster]].
+
+> **Correction (note 2026-12-20):** the FP8 reasoning above was wrong. FP8 checkpoints do run on A6000: vLLM serves them through a dequantising kernel, tested 2026-09-09 (job 10372018, `Qwen3.6-35B-A3B-FP8` healthy and translated correctly; [[babel-cluster]], lilab section). The real lilab costs are that every sbatch hardcodes `--gres=gpu:L40S:N` and that lilab jobs preempt labmates; a per-worker slowdown on A6000 was expected but not measured.
 
 ## What the pilots predicted
 

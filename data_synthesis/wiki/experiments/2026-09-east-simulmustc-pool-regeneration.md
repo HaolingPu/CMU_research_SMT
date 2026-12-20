@@ -7,14 +7,14 @@ sources:
   - /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/qwen36_teacher_ablation/consensus_pool_20260923/ (smoke300b/, smoke300c/, east/, simul_must_c/)
   - teacher-r2 generators: /home/haolingp/slurm_runs/qwen36-teacher-baselines-20260906-qwen36-teacher-r2/generation_runtime/
 created: 2026-09-24
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # EAST-even and Simul-MuST-C regenerated on the consensus source pool
 
-**Status 2026-12-13: stopped 2026-09-26; this run never trained.** Simul-MuST-C fell short of the 12.5k gate (9,784 rows after QE ≤ 5.0, so finalize exited 3); EAST generation timed out on some tasks and its repair run was cancelled. Superseded on 2026-09-28 by a rerun of EAST and Simul-MuST-C on the three styles, then by the 2026-10-16 no-QE decision (v3c baselines) and by the v6 baselines in [[2026-12-baselines-on-v6]].
+**Status 2026-12-13: stopped 2026-09-26; this run never trained.** Simul-MuST-C fell short of the 12.5k gate (9,784 rows after QE ≤ 5.0, so finalize exited 3); EAST generation timed out on some tasks and its repair run was cancelled. Superseded on 2026-09-28 by a rerun of EAST and Simul-MuST-C on the three styles, then by the 2026-10-16 no-QE decision (v3c baselines, [[2026-10-east-simulmustc-v3c-diagnosis]]) and by the v6 baselines in [[2026-12-baselines-on-v6]].
 
-**Status 2026-09-24: full run queued** behind the de/ja timing, at lower priority than
+*Original status (2026-09-24, historical): full run queued* behind the de/ja timing, at lower priority than
 [[2026-09-hibiki-qwen36-matched]]. Nothing trained yet.
 
 ## Why
@@ -22,7 +22,7 @@ updated: 2026-12-13
 The Qwen3.6-teacher EAST / Simul-MuST-C baselines ([[2026-09-east-qwen36-teacher-results]], run
 `qwen36-teacher-baselines-20260906-qwen36-teacher-r2`) were whole-corpus draws: only 122 (EAST) / 253 (Simul-MuST-C)
 of their training utterances overlap the consensus 12,500 — chance level. Matching the utterances moved word-align by
-+4–5 BLEU ([[2026-09-wordalign-matched-utterances]]), so Haoling asked (2026-09-23) to regenerate both on the consensus
++2.7…+4.8 BLEU (ACL +2.7…+4.0, Simul-tst +3.5…+4.8) ([[2026-09-wordalign-matched-utterances]]), so Haoling asked (2026-09-23) to regenerate both on the consensus
 pool (rows 0–34,999 of `train_xl_case_robust_asr-filtered.tsv`, identical ids/order/text to the frozen manifest),
 following each method's own pipeline with its QE filter, then sample 12.5k and train with the current recipe (NFKC eval
 fix, `empty_turn_end_w0.2`).
@@ -90,7 +90,7 @@ prompt question came up.
 
 ## Full run (submitted 2026-09-23 22:25)
 
-- Starts after the de/ja arrays (`afterany:10498500:10498501`); all jobs `nice=500` so the Hibiki rebuild goes first.
+- Starts after the de/ja arrays (`afterany:10498500:10498501`, re-pointed on 2026-09-24 17:25 to `afterany:10554462:10554463:10554464`, RUN_BOARD.md:320); all jobs `nice=500` so the Hibiki rebuild goes first.
 - Simul-MuST-C: gen `10545789` (24 tasks %8) → validate `10545790` → prepare `10545791` → MetricX `10545792` →
   finalize `10545793` → train `10545794` → eval launch `10545803` / guard `10545804`.
 - EAST: gen `10545795` (24 tasks %12) → validate `10545796` → prepare `10545797` → `submit_east_tail` `10545805`

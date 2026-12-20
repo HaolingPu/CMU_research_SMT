@@ -6,10 +6,18 @@ sources:
   - scripts/infer/eval_all_ckpts.sh
   - scripts/infer/normalize_instances.py
 created: 2026-06-01
-updated: 2026-09-23
+updated: 2026-12-20
 ---
 
 # Checkpoint Evaluation
+
+## Current flow (2026-12-20)
+The text below is the 2026-06 to 2026-09 flow (ACL dev, four segment sizes, XCOMET and BLEU). Current systems differ as follows (rules page: [[2026-11-test-sets-and-eval-rules]]):
+- **Chunk size:** 960 ms only ([[streaming-inference]], "Current flow").
+- **Audio:** final audio only. TED intro music cut; sentence sets (hard, control, GigaSpeech v3) get 5 s of end silence since 2026-11-27, talks get 2 s; same audio for every system; 2 s and 5 s numbers are never mixed.
+- **Latency:** sentence sets report speech-only YAAL (source length = wav minus the 5 s pad, `yaal_unpadded.py`) next to the end offset, the share of characters written after the speech and the "no YAAL" count; never the padded YAAL. Talks keep LongYAAL (computation-unaware) on the 2 s audio.
+- **Metrics:** the Gemma 4 judge (WMT26 GEMBA-ESA, no reasoning, 0-100) leads every table, XCOMET second (BLEU, chrF and MetricX-24 are supporting); compare at each latency, never averaged over chunk sizes; report mean / SD / CV per system and chunk size ([[2026-12-v6-results-notes]]).
+- **Test sets:** clean 222 hard set, GigaSpeech hard v3 (mn + far), control 100, and the three talk sets (ACL 6060, Simul-tst-COMMON, RealSI); hard test v2 and MuST-C are dropped. Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items, control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20 the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard items removed by id; item files unchanged).
 
 Post-training assessment pipeline. For each checkpoint (listed in `scripts/infer/ckpts*.txt`) ×
 4 segment sizes: run [[streaming-inference]] → `instances.log` → NFKC-normalize with

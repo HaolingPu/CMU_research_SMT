@@ -3,16 +3,18 @@ title: Qwen3.5-122B Future Sampler
 type: entity
 tags: [model, sampler, vllm, serving, scaling]
 sources:
-  - ../codes/gigaspeech/future_sampling/serve_qwen35_122b.sbatch
-  - ../codes/gigaspeech/future_sampling/serve_qwen35_122b_a100.sbatch
-  - ../codes/gigaspeech/future_sampling/serve_qwen35_122b_a100_dp.sbatch
-  - ../codes/gigaspeech/future_sampling/scripts/qwen35/
+  - ../codes/gigaspeech/future_sampling/serve_qwen35_122b.sbatch (archived: tag archive/consensus-v3-r8-st-20261212)
+  - ../codes/gigaspeech/future_sampling/serve_qwen35_122b_a100.sbatch (archived: tag archive/consensus-v3-r8-st-20261212)
+  - ../codes/gigaspeech/future_sampling/serve_qwen35_122b_a100_dp.sbatch (archived: tag archive/consensus-v3-r8-st-20261212)
+  - ../codes/gigaspeech/future_sampling/scripts/qwen35/ (archived: tag archive/consensus-v3-r8-st-20261212)
   - measured DONE.txt + per-case usage, outputs/gigaspeech/consensus_decoding_debug/qwen35/ (2026-06-17..28, 2026-07-11)
 created: 2026-07-10
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Qwen3.5-122B Future Sampler
+
+> **Dropped (note 2026-12-20):** Qwen3.5-122B was dropped as the 40k future sampler on 2026-07-19 (~205 s/row even at concurrency 64, not scalable; `data_synthesis/reports/consensus_status_report_2026-07-26.html`). On 2026-10-06 it was also left out of the translator check ("too many GPUs", RUN_BOARD section 22, line 2542), and its weights were deleted in the 2026-10-29 disk cleanup (listed as "(not used)" in [[2026-10-v3-retired]]). In the current timing step Qwen3.8-27B-FP8 writes the futures and Qwen3.6-35B-A3B-FP8 scores them ([[timing-pipeline]]). Everything below (serving configs, token cost, the 40k replica-farm plan) is the July 2026 state, kept as history.
 
 `Qwen3.5-122B-A10B-FP8` (MoE, 10B active, hybrid Gated-DeltaNet attention; weights ~116 GB)
 served by [[vllm]] as the **local replacement for the paid GPT/DeepSeek future sampler** in

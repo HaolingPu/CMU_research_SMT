@@ -11,8 +11,10 @@ sources:
   - ../../results_page_20261210/build_view_Usillong.py
   - ../../results_page_20261210/build_view_UsilES.py
   - ../../ablation_composition_20261206/report_UsilES/UsilES_report.md
+  - ../../results_page_20261210/build_view_Usilxl.py
+  - ../../results_page_20261215/build_view_de.py
 created: 2026-12-08
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # v6 results, full notes (Chinese)
@@ -33,6 +35,7 @@ All at 960 ms, one training run per model, Chinese (en→zh).
 | v6 H | consensus (ST) | half real speech: per clue distance 2,000 real GigaSpeech rows + 2,000 of S's synthesized rows |
 | v6 Usil | consensus (ST) | Usil = S's 12,000 rows + H's 6,000 real GigaSpeech rows (18,000), each with 2 silent chunks after the speech (in 30 % of the rows the last speech chunk's text moves into the first silent chunk); added 2026-12-10, see `ablation_composition_20261206/report_Usil/` |
 | v6 Usil-long | consensus (ST) | Usil with 1,712 of its 6,000 real GigaSpeech rows swapped for a longer row of the same clip (about 4 sentences, translated together and reviewed); not run on hard test v2; added 2026-12-11, see `ablation_composition_20261206/report_Usillong/` |
+| v6 Usil-xl | consensus (ST) | Usil with 2,468 of its 6,000 real GigaSpeech rows swapped for a longer row (30-58 s, translated together and reviewed); not run on hard test v2; added 2026-12-15, unticked by default (its labels overlap on Control / ACL), see `ablation_composition_20261206/report_Usilxl/` and [[2026-12-long-rows]] |
 | word-align | word alignment timing | v6 C rows |
 | Hibiki | Hibiki-style timing, lag 2 (waits 2 more chunks) | v6 C rows |
 | Hibiki lag 0 | the same timing without the 2 extra chunks | v6 C rows |
@@ -46,10 +49,15 @@ All at 960 ms, one training run per model, Chinese (en→zh).
 
 Every method on C's rows uses the same recipe; only the targets differ. The same holds for the baselines on Usil's rows
 (reports: `ablation_composition_20261206/report_UsilB/UsilB_report.md`, `Usillag0_report.md` there, and
-`ablation_composition_20261206/report_UsilES/UsilES_report.md`), which also use Usil's 2 silent chunks. Every Usil model is
+`ablation_composition_20261206/report_UsilES/UsilES_report.md`), which also use Usil's 2 silent chunks. Every Usil model except Usil-xl is
 ticked when the page opens. Since 2026-12-12 the page has no hard test v2 (see "Test sets on the page").
 
 ## Test sets on the page
+
+> **Test rules (note 2026-12-20):** Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items,
+> control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20
+> the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard
+> items removed by id; item files unchanged). The results page and this page show all items of each set (older numbers).
 
 Since 2026-12-12 the page shows 7 sets: the two hard test v2 rows below were removed (new systems run the clean 222 +
 GigaSpeech v3 only, Haoling 2026-12-10). Their scores stay in the reports (e.g. `report_UsilB/UsilB_report.md`) and on the
@@ -94,6 +102,8 @@ MuST-C is not used (no rights, Siqi 2026-12-01).
 
 ## Findings (as written on the page before 2026-12-08)
 
+> **Historical (note 2026-12-20):** these findings are from 2026-12-08, when C was the working set. Since 2026-12-09 Usil has been the base arm, and the main system is Usil, tentatively (Haoling 2026-12-14); NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows. The "Why C" bullet below is superseded.
+
 - **v6 C vs baselines.** Trained on the same rows, C's consensus is clearly better than word-align,
   Simul-MuST-C and EAST on all 8 test sets (Gemma, by sentence; ACL is not clear by talk), but it is slower
   than Simul-MuST-C and EAST on all 8 sets and than word-align on the sentence sets and ACL. Hibiki lag 2 is
@@ -133,6 +143,9 @@ Later additions, each a copy of the script before it with the same checks (page 
 - 2026-12-12: `build_view_drop_hardv2.py` removes the two hard test v2 sets and the "not run on hard test v2" notes (Haoling:
   "把那个删了得了"; new systems no longer run hard test v2 since 2026-12-10). Nothing else changes (checked). Published as
   version 1797096836-2f53 (results_v6.html sha256 6c18db71cf5db20c).
+- 2026-12-15: `build_view_Usilxl.py` adds v6 Usil-xl (unticked by default); `results_page_20261215/build_view_de.py` adds the German page
+  `results_v6_de.html` (German Usil, German v4, the four v4 baselines, word-align (Usil); Hibiki (Usil) was never trained: German jobs
+  cancelled 2026-12-18) and language links on both pages (live version 1797355826-4331; RUN_BOARD line 6498).
 
 ## See also
 - How each arm on this page was built and compared: [[2026-12-data-composition-ablation]], [[2026-12-long-rows]],

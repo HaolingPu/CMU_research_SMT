@@ -7,10 +7,12 @@ sources:
   - scripts/train/convert2swift_LA.py
   - scripts/train/convert2swift_consensus.py
 created: 2026-06-01
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Dataset Conversion (→ SWIFT/Megatron)
+
+> **Status (note 2026-12-20):** this page describes the 2026-06 per-policy converters. They are no longer on `main` (`scripts/train/` now holds only the training script and plugins); recover them with `git show archive/main-20261212:scripts/train/convert2swift_<name>.py` (README "Old code"; `convert2swift_consensus.py` is also kept in `archive/refactor_2026-09-13/scripts/train/`). The current training files are one jsonl per target method on the same rows, e.g. `train_s_zh-v6f5sUsil-consensus-ST.jsonl` (`scripts/train/README.md`; where the v6 files are built: [[ambiguity-data-synthesis]]).
 
 Turns synthesis latency-trajectory JSONLs into SWIFT/[[megatron-swift]] training instances:
 trajectories → chunked audio WAVs (**15360 samples / 960ms @ 16kHz**) → multi-turn messages with

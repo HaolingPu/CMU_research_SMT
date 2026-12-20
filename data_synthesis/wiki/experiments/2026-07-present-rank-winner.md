@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/experimental/consensus_decoding_present_rank.py
   - ../codes/gigaspeech/future_sampling/experimental/run_present_rank_smoke500.sbatch
 created: 2026-07-19
-updated: 2026-11-04
+updated: 2026-12-20
 status: NEGATIVE — smoke500 killed at -2.15 paired char-BLEU (2026-07-19)
 ---
 
@@ -94,7 +94,7 @@ and the gate is the intersection of exactly those distributions.
 → Successor: [[2026-07-present-propose-gate]] — invert the roles: present
 distribution PROPOSES the candidate set, futures only VERIFY (majority support).
 
-If smoke passes: 40k timing (clone `_run_J_40k_common.sh` with the experimental
+(Not executed, the smoke failed.) If smoke passes: 40k timing (clone `_run_J_40k_common.sh` with the experimental
 timing step) → SEGALE + QE → convert (SAMPLE_N=12500 seed 42) → train → eval vs top5-axis5
 + hibiki on [[acl-6060]] + Simul-tst-COMMON. Success bar unchanged: trained BLEU ≥ +2
 over top5-axis5, COMET and LAAL held.
@@ -111,5 +111,4 @@ over top5-axis5, COMET and LAAL held.
 
 ## Related
 [[2026-07-consensus-register-forensics]], [[2026-07-refsel-bestof5]],
-[[consensus-timing]], [[scoreboard]], [[synthesis-bleu-not-predictive]],
-[[comet-vs-bleu-ranking]].
+[[consensus-timing]], [[scoreboard]], [[comet-vs-bleu-ranking]] (synthesis-time BLEU is not predictive).

@@ -7,10 +7,14 @@ sources:
   - /home/haolingp/slurm_runs/data_quality_20260922/report.txt
   - /home/haolingp/slurm_runs/significance_20260924/ (significance*.tsv, audit_args.py, label_audit/)
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-12-20
 ---
 
 # Training-data quality survives training in-domain, but does not transfer to talks
+
+> **Later (note 2026-12-20):** the diverse-source lever below was built and tested (even mix, 20k rows, 2026-10-03/05) and did not widen the talk-set gap ([[2026-10-even-mix-method-comparison]], [[2026-10-investigation-why-no-meaning-gain]]); the GigaSpeech reference-free line was paused on 2026-10-16 (hard-ambiguity data only, no QE layer).
+
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables. Per-sentence p-values on talk sets are too optimistic ([[2026-12-seed-and-decode-noise]]); read talk effects against the noise unit.
 
 **Key finding (2026-09-26, marked important by Haoling).** Consensus's training data is better on meaning than
 Hibiki's and word-align's. After training, that advantage is **preserved on in-domain speech** (held-out GigaSpeech
@@ -64,7 +68,7 @@ styles; spontaneous speech removes even the BLEU edge seen on prepared talks.
 
 [[2026-09-talk-error-analysis]] (after the TASER judge also tied, ACL 1920: Hibiki matched 81.78 / word-align matched
 81.21 / consensus 81.01): on talks the three models make the same kinds of mistakes. The differences come from
-**latency** (consensus's training targets lag 3.88 s vs 3.33 / 3.65 s, its model runs 450–730 ms slower on ACL, and at
+**latency** (consensus's training targets lag 3.88 s vs 3.33 / 3.65 s, its model runs 235–730 ms slower than word-align on ACL (mean ~420 ms) and 0–450 ms slower than Hibiki matched, and at
 equal latency it trails on ACL by 0.01–0.017 XCOMET), **noise** (per-sentence differences barely repeat across chunk
 sizes; ~2/3 of XCOMET major spans on ACL are not real errors) and **shared base-model limits** (English names / terms /
 acronyms are ~1/3 of ACL's lost points for all three). So the domain reading (B) stands, with a latency term on top.
@@ -81,7 +85,7 @@ acronyms are ~1/3 of ACL's lost points for all three). So the domain reading (B)
 - Claim: consensus synthesis produces better training data, and models trained on it translate better **in-domain**.
 - Out of domain (talks) the meaning gain does not transfer; the remaining out-of-domain advantage is BLEU (wording
   closer to references), see [[2026-09-bleu-xcomet-gap-analysis]].
-- Next levers suggested by (B): more diverse training speech (talk-like data in the synthesis pool), or evaluating on an
+- Next levers suggested by (B) on 2026-09-26 (tested later, see the note under the title): more diverse training speech (talk-like data in the synthesis pool), or evaluating on an
   in-domain test set as a primary metric alongside ACL / Simul-tst.
 
 ## Sources

@@ -6,7 +6,7 @@ sources:
   - ../codes/gigaspeech/future_sampling/select_bestof5_headroom.py
   - ../outputs/gigaspeech/consensus_decoding_prod/
 created: 2026-07-19
-updated: 2026-11-04
+updated: 2026-12-20
 status: CLOSED NEGATIVE — bestof5 AND bestof4 both below top5-axis5; per-utt selection dead
 ---
 
@@ -35,7 +35,7 @@ manifest verbatim. Log per-pool win shares; anchor's share is the timing-risk wa
 **Step 0 — headroom gate (CPU-only, zero cost).** Oracle best-of-5 mean char-BLEU vs J_40k
 alone, from the stored per-utt `metrics.bleu_char`. **Gate: oracle gain ≥ +2 char-BLEU**,
 else pools are too similar for selection to matter → stop the direction at zero cost.
-(The [[synthesis-bleu-not-predictive]] caveat is about ranking configs; a ~0 oracle means
+(The [[comet-vs-bleu-ranking]] caveat (synthesis-time BLEU does not predict trained BLEU) is about ranking configs; a ~0 oracle means
 selection cannot change the training targets at all — a stronger stop signal.)
 
 **Downstream (unchanged flagship recipe)** — convert2swift SAMPLE_N=12500 seed 42 →
@@ -83,7 +83,7 @@ Chain completed clean (conv 28 m, train 1 h, all infer/eval OK). vs top5-axis5:
 | tst | 3840 | 34.17 (−0.06) | .866 (−.006) | 2701 vs 2855 |
 
 Reading: (1) **selection headroom does not transfer** — +10.9 synthesis-time oracle BLEU
-becomes ≈0 trained BLEU at the useful latencies; extends [[synthesis-bleu-not-predictive]]
+becomes ≈0 trained BLEU at the useful latencies; extends the [[comet-vs-bleu-ranking]] point that synthesis-time BLEU is not predictive
 from config-ranking to per-utt selection. (2) **Anchor timing contamination is real but
 latency-gated**: only tst seg960 blows up (YAAL 18.5 s vs 3.5 s, BLEU −6.1) — the burst/wait
 style surfaces when the policy is forced to lowest latency; text stays coherent (COMET .80,

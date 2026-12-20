@@ -6,10 +6,13 @@ sources:
   - /home/haolingp/slurm_runs/significance_20260924/ (systems.tsv, score_segments.py, metricx_segments.py, metricx.sbatch, compare.py, significance.tsv, significance_metricx_ref.tsv, run_manifest.txt)
   - OmniSTEval COMETScorer: /data/user_data/haolingp/code/OmniSTEval/omnisteval/scoring.py (the eval's own XCOMET call)
 created: 2026-09-24
-updated: 2026-09-26
+updated: 2026-12-20
 ---
 
 # Are the trained-model quality gaps real?
+
+> **Note (added 2026-12-20):** per-sentence p-values on talk sets (ACL, Simul-tst, RealSI) are too optimistic: two draws of the same model already differ at p .003 on ACL ([[2026-12-seed-and-decode-noise]]). Read these effects against that noise unit.
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 The trained w0.2 models sit within 0.01 XCOMET of each other on both test sets
 ([[2026-09-training-data-xcomet-scoring]] "does data quality carry over"). Haoling asked (2026-09-24) whether those
@@ -26,7 +29,7 @@ never went through a MetricX filter (only consensus and the original word-align 
 
 Old models (original word-align, both Qwen3-30B Hibikis, old EAST-even / Simul-MuST-C) were dropped on request. The
 Hibiki rebuilt on the consensus utterances ([[2026-09-hibiki-qwen36-matched]]) and the regenerated EAST / Simul-MuST-C
-([[2026-09-east-simulmustc-pool-regeneration]]) get added with `compare.py` once evaluated.
+([[2026-09-east-simulmustc-pool-regeneration]]) were to be added with `compare.py` once evaluated. **Outcome (added 2026-12-20):** the matched Hibiki was added (section "Matched trio" below); the regenerated EAST / Simul-MuST-C never trained (stopped 2026-09-26, then replaced by the v3c retrains).
 
 ## Method
 
@@ -123,6 +126,8 @@ matched / Hibiki matched (w0.2), all in `/home/haolingp/slurm_runs/significance_
 
 ## How to read it
 
+> **Scope (note 2026-12-20):** points 1-2 are statements about the talk test sets (ACL, Simul-tst). In-domain (held-out GigaSpeech) the consensus data advantage survives training and is significant at every chunk ([[2026-09-gigaspeech-indomain-check]], [[data-quality-and-domain-transfer]]).
+
 1. **No robust quality difference between the three methods.** Each metric shows one small significant effect, and
    they point in different directions: XCOMET favours consensus on Simul-tst at low latency, MetricX favours
    word-align on ACL at high latency. Neither replicates on the other metric. The LLM judge
@@ -133,10 +138,9 @@ matched / Hibiki matched (w0.2), all in `/home/haolingp/slurm_runs/significance_
 3. **The feared MetricX bias did not appear.** Consensus's training data was selected with MetricX QE ≤ 3.0, so a
    MetricX advantage for consensus would have been suspect. It is not favoured; it is slightly behind on ACL.
 4. **Latency caveat:** at the same chunk size the systems run at different latencies (LongYAAL), so a same-chunk gap
-   mixes quality and latency. A latency-matched comparison needs curves or interpolation (not done).
-5. **Still unmatched:** Hibiki-Qwen3.6 here is trained on different utterances (rows 0–12,999, 4,494 shared with
-   consensus). The rebuild on the consensus 12,500 ([[2026-09-hibiki-qwen36-matched]]) removes that; add it to
-   `compare.py` when evaluated.
+   mixes quality and latency. A latency-matched comparison needs curves or interpolation (not done here; interpolated in [[2026-09-talk-error-analysis]]).
+5. **Unmatched in the first trio:** Hibiki-Qwen3.6 there is trained on different utterances (rows 0–12,999, 4,494 shared with
+   consensus). The rebuild on the consensus 12,500 ([[2026-09-hibiki-qwen36-matched]]) removes that and was added (see "Matched trio"); the matched trio gives the same picture.
 
 ## Reusing it
 

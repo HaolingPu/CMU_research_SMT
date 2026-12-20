@@ -6,13 +6,15 @@ sources:
   - ../../ablation_composition_20261206/checks_20261209/ (README.md, FINDINGS.md)
   - ../../ablation_composition_20261206/checks_20261209/talk_seeds/ (talk_seed_table.py, results/)
   - ../../ablation_composition_20261206/report_UsilB/ (UsilB_report.md, Usillag0_report.md, LAG0_SAME_LATENCY_RULE.md)
-  - ../../ablation_composition_20261206/ (report_UsilES/, report_Usillong/, report_new4/)
+  - ../../ablation_composition_20261206/ (report_UsilES/, report_Usillong/, report_Usilxl/, report_new4/)
+  - ../../cache_ablation_20261214/REPORT_cache.md
+  - ../../trunc_sentence_check_20261215/phase1_20261216/PHASE1_RESULTS.md
   - ../../v6s_arms_20261127/HIBIKI_SAME_LATENCY_RULE.md
   - ../../archive/HANDOFF_2026-10-28_retrain_eval.md (section 7, rho sweep)
   - ../../RUN_BOARD.md (row "ρ sweep zh v4")
   - experiments/2026-10-retrain-results-notes.md, experiments/2026-10-even-mix-method-comparison.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Seed and decode noise: how much a score moves between runs
@@ -30,7 +32,9 @@ Paths are relative to `CMU_research_SMT/`. Chinese (en→zh), 960 ms chunks. Two
 - **Sentence-level paired tests on talks are too optimistic.** Two draws of one model differ at p .003 on ACL.
 - **Reading rule:** a talk gap counts as beyond the noise above 2.5 units. So an ACL gain must exceed about 4.3 Gemma, a
   RealSI gain about 2.9, a Simul-tst gain about 0.45 (2.5 x the unit, computed here).
-- Not measured on v6: the sentence sets' decode spread, and training noise.
+- Not measured on v6: training noise, and (for most arms) the sentence sets' decode spread. A second decode ("draw 2") of the four
+  sentence sets exists only for the phase-1 arms A, B and T (2026-12-16; partly scored on 2026-12-20, noise unit for the other arms
+  still open; [[2026-12-single-sentence-pivot]]).
 
 ## The talk seed check (2026-12-09)
 
@@ -71,7 +75,10 @@ Share of sentences with the same output as run 0 (`FINDINGS.md`):
   it resumes.
 - ACL was not preempted in either run (A6000 vs L40S), and still only 9.4 % of sentences match. A different GPU type alone
   gives a new draw.
-- So run 0r is a fourth independent draw. Its small gaps to run 0 (-0.21, -0.12, -0.22 Gemma) were luck.
+- So run 0r is a fourth independent draw.
+- **Counter-example (cache ablation, 2026-12-15, `cache_ablation_20261214/REPORT_cache.md`):** a 60/30 rerun of Usil gave a fresh draw on
+  ACL (40 of 468 sentences identical) and Simul-tst (280 of 2,853), but on RealSI it was byte-identical to the shared eval (10 of 10 talks).
+  So a same-seed rerun is usually, not always, a new draw. Its small gaps to run 0 (-0.21, -0.12, -0.22 Gemma) were luck.
 - **Contradiction with older notes.** [[2026-10-even-mix-method-comparison]] says a plain seed-0 rerun "redraws the same
   numbers", and the check's own design treated run 0r as a hardware-only control. The 2026-10-30 hard-set check
   ([[2026-10-retrain-results-notes]]) found seed-0 reruns byte-identical on some nodes and not on others (cause not tested).
@@ -122,6 +129,7 @@ gap is near the edge.
 | Usil - U (`report_Usil`) | -0.01 (0) | +0.00 (0) | +2.16 (1.8) |
 | Usil - Hsil (`report_Usil`) | +0.02 (0) | -0.10 (0.6) | -0.81 (0.7) |
 | Usil-long - Usil (`report_Usillong`) | -1.08 (within) | **+1.46 (about 8)** | +1.08 (within) |
+| Usil-xl - Usil (`report_Usilxl`, 2026-12-14) | +0.68 (0.4) | **+0.84 (4.7)** | +0.90 (0.8) |
 | Usil consensus-ST - word-align (`report_UsilB`) | +2.10 (1.2) | **+2.52 (14)** | +2.91 (2.5) |
 | Usil consensus-ST - Hibiki lag 2 (`report_UsilB`) | -1.54 (0.9) | +0.40 (2.2) | +1.12 (1.0) |
 | Usil consensus-ST - Hibiki lag 0 (`Usillag0_report.md`) | **+6.90 (4.1)** | **+2.99 (16.6)** | +1.95 (1.7) |
@@ -130,7 +138,7 @@ gap is near the edge.
 | LongYAAL Usil - Hsil (`report_Usil`) | -8 ms (0.2) | -9 ms (0.4) | -35 ms (1.8) |
 
 What this changed:
-- **Ablation arms.** Among the arms only Hsil over H and Usil-long over Usil, both on Simul-tst (Gemma), are clearly beyond the noise, plus Hsil's 103-185 ms
+- **Ablation arms.** Among the arms only Hsil over H, Usil-long over Usil and Usil-xl over Usil, all three on Simul-tst (Gemma), are clearly beyond the noise, plus Hsil's 103-185 ms
   LongYAAL cost (beyond 2x). Usil against Hsil is noise on all three talks (Gemma, and its 8-9 ms latency gain on ACL and
   Simul-tst), so that choice rests on the sentence sets, where Usil was 36-122 ms faster at equal Gemma.
 - **Baselines.** EAST, Simul-MuST-C, and lag 0 on ACL and Simul-tst are far beyond the noise; word-align on ACL and lag 2 on
@@ -141,7 +149,7 @@ What this changed:
 ## What is not measured
 
 - **One model.** The units come from Hsil and 3-4 draws, so they are rough; other arms may spread differently (`FINDINGS.md`).
-- **Sentence sets.** Their decode spread on v6 is not measured. A second seed of Usil and Hsil on hard v2 and GigaSpeech v3
+- **Sentence sets.** Their decode spread on v6 is not measured for Usil and Hsil (a draw 2 exists only for the phase-1 arms A, B, T; see the top). A second seed of Usil and Hsil on hard v2 and GigaSpeech v3
   would show whether the 36-122 ms holds; not run, only if Haoling wants it.
 - **Training noise on v6.** Not measured. `Usillong_report.md`: item-level p-values likely understate the noise between two
   runs, more so between two trainings.

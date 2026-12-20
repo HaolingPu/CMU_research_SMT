@@ -7,10 +7,13 @@ sources:
   - /home/haolingp/slurm_runs/significance_20260924/segment_scores/ (per-sentence XCOMET used for the noise check)
   - /home/haolingp/slurm_runs/gigaspeech_indomain_20260926/qe_inputs/ (in-domain outputs for the similarity check)
 created: 2026-09-27
-updated: 2026-09-27
+updated: 2026-12-20
 ---
 
 # Where the matched models lose points on talks
+
+> **Note (added 2026-12-20):** per-sentence p-values and per-sentence correlations on talk sets (ACL, Simul-tst, RealSI) are too optimistic: two draws of the same model already differ at p .003 on ACL ([[2026-12-seed-and-decode-noise]]). Read these effects against that noise unit.
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 **Question (Haoling, 2026-09-27).** The TASER judge (gpt-6-sol high, ACL 60/60 1920 ms) ties the three matched models —
 Hibiki matched 81.78, word-align matched 81.21, consensus v5 81.01, no pair significant — like XCOMET, MetricX and the
@@ -119,15 +122,17 @@ model the real-error rates (30 / 29 / 23 %) are within noise.
 3. The in-domain advantage ([[data-quality-and-domain-transfer]]) remains; on talks the text-quality edge is smaller
    than the latency effect and the noise.
 
-## Proposed ablations / fixes (2026-09-27, waiting for Haoling)
+## Proposed ablations / fixes (2026-09-27; history, outcomes added 2026-12-20)
 
 1. **Consensus text, word-align timing** — re-time consensus's targets with word-align matched's aligner
    (`build_matched_wordalign.py` / `build_word_alignment.py`, the target text swapped) and train the same way. Isolates
    text quality at equal timing. Cost: ~20 min data, 3 h training, standard eval.
 2. **Matched-latency reporting** for every comparison (curves / interpolation).
 3. **Keep English names, terms and acronyms** (synthesis prompt instruction; all methods) — the largest ACL error class.
-4. **Diverse-source consensus data** — running ([[data-quality-and-domain-transfer]], board §12).
-5. **Decode-noise check** — decode ACL twice with one model (temperature 0.6 sampling) to size run-to-run variance.
+4. **Diverse-source consensus data** — was running. **Outcome (2026-12-20):** the even mix (1/3 audiobook / podcast / YouTube) was trained and evaluated 2026-10-03; 20k rows did not widen the talk-set gap ([[2026-10-even-mix-method-comparison]], [[2026-10-investigation-why-no-meaning-gain]]).
+5. **Decode-noise check** — decode ACL twice with one model (temperature 0.6 sampling) to size run-to-run variance. **Outcome (2026-12-20):** done 2026-12-09/10 with three vLLM seeds; noise units (SD of a difference of two decodes) Gemma ACL 1.70 / Simul-tst 0.18 / RealSI 1.17, and no sentence-level tests on talks ([[2026-12-seed-and-decode-noise]]).
+
+No outcome is recorded on this page for items 1-3.
 
 ## Sources
 - Run dir above; [[2026-09-trained-model-significance]], [[2026-09-gigaspeech-indomain-check]], [[llm-as-a-judge]],

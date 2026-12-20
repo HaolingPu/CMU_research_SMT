@@ -7,10 +7,13 @@ sources:
   - scripts/train/convert2swift_consensus.py
   - ckpts/infinisst-omni/gigaspeech-zh-consensus-top5-axis5-s-bsz4/
 created: 2026-06-07
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Consensus "other approaches" — 5-axis vs soft-vote vs scaling vs the futures=200 baseline
+
+> **Superseded (note 2026-12-20):** 5-axis was the production method in June 2026; later versions replaced it ([[consensus-method-evolution]]); the current timing step is in [[timing-pipeline]].
+> **Ranking rule superseded (2026-12-08):** the Gemma 4 judge (WMT26 GEMBA-ESA, no reasoning) leads every table, XCOMET second; compare at each latency, never averaged over chunk sizes; report mean / SD / CV. See [[2026-11-test-sets-and-eval-rules]].
 
 **Question.** Starting from the naive [[consensus-timing]] baseline (200 undirected futures, hard
 token-intersection), which modification actually improves trained quality on [[acl-6060]] en→zh?
@@ -61,8 +64,8 @@ Latency (LongYAAL CU, ms): baseline 1319/1883/2378/2855; 5-axis 1461/2176/2745/3
 
 ## Findings
 
-1. **5-axis dominates the baseline on COMET and BLEU at every latency** (+0.010–0.013 COMET,
-   +2.7–4.4 BLEU). It is the production winner (the `consensus-top5-axis5` flagship). **Data source:
+1. **5-axis dominates the baseline on COMET and BLEU at every latency** (+0.009–0.013 COMET,
+   +2.5–5.4 BLEU). It is the production winner (the `consensus-top5-axis5` flagship). **Data source:
    old ASR** (`asr_filtered`, prod root `J_40k`, QE-filtered) — this checkpoint is the canonical
    **old-asr+QE baseline**. Swapping in a new Qwen-ASR regresses it −4–6 BLEU and period-fix doesn't
    recover it; see [[2026-06-qwenasr-asr-regression-periodfix]].
@@ -70,8 +73,9 @@ Latency (LongYAAL CU, ms): baseline 1319/1883/2378/2855; 5-axis 1461/2176/2745/3
    baseline's best point** (seg3840, 0.806, 2855 ms). → **20 directed futures beat 200 undirected
    ones**, reaching peak quality ~680 ms sooner. Directed diversity > brute-force sampling.
 3. **soft-vote is a negative result.** Loosening the hard intersection to a 0.75 majority lands
-   between baseline and 5-axis, and at high latency dips below 5-axis (COMET 0.812 < 0.817, BLEU
-   38.7 < 40.1). Confirms the gap is **not** "too conservative" — loosening hurts. Mirrors the
+   below 5-axis everywhere (BLEU −4.0 / −2.0 / −1.6 / −1.4; COMET −0.024 at seg960, about tied from seg1920);
+   at seg960 it is even below the baseline (COMET 0.763 < 0.777, BLEU 30.9 < 32.4), and at high latency it
+   dips below 5-axis (COMET 0.812 < 0.817, BLEU 38.7 < 40.1). Confirms the gap is **not** "too conservative" — loosening hurts. Mirrors the
    synthesis-time finding in [[2026-06-consensus-post-edit-bleu]].
 4. **Scaling futures saturates at ~20.** fut100_n100 ≈ ties 5-axis (0.816 vs 0.817) at higher cost;
    fut100 (no n100) is slightly worse (~0.810 @ seg3840). More futures don't help once the 5 axes

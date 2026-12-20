@@ -6,11 +6,18 @@ sources:
   - BABEL /home/haolingp/slurm_runs/investigation_20261005/ (export_bundle.py; bundle/ = setup files, 60 training rows, list-like rows, loop emission events, Simul-tst seg2880 sentence table, hard-set outputs)
   - local scratchpad copies with each agent's scripts and notes (agent_setup, agent_loops, agent_meaning, agent_hardset, agent_data)
   - BABEL slurm_runs/faa_v2_offline_20261005/ (offline ceiling), compare_v5latin_even3src_20261003/talk7_check.py
+  - BABEL slurm_runs/faa_tts_control_20261005/ and faa_eval_ctrl_20261005/ (control set, follow-up 2026-10-06), loopguard_eval_20261005/ (loop guard), consensus_steps_control_20261005/ (rows vs steps)
 created: 2026-10-05
-updated: 2026-10-05
+updated: 2026-12-20
 ---
 
 # Why consensus does not win on meaning, why it loops, and whether the training setup is wrong
+
+> **Notes (added 2026-12-20; the page is the 2026-10-05 / 10-06 record).**
+> - **"Hibiki" = the old Hibiki** (no spike removal, no 2 s lag). It was rebuilt paper-consistent on 2026-10-06 and the rebuild is
+>   the baseline in use: [[hibiki-baseline-vs-paper]].
+> - **288-item numbers.** Section 5 and the follow-ups use the 288-item hard set (v2, and v2.1 with 105 near-cue items). They
+>   are shown as history; since 2026-10-15 only the cleaned 222 is reported ([[2026-11-test-sets-and-eval-rules]]).
 
 Haoling (2026-10-05) asked:
 - Is the training wrong, or does the model not learn the pattern?
@@ -109,7 +116,7 @@ Five agents, one per question, read an exported bundle (read-only). The findings
   - the prior of the correct sense does not change whether it waits (.50 vs .51);
   - 89 % of far-cue sense words are still written before the cue.
 - Safe claim: "delays commitment by about one chunk, enough for cues within about 3 s". To show the delay is ambiguity-specific, add a control set: the same sentences with an unambiguous word.
-- **Test-set fixes:**
+- **Test-set fixes** (done 2026-10-05 as hard set v2.1: 5 items out, answer lists extended with 封条, 列车长, 资金匮乏, 冲去, 行李箱, 灯光; RUN_BOARD 2077):
   - flag P_015, A_008, P_001, far A_002, NS_009, A_004;
   - add renderings missing from the answer lists (封条, 狗舍, 行李箱 as wrong, 灯光 as wrong, 列车长, 资金匮乏, 冲去);
   - relabel prefix_bias for collocation traps;

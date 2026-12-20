@@ -24,16 +24,26 @@ sources:
   - ../../ablation_composition_20261206/silence_example_20261209/examples.json
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Data-composition ablation (zh, 2026-12) — S, H, T, U, silence arms, Usil
 
 In December 2026 we trained the same model on different mixes of training rows: what drives quality — synthesized (TTS)
 rows, real GigaSpeech speech rows, the number of rows, or silence after the speech? The arm **Usil** (S's rows + H's speech
-rows + silence) came out best and is the base of the later runs; whether it is the paper's main system is not decided
-(the paper draft asked Haoling on 2026-12-12). Long-row arms (H-long, Usil-long, Usil-xl): [[2026-12-long-rows]].
+rows + silence) came out best and is the base of the later runs. Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has
+been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe
+(sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set
+(`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows. Long-row arms
+(H-long, Usil-long, Usil-xl): [[2026-12-long-rows]].
 Paths are under `CMU_research_SMT/ablation_composition_20261206/` unless they start with `CMU_research_SMT/`.
+
+> **Test rules (note 2026-12-20):** Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items,
+> control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20
+> the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard
+> items removed by id; item files unchanged). The tables on this page are older: all 222 items, cross-sentence items included.
+> **Timing caveat (note 2026-12-20):** every arm on this page was timed with `--hold-across-sentences`, i.e. sentence-end completion
+> OFF (RUN_BOARD line 6775, 2026-12-17); see [[2026-12-single-sentence-pivot]].
 
 ## Terms
 
@@ -73,8 +83,8 @@ chunk is always empty. Ssil0 uses the same chunks with 0 % moved (`silence_S0_20
 union does not re-apply the per-lemma (16) and (lemma, cue) (3) caps (`union_SH_20261208/README.md`, `third_T_20261208/README.md`).
 
 Recipe: one training script for all (LoRA 32, expert parallel 2, global batch 4, 1 epoch, `LOSS_SCALE=empty_turn_end_w0.2`;
-`PLAN.md`), 960 ms chunks, **one seed per arm**. S was trained on Modal (2 × H100); every other
-arm on BABEL (2 GPUs). So every system has one latency point; no matched-latency curve exists, and each quality number below
+`PLAN.md`), 960 ms chunks, **one seed per arm**. S was trained on Modal (2 × H100), as were C and the
+baselines on C; every other arm of this ablation (H, T, U, the silence arms, Usil) on BABEL (2 GPUs). So every system has one latency point; no matched-latency curve exists, and each quality number below
 is read next to its own latency.
 
 ## Timeline and Haoling's decisions
@@ -206,13 +216,15 @@ word-align on all 6 sentence sets (Gemma +4.79 to +11.63, Holm) but is 262–766
 
 ## Why Usil is the base for later runs
 
-- Silence is needed, with moved targets (items 3, 4, 6, 8).
+- Silence is needed, with moved targets (items 3, 4, 6, 8). *(Note 2026-12-20: this holds for these arms only. NoX-Pad, i.e. NoX = Usil minus cross-sentence-cue rows, no silence, last clip zero-padded to 960 ms, ties Usil on Gemma (-0.24) and finishes sentences better (not finished_1 2.5 % vs Usil 8.9 %; `nox_pad_20261217/report_noxpad/RESULTS.md`); it fails the sense, speech-only YAAL and Simul-tst talk checks against Usil. Usil-Pad (padding Usil's rows) was dropped 2026-12-17: Usil's silence chunks never pad its short last clip. See [[2026-12-single-sentence-pivot]].)*
 - Usil equals Hsil (the previous best) on quality and is faster on every sentence set (item 9). The talks cannot separate them.
 - Its U base keeps S's level on synthesized audio and H's level on real speech (item 7).
-- Not yet decided: whether Usil is the paper's main system (the paper draft asks Haoling, 2026-12-12). Her choices so far: every baseline was rebuilt
-  on Usil's rows (2026-12-10 to 12-12), Usil-long was compared against "Usil = U + silence, the best arm"
-  (`multisent_20261208/joint_20261210/README.md`), and German copies the Usil recipe
-  (`CMU_research_SMT/de_usil_plan_20261210/PLAN.md`).
+- Main system: Usil, tentatively (Haoling 2026-12-14, after the Usil-xl report). NoX-Pad has been the open alternative since
+  2026-12-17; no later decision is recorded. (On 2026-12-12 the decision was still open: the paper draft asked Haoling.) Her
+  choices up to then: every baseline was rebuilt on Usil's rows (2026-12-10 to 12-12), Usil-long was compared against "Usil = U +
+  silence, the best arm" (`multisent_20261208/joint_20261210/README.md`), and German copied the Usil recipe
+  (`CMU_research_SMT/de_usil_plan_20261210/PLAN.md`; German and Japanese jobs were held 2026-12-15 and cancelled 2026-12-18
+  12:16 PST, and restart only with new submissions after the zh direction is fixed, and only on Haoling's word).
 - Limits: one seed per arm; 18,000 vs 12,000 rows; one 960 ms latency point per system.
 
 ## Sources
@@ -220,3 +232,5 @@ word-align on all 6 sentence sets (Gemma +4.79 to +11.63, Holm) but is 262–766
 - [[2026-12-long-rows]] — H-long, Usil-long, Usil-xl
 - [[2026-11-hard-set-v6-pipeline]] — how the v6 rows were built
 - [[consensus-timing]], [[gigaspeech]], [[2026-10-retrain-results-notes]] (Gemma judge)
+- [[2026-12-single-sentence-pivot]] — 2026-12-15 onward (phase 0/1: arms without cross-sentence rows)
+- [[2026-12-progress-since-1215-meeting]] — summary from 2026-12-15 to 12-19 (NoX, silence, pad, completion, new data)

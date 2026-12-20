@@ -5,7 +5,7 @@ tags: [retrain, results, v4, v3c, german, japanese, gemma, padding]
 sources:
   - https://claude.ai/artifact/NM5rbecDyGob9eNEJovuZd
 created: 2026-10-28
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # Retrain results, full notes (Chinese, German, Japanese)
@@ -14,11 +14,17 @@ The detailed notes, extra tables and diagnoses behind the retrain results page (
 2026-10-28 so that the page keeps only the charts, the per-set tables and a short list of key points (Haoling). Numbers are 960 ms unless noted.
 Related: [[2026-10-v3c-retrain-results]], [[2026-10-east-simulmustc-v3c-diagnosis]].
 
+> **Status notes (added 2026-12-20):** this page is the October 2026 record, kept as history.
+> - v3 / v3c was retired 2026-10-29 ([[2026-10-v3-retired]]); unitfree5 / SimulSense-Free was dropped 2026-10-30. Their rows stay as the v3c comparison column.
+> - Every "+ 2 s" / "final audio" number here is the October audio (2 s of silence). For sentence sets (hard, control, GigaSpeech v3) the pad became 5 s on 2026-11-27; 2 s and 5 s numbers are never mixed, so these tables do not compare with the later 5 s tables. Talks keep 2 s. Rules: [[2026-11-test-sets-and-eval-rules]].
+> - The hard-set tables are on the clean 222 items. From 2026-12-20 the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard items removed by id; item files unchanged). From 2026-12-18 headline test numbers use single + same-sentence items only; cross-sentence items are a separate ablation.
+> - Gemma 4 (GEMBA-ESA, no reasoning) leads every table since 2026-12-08; XCOMET and MetricX are secondary ([[llm-as-a-judge]]).
+
 ## Chinese v4 (en→zh)
 
-All five systems retrained on the frozen v4 hard-ambiguity set (12,500 rows, 1,759 lemmas, same recipe as v3c): ST, word-align, Hibiki (reference-based timing of the same references) and EAST / Simul-MuST-C (the LLM writes its own monotone targets; punctuation-fixed version, as in the v3c rows above). Each table is sorted by v4 XCOMET; the last column is the same system trained on v3c.
+All five systems retrained on the frozen v4 hard-ambiguity set (12,500 rows, 1,759 lemmas, same recipe as v3c): ST, word-align, Hibiki (reference-based timing of the same references) and EAST / Simul-MuST-C (the LLM writes its own monotone targets; punctuation-fixed version, as in the v3c rows above). The control table is sorted by v4 XCOMET and its last column is the same system trained on v3c. (The hard-set table below holds only the v3c rows; the v4 hard-set XCOMET, sense, BLEU and truncation values are in the original → + 2 s table, and the v4 MetricX in the MetricX bullet.)
 
-| Hard set, same columns for v3c | XCOMET | BLEU | YAAL (ms) | Sense correct | Sense wrong | Sense none | Written before cue | Correct after cue | Truncated | MetricX |
+| v3c hard set (reference column; the v4 hard-set numbers are in the text below and in the + 2 s table further down) | XCOMET | BLEU | YAAL (ms) | Sense correct | Sense wrong | Sense none | Written before cue | Correct after cue | Truncated | MetricX |
 |---|---|---|---|---|---|---|---|---|---|---|
 | v3c ST | .819 | 45.1 | 2,085 | .667 | .248 | .086 | .559 | .338 | 1 | 2.67 |
 | v3c word-align | .757 | 40.9 | 1,568 | .414 | .464 | .122 | .851 | .027 | 2 | 3.81 |
@@ -44,7 +50,7 @@ Sense correct / wrong / none = the first rendering of the ambiguous word uses th
 
 - **Hard set:** ST − word-align = +.067 XCOMET, +.185 sense correct (both p < .001; v3c +.062 / +.252). ST's sense dropped .667 → .631 and word-align's rose .414 → .446, so ST's sense lead is smaller than with v3c. EAST and Simul-MuST-C write the ambiguous word before the cue in 87 % and 89 % of items (sense .410 / .419), close to word-align (.869 / .446), and almost never after it.
 
-- **MetricX** (lower is better) gives the same picture: ST best on the hard set (2.62 vs word-align 3.79, Simul-MuST-C 4.24, EAST 4.76, Hibiki 6.02) and control; on ACL Hibiki 2.82 ≈ ST 2.90, on Simul-tst ST 2.19 ≈ Hibiki 2.20; word-align worst of the three reference-based systems on the talks; EAST / Simul-MuST-C worst overall (ACL 4.31 / 3.91).
+- **MetricX** (lower is better) gives the same picture: ST best on the hard set (2.61 vs word-align 3.79, Simul-MuST-C 4.23, EAST 4.76, Hibiki 6.02) and control; on ACL Hibiki 2.82 ≈ ST 2.90, on Simul-tst ST 2.19 ≈ Hibiki 2.20; word-align worst of the three reference-based systems on the talks; EAST / Simul-MuST-C worst overall (ACL 4.31 / 3.91).
 
 - **RealSI:** ST is first (XCOMET .720, MetricX 3.69) at 1.85 s; Hibiki .697 needs 6.9 s; word-align .691 is the fastest of the three (1.5 s) but last; Simul-MuST-C .641 and EAST .626 are lower still. v4 ≈ v3c for the first three (−.006, −.003, −.003).
 
@@ -120,8 +126,6 @@ Every hard-set wav gets 2 s of zeros appended (original samples unchanged); same
 | Simul-MuST-C, seed 1 | 63.0 → 64.2 | .415 → .455 | .897 → .897 | 3.31 → 3.21 | 42.9 → 42.3 | 0 → 0 | 758 |
 | EAST | 60.8 → 61.8 | .433 → .482 | .890 → .888 | 3.33 → 3.29 | 41.2 → 42.2 | 0 → 0 | 512 |
 
-************ ********
-
 | Chinese hard set (cleaned 222) | Gemma | Sense correct ↑ | XCOMET | COMET-22 | BLEU | Truncated | YAAL padded (ms) |
 |---|---|---|---|---|---|---|---|
 | ST | 76.1 → 76.1 | .631 → .613 | .817 → .803 | .853 → .848 | 45.0 → 44.4 | 0 → 0 | 1,189 |
@@ -130,9 +134,7 @@ Every hard-set wav gets 2 s of zeros appended (original samples unchanged); same
 | Simul-MuST-C (punct) | 58.6 → 59.9 | .419 → .432 | .706 → .712 | .805 → .812 | 38.0 → 39.2 | 0 → 0 | 772 |
 | EAST (punct) | 55.9 → 55.9 | .410 → .437 | .677 → .677 | .789 → .790 | 35.5 → 35.6 | 0 → 0 | 586 |
 
-********************
-
-Bold = best in the padded run. German runs: faa_de_20261021 → faa_de_pad2s_20261027; Chinese: faa_eval_v2sys_20261004 (clean 222) → faa_zh_pad2s_20261027. The Chinese clean table has no MetricX.
+German runs: faa_de_20261021 → faa_de_pad2s_20261027; Chinese: faa_eval_v2sys_20261004 (clean 222) → faa_zh_pad2s_20261027. The Chinese clean table has no MetricX.
 
 - **Only Hibiki moves much.** Its hard-set loss was end-of-input truncation: German empty outputs 21 → 7 (Gemma +27.8), Chinese truncated outputs 81 → 5 (Gemma +25.3). Every other system moves by at most 1.3 Gemma points.
 
@@ -173,11 +175,11 @@ All five v4 systems, 960 ms. Supplementary audio is run the same way for every s
 
 | XCOMET / MetricX ↓, original → + 2 s | ACL XCOMET | ACL MetricX | Simul-tst XCOMET | Simul-tst MetricX | RealSI XCOMET | RealSI MetricX | Control XCOMET | Control MetricX |
 |---|---|---|---|---|---|---|---|---|
-| ST | .784 → .781 | 2.90 → 2.89 | .846 → .845 | 2.19 → 2.15 | .720 → .720 | 3.69 → 3.64 | .864 → .868 | 2.05 → 2.02 |
+| ST | .784 → .781 | 2.90 → 2.89 | .846 → .845 | 2.19 → 2.15 | .720 → .720 | 3.69 → 3.64 | .864 → .868 | 2.05 → 2.01 |
 | Hibiki | .781 → .796 | 2.82 → 2.71 | .847 → .848 | 2.20 → 2.23 | .697 → .717 | 4.30 → 3.94 | .703 → .852 | 6.17 → 2.29 |
-| word-align | .767 → .764 | 3.21 → 3.23 | .823 → .815 | 2.63 → 2.81 | .691 → .692 | 4.20 → 4.00 | .851 → .839 | 2.37 → 2.49 |
+| word-align | .767 → .764 | 3.21 → 3.23 | .823 → .815 | 2.63 → 2.81 | .691 → .692 | 4.20 → 4.00 | .851 → .839 | 2.37 → 2.48 |
 | Simul-MuST-C (+punct fix) | .710 → .711 | 3.91 → 4.03 | .781 → .790 | 3.11 → 2.96 | .641 → .645 | 5.06 → 5.05 | .825 → .834 | 2.65 → 2.53 |
-| EAST (+punct fix) | .699 → .698 | 4.31 → 4.29 | .785 → .782 | 3.11 → 3.19 | .626 → .616 | 5.40 → 5.57 | .787 → .795 | 3.04 → 2.86 |
+| EAST (+punct fix) | .699 → .698 | 4.31 → 4.29 | .785 → .782 | 3.11 → 3.19 | .626 → .615 | 5.40 → 5.57 | .787 → .795 | 3.04 → 2.86 |
 
 Latency of the padded run (LongLAAL on the talks, YAAL on control, ms): ST 1,744 / 1,685 / 1,840 / 1,005; Hibiki 4,036 / 4,100 / 5,242 / 3,077; word-align 1,787 / 1,842 / 1,502 / 642; Simul-MuST-C 1,517 / 1,854 / 1,656 / 827; EAST 1,454 / 2,251 / 1,374 / 631 (ACL / Simul-tst / RealSI / control). The source is 2 s longer, so compare these only within the padded run. Talk-set inference is not exactly repeatable: in the German padded runs the number of talks that start in English during the intro music changed between two runs of the same model (word-align 10 → 12), which silence at the end cannot cause. So small original → + 2 s changes on the Chinese talks (for example Simul-MuST-C Simul-tst LongLAAL 2.6 → 1.9 s) may be run-to-run variance and not an effect of the padding (not checked per talk). Hibiki's control-set gain is a real padding effect: it comes from finishing truncated outputs.
 
@@ -435,12 +437,12 @@ Highlighted: 。 a full stop the reference does not have there; ␣ where the re
 | Japanese hard set (216), original → + 2 s | XCOMET | BLEU (ja-mecab) | MetricX ↓ | COMET-22 | Sense correct ↑ | Sense wrong | Sense none | Written before cue ↓ | Correct after cue | Truncated | Gemma mean (SD) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ST | **.802** → **.806** | **38.2** → **38.7** | **4.89** → **4.64** | **.879** → **.888** | **.560** → .537 | .306 → .319 | .134 → .144 | .602 → .630 | .255 → .208 | 7 → 2 | **67.6** (21.6) → **69.5** (19.7) |
-| word-align | .760 → .768 | 36.2 → 36.6 | 5.50 → 5.55 | .869 → .872 | .431 → .375 | .444 → .463 | .125 → .162 | .838 → .819 | .032 → .019 | 3 → 2 | 62.0 (21.2) → 61.6 (19.3) |
-| Hibiki | .617 → .793 | 27.0 → 37.5 | 9.17 → 5.12 | .753 → .861 | .542 → **.704** | .213 → .162 | .245 → .134 | .278 → .231 | .440 → .597 | 106 → 26 | 44.2 (26.8) → 67.2 (24.7) |
+| word-align | .759 → .768 | 36.2 → 36.6 | 5.50 → 5.55 | .869 → .872 | .431 → .375 | .444 → .463 | .125 → .162 | .838 → .819 | .032 → .019 | 3 → 2 | 62.0 (21.2) → 61.6 (19.3) |
+| Hibiki | .617 → .793 | 27.0 → 37.4 | 9.17 → 5.12 | .753 → .861 | .542 → **.704** | .213 → .162 | .245 → .134 | .278 → .231 | .440 → .597 | 106 → 26 | 44.2 (26.8) → 67.2 (24.7) |
 
 YAAL in ms over characters: original ST 2,408, word-align 1,883, Hibiki 4,439; padded 1,465 / 1,016 / 3,592 (compare the padded latency only within the padded run). Truncated = output shorter than 0.7 × reference characters. Gemma mean on items with the correct / wrong / missing first sense word, original: ST 78.1 / 53.6 / 55.8, word-align 76.4 / 49.3 / 57.3, Hibiki 51.6 / 43.2 / 28.7.
 
-- **Japanese ACL 6060 (2026-10-29):** Gemma ST 68.95, Hibiki 67.92, word-align 63.41; final audio (+ 2 s) XCOMET / MetricX / Gemma: ST .767 / 4.39 / running, Hibiki .750 / 4.91 / 66.6, word-align .732 / 5.05 / 62.6. Simul-MuST-C ACL XCOMET .578 / .570, MetricX 7.84 / 7.93 (far below word-align; outputs not checked yet). Japanese Simul-tst (GPT-5 monotonic references) word-align: XCOMET .789 / .785 (original / final), MetricX 4.83 / 4.90, LongLAAL 2,430 / 2,272 ms; others running.
+- **Japanese ACL 6060 (2026-10-29):** Gemma ST 68.95, Hibiki 67.92, word-align 63.41; final audio (+ 2 s) XCOMET / MetricX / Gemma: ST .767 / 4.39 / (Gemma finished 2026-10-30, value not recorded here), Hibiki .750 / 4.91 / 66.6, word-align .732 / 5.05 / 62.6. Simul-MuST-C ACL XCOMET .578 / .570, MetricX 7.84 / 7.93 (far below word-align; the cause is English word order, see the Japanese Simul-MuST-C bullet below). Japanese Simul-tst (GPT-5 monotonic references) word-align: XCOMET .789 / .785 (original / final), MetricX 4.83 / 4.90, LongLAAL 2,430 / 2,272 ms; the other systems are in the Simul-tst bullet below (all finished by 2026-10-30).
 - **Chinese Simul-tst on the final audio (2026-10-29, simul_tst_common_final), XCOMET / BLEU / LongLAAL / MetricX / Gemma:** Hibiki .843 / 41.3 / 3,911 / 2.30 / 75.3; ST .840 / 42.9 / 1,556 / 2.23 / 76.4; word-align .829 / 41.8 / 1,264 / 2.47 / 73.6; Simul-MuST-C .797 / 47.9 / 1,459 / 2.84 / 66.6; EAST .786 / 46.3 / 1,202 / 3.03 / 64.6. Same ranking as the original audio; the intro cut mostly lowers latency.
 - **Japanese Simul-tst (GPT-5 monotonic references), original → final:** Hibiki .819 → .813 (Gemma 66.5 → 65.6, LongLAAL 5,747 → 5,818), ST .816 → .818 (66.2 → 66.7, 2,172 → 2,064), word-align .789 → .785 (61.1 → 61.1, 2,430 → 2,272), Simul-MuST-C .684 → .681 (MetricX 6.29 → 6.30).
 - **Why Japanese Simul-MuST-C scores low (corrected 2026-10-29 23:30): English word order, not punctuation.** The first guess (10:10) was the missing punctuation (training targets 3.8 marks per 100 characters, aligned outputs such as 「めの誤差分析…」). With the punctuation fix the outputs have punctuation but the scores do not rise (next bullets). The targets are translated chunk by chunk in English order, so the verb comes before its object (EAST-punct ACL: 「BPE埋め込みは改善するようですF1スコアで」, 「今日、私は話します動機についてこの研究の」), which is ungrammatical in Japanese (verb last) but reads fine in Chinese.
@@ -452,13 +454,13 @@ YAAL in ms over characters: original ST 2,408, word-align 1,883, Hibiki 4,439; p
     - Simul-MuST-C-punct: ACL .550 / 23.1 / 1,720 / 7.95 / 37.1 (chrF 35.8); ACL + 2 s .563 / 24.7 / 1,786 / 7.70 / 38.7; Simul-tst .708 / 27.0 / 1,775 / 5.69 / 51.9; hard set .670 / 29.0 / 1,949 / 6.46 / 53.6 (sense .407, before cue .856). hard + 2 s .672 / 29.4 / 1,111 / 6.57 / 53.4 (sense .398, before cue .796; page v68). Simul-tst final: restarted after the babel-w9-28 hang (2026-10-29 22:27, resubmit_sm_punct_ja 10985882), preempted once, finished 27/27 talks at 05:18 on 10-30 but requeued at exit (output checked: 27 unique talks, 0 empty; backup seg960.done_20261030), so the requeued job was cancelled and its scoring released: Simul-tst final .703 / 26.6 / 1,620 / 5.77 / 51.5 (chrF 34.6; page v69). All Japanese EAST / Simul-MuST-C punct cells are now on the page.
   - Target timing of the training data (checked 2026-10-30; `east_salami_ja_20261029/profile_ja_punct.txt`, `ambiguity_v3_20261010/profile_targets.py`, 12,359 shared rows; last = share of characters written in the final step, first = first write as a share of the steps, centroid = character-weighted mean step). EAST-punct last .236 / first .094 / centroid .520, Simul-MuST-C-punct .285 / .199 / .559, word-align .386 / .052 / .583. The Chinese v4 punct data (`east_salami_v4_20261021/profile_v4.txt`) are almost the same: EAST .229 / .097 / .517, Simul-MuST-C .256 / .186 / .547. So the Japanese baselines are not late or end-heavy, and their low quality is word order (above), not timing. The punctuation fix leaves the timing unchanged (`profile_ja.txt` within .001). Japanese word-align holds much more to the end than Chinese / German word-align (last .386 vs .208 / .153, centroid .583 vs .496 / .470): verb-final Japanese makes it wait for the English verb. Simul-MuST-C kept 12,361 of 12,500 rows (Chinese 12,487, German 12,463).
   - Unfixed Simul-MuST-C, the rows replaced on the page (v67): ACL .5775 / 25.66 / 1,989 / 7.843 / 38.90 (chrF 37.04); ACL + 2 s .5702 / 25.67 / 2,055 / 7.934 / 37.90 (chrF 36.72); Simul-tst .6842 / 24.74 / 1,920 / 6.290 / 48.49 (chrF 33.58); Simul-tst final .6814 / 24.60 / 1,769 / 6.301 / 48.18 (chrF 33.47); hard set .6792 / 28.85 / 1,968 / 6.517 / 53.40; hard + 2 s .6722 / 29.63 / 1,128 / 6.520 / 53.78. So unfixed → fixed Simul-MuST-C: XCOMET ACL −.028, ACL + 2 s −.007, Simul-tst +.024, hard set −.009; sense unchanged (.407). German, for comparison (German session): the fix moved German EAST XCOMET by +.004 to +.006 and BLEU by +1.5 to +3.5.
-- **Japanese Simul-MuST-C (2026-10-29, east_salami_ja_20261029; Qwen3.6 SALAMI targets in Japanese, the LLM's own punctuation, one seed):** hard set original / + 2 s: XCOMET .679 / .672, BLEU 28.9 / 29.6, MetricX 6.52 / 6.52, COMET-22 .848 / .849, sense correct .407 / .407 (wrong .435 / .426, none .157 / .167), written before cue .815 / .810, correct after cue .028 / .023, truncated 4 / 2, YAAL 1,968 / 1,128 ms, Gemma 53.4 (SD 20.4) / 53.8 (SD 19.8): like word-align on sense, below it on quality. Japanese EAST: first training failed on a wandb start-up timeout, retraining. ACL final audio (+ 2 s) XCOMET: ST .767, Hibiki .750, word-align .732 (original .773 / .759 / .734).
+- **Japanese Simul-MuST-C (2026-10-29, east_salami_ja_20261029; Qwen3.6 SALAMI targets in Japanese, the LLM's own punctuation, one seed):** hard set original / + 2 s: XCOMET .679 / .672, BLEU 28.9 / 29.6, MetricX 6.52 / 6.52, COMET-22 .848 / .849, sense correct .407 / .407 (wrong .435 / .426, none .157 / .167), written before cue .815 / .810, correct after cue .028 / .023, truncated 4 / 2, YAAL 1,968 / 1,128 ms, Gemma 53.4 (SD 20.4) / 53.8 (SD 19.8): like word-align on sense, below it on quality. Japanese EAST: the first training failed on a wandb start-up timeout and was resubmitted; its fixed (punct) rows are below. ACL final audio (+ 2 s) XCOMET: ST .767, Hibiki .750, word-align .732 (original .773 / .759 / .734).
 
 - **ST beats word-align on the Japanese hard set** at similar latency: XCOMET +.043, sense correct +.129, Gemma +5.6. word-align writes the ambiguous word before the cue in 84 % of items (ST 60 %).
 
 - **Hibiki truncates on the original audio**: 106 of 216 outputs are cut short and 9 are empty, so its XCOMET is .617 and its Gemma 44.2, even though its sense is close to ST's (.542). With 2 s of silence it finishes most outputs. It then has the best sense (.704), but its XCOMET (.793) and Gemma (67.2) stay below ST (.806 / 69.5), at 2.4× ST's latency.
 
-- ACL 6060 MetricX (2026-10-29, final_fill_20261029): ST 4.30, Hibiki 4.64, word-align 5.00 (Japanese scale is higher than Chinese). ACL Gemma and the final-audio ACL / Simul-tst runs are running.
+- ACL 6060 MetricX (2026-10-29, final_fill_20261029): ST 4.30, Hibiki 4.64, word-align 5.00 (Japanese scale is higher than Chinese). ACL Gemma and the final-audio ACL / Simul-tst runs finished by 2026-10-30 (rows above).
 
 ## Hibiki hard-set truncation is not the 30-token cap (2026-10-30)
 
@@ -482,7 +484,7 @@ job 10992462; reviewed by a separate agent; truncation count reproduces the offi
   the input it sends an input EOS (all audio codebooks = 2048), then feeds silence frames and samples until the model's own
   text EOS (an EOS before the input ends is ignored). Our shared inference does neither: one final call, then close.
 
-## Early writes of ST on the v4 zh release (2026-10-30, EMNLP 2027 draft)
+## Early writes of ST on the v4 zh release (2026-10-30, paper draft; the paper now targets ACL 2027)
 
 Script `~/slurm_runs/signif_v4_20261030/earlywrite_v4.py` (BABEL; reviewed, run 10994576, same numbers as run 1 10994502). Release
 `/data/group_data/li_lab/haolingp/data_synthesis/hard_ambiguity_v4/zh`, detection lists `wa_ablations_v4_20261030/v4_list_settled.tsv`.

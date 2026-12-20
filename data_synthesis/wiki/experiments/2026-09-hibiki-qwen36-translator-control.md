@@ -8,16 +8,18 @@ sources:
   - /home/haolingp/slurm_runs/hibiki_qwen36_control_20260920/corpus_scores.tsv, final_table.py, sheet_rows_hibiki_qwen36.tsv
   - ../codes/gigaspeech/hibiki/code/translate_subsentences.py, contextual_alignment_jieba.py (the unchanged originals)
 created: 2026-09-23
-updated: 2026-09-23
+updated: 2026-12-20
 ---
 
 # Hibiki rebuilt with Qwen3.6-35B (translator control)
+
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 **Question.** Consensus v4/v5 gets its Chinese from `Qwen3.6-35B-A3B-FP8` (probe); Hibiki's targets come from
 `Qwen3-30B-A3B-Instruct-2507-FP8` — first `translate_subsentences.py` (per sub-sentence, rolling English context,
 greedy), then `contextual_alignment_jieba.py` scores log P(token | source prefix) with the *same* model to decide
 timing and adds no text. Haoling's earlier Qwen3.6 teacher reruns of EAST-even / Simul-MuST-C
-([[2026-09-east-qwen36-teacher-results]]) had gained +1.5…+4.3 BLEU, so the translator was a live explanation for the
+([[2026-09-east-qwen36-teacher-results]]) had gained up to +3.1 BLEU on EAST (+1.5…+3.1 on Simul-tst at 1920-3840 ms, 0.0 at 960 ms, −0.8…+1.0 on ACL; pre-NFKC-fix scores; corrected 2026-12-20 from "+1.5…+4.3": the EAST table gives at most +3.1, and the Simul-MuST-C swap has no historical row to compare), so the translator was a live explanation for the
 consensus lead ([[2026-09-bleu-xcomet-gap-analysis]]).
 
 **Design (2026-09-20 → 22).** Rebuild Hibiki's data with Qwen3.6 as *both* translator and alignment scorer, on the
@@ -54,9 +56,9 @@ Uniform corpus BLEU / XCOMET-XL / LongYAAL (ms), all w0.2 ([[checkpoint-evaluati
 | Hibiki-Qwen3-30B (n12500) | 47.0 / .775 / 2144 | 50.6 / .811 / 2273 | 51.3 / .815 / 2770 | 52.0 / .815 / 3260 |
 | Consensus v5 | 50.8 / .790 / 1902 | 52.9 / .800 / 2258 | 54.3 / .807 / 3242 | 54.4 / .809 / 3280 |
 
-- Swapping the translator buys Hibiki +0.8…+1.2 BLEU (Simul-tst) and −0.2…+1.6 (ACL); XCOMET within ±0.01.
+- Swapping the translator buys Hibiki +0.6…+0.8 BLEU (Simul-tst; +0.75 / +0.75 / +0.80 / +0.64 from `corpus_scores.tsv`, corrected 2026-12-20 from "+0.8…+1.2") and −0.2…+1.6 (ACL); XCOMET within ±0.01.
 - Consensus still leads the Qwen3.6 Hibiki by +3.7…+5.5 BLEU (Simul-tst) and +1.9…+2.6 (ACL) at matched latency
-  with equal or better XCOMET. The EAST teacher-swap gain did not transfer.
+  with XCOMET within ±0.01 (ACL 1920: .800 vs Hibiki's .805, a tie). The EAST teacher-swap gain did not transfer.
 - Sheet rows: `sheet_rows_hibiki_qwen36.tsv` (pre-fix BLEU column reconstructed vs raw references).
 
 **Contradiction flagged:** the July note [[2026-07-consensus-register-forensics]] concluded the gap was "entirely a

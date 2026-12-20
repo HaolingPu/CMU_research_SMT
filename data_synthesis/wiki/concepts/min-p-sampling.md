@@ -6,10 +6,12 @@ sources:
   - ../codes/gigaspeech/future_sampling/scripts/minp/
   - ../codes/gigaspeech/future_sampling/scripts/topk/
 created: 2026-06-01
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Min-p / Top-k Sampling
+
+> **Code note (2026-12-20):** `scripts/minp/` and `scripts/topk/` are no longer on `main`; recover them with `git show archive/mac-feature-home-checkout-20261212:data_synthesis/codes/gigaspeech/future_sampling/scripts/minp/<file>` (README "Old code"). A 2026-06 diversity ablation of the 5-axis era; the current sampler is described in [[timing-pipeline]].
 
 Diversity-control ablations for the base model's future candidate set in [[future-sampling]] and
 [[consensus-timing]]. Min-p sweeps thresholds (1e-3, 5e-3, 1e-2, 5e-2, 0.1, 0.3); a parallel

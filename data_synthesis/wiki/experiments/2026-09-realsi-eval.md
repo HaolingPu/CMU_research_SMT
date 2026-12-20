@@ -7,10 +7,13 @@ sources:
   - /home/haolingp/slurm_runs/hibiki_paper_alleval_20261006/realsi/ (2026-10-06: 8 models, realsi_score.sbatch, significance*.tsv) and final_report.txt
   - /data/group_data/li_lab/siqiouya/datasets/RealSI/ (README.md; data/en2zh prepared by Siqi)
 created: 2026-09-26
-updated: 2026-10-06
+updated: 2026-12-20
 ---
 
 # RealSI en2zh: spontaneous real-world speech
+
+> **Note (added 2026-12-20):** per-sentence p-values on talk sets (ACL, Simul-tst, RealSI) are too optimistic: two draws of the same model already differ at p .003 on ACL ([[2026-12-seed-and-decode-noise]]). Read these effects against that noise unit.
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09/10 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 **RealSI** (ByteDance, released with the CLASI system, arXiv 2407.21646; annotations CC BY 4.0): 10 clips of public
 videos, 10 domains (technology, health, education, finance, law, environment, entertainment, science, sports, art),
@@ -39,7 +42,7 @@ Hibiki-Qwen3.6 matched (w0.2).
   Consensus ≈ Hibiki everywhere.
 - MetricX: word-align matched is better than consensus (−0.25, Holm 0.0009; at 2880 / 3840 ms Holm ≤ 0.002) and than
   Hibiki (−0.19, Holm 0.002).
-- BLEU: no consensus advantage (unlike ACL / Simul-tst, where it leads by 2–7).
+- BLEU: no consensus advantage over word-align (unlike ACL / Simul-tst, where it leads by 2–7); it is still +1.1…+1.7 over Hibiki matched at every chunk (28.3 / 28.2 / 28.9 / 28.8 vs 26.6 / 27.1 / 27.8 / 27.3), and +1.7 over word-align at 960 only.
 - Word-align also runs at the lowest latency.
 
 ## How to read it
@@ -54,7 +57,7 @@ Hibiki-Qwen3.6 matched (w0.2).
 
 ## 2026-10-06: a standard test set — the 12.5k and 20k trios and the new Hibiki
 
-Haoling (2026-10-06) made RealSI a standard test set. Same pipeline as above, 8 models:
+Haoling (2026-10-06) made RealSI a standard test set. Same pipeline as above, 8 models. **Note (2026-12-20):** the "consensus", "word-align" and "old Hibiki" rows below are the even-mix retrains and the baselines rebuilt on their utterances, not the three matched models of the first table (e.g. 12.5k consensus .714 / .724 / .729 / .735 vs the matched-trio consensus .715 / .728 / .726 / .730):
 - the 12.5k and 20k trios of [[2026-10-even-mix-method-comparison]];
 - the paper-consistent Hibiki at both sizes ([[hibiki-baseline-vs-paper]]).
 

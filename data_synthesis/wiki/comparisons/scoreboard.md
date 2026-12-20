@@ -5,10 +5,14 @@ tags: [eval, results, scoreboard]
 sources:
   - ckpts/infinisst-omni/
 created: 2026-06-01
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Checkpoint Scoreboard (ACL 6060 dev)
+
+> **Historical (note 2026-12-20):** this is the ACL-dev scoreboard of the 2026-06 to 2026-10 checkpoints, not of all trained checkpoints. Current systems (the v6 arms, the baselines on the same rows) are in [[2026-12-v6-results-notes]], [[2026-12-data-composition-ablation]], [[2026-12-baselines-on-v6]] and [[2026-12-single-sentence-pivot]].
+> **Ranking rule superseded (2026-12-08):** the Gemma 4 judge (WMT26 GEMBA-ESA, no reasoning) leads every table, XCOMET second; compare at each latency, never averaged over chunk sizes; report mean / SD / CV. See [[2026-11-test-sets-and-eval-rules]].
+> **BLEU caveat:** the BLEU columns come from `segmentation_output/scores.tsv` written before 2026-09-14, when OmniSTEval NFKC-normalised hypotheses but not references (4-8 BLEU, different per system; [[checkpoint-evaluation]]); re-scores are in `segmentation_output_nfkc/`. COMET is unaffected.
 
 Performance of trained [[infinisst-omni]] checkpoints on [[acl-6060]] dev, via
 [[checkpoint-evaluation]]. Numbers are from each checkpoint's **latest** version's
@@ -23,8 +27,8 @@ Chunk-level SimulEval BLEU + StreamLAAL (the pre-June metric family, ~5 BLEU hig
 ## Reading the board (key observations)
 - **BLEU ≠ COMET.** [[east]] variants (`EAST-even`, `EAST-lowonly`) post the highest zh **BLEU**
   (43–47) but mediocre **COMET** (0.69–0.79) — surface match without semantic quality.
-- **hibiki** (ref-based, sees the reference, cf. [[consensus-timing]] note) tops both zh BLEU
-  and COMET (0.82) — expected for a ref-based system.
+- **hibiki** (ref-based, sees the reference, cf. [[consensus-timing]] note) tops the ref-based COMET
+  (0.820 @ seg3840); its BLEU (46.76) is level with `EAST-even` (46.83) — expected for a ref-based system.
 - Among **ref-free** systems, the `consensus-top5-axis5` family ([[consensus-timing]]) is the
   COMET leader (~0.817 @ seg3840) at much lower BLEU — it trades BLEU for COMET as designed.
   `top5-axis5` (5-axis, 20 futures) beats the futures=200 baseline `topk5` (0.806) at every
@@ -33,7 +37,9 @@ Chunk-level SimulEval BLEU + StreamLAAL (the pre-June metric family, ~5 BLEU hig
   seg960 (burst mode: zh LA2 BLEU 5.6, latency 7200ms) — exclude seg960 for LA.
 - **2026-09 ambiguity run** ([[2026-09-ambiguity-fsetv2-40k]]) is an **uncontrolled,
   exploratory 17,306-example result**, not a fair comparison with the 12,500-example
-  baselines. Its matched `-n12500-seed42` rerun is jobs 10328626–10328628. Do not promote
+  baselines. Its matched `-n12500-seed42` rerun (jobs 10328626–10328628) gives ACL BLEU 40.78 / 47.41 / 48.48 / 48.42,
+  XCOMET .767 / .791 / .803 / .799, LongYAAL 1431 / 2126 / 2756 / 3243 ms at seg 960 / 1920 / 2880 / 3840
+  ([[2026-09-boundary-pilot-three-cases]], [[consensus-method-evolution]]). Do not promote
   the 47.8 BLEU result as the primary result. Seg960 on Simul-tst is also degenerate.
 - **`top5-axis5` is trained on the OLD ASR** (`asr_filtered`) and is the canonical **old-asr+QE
   baseline**. Re-timing with a **new Qwen-ASR (sentsplit)** regresses every latency by −4–6 BLEU /
@@ -66,7 +72,7 @@ Chunk-level SimulEval BLEU + StreamLAAL (the pre-June metric family, ~5 BLEU hig
 
 _(Per-checkpoint full seg960/1920/2880/3840 rows live in each `…-hf/evaluation/` dir; the table
 above shows headline seg points. LA-40k-s and LA-40k-seg13 have no eval output at the standard
-path — run pending / nested differently.)_
+path — no eval output was ever recorded, and no later page uses these two.)_
 
 ## en→zh on Simul-tst-COMMON (monotonic refs; seg 960/1920/2880/3840)
 

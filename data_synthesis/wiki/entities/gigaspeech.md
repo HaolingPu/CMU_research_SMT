@@ -5,7 +5,7 @@ tags: [dataset, speech]
 sources:
   - ../codes/gigaspeech/
 created: 2026-06-01
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # GigaSpeech
@@ -45,3 +45,5 @@ whole-document greedy ([[2026-09-training-data-xcomet-scoring]]).
 
 ## See also
 - [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): GigaSpeech XL is mined for natural ambiguity cases (source 2)
+- [[2026-11-hard-set-v5]] — v5 mined real-speech rows (v5s / v5se: 2,168 of the 10,400 frozen rows)
+- [[2026-11-test-sets-and-eval-rules]] — GigaSpeech hard test v3 (real speech; 568 items; headline = same-sentence items only since 2026-12-18)

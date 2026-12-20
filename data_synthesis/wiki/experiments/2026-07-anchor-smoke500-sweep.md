@@ -1,5 +1,5 @@
 ---
-title: Anchor-and-veto smoke sweep (500 utts, A/B/C/D) — strict gate wins
+title: Anchor-and-veto smoke sweep (500 utts, A/B/C/D) — strict gate wins the smoke, trained model fails
 type: experiment
 tags: [anchor, veto, consensus, smoke, register, synthesis]
 sources:
@@ -8,10 +8,12 @@ sources:
   - ../codes/gigaspeech/future_sampling/analyze_anchor_smoke.py
   - ../outputs/gigaspeech/consensus_decoding_prod/anchor_smoke500/
 created: 2026-07-12
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
-# Anchor-and-veto smoke sweep (500 utts, A/B/C/D) — strict gate wins
+# Anchor-and-veto smoke sweep (500 utts, A/B/C/D) — strict gate wins the smoke, trained model fails
+
+> **Outcome (added 2026-12-20):** the smoke win did not survive training. The anchor40k model (jobs 9239309 / 9239310 timed 40,000 / 40,000 rows) was NEGATIVE on Simul-tst-COMMON, the hybrid gave +0.15 char-BLEU, and the method was closed on 2026-07-19 (sections below). The decision text under "Decision (2026-07-12)" is the plan as made that day.
 
 Executes the validation protocol of [[2026-07-consensus-register-forensics]] fix plan #1
 (propose-from-present, futures-verify). Four dual-track smoke runs (SLURM 9229259/9229317/

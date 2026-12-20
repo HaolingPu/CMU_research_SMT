@@ -6,7 +6,7 @@ sources:
   - scripts/infer/infinisst_omni.py
   - scripts/infer/ckpts.txt
 created: 2026-06-01
-updated: 2026-09-23
+updated: 2026-12-20
 ---
 
 # InfiniSST-Omni (agent + checkpoints)
@@ -21,11 +21,16 @@ Two linked things under one name:
 Notable trained variants (en→zh): `s_origin` (= word-align baseline, sees the reference),
 `hibiki`, EAST / refined-EAST / EAST-latency2mult, Simul-MuST-C, LA, PA, and consensus-top5
 families. Latest zh as of 2026-06-01: `gigaspeech-zh-consensus-top5-axis5-fut100_n100-s-bsz4`.
+*(Note 2026-12-20: that is the June state. Current zh checkpoints are the v4 / v5 / v6 families named
+`gigaspeech-zh-<arm>-<method>-m1-s-bsz4-empty_turn_end_w0.2`, e.g. `gigaspeech-zh-v6f5sUsil-consensus-ST-m1-s-bsz4-empty_turn_end_w0.2`
+(Usil arm); results in [[2026-12-v6-results-notes]] and [[2026-12-baselines-on-v6]]. The v3 / v3c checkpoints were deleted on
+2026-10-29: [[2026-10-v3-retired]].)*
 New-asr regression runs (2026-06): `gigaspeech-zh-consensus-FULL40k-win3[-nopfix]-s-bsz4` and
 `…-top5-axis5-qwenasr[-fixed]-s-bsz4` — all below the old-asr `top5-axis5` baseline, see
 [[2026-06-qwenasr-asr-regression-periodfix]].
 
-~22 trained experiments live under `ckpts/infinisst-omni/<exp>/v<N>-<date>-hf/`; each holds the
+About 22 trained experiments lived under `ckpts/infinisst-omni/<exp>/v<N>-<date>-hf/` as of 2026-09 (the count has changed
+since: 23 v3 / v3c checkpoints and 12 older ones were deleted 2026-10-29, and many v4-v6 models were added); each holds the
 HF weights plus an `evaluation/acl_6060/` tree of `scores.tsv`. Measured performance for all of
 them is tabulated in the **[[scoreboard]]**.
 

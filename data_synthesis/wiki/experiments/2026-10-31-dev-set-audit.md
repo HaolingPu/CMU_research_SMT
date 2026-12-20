@@ -5,13 +5,19 @@ tags: [dev-set, test-leakage, hard-set, paper, emnlp2027]
 sources:
   - raw/experiments/2026-10-31-dev-set-audit.json (22-agent audit of RUN_BOARD.md, this wiki and HANDOFF_2026-10-28; local docs only, BABEL not read)
 created: 2026-10-31
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # Which data each design choice was made on, and material for a hard dev set
 
 Question (Haoling, 2026-10-31): besides the method, the paper needs a hard **dev** set. The paper has none: only the
 hard test sets (Chinese cleaned 222, German 224, Japanese 216) and the Chinese control set (100).
+
+> **Outcome (added 2026-12-20):** the dev set was built afterwards, from in-distribution leftovers. Dev set v3 (200 Chinese
+> leftover rows, 104 far / 96 near) exists since 2026-11-01 (RUN_BOARD, rho-sweep entry) and was used in
+> [[2026-11-decoder-ablation-v4]]. The 400-item dev set `dev400_zh_pad5s_20261129` (200 synthesized from dev set v3, 104 far /
+> 96 near, + 200 real-speech rows) decided version C on 2026-11-30 ([[2026-11-hard-set-v6-pipeline]]). The statements below
+> ("no ready-made dev set", "Chinese leftover size not documented") are the state of 2026-10-31.
 
 ## Most timing choices were made on training rows
 Chosen on training-pool rows (timing-level metrics, no trained model) or on ACL 60/60 / Simul-tst, with no hard-test items:
@@ -50,4 +56,4 @@ zh 222 is a subset of the 288 set (181 far from FAA v1 + 107 near), so a decisio
   About 50-60 % of written items survive.
 
 ## See also
-- [[2026-11-hard-set-v6-pipeline]] — v6 hard-set build (2026-11-18): decisions D1-D9 and which screens they rest on
+- [[2026-11-hard-set-v6-pipeline]] — v6 hard-set build (2026-11-18): decisions D1-D9 and which screens they rest on (the page now lists D1-D32)

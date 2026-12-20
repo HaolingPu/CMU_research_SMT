@@ -16,9 +16,12 @@ sources:
   - ../../ablation_composition_20261206/checks_20261209/FINDINGS.md
   - ../../ablation_composition_20261206/long_rows_plan_20261212/PLAN.md
   - ../../ablation_composition_20261206/long_rows_xl_20261213/README.md
+  - ../../ablation_composition_20261206/report_Usilxl/Usilxl_report.md
+  - ../../ablation_composition_20261206/report_Usilxl/why_xl/README.md
+  - ../../cache_ablation_20261214/REPORT_cache.md
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Long training rows (zh, 2026-12) — H-long, Usil-long, Usil-xl
@@ -27,6 +30,20 @@ Our training rows are short (one GigaSpeech clip around one planned ambiguous wo
 2026-12-08 SimulS2ST meeting Siqi suggested rows with several sentences, so the model learns where a sentence ends while speech
 goes on. Three arms swap some real-speech rows for longer **grown rows**. Base arms (H, U, Usil) and the silence rule:
 [[2026-12-data-composition-ablation]]. Paths are under `CMU_research_SMT/ablation_composition_20261206/`.
+
+> **Outcome (added 2026-12-20):** none of the three long-row arms helped: H-long was a little worse than H; Usil-long and
+> Usil-xl show small, not Holm-clear Gemma gains on the sentence sets (on Simul-tst their talk gains, +1.46 / +0.84, are beyond the decode noise but come with later writing) and are slower than Usil (section "Usil-xl result (2026-12-14)" below). A
+> cache-length test (inference only) found no reason to build still longer rows (section "Inference cache-length ablation" below).
+> All arms here were timed with `--hold-across-sentences`, i.e. sentence-end completion OFF; completion was switched on
+> only for the NoX family from 2026-12-17 ([[2026-12-single-sentence-pivot]]). Main system: Usil, tentatively (Haoling
+> 2026-12-14). NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use
+> the NoXCp timing recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and
+> the gap-2 main set (`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's
+> 12,389 rows.
+> **Test rules (note 2026-12-20):** Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items,
+> control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20
+> the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard
+> items removed by id; item files unchanged). The tables on this page are older: they use all 222 items and cross-sentence items included.
 
 ## Terms
 
@@ -51,7 +68,7 @@ goes on. Three arms swap some real-speech rows for longer **grown rows**. Base a
 - First plan: 4,000 random GigaSpeech rows with 3+ sentences from Siqi's manifest, as 1/3 of a 12,000-row mix (wave `wms1`).
   These rows carry only incidental ambiguity, and 1/3 of them would cut the hard rows from 12,000 to 8,000.
 - 2026-12-08 ~23:50 Haoling chose instead to grow existing ambiguity rows by the sentence after or before. Count
-  (`extend_count.py`): 3,928 of H's 6,000 speech rows can grow (near 1,218 / middle 1,275 / far 1,435), median 22.2 s.
+  (`extend_count.py`): 3,928 of H's 6,000 speech rows can grow (near 1,218 / middle 1,275 / far 1,435), median 22.2 s (the build later kept 3,925 of them, see the table below; `multisent_20261208/README.md` lines 81 and 124).
 - 2026-12-09 ~00:10 "Yes, switch": `wms1` stopped. ~00:50 the mix: H-long = H with each speech row that has a passing grown row
   swapped for it. She hoped for about 2/3 of the speech rows long.
 
@@ -164,6 +181,7 @@ so 2,980 (`CMU_research_SMT/RUN_BOARD.md`, 2026-12-10 16:02). Wave `wmg2` = 3,25
   pointless chunks inside its own English sentence. A sentence-end release in the timing (write a sentence's pending Chinese
   once its English sentence ends) would keep a net ~200–390 more of the 2,327 aligned grown rows (upper-bound estimate). It
   changes the timing method, so it is Haoling's call; not taken.
+  *(Superseded, note 2026-12-20: sentence-end completion was switched on after the 2026-12-15 meeting. Data plan v2 of 12-15 turned it on for re-timing; arm NoXCp, 12-17, re-timed the 12,705 NoX rows with it ("every v6 arm so far was timed with `--hold-across-sentences`, which turns sentence-end completion off"; RUN_BOARD line 6775). See [[2026-12-single-sentence-pivot]].)*
 
 ## Long-row plan (2026-12-12) and Haoling's change (2026-12-13)
 
@@ -182,7 +200,10 @@ for a plan only ("先规划一下就可以"). The plan (review GO after one NO-G
 "好，数出来之后直接开始造". So step 0 (seed runs), the step 1 talk analysis and step 3 are dropped. Left: the count, the
 build, one training and the usual evals. With one training per arm, a difference counts only when well beyond decode noise.
 
-## Usil-xl — in progress (2026-12-13)
+## Usil-xl: plan, build and state on 2026-12-13 (history)
+
+> **Outcome (added 2026-12-20):** this section is the state of 2026-12-13. Usil-xl was built, trained and reported on
+> 2026-12-14; its result is in the next section ("Usil-xl result (2026-12-14)"). Nothing below is still running.
 
 `long_rows_xl_20261213/README.md`. The count (`long_rows_plan_20261212/grow_count_long.py`, all reviewed speech rows of waves
 w3 / w4 / w5 / wft1 / wft2, 20,799 clips rebuilt):
@@ -211,16 +232,76 @@ the grown cut), median 31.0 s, 5,372 over 30 s, 3,282 from H; 1,316 lost a word 
 8,327 grown rows to translate (225 rows are only re-cut and keep their reviewed reference); the translation (192 shards) started.
 Review, timing, filters, training and evals are not done. No results yet.
 
-**State 2026-12-13 14:01** (RUN_BOARD): review done, 7,310 of 8,327 grown rows pass, so wave `wmg3` has 7,535 rows (7,310 grown + 225 re-cut only; far 2,500 / middle 2,376 / near 2,659). Detection done (236 / 236 shards); consensus timing running (about 756 rows timed, ETA about 2026-12-14 midday). Filter, tokens, training and evals are chained after it. The 10,292 above is the grown-row count before MFA and review; the final training set is Usil's 18,000 rows with H's 6,000 speech rows swapped for grown rows that pass review, timing and the filters, so its size is not known yet.
+**State 2026-12-13 14:01** (RUN_BOARD): review done, 7,310 of 8,327 grown rows pass, so wave `wmg3` has 7,535 rows (7,310 grown + 225 re-cut only; far 2,500 / middle 2,376 / near 2,659). Detection done (236 / 236 shards); consensus timing running (about 756 rows timed, ETA about 2026-12-14 midday). Filter, tokens, training and evals are chained after it. The 10,292 above is the grown-row count before MFA and review; the final training set is Usil's 18,000 rows with H's 6,000 speech rows swapped for grown rows that pass review, timing and the filters, so its size was not known yet on 12-13 (final: 18,000 rows with 2,468 swaps, see the result section).
 
-## Open
+## Usil-xl result (2026-12-14)
 
-- Noise between two trainings is still unmeasured, so Usil-long's Gemma gains cannot be told from it. The sentence-end
-  release in the timing is not taken.
-- Usil-xl rows still start at a sentence start; talk history after a cache cut often does not (step 3 dropped).
-- Token budget: about 1,700 tokens estimated for a 58 s row (under 2048); every built row must be checked.
+Sources: `report_Usilxl/Usilxl_report.md` (report, 2026-12-14), `report_Usilxl/why_xl/README.md` (cause check, same day);
+RUN_BOARD lines 6528 (report done) and 6548-6551 (training, filter, tokens). One training per arm, 960 ms, final audio.
+
+**Build.** Wave `wmg3` = 7,535 timed rows; 2,509 pass every filter (from H 1,166, others 1,343). Arm Usil-xl = Usil's 18,000
+rows with **2,468** of H's 6,000 speech rows swapped (41.1 %): 1,166 for their own grown row, 1,302 for a passing grown row
+of another reviewed row in the same bucket (caps kept); the other 15,532 lines are byte for byte Usil's, silence draw is
+Usil's. Grown rows aim at 30 s, at most 58.4 s. Token check: max 1,690 tokens, median 938, none over `--max_length 2048`.
+Training 948 iterations (Usil 822, Usil-long 868).
+
+**Gemma 4 (0-100), Usil / Usil-long / Usil-xl** (speech-only YAAL in ms on sentence sets, LongYAAL CU on talks):
+
+| set | Gemma Usil / Usil-long / Usil-xl | xl - Usil (p) | YAAL Usil / long / xl |
+|---|---|---|---|
+| clean 222 | 77.37 / 77.84 / 77.39 | +0.02 (.990) | 1977 / 2075 / 2088 |
+| control | 87.91 / 87.67 / 88.45 | +0.54 (.656) | 1764 / 1829 / 1904 |
+| GigaSpeech v3 mn | 76.07 / 77.55 / 77.35 | +1.28 (.076) | 2296 / 2332 / 2316 |
+| GigaSpeech v3 far | 76.44 / 79.03 / 77.04 | +0.60 (.564) | 2326 / 2690 / 2677 |
+| ACL | 78.25 / 77.17 / 78.93 | no paired test | 1860 / 1978 / 1882 |
+| Simul-tst | 79.77 / 81.23 / 80.61 | no paired test | 1518 / 1596 / 1642 |
+| RealSI | 71.09 / 72.17 / 71.99 | no paired test | 1723 / 1803 / 1868 |
+
+- **No Gemma pair is below p .05** (xl - Usil, xl - Usil-long). XCOMET-XL: clean 222 +.0177 (p .010, Holm over 4 sets .040),
+  control +.0141 (p .019, Holm .057); xl - Usil-long control +.0189 (p .007, Holm .028).
+- **Slower than Usil:** speech-only YAAL +110 (clean 222), +140 (control), +20 (mn), +351 (far) ms; LongYAAL +22 (ACL), +124
+  (Simul-tst), +145 (RealSI) ms. Close to Usil-long (xl - long: +12, +75, -16, -13 ms on the sentence sets).
+- **Talks:** ACL +0.68 and RealSI +0.90 are within decode noise; Simul-tst +0.84 is about 4.7 noise units
+  ([[2026-12-seed-and-decode-noise]]), at +124 ms. Training noise is unknown.
+- **Truncation** stays near zero (4 over the four sentence sets, one each; Usil 0, Usil-long 3).
+- **Verdict:** Usil-xl gave nothing Usil-long did not already give, by the lead metric (Gemma); Usil is the fastest.
+  The main-system choice after this report: Usil, tentatively (Haoling 2026-12-14; RUN_BOARD line 6520).
+
+**Why the long rows did not help** (`why_xl/README.md`):
+- Training targets are not later: Usil-xl's own grown rows have a character-level AL of 1,829 ms, -101 ms against the short
+  rows they grew from (Usil-long: 1,858 vs 1,924 ms).
+- Even Usil-xl barely trains in the long-history regime: 7,425 of 233,788 speech chunks (3.2 %) are heard with at least 30
+  chunks of history; Usil 16 (0.0 %), Usil-long 46 (0.0 %). The timing rule "reference" removes longer rows more: pass rate 45 %
+  at < 20 s, 31 % at 30-35 s, 11 % at 50 s+; rows of 45 s or more are 1.2 % of the pool.
+- GigaSpeech v3 items are 14-16 s at the median, so the sentence sets cannot use a long history.
+- On talks the small gain over Usil has no position pattern (the gain at the start of a talk is as large as later), so it is
+  not a long-context gain; Usil-xl vs Usil-long pooled talks -0.28 Gemma (p .50).
+
+## Inference cache-length ablation (2026-12-14 / 15)
+
+Source: `cache_ablation_20261214/REPORT_cache.md` (report 2026-12-15, in Chinese); Haoling's plan of 2026-12-14. No training:
+the same Usil checkpoint (960 ms, final audio) decoded again on the three talk sets with the agent's cache cut changed
+(`--max-cache-chunks` / `--keep-cache-chunks`): 60/30 (original; history after a cut 29.8-57.6 s), 30/15 (15.4-28.8 s), 16/8
+(8.6-15.4 s), plus Usil-xl at 16/8.
+- **Quality:** on Simul-tst and RealSI, cutting the history from 30-58 s to 8-15 s leaves Gemma unchanged (within noise). Only ACL
+  drops at 16/8 (about 2.3-3.5 Gemma; Usil 78.25 -> 74.82, Usil-xl 78.93 -> 75.38), "near the edge", not certain.
+- **Latency:** shorter history writes later: LongYAAL +83-101 ms at 30/15 and +98-193 ms at 16/8, beyond noise on Simul-tst and RealSI.
+- **Usil-xl does not depend more on long history** than Usil: both drop the same at 16/8 (interaction +0.20, p .63).
+- **Decision in the report:** keep 60/30 for the main setting; no new GPU run; do not build 30-60 s+ rows for now. A rerun of
+  60/30 is a fresh draw on ACL (40 of 468 sentences identical) and Simul-tst (280 of 2,853) but byte-identical on RealSI
+  (10 of 10 talks), so that one is not a second draw.
+
+## Open (updated 2026-12-20)
+
+- Noise between two trainings is still unmeasured, so Usil-long's and Usil-xl's Gemma gains cannot be told from it.
+- The sentence-end release in the timing was not taken for these arms; sentence-end completion came later with the NoX family
+  (see the note under "Why "reference" removes a third of grown rows").
+- Usil-xl rows still start at a sentence start; talk history after a cache cut often does not (step 3 dropped, 2026-12-13).
+- Token budget: checked for Usil-xl (max 1,690 tokens, none over 2048).
 
 ## Sources
 - [[2026-12-data-composition-ablation]] — the arms H, U, Usil and the silence rule
 - [[2026-12-v6-results-notes]] — v6 Usil-long on the results page
 - [[consensus-timing]], [[mfa]], [[gigaspeech]], [[streaming-inference]] (talk agent)
+- [[2026-12-single-sentence-pivot]] — 2026-12-15 onward (natural long rows wms1, the single-sentence setting)
+- [[2026-12-seed-and-decode-noise]] — noise units used for the talk gaps

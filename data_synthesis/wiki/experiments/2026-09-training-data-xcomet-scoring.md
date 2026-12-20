@@ -6,7 +6,7 @@ sources:
   - /home/haolingp/slurm_runs/data_quality_20260922/ (prepare_data.py, score_xcomet_qe.py, corpus_scores_data.py, report.txt, run_manifest.txt, xcomet_qe/)
   - ../codes/gigaspeech/future_sampling/build_llm_full_translation_cache.py (the frozen offline reference)
 created: 2026-09-23
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Scoring the training data itself
@@ -52,8 +52,8 @@ Paired (the numbers to trust — the unpaired sets are different corpus slices, 
   is **absent** at the data level: in the data consensus has *lower* BLEU against this reference and *higher* XCOMET.
 - Word-align's unpaired 0.736 is mostly an easier corpus slice; paired with consensus it ties (weak, n = 245).
 - Absolute XCOMET (0.5–0.7) is below the test-time 0.85 because the item is a whole multi-sentence utterance.
-- Synthesis-time scores still do not predict trained quality (word-align: best-looking data, weakest model) — consistent
-  with [[comet-vs-bleu-ranking]].
+- Synthesis-time scores still do not predict trained quality on the talk test sets (word-align: best-looking data, weakest model) — consistent
+  with [[comet-vs-bleu-ranking]]. **Outcome (added 2026-12-20):** in-domain they do: the trained models keep the data ranking (XCOMET QE 0.520 / 0.495 / 0.484), see [[2026-09-gigaspeech-indomain-check]].
 
 **Open confound:** consensus and word-align data are [[metricx]] QE ≤ 3.0 filtered (word-align's converter reads the
 `metricx-qe3.0` TSV); Hibiki's converter reads the unfiltered `train_xl_case_robust_asr-filtered.tsv`. Part of the
@@ -88,7 +88,7 @@ chunk sizes):
 | Hibiki-Qwen3.6 | 0.535 | 0.805 | 0.863 |
 | Hibiki (Qwen3-30B) | 0.515 | **0.807** | 0.864 |
 
-- A 0.22 spread in data XCOMET becomes < 0.01 in trained XCOMET, with no consistent order. Original word-align's 0.736
+- A 0.22 spread in data XCOMET becomes < 0.01 in trained XCOMET on ACL / Simul-tst (in-domain it does not, see the note above), with no consistent order. Original word-align's 0.736
   is mostly utterance choice (QE ≤ 3.0, whole-corpus mix): on its 245 utterances shared with consensus both score 0.664,
   and the same method on consensus's utterances without the filter scores 0.583.
 - Absolute values are not comparable (reference-free on GigaSpeech utterances vs reference-based on resegmented talk

@@ -7,10 +7,12 @@ sources:
   - scripts/infer/eval_all_ckpts_simultst.sh
   - ../simul_tst_common/
 created: 2026-07-11
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Re-scoring zh checkpoints on Simul-tst-COMMON (monotonic refs)
+
+> **Later outcome (added 2026-12-20):** the "real gap" below was a property of the 2026-07 candidate distribution, not of future-blindness. The register prior was tested and the gap closed with the 2026-09 probe and future-set swap ([[2026-07-consensus-register-forensics]] follow-ups, [[2026-09-ambiguity-fsetv2-40k]]), and the oracle-future diagnostic was run ([[2026-09-oracle-and-probe-pilots]], [[oracle-future-vote]]); the Qwen3.5-122B sampler was dropped as a 40k sampler on 2026-07-19 (status report 2026-07-26), dropped for good on 2026-10-06 (RUN_BOARD line 2542: "Qwen3.5-122B is dropped"; too many GPUs) and its weights deleted 2026-10-29 ([[2026-10-v3-retired]]). The BLEU values here are also pre-2026-09-14: OmniSTEval then NFKC-normalised hypotheses but not references (4-8 BLEU, different per system; [[checkpoint-evaluation]]). How much of the 6-8 BLEU gap was that artefact was never re-measured.
 
 **Question.** Is consensus's 6–8 BLEU deficit vs hibiki on [[acl-6060]] (COMET tied) a
 reference-style artifact — offline references rewarding reordering that ref-based methods
@@ -26,7 +28,7 @@ mimic — or a real quality gap? Test: re-score on [[simul-tst-common]] (interpr
 
 | ckpt | BLEU | COMET | YAAL (CU) |
 |---|---|---|---|
-| hibiki word-align | **38.3 / 40.4 / 40.8 / 41.1** | 0.838 / 0.861 / 0.866 / 0.869 | 1282 / 1849 / 2429 / 2870 |
+| Hibiki (ref-based) | **38.3 / 40.4 / 40.8 / 41.1** | 0.838 / 0.861 / 0.866 / 0.869 | 1282 / 1849 / 2429 / 2870 |
 | consensus top5-axis5 | 27.5 / 32.1 / 34.1 / 34.2 | 0.831 / 0.859 / **0.867 / 0.872** | 3535 / 1543 / 2409 / 2855 |
 | EAST-even | 40.1 / **43.7 / 44.2 / 43.6** | 0.765 / 0.817 / 0.837 / 0.846 | 1107 / 1900 / 2620 / 3243 |
 | PA-40k | 25.1 / 32.3 / 34.0 / 33.6 | 0.805 / 0.847 / 0.859 / 0.855 | 7274 / 2570 / 2491 / 2756 |

@@ -1,4 +1,18 @@
+---
+title: EAST-low-only / Qwen3.6 / multiplier 1-12 (cancelled before training)
+type: experiment
+tags: [east, ablation, qwen36, cancelled, multiplier, streaming-turns]
+sources:
+  - ../outputs/teacher_baseline_audits/2026-09-07-east-lowonly-12500/manifest_build_report.json
+  - ../outputs/teacher_baseline_audits/2026-09-07-east-lowonly-12500/run_manifest.txt
+  - scripts/train/build_east_lowonly_manifest.py
+created: 2026-09-07
+updated: 2026-12-20
+---
+
 # EAST-low-only / Qwen3.6 / multiplier 1-12
+
+> **Outcome (added 2026-12-20):** cancelled before training and never re-designed or re-run; no later result and no RUN_BOARD line mention it ([[scoreboard]]'s "EAST-lowonly" is an older June checkpoint, not this run). Everything from "Question and interpretation" down to "Verification and pending results" is the state on 2026-09-07 before the cancellation (training "dependency pending", the three-hour heartbeat, "no result exists yet" are no longer true statements about a live run). Source scripts (`scripts/train/build_east_lowonly_manifest.py` etc.) were removed from `main` on 2026-12-12; they resolve in tag `archive/mac-feature-home-checkout-20261212`. Related: [[2026-09-east-qwen36-teacher-results]] (the completed EAST-even control this ablation was compared against).
 
 ## Status: cancelled before training (2026-09-07 14:04 UTC)
 

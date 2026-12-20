@@ -5,7 +5,7 @@ tags: [tool, inference, serving]
 sources:
   - ../codes/gigaspeech/future_sampling/llm_future_sampling_final.py
 created: 2026-06-01
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # vLLM
@@ -15,8 +15,10 @@ base-model future sampling, and **`vllm serve`** (OpenAI-compatible endpoint) fo
 translate/judge model. In [[future-sampling]] the base runs locally while the instruct model is
 served on a separate GPU.
 
-On the training/eval side it backs [[streaming-inference]] (v0.11.0, `tensor_parallel_size=2`,
-prefix caching, `enforce_eager=True` to dodge a TP>1 shm_broadcast deadlock).
+On the training/eval side it backs [[streaming-inference]] (v0.11.0 as of 2026-06, `tensor_parallel_size=2`,
+prefix caching, `enforce_eager=True` to dodge a TP>1 shm_broadcast deadlock). *(Note 2026-12-20: later evals run vLLM 0.19.1,
+e.g. the 2026-10-30 `pad_audio_check` rerun ("vLLM 0.19.1 engine config", `archive/HANDOFF_2026-10-28_retrain_eval.md`) and the
+2026-12-09 talk seed check, where `LLM()` defaults to seed 0: [[2026-12-seed-and-decode-noise]].)*
 
 ## Related
 - [[future-sampling]], [[consensus-timing]], [[streaming-inference]], [[infinisst-omni]].

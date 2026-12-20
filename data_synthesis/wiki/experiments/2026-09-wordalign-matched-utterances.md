@@ -8,10 +8,12 @@ sources:
   - Open-LiveTranslate data/scripts/s2t/build_word_alignment.py (stage 7), data/README.md
   - /home/haolingp/slurm_runs/wordalign_pool45k_20260922/ (cancelled region-matched variant)
 created: 2026-09-23
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Word-align rebuilt on exactly the consensus utterances
+
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 ## The finding that motivated it: the arms never trained on comparable material
 
@@ -69,14 +71,14 @@ ACL 60/60 (eval's own NFKC-symmetric scores; sheet rows in `sheet_rows_acl.tsv`)
 | 2880 | 50.4 / .816 / 2514 | 47.4 / .805 / 2315 | 51.7 / .813 / 2678 | 54.3 / .807 / 3242 |
 | 3840 | 51.4 / .817 / 2999 | 48.0 / .814 / 2781 | 52.5 / .814 / 3224 | 54.4 / .809 / 3280 |
 
-- Matching the utterances (and the text source) lifts word-align **+2.6…+4.0 BLEU and ~+0.01 XCOMET** over the
+- Matching the utterances (and the text source) lifts word-align **+2.7…+4.0 BLEU and ~+0.01 XCOMET** over the
   published arm on ACL, at 100–200 ms more latency.
 - It lands 1–2 BLEU below Hibiki-Qwen3.6 with XCOMET tied, and 3–4 BLEU below consensus with XCOMET within ±0.01
   (word-align slightly ahead at 2880/3840, consensus ahead at 960).
 - **Simul-tst (uniform corpus scoring, `corpus_scores.tsv` in the run dir), BLEU / XCOMET / LongYAAL:**
   matched 44.9/.850/1267 · 46.7/.864/1785 · 46.6/.870/2313 · 47.1/.871/2748; published 40.1/.840/1131 · 42.7/.865/1629 ·
   42.7/.869/2127 · 43.5/.873/2612; Hibiki-Qwen3.6 46.0/.847 · 47.4/.864 · 48.1/.867 · 48.2/.871; consensus v5
-  49.7/.858 · 52.3/.870 · 53.3/.868 · 53.7/.872. Matching lifts word-align +3.9…+4.8 BLEU; consensus still leads by
+  49.7/.858 · 52.3/.870 · 53.3/.868 · 53.7/.872. Matching lifts word-align +3.5…+4.8 BLEU (+4.82 / +4.04 / +3.95 / +3.54; corrected 2026-12-20 from "+3.9…+4.8"); consensus still leads by
   +4.8…+6.7 with XCOMET within ±0.01. **The comparison's conclusion does not change.** Caveat: two things changed at once (utterance slice and target text
   source), so the gain is not attributable to the slice alone.
 

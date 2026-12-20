@@ -30,12 +30,12 @@ sources:
   - ../../gigaspeech_hard_v3_eval_20261202/RESULTS_far.md
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Hard ambiguity set v5 (zh) — design, screens, runs, timing, eval
 
-v5 was the Chinese hard-ambiguity training set built 2026-11-04 to 2026-11-16. Each row has an ambiguous English word early
+v5 was the Chinese hard-ambiguity training set built 2026-11-04 to 2026-11-15 (frozen 2026-11-15 12:00; its eval ran to 11-16). Each row has an ambiguous English word early
 and a later word (the cue) that settles its sense, and the two senses need different Chinese words. It was frozen at
 **10,400 rows** (8,232 written by an LLM, 2,168 mined from real GigaSpeech speech). Trained with consensus timing, it matched
 v4 on XCOMET but was **5-10 points lower on sense accuracy** on the clean 222 hard test set. The diagnosis led to v6
@@ -96,7 +96,7 @@ Steps: writer -> judge gate (0.5 bit, p_full >= .9, cue at the jump, cue word gi
   (`hard_set_v5_full_20261108/run_manifest.txt`, 7,720 pairs, 48 shards).
 - Far runs (`far_requests_v5.py`, `far_requests_v5y.py`): v5f had only 616 far rows of 4,601; 1,501 of 2,018 lemmas had none.
   Far = cue 5-6 chunks after the word. v5y added `avoid_cues` (83 of 234 trial rows repeated a known (lemma, cue)).
-- v5z (`topup_requests_v5z.py`): goal >= 10k rows after the decoder rules; buckets by end-time chunk gap (near 1-2, middle 3-4,
+- v5z (`topup_requests_v5z.py`): goal >= 10k rows after the timing rules (`decoder_rules_v5.py`); buckets by end-time chunk gap (near 1-2, middle 3-4,
   far 5-6). v5q (`proven_requests_v5q.py`): pairs that already gave a kept row yield 0.160 kept rows per request vs 0.058.
 - v5w (`wikt_lexicon_v5w.py`): Wiktionary senses for lemmas with no v5 row. Low frequency (`floor_main_v5c.py`): a first read
   found [3.0, 3.2) rows contrived, but a blind control (contrived 8 vs 9 of 30) did not; Haoling put the band back 2026-11-13.
@@ -121,7 +121,7 @@ Steps: writer -> judge gate (0.5 bit, p_full >= .9, cue at the jump, cue word gi
 ## Eval: v5 vs v4 (consensus-ST, 960 ms chunks)
 Final audio + 2 s (`v6_eval_20261122/results/results_seg960_20261126.md`), the setting of the 2026-11-18 decision:
 
-| set | system | Gemma | XCOMET-XL | MetricX | sense correct | YAAL / LongYAAL (ms) |
+| set | system | Gemma | XCOMET-XL | MetricX | sense correct | YAAL (2 s-padded source) / LongYAAL (ms) |
 |---|---|---|---|---|---|---|
 | clean 222 | v5 consensus-ST | 75.40 | .8087 | 2.752 | .559 | 1,040 |
 | clean 222 | v4 consensus-ST | 76.08 | .8028 | 2.819 | .613 | 1,189 |
@@ -151,9 +151,14 @@ Source: `archive/results/v5_hard_drop_diagnosis_20261117.md`.
 - Other factors named: the word missing from the detection list (38 % of v5 early rows with the cue in the same sentence,
   32 % of v4); a smaller set
   (10,400 vs 12,500 rows, shorter rows, about 29 % fewer training chunks).
-- Fix for v6: decoder `code_v30` (= `code_v27` + the cross-sentence patch), arm SX = ST + `--hold-across-sentences`.
+- Fix for v6: timing code `code_v30` (= `code_v27` + the cross-sentence patch), arm SX = ST + `--hold-across-sentences`.
   Smoke test (job 11188432): all 16 cross-sentence rows with the word listed now write at or after the cue (0 / 16 before);
   mean write chunk +0.45 (about 430 ms).
+  > **Outcome (added 2026-12-20):** the same flag switched sentence-end completion off in every v6 arm (found 2026-12-17: a non-final
+  > sentence was finished at its own full stop at only 29.0-46.5 % of sentence ends, cue in a later / the same sentence;
+  > `trunc_sentence_check_20261215/sentence_end_finish.txt`). The diagnosis file already
+  > noted the unflushed first sentence of a cross-sentence row (its "ribbon" case, +1.8 chunks). Later recipe: completion on,
+  > last clip padded to 960 ms; see [[2026-12-progress-since-1215-meeting]].
 
 ## Related
 [[2026-11-hard-set-v6-pipeline]] · [[2026-11-test-sets-and-eval-rules]] · [[2026-10-retrain-results-notes]] ·

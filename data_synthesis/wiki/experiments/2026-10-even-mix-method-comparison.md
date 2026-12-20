@@ -9,10 +9,25 @@ sources:
   - /home/haolingp/slurm_runs/consensus_v5latin_even3src_mult1_20261003/ (convert_mult1.py, scores/summary_mult1.tsv, run_manifest.txt)
   - scripts/plots/out/final_comparison_even3_20261003/final_comparison.png (plot_final_comparison.py --set even3)
 created: 2026-10-03
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Consensus vs Hibiki vs word-align on the same even-mix utterances
+
+> **Notes (added 2026-12-20; the page below is the 2026-10-03 to 10-05 record).**
+> - **"Hibiki" = the old Hibiki** (no spike removal, no 2 s lag). On 2026-10-06 it was rebuilt paper-consistent and that
+>   rebuild is the baseline in use; its numbers, and why it is slower and worse at 2880 / 3840, are in
+>   [[hibiki-baseline-vs-paper]].
+> - **Multiplier.** "Keep random 1–12" was superseded on 2026-10-09: multiplier fixed at 1 for training, inference and
+>   evaluation at 960 ms only (Haoling after asking Siqi; RUN_BOARD 3021). Later trainings use multiplier 1 ([[2026-10-ambiguity-sampler-v3]] section 7, [[2026-12-baselines-on-v6]]).
+> - **Near-cue sense** (section "Future-aware test set v2") is the v2 version (107 near-cue items). The v2.1 rescore of
+>   2026-10-05/06 (5 items out, answer lists extended; RUN_BOARD 2077) gives near cue (n = 105) consensus 20k .617 vs word-align
+>   20k .540 / Hibiki 20k .545 (+.076 / +.071, Holm-7 p .042 / .025). Its meaning was qualified afterwards by
+>   [[2026-10-investigation-why-no-meaning-gain]]: the 20k near-cue lead comes from training longer (1,033 vs 650 iterations),
+>   not from more data (12.5k x 1,033 near cue +.048 over 12.5k x 650), and the control set shows the extra delay is general, not
+>   ambiguity-specific. Read "waits and gets the sense right" below with that.
+> - **288-item numbers** (the v2 / v2.1 hard set) are shown as history; since 2026-10-15 only the cleaned 222 is reported
+>   ([[2026-11-test-sets-and-eval-rules]]).
 
 Haoling (2026-10-03): rebuild word-align and Hibiki on the 12,500 utterances of the newest consensus model (v5 oracle +
 English terms allowed, 1/3 audiobook / podcast / YouTube; [[2026-09-latin-hold-ascii-filter]] §4d–4e) "目的就是为了 share
@@ -41,8 +56,8 @@ XCOMET mean / SD / CV — MetricX mean / SD / CV (lower is better) — BLEU ± S
 |---|---|---|---|
 | ACL 960 | .7893 / .160 / .203 — 2.70 / 2.19 / .81 — 49.10 ± 0.87 — 1767 | .7809 / .167 / .214 — 2.79 / 2.31 / .83 — 45.76 ± 0.84 — 2210 | .7865 / .156 / .198 — 2.72 / 2.11 / .78 — 45.71 ± 0.76 — 1347 |
 | ACL 1920 | .8129 / .141 / .174 — 2.32 / 1.74 / .75 — 53.10 ± 0.89 — 2245 | .7927 / .165 / .208 — 2.73 / 2.49 / .91 — 45.30 ± 1.11 — 443* | .8059 / .152 / .189 — 2.43 / 1.90 / .79 — 48.60 ± 0.75 — 1954 |
-| ACL 2880 | .8153 / .149 / .183 — 2.36 / 1.85 / .78 — 54.45 ± 0.85 — 2793 | .8113 / .145 / .179 — 2.25 / 1.73 / .77 — 50.56 ± 0.77 — 2791 | .8147 / .139 / .171 — 2.29 / 1.70 / .74 — 49.90 ± 0.80 — 2483 |
-| ACL 3840 | .8114 / .145 / .179 — 2.40 / 1.82 / .76 — 53.99 ± 0.82 — 3293 | .8223 / .143 / .173 — 2.22 / 1.75 / .79 — 52.37 ± 0.78 — 3267 | .8173 / .147 / .179 — 2.26 / 1.78 / .79 — 51.81 ± 0.80 — 2958 |
+| ACL 2880 | .8153 / .149 / .183 — 2.36 / 1.85 / .78 — 54.45 ± 0.85 (bootstrap mean; scores.tsv 54.57) — 2793 | .8113 / .145 / .179 — 2.25 / 1.73 / .77 — 50.56 ± 0.77 — 2791 | .8147 / .139 / .171 — 2.29 / 1.70 / .74 — 49.90 ± 0.80 — 2483 |
+| ACL 3840 | .8114 / .145 / .179 — 2.40 / 1.82 / .76 — 53.99 ± 0.82 (bootstrap mean; scores.tsv 54.02) — 3293 | .8223 / .143 / .173 — 2.22 / 1.75 / .79 — 52.37 ± 0.78 — 3267 | .8173 / .147 / .179 — 2.26 / 1.78 / .79 — 51.81 ± 0.80 — 2958 |
 | TST 960 | .8625 / .143 / .166 — 1.96 / 1.78 / .91 — 47.38 ± 0.36 — 1456 | .8567 / .148 / .172 — 2.02 / 1.88 / .93 — 44.41 ± 0.36 — 1639 | .8420 / .152 / .181 — 2.14 / 1.88 / .88 — 45.29 ± 0.36 — 1216 |
 | TST 1920 | .8733 / .135 / .155 — 1.83 / 1.64 / .90 — 50.82 ± 0.35 — 1989 | .8707 / .136 / .156 — 1.81 / 1.68 / .93 — 46.09 ± 0.37 — 2073 | .8646 / .143 / .165 — 1.84 / 1.69 / .92 — 46.90 ± 0.34 — 1736 |
 | TST 2880 | .8775 / .134 / .153 — 1.77 / 1.59 / .90 — 51.70 ± 0.35 — 2533 | .8774 / .134 / .153 — 1.75 / 1.59 / .91 — 46.61 ± 0.37 — 2588 | .8686 / .142 / .164 — 1.85 / 1.71 / .92 — 47.35 ± 0.35 — 2252 |
@@ -81,7 +96,7 @@ significant), with lower BLEU (Simul-tst word-align −4.1 / −5.0) and more la
 (Simul-tst gaps > 10 s 29 / 44 / 92 / 128 vs 35 / 31 / 26 / 27, LongYAAL 4754 vs 2971 ms at 3840; ACL 19 / 28 gaps at
 2880 / 3840). The inference agent feeds each step's whole increment as one turn, so mult1 meets 2.9–3.8 s turns only at
 test time; random multipliers train on all turn lengths. Future-aware test set: no sense-accuracy difference for any method.
-**Keep random 1–12.** (Hibiki mult1 Simul-tst seg2880 ran on A6000; the other chunks on L40S.)
+**Keep random 1–12.** (Superseded 2026-10-09: multiplier 1, 960 ms evaluation only; RUN_BOARD 3021.) (Hibiki mult1 Simul-tst seg2880 ran on A6000; the other chunks on L40S.)
 
 ## Why Hibiki looks odd on ACL (stall at English model names) — no filter; the alignment rule
 
@@ -297,7 +312,7 @@ First sense word correct:
   `future_aware_v2.png`, rows all / near / far, columns BLEU / XCOMET-XL / sense accuracy). Averages over the 4 chunk
   sizes, consensus / word-align / Hibiki at 20k:
   - all 288: BLEU 40.5 / 40.9 / 38.9; XCOMET .776 / .757 / .761 (SD ≈ .15, CV ≈ .19); sense .446 / .422 / .418;
-  - near-cue: BLEU 40.0 / 40.4 / 38.8; XCOMET .829 / .810 / .817; sense .589 / .523 / .518;
+  - near-cue: BLEU 40.0 / 40.4 / 38.8; XCOMET .829 / .810 / .817; sense .589 / .523 / .519;
   - far-cue: BLEU 40.7 / 41.0 / 38.7; XCOMET .745 / .726 / .729; sense .362 / .362 / .359.
 
   BLEU does not favour consensus here: the reference is an independent LLM translation, not a talk-style human
@@ -326,6 +341,8 @@ First sense word correct:
 **Reading.**
 - Scale alone does not separate the methods on talk-style test sets: BLEU stays +4–6 for consensus, XCOMET stays close.
 - The near-cue items are the first test where consensus is measurably better on meaning. It waits for a cue 1–3 s away
-  and gets the sense right more often, also at equal latency. The effect is clearest at 20k.
+  and gets the sense right more often, also at equal latency. The effect is clearest at 20k. (Later qualification,
+  2026-10-06: it comes from the 1,033 training iterations of the 20k model, not from the extra data, and the extra delay is
+  not ambiguity-specific; [[2026-10-investigation-why-no-meaning-gain]].)
 - Caveats: n = 107, one sampled run.
 

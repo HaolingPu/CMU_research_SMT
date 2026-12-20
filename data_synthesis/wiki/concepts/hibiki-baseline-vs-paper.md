@@ -5,14 +5,28 @@ tags: [hibiki, baseline, contextual-alignment, fairness, qe-filter]
 sources:
   - Hibiki paper, arXiv 2502.03382 v2 (Labiausse et al., Kyutai, 2025), §3.2.1–3.2.2, §4.2, Eq. 5–6
   - github.com/kyutai-labs/hibiki (inference code only, no data / alignment code)
-  - data_synthesis/codes/gigaspeech/hibiki/code/translate_subsentences.py, contextual_alignment_jieba.py (originals)
+  - data_synthesis/codes/gigaspeech/hibiki/code/translate_subsentences.py, contextual_alignment_jieba.py (originals; removed from the repo 2026-12-13 by commit 85a0750b, see `git show 85a0750b^:<path>` and BABEL)
   - BABEL /home/haolingp/slurm_runs/hibiki_paper_20261006/ (paper-consistent rebuild) and hibiki_paper_alleval_20261006/ (final_report.py → final_report.txt, ctrl_delay_hbp.txt, offline/report.txt)
   - BABEL /home/haolingp/slurm_runs/hibiki_qwen36_control_20260920/code/qwen36_patch.diff (only enable_thinking=False, max_num_seqs, return_dict=False, resume); the 0920 / 0924 / 1003 runs use byte-identical code
 created: 2026-10-05
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # Our Hibiki baseline vs the Hibiki paper (text side)
+
+> **Status (note 2026-12-20).** The verdict and the table below describe the *original* Hibiki baseline (to 2026-10-05, "old
+> Hibiki"). The paper-consistent rebuild of 2026-10-06 (section "Paper-consistent rebuild" below: spike removal + a 2 s lag,
+> model-card sampling for the translation) is the baseline in use. Rows 11 and 12 are fixed by it. Current definition,
+> **Hibiki lag 2** = per-sentence alignment, spike removal, cumulative max, then +2 chunks (1.92 s), capped at the row's last
+> chunk ([[2026-12-baselines-on-v6]]). **Hibiki lag 0** is the same alignments with the 2-chunk margin dropped (`LAG_CHUNKS`
+> 2 -> 0, nothing else); it was run on arm C's rows (2026-11-29) and on Usil's rows (2026-12-10;
+> `ablation_composition_20261206/report_UsilB/Usillag0_report.md`) and is below consensus-ST on all 9 Usil sets. Since
+> 2026-10-10 the Hibiki target text is the shared reference text (Qwen3.6 only scores); the translation rows 1 and 16 describe
+> the 2026-09 / 10-05 translation runs. Measured 2026-12-15 on S + H rows
+> (`trunc_sentence_check_20261215/sentence_end_finish.txt`): Hibiki lag 2 finishes sentence 1 at its own chunk only 1.5 % (cue
+> in a later sentence) / 3.3 % (cue in the word's sentence) of the time, within +2 chunks 95.9 % / 94.4 %; lag 0 98.3 % / 98.8 %.
+> Hard-set numbers on this page (288-item v2 / v2.1) are shown as history; since 2026-10-15 only the cleaned 222 is reported
+> ([[2026-11-test-sets-and-eval-rules]]).
 
 Haoling (2026-10-05): Hibiki must not be changed. Check whether our implementation follows the paper. Checked by a
 read-only agent against the paper and the code. Rows 7, 8 and 10 were re-checked in `contextual_alignment_jieba.py`
@@ -24,6 +38,8 @@ Method explained step by step (paper quotes, worked example, chunk mapping): [[h
 log P(j | source prefix, earlier target) the most (Eq. 6). The same model translates and scores, and there is no quality
 filter. It is not a literal re-implementation:
 
+Table of the original baseline (abridged: rows 3, 4, 13 and 14 of the first checklist are not listed; row numbers are kept).
+
 | # | element | paper | ours | effect on release time |
 |---|---|---|---|---|
 | 1 | translator / scorer | MADLAD-3B | Qwen3.6-35B-A3B-FP8, greedy, thinking off (deliberate: same translator as consensus) | wording only |
@@ -34,8 +50,8 @@ filter. It is not a literal re-implementation:
 | 8 | first position | log p_{j,0} not defined | `deltas[j,0] = scores[j,0]` (log p_{j,0} = 0), so chunk 0 rarely wins | later (open choice in the paper) |
 | 9 | multi-token words | not specified | per-token argmax, then cumulative max, a jieba word takes the max of its tokens | later: flat follow-on tokens get noisy late picks |
 | 10 | monotonicity | implicit (silence insertion shifts later words) | `np.maximum.accumulate` | same in effect |
-| 11 | spike removal | spikes > 25 % of the average delay over 5 words removed (§3.2.2) | none | **later: one noisy spike holds the rest of the sentence** |
-| 12 | minimum lag | target lags the alignment by ≥ 2 s (§3.2.2) | none | **earlier by ~2 s (more aggressive than the paper)** |
+| 11 | spike removal | spikes > 25 % of the average delay over 5 words removed (§3.2.2) | none (**fixed by the 2026-10-06 rebuild**) | **later: one noisy spike holds the rest of the sentence** |
+| 12 | minimum lag | target lags the alignment by ≥ 2 s (§3.2.2) | none (**fixed by the rebuild: +2 chunks**) | **earlier by ~2 s (more aggressive than the paper)**; the rebuild moved the release +1.52 chunks on average vs the old rule (SD 1.10; RUN_BOARD 2367) |
 | 15 | quality filter | none; the paper avoids filtering and uses conditional training labels (§1, §3.3) | none (only 109 / 12,500 rows dropped by the aligner's sentence-count check) | same |
 | 16 | decoding of the data translation | not stated (§4.2 only names MADLAD-3B, sentence by sentence) | greedy (`temperature=0.0`, `translate_subsentences.py:206`) | — (paper silent) |
 | 17 | proper nouns / English terms | not discussed anywhere (fr→en; aligned on whole words) | nothing special | the paper's spike removal (row 11) would catch one late name piece, but it is not described as a names fix |
@@ -47,20 +63,24 @@ Decoding elsewhere, for comparison (2026-10-06):
 - Ours: every trained model is decoded with temperature 0.6, top-p 0.95, top-k 20 at inference.
 - Consensus samples its futures at temperature 0.6 / top-p 0.95 / top-k 20 (the vote needs different samples). The
   word-align target (frozen reference `llm_reference_text`) is a whole-document greedy translation
-  ([[2026-07-consensus-register-forensics]]), so both baselines' texts are greedy.
+  ([[2026-07-consensus-register-forensics]]), so both baselines' texts were greedy in the original runs. (Note 2026-12-20:
+  the 2026-10-06 rebuild translated with model-card sampling instead, see below; since 2026-10-10 all three methods write the
+  same reference text, [[2026-10-ambiguity-sampler-v3]] section 6.)
 - The Qwen3.6 model card recommends temperature 0.7, top-p 0.8, top-k 20, presence penalty 1.5 for non-thinking mode.
   Fetched 2026-10-06, it carried no explicit warning against greedy. No Hibiki target loops (2026-10-05 investigation).
 
 **Link to the English-term holds** ([[2026-10-even-mix-method-comparison]], "Why Hibiki looks odd on ACL"): the holds
 come from rows 9 + 11. A follow-on piece of a copied name gets a noisy late argmax (a spike), and the cumulative max
 carries it to the rest of the sentence. The paper's spike removal would likely drop many of these.
+> **Outcome (added 2026-12-20):** tested by the rebuild: ACL silences > 10 s of the rebuilt 12.5k model are 5 / 1 / 1 / 0 (old
+> 6 / 2 / 0 / 0; 20k 0 / 0 / 0 / 0, RUN_BOARD 2425), so spike removal did not remove the holds.
 
-**For the paper.**
+**For the paper (2026-10-05 advice; rows 11 and 12 were fixed by the rebuild, so they are no longer differences).**
 - Name the baseline "Hibiki-style contextual alignment (text-only, Qwen3.6 translator and scorer)" and list rows 1, 2,
   5, 6, 8, 9, 11 and 12 in an appendix.
 - A reviewer would most likely flag 12 (no 2 s lag), 11 (no spike removal), 1 (translator) and 5 / 6 (unit and scope).
 - Making it literal would need spike removal + a 2 s shift, then re-scoring (the records keep no scores), retraining
-  and re-evaluation. That is Haoling's call.
+  and re-evaluation. That is Haoling's call. (Done: the 2026-10-06 rebuild below.)
 - The shared 12,500 utterances passed the consensus QE (MetricX-24 ≤ 3.0 per sentence) and length filters, an
   utterance-level selection the paper does not have. It is shared by all three methods on purpose; disclose it.
 
@@ -68,6 +88,10 @@ carries it to the rest of the sentence. The paper's spike removal would likely d
 
 Haoling (2026-10-06): add the two missing pieces (rows 11 and 12) and the model card's sampling; the result
 (`hibiki_paper_*`) is the confirmed Hibiki baseline.
+
+The BLEU cells of the three old-vs-new tables below can differ by +0.1 to +0.15 from the same models' ACL cells on
+[[2026-10-even-mix-method-comparison]] (e.g. old Hibiki ACL 960: 45.9 here, 45.76 there); XCOMET, LongYAAL and all Simul-tst
+cells agree. The page's BLEU comes from `final_report.txt`; which variant differs is not recorded.
 
 - **Translation:** Qwen3.6 with the model card's non-thinking sampling (0.7 / 0.8 / 20, presence penalty 1.5, seed 42).
 - **Alignment:** a word's time = the max over its tokens' argmax. Spike removal: a word later than 1.25 × the mean of a
@@ -116,7 +140,8 @@ Simul-tst common, 20k (XCOMET-XL mean / SD / CV · BLEU · LongYAAL ms)
 
 RealSI: see [[2026-09-realsi-eval]] (2026-10-06 section).
 
-- **Latency:** +0.3 to +1.0 s over the old Hibiki at every chunk on every set (the 2 s lag).
+- **Latency:** +0.3 to +0.9 s over the old Hibiki at every chunk on ACL and Simul-tst (the 2 s lag); the one exception is
+  ACL 12.5k 1920, where the old value (443 ms) is the stall artefact and the gap reads +2.7 s.
 - **Raw quality:**
   - At 960 it beats the old Hibiki on ACL 12.5k (+.016 XCOMET, Holm .049) and on Simul-tst (+.009 / +.008, Holm .001).
   - At 2880 / 3840 it is the worst of the four on every set and both sizes (XCOMET −.003 to −.032 vs each, mostly Holm
@@ -147,6 +172,10 @@ RealSI: see [[2026-09-realsi-eval]] (2026-10-06 section).
       −.004 to −.029, BLEU −0.7 to −3.5.
     - Padded YAAL is lower for every model (a longer source changes the computation), so compare latency only within
       the padded run.
+    - > **Note (2026-12-20):** the 2 s padding was taken out of the reported numbers on 2026-10-11 (no test-set change for one
+      method; RUN_BOARD 3177). Today's rule is the final audio (TED intro cut, end pad 5 s on sentence sets since 2026-11-27, 2 s
+      on talks) for every system. Under it the sentence-end measurement above applies (Hibiki lag 2 finishes sentence 1 at its
+      own chunk 1.5 % / 3.3 %).
   - The talk-level drop at 2880 / 3840 is not explained by the endings (< 1 % of a talk; open).
 - **Stalls and loops:**
   - ACL silences > 10 s: 12.5k 5 / 1 / 1 / 0 (old 6 / 2 / 0 / 0), 20k 0 / 0 / 0 / 0. The old 12.5k ACL 1920 stall is gone.
@@ -155,5 +184,8 @@ RealSI: see [[2026-09-realsi-eval]] (2026-10-06 section).
 ## Updates
 - 2026-10-16: v3c Hibiki: best Simul-tst XCOMET (.853) but 2–4x latency and 74 / 222 hard-set truncations (MetricX 5.9): [[2026-10-v3c-retrain-results]].
 
+- 2026-11-29 / 2026-12-10: **Hibiki lag 0** (the same alignments with `LAG_CHUNKS` 2 -> 0; RUN_BOARD 5292) on arm C's and Usil's rows. Centroid of the target on C's rows: lag 0 .540, consensus C .593, lag 2 .696 ([[timing-pipeline]]). Lag 0 is below consensus-ST on all 9 Usil sets and wins none of them: [[2026-12-baselines-on-v6]].
+
 ## See also
+- [[2026-12-baselines-on-v6]] — word-align, Hibiki lag 2 / lag 0, EAST, Simul-MuST-C on C's and Usil's rows
 - [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): Hibiki is timed on the v6 rows as a comparison system

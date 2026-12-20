@@ -9,10 +9,12 @@ sources:
   - /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/metricx_v3c_20261016/metricx_v3c_seg960.tsv
   - results page https://claude.ai/artifact/NM5rbecDyGob9eNEJovuZd
 created: 2026-10-16
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # v3c retrain results (960 ms)
+
+> **Retired (note 2026-12-20):** the v3 / v3c hard-ambiguity data was retired 2026-10-29; no model is trained or evaluated on it any more, v4 replaces it ([[2026-10-v3-retired]]). The v4 retrain is in [[2026-10-retrain-results-notes]]. Numbers below are history. unitfree5 / SimulSense-Free was dropped 2026-10-30 ([[2026-10-simulsense-free-case-study]]).
 
 All systems are trained on the same cleaned 12,500-row hard-ambiguity training set (v3c: same English, same audio
 clips) with the same recipe, and evaluated at 960 ms chunks.
@@ -98,11 +100,12 @@ MetricX ranks the systems almost exactly as XCOMET does.
 
 ## Ranking
 
-ST > WT > WA-hold > word-align on every set and metric:
-- **ST and WT** hold that order on every set; on Simul-tst Hibiki is .004 XCOMET above ST at more than twice the
-  latency.
+ST > WT > WA-hold > word-align on the hard set (XCOMET, sense, MetricX) and on control XCOMET:
+- **ST and WT** hold that order on every set and metric except RealSI BLEU (28.9 = 28.9); on Simul-tst Hibiki is .004
+  XCOMET above ST at more than twice the latency.
 - **WA-hold vs word-align** separate clearly only on the hard set. On the main sets they are within .001–.006 XCOMET,
-  which counts as no difference.
+  which counts as no difference, and word-align is ahead on a few cells: RealSI XCOMET (.693 vs .692) and BLEU (27.9 vs
+  27.4), ACL MetricX (3.01 vs 3.07). WA-hold has the higher Simul-tst BLEU (44.0 vs WT 43.5).
 - **EAST and Simul-MuST-C** are last everywhere.
 
 Step-by-step on the hard set:

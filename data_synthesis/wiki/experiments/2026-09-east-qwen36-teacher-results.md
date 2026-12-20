@@ -8,15 +8,20 @@ sources:
   - scripts/infer/infer_slurm_simultst.sh
   - scripts/infer/eval_all_ckpts.sh
   - scripts/infer/eval_all_ckpts_simultst.sh
+  - ../outputs/teacher_baseline_audits/2026-09-07-east-12500/verified_scores.json
 created: 2026-09-07
-updated: 2026-10-16
+updated: 2026-12-20
 ---
 
 # EAST Qwen3.6 teacher: completed results
 
+> **Note (added 2026-12-20):** the five `scripts/` paths in `sources:` were removed from `main` on 2026-12-12; they resolve in git tag `archive/mac-feature-home-checkout-20261212`. BLEU in the tables below is the pre-2026-09-14 OmniSTEval score, in which hypotheses were NFKC-normalized but references were not (4-8 BLEU per system, unequal; see [[checkpoint-evaluation]]); XCOMET-XL and LongYAAL are unaffected. The evaluation audio is the pre-"final audio" version (intro music not cut; the final-audio rule dates from 2026-11-17).
+>
+> **Outcome (added 2026-12-20):** the Simul-MuST-C Qwen3.6 teacher control was later trained (checkpoint `v0-20260908-082137-hf`) and evaluated: ACL BLEU 38.0 / 43.6 / 44.5 / 44.4, XCOMET-XL .670 / .726 / .735 / .732; Simul-tst BLEU 40.2 / 45.1 / 45.6 / 45.7, XCOMET-XL .773 / .813 / .818 / .819 (rows in [[2026-09-ambiguity-fsetv2-40k]]; training manifest 12,196 rows). The "Remaining pipeline and safeguards" section below is the 2026-09-07 state. A related cancelled ablation on the same synthesis: [[2026-09-east-lowonly-qwen36]].
+
 ## Cross-reference (2026-09-23)
-The teacher swap's +1.5…+4.3 BLEU on EAST did **not** transfer to Hibiki: rebuilding Hibiki with the same Qwen3.6
-translator gained only +0.8…+1.2 (Simul-tst) / −0.2…+1.6 (ACL), see [[2026-09-hibiki-qwen36-translator-control]].
+The teacher swap's BLEU gain on EAST (+1.5…+3.1 on Simul-tst at 1920-3840 ms, 0.0 at 960 ms; −0.8…+1.0 on ACL; this page's delta table) did **not** transfer to Hibiki: rebuilding Hibiki with the same Qwen3.6
+translator gained only +0.6…+0.8 (Simul-tst; corrected 2026-12-20 from "+0.8…+1.2", per that page's `corpus_scores.tsv`) / −0.2…+1.6 (ACL), see [[2026-09-hibiki-qwen36-translator-control]].
 Note also that the sheet / profiler / plot rows for EAST-even and Simul-MuST-C are the Qwen3-30B `empty_turn_end`
 checkpoints; the Qwen3.6 reruns here kept the stock loss and were not retrained.
 
@@ -24,8 +29,8 @@ checkpoints; the Qwen3.6 reruns here kept the stock loss and were not retrained.
 
 The EAST Qwen3.6 teacher experiment completed training and both full evaluation
 sets. This is not the ambiguity/future-consensus method, and it does not contain
-the later source-only sentence-boundary changes. The Simul-MuST-C teacher control
-is still generating data, so the two-method control study is not complete.
+the later source-only sentence-boundary changes. As of 2026-09-07 the Simul-MuST-C teacher control
+was still generating data, so the two-method control study was not complete (outcome: see the note under the title).
 
 Compared with historical EAST, changing the teacher improved BLEU at larger
 chunks, especially on Simul-tst-COMMON, but did not improve 960-ms BLEU and reduced
@@ -128,6 +133,8 @@ negative LongYAAL is better. All rows are retained, including regressions.
 | Simul-tst | 2880 | +2.2947 | +1.6497 | -0.0050 | -46.9154 |
 | Simul-tst | 3840 | +3.1078 | +2.2201 | -0.0029 | -129.7888 |
 
+> **Superseded for Simul-tst (note 2026-12-20):** the "Ambiguity 12.5K" rows are the looping 12,500-example checkpoint trained without the turn-end loss fix; with the w0.2 fix the same data gives Simul-tst BLEU 42.70 / 44.88 / 45.86 / 45.42 ([[consensus-method-evolution]]; cause of the loops: [[2026-09-train-test-horizon-gap]]).
+
 Ambiguity still beats the new EAST on ACL BLEU and XCOMET at all four chunk
 sizes, but is worse on Simul-tst BLEU and LongYAAL at every chunk size. Its
 XCOMET ranking on Simul-tst is mixed. Different synthesis data coverage and
@@ -135,6 +142,8 @@ targets prevent treating this cross-method comparison as an isolated mechanism
 ablation. Keep [[2026-07-simul-tst-common-rescore]] historical results unchanged.
 
 ## Remaining pipeline and safeguards
+
+*State on 2026-09-07; finished later (see the Outcome note under the title). The job chain and the three-hour monitor below are no longer active.*
 
 At the 12:09 UTC heartbeat, Simul generation tasks 0-7 were complete and 8-15
 running. After proving no other GPU work remained and all downstream GPU stages
@@ -173,7 +182,7 @@ delivered. No new 40K experiment or Google Sheet change was made.
 - Training selection evidence: `<run-root>/east/logs/finalize_10329384.out` (retarget report and exact-count confirmation).
 - Evaluator logs: `scripts/infer/slurm_logs/eval_longform_10343935.out` and `eval_simultst_10343937.out`, OmniSTEval 0.1.7, zh tokenizer, char level, XCOMET-XL.
 
-Related: [[east]], [[checkpoint-evaluation]], [[2026-09-ambiguity-12500-tst-failure-audit]], [[2026-09-source-only-boundary-50cases]], [[2026-07-simul-tst-common-rescore]].
+Related: [[east]], [[checkpoint-evaluation]], [[2026-09-ambiguity-12500-tst-failure-audit]], [[2026-09-source-only-boundary-50cases]], [[2026-07-simul-tst-common-rescore]], [[2026-09-east-lowonly-qwen36]].
 
 ## 2026-09-07 13:17-13:25 UTC recheck
 

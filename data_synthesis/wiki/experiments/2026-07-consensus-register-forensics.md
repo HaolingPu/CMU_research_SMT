@@ -8,10 +8,12 @@ sources:
   - ../codes/gigaspeech/hibiki/code/translate_subsentences.py
   - ../outputs/gigaspeech/consensus_decoding_prod/J_40k/
 created: 2026-07-11
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Why consensus loses ~7 BLEU — register/canonicality forensics
+
+> **Outcome (added 2026-12-20):** fix plans 1 to 3 below were all run or planned and none worked: anchor-and-veto trained NEGATIVE ([[2026-07-anchor-smoke500-sweep]]), rank-by-present gave −2.15 ([[2026-07-present-rank-winner]]), present-proposes was never analysed ([[2026-07-present-propose-gate]]). The register prediction was borne out by a different route on 2026-09-05 (probe moved to Qwen3.6-35B, futures replaced by the [[ambiguity-future-set]]; see the follow-ups below). The BLEU numbers here are pre-2026-09-14 and carry the NFKC asymmetry ([[checkpoint-evaluation]]).
 
 Deep word-level analysis (test outputs on [[simul-tst-common]] + [[acl-6060]], training
 targets in `J_40k`, full code trace of all consensus versions). Answers *where the BLEU
@@ -26,7 +28,7 @@ distributions:
 |---|---|---|
 | frozen reference (`llm_reference_text`) | whole-doc greedy chat translation | plain, canonical |
 | **hibiki targets** | **per-sub-sentence greedy** (rolling en context; `translate_subsentences.py`; alignment adds NO text) | plain, canonical |
-| **consensus targets** | token-by-token soft-vote across ~40 adversarial futures, incremental prefix | **formal, verbose, non-canonical** |
+| **consensus targets** | token-by-token vote across ~20 directed adversarial futures (flagship `top5-axis5`: strict 100 % intersection, future-averaged winner; the `-sv` variant is the soft-vote), incremental prefix | **formal, verbose, non-canonical** |
 
 So the gap is **entirely a property of the decode procedure**, not the translator model.
 Consensus targets score only **59 char-BLEU vs the frozen reference** (median 59.6, p10
@@ -43,7 +45,8 @@ distributions ~40 BLEU apart, and the test-set gap is that divergence's shadow.
   不是→并非, 可能→或许, 很多→许多, 说→回答. Consensus **never says 但是** (0 vs ref
   23.6/10k) and starves 所以/并且/这个/非常.
 - **Replicates against human references**: ACL 6060 mean delta +4.96 sent-chrF (Simul-tst
-  +4.93); length ratio consensus 1.05 vs hibiki 1.01 on both sets.
+  +4.93); length ratio consensus 1.05 vs hibiki 1.01 on both sets
+  ([[2026-07-simul-tst-common-rescore]] quotes 1.08 vs 1.02 for Simul-tst seg3840; how each was aggregated is not recorded).
 - Gap is tail-heavy (worst 10 % of sentences = 71 % of the mass) and worst on short
   sentences (+6.3 chrF at 9–15 chars), where hibiki verbatim-hits the canonical rendering.
 
@@ -111,7 +114,8 @@ ACROSS FUTURES). Register enters via:
 The register prediction was borne out by a different route than fix plans 1–3: changing the
 probe to Qwen3.6-35B and the futures to the [[ambiguity-future-set]] moved the committed text
 onto the canonical manifold — [[2026-09-ambiguity-fsetv2-40k]] gains +7.7 BLEU on ACL and +11.7
-on Simul-tst over top5-axis5, at a 0.01–0.04 COMET cost.
+on Simul-tst over top5-axis5, at a 0.01–0.04 COMET cost (the unmatched 17,306-row run; the matched
+n12500 rerun reaches 48.42 BLEU on ACL seg3840, +8.3, see [[2026-09-boundary-pilot-three-cases]]).
 
 ## Follow-up (2026-09-23): the same mechanism, opposite sign
 With the Qwen3.6 probe the register moved *toward* the reference: consensus now leads BLEU by 3–7 (hibiki) / 6–11
@@ -122,8 +126,9 @@ with Qwen3.6 changed it by only ~1 BLEU ([[2026-09-hibiki-qwen36-translator-cont
 adds connectives; consensus's data is closer to the reference profile) in [[2026-09-training-data-xcomet-scoring]].
 
 ## Related
-- **Validated**: [[2026-07-anchor-smoke500-sweep]] executed fix plan #1's smoke protocol —
-  strict-gate variant A wins +6.98 paired char-BLEU, register normalized; anchor_40k launched.
+- [[2026-07-anchor-smoke500-sweep]] executed fix plan #1's smoke protocol — strict-gate variant A
+  won +6.98 paired char-BLEU, register normalized, anchor_40k launched; **the trained model was NEGATIVE
+  and the method closed (2026-07-19)**.
 - [[consensus-timing]], [[2026-07-simul-tst-common-rescore]],
   [[2026-06-consensus-post-edit-bleu]], [[comet-vs-bleu-ranking]], [[scoreboard]],
   [[gigaspeech]], [[qwen3-omni]].

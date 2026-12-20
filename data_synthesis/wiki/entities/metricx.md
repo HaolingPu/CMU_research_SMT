@@ -3,16 +3,18 @@ title: MetricX (QE)
 type: entity
 tags: [tool, eval, qe]
 sources:
-  - ../codes/gigaspeech/convert_metricx_gigaspeech.py
-  - ../codes/gigaspeech/filter_metricx_gigaspeech.py
+  - ../codes/gigaspeech/convert_metricx_gigaspeech.py (archived: tag archive/consensus-v3-r8-st-20261212)
+  - ../codes/gigaspeech/filter_metricx_gigaspeech.py (archived: tag archive/consensus-v3-r8-st-20261212)
   - ../codes/metricx/
 created: 2026-06-01
-updated: 2026-10-16
+updated: 2026-12-20
 ---
 
 # MetricX (QE)
 
-Reference-free quality-estimation model used to filter synthesis outputs. Model
+> **Current role (note 2026-12-20):** MetricX-24 hybrid XL is an **evaluation metric in reference mode** (source + hypothesis + reference; 0-25, lower is better), reported next to XCOMET and Gemma in the results tables ([[2026-10-v3c-retrain-results]], [[2026-10-retrain-results-notes]]). The **QE filter described below was dropped 2026-10-16** (all methods are reference-based, so there is no generated text left for a QE layer to check; [[2026-10-east-simulmustc-v3c-diagnosis]], [[idea-log]]). The Gemma 4 judge leads the tables, MetricX is a secondary metric.
+
+Reference-free quality-estimation model that filtered synthesis outputs in the GigaSpeech reference-free line (paused, then dropped 2026-10-16). Model
 `metricx-24-hybrid-xl-v2p6` with the `mt5-xl` tokenizer (conda env `metricx`). Lower score = better.
 
 In the [[synthesis-pipeline]]: `convert_metricx_gigaspeech.py` builds the input JSONL (auto-detects

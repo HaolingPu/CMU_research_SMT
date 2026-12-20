@@ -6,13 +6,13 @@ sources:
   - ../codes/gigaspeech/future_sampling/ambiguity_sampler_prompt.py
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
   - ../codes/gigaspeech/future_sampling/run_ambiguity_q38_gemma_q36_worker.sh
-  - ../codes/gigaspeech/future_sampling/external_runner/dedupe_decode_root.py
-  - scripts/submit_ambiguity_40k.sh
-  - scripts/resubmit_ambiguity_40k_post.sh
+  - ../codes/gigaspeech/future_sampling/external_runner/dedupe_decode_root.py   # BABEL only, not in the local repo (checked 2026-12-20)
+  - scripts/submit_ambiguity_40k.sh   # BABEL only, not in the local repo (checked 2026-12-20)
+  - scripts/resubmit_ambiguity_40k_post.sh   # BABEL only, not in the local repo (checked 2026-12-20)
   - /home/haolingp/slurm_runs/ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831/run_manifest.txt
   - ckpts/infinisst-omni/gigaspeech-zh-consensus-ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831-s-bsz4/v0-20260906-013823-hf/evaluation/
 created: 2026-09-05
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Ambiguity future-set 40k run — BLEU up, COMET down
@@ -27,10 +27,17 @@ comparison.** It trained on 17,306 examples while the established baselines trai
 A matched 12,500-example rerun (`-n12500-seed42`) was submitted on 2026-09-05 as jobs
 10328626–10328628 and must replace the numbers below in any primary comparison.
 
+> **Outcome (added 2026-12-20):** the matched rerun finished (checkpoint `v2-20260906-174211-hf`, ACL eval 10333149,
+> Simul-tst eval 10333151). Its numbers are the "matched 12,500" rows in the tables below; the same checkpoint is called
+> "Corrected ambiguity" in [[2026-09-east-qwen36-teacher-results]]. On ACL it matches or beats the 17,306-row run at every
+> chunk size, so the training-size confound is resolved there; on Simul-tst it has 5 / 2 / 1 / 2 runaway-loop talks
+> (section "Simul-tst repetition loops"). The turn-end-loss retrain of the matched checkpoint is in
+> [[consensus-method-evolution]]. The loop cause was found later: [[2026-09-train-test-horizon-gap]].
+
 **Exploratory answer.** BLEU rises by 6–8 on [[acl-6060]] and by ~11 on
 [[simul-tst-common]] at every latency ≥ 1920 ms, passing the ref-based hibiki system on both
-sets. XCOMET falls by 0.01–0.04. These numbers are not a controlled result: training-set size
-and the probe/sampler swap are both unresolved confounds.
+sets. XCOMET falls by 0.01–0.04. These numbers are not a controlled result: the probe/sampler
+swap is a confound (the training-set-size confound was resolved on ACL by the matched 12,500 rerun, see the outcome note above).
 
 ## Frozen configuration (run tag `ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831`)
 
@@ -62,36 +69,45 @@ and the probe/sampler swap are both unresolved confounds.
 | system | BLEU | XCOMET | LongYAAL CU ms |
 |---|---|---|---|
 | **this run** | 37.0 / 45.7 / 47.2 / **47.8** | .748 / .787 / .796 / .798 | 1345 / 1970 / 2566 / 3031 |
-| **matched 12,500** (seed 42, ckpt `v2-20260906-174211-hf`) | 40.7 / 47.4 / **48.5** / 48.4 | .767 / .791 / **.803** / .799 | 1414 / 2105 / 2648 / 3167 |
+| **matched 12,500** (seed 42, ckpt `v2-20260906-174211-hf`) | 40.7 / 47.4 / **48.5** / 48.4 | .767 / .791 / **.803** / .799 | 1431 / 2126 / 2756 / 3243 |
 | `top5-axis5` flagship | 34.9 / 39.6 / 40.1 / 40.1 | .787 / .808 / .812 / **.817** | 1461 / 2176 / 2745 / 3107 |
 | hibiki (ref-based) | – / – / – / 46.8 | .780 / .812 / .814 / .820 | – / – / – / 3326 |
 | EAST-even | – / – / – / 46.8 | – / – / – / .789 | – / – / – / 3533 |
-| EAST-Qwen3.6 teacher (12,500, seed 42, ckpt `v0-20260907-153451-hf`, eval 10343935) | 38.6 / 43.6 / 46.3 / 47.8 | .681 / .733 / .758 / .781 | 1241 / 2024 / 2805 / 3561 |
+| EAST-Qwen3.6 teacher (12,500, seed 42, ckpt `v0-20260907-153451-hf`, eval 10343935) | 38.6 / 43.6 / 46.3 / 47.8 | .681 / .733 / .758 / .781 | 1261 / 2054 / 2784 / 3437 |
 | Simul-MuST-C-Qwen3.6 teacher (12,500, seed 42, ckpt `v0-20260908-082137-hf`, eval 10352244) | 38.0 / 43.6 / 44.5 / 44.4 | .670 / .726 / .735 / .732 | 1149 / 1946 / 2514 / 2981 |
 | hibiki (full, re-read from scores.tsv) | 43.0 / 45.7 / 46.2 / 46.8 | .780 / .812 / .814 / .820 | 1484 / 2109 / 2748 / 3430 |
 
 chrF this run: 36.1 / 39.8 / 40.5 / 40.7. chrF matched 12,500: 36.5 / 40.4 / 41.3 / 41.6.
+
+> **Correction (2026-12-20):** the LongYAAL (CU) cells of the "matched 12,500" and "EAST-Qwen3.6 teacher" rows (ACL and
+> Simul-tst) were wrong in earlier versions of this page (they were LongLAAL values under a LongYAAL label). They now hold the
+> verified `scores.tsv` values from `data_synthesis/outputs/teacher_baseline_audits/2026-09-07-ref-recheck/verified_scores.json`
+> (same numbers in [[2026-09-east-qwen36-teacher-results]] and [[2026-09-ambiguity-12500-tst-failure-audit]]). The other rows
+> were not re-read; the Simul-MuST-C teacher rows have no local source. Hibiki ACL seg3840 appears twice with different
+> latency (3326 in the "ref-based" row, 3430 in the "re-read from scores.tsv" row); `scores.tsv` is BABEL-only, so the two
+> rows are left as they are and disagree.
+
 EAST-Qwen3.6 teacher control (2026-09-07, other session; review in
 `slurm_runs/qwen36-teacher-baselines-20260906-qwen36-teacher-r2/east/evaluation_review_20260907.md`):
 same teacher as the ambiguity run, 12,500 rows, but only 6,386 training IDs shared with the
 historical EAST (6,114 replaced), so it is a teacher-through-pipeline control, not a pure teacher
-swap. No loops on Simul-tst (0 collapsed recordings). Simul-MuST-C teacher control still
-generating (8/24 tasks done on 2026-09-07 morning).
+swap. No loops on Simul-tst (0 collapsed recordings). The Simul-MuST-C teacher control was
+still generating on 2026-09-07 (8/24 tasks); it finished later (final rows above, ACL eval 10352244, Simul-tst eval 10352246).
 Matched-count control (ACL eval job 10333149, 2026-09-06): training on 12,500 of the same
 17,306 survivors matches or beats the 17,306-row run at every segment size, so the ACL gain over
-the `top5-axis5` flagship is not a training-size artifact. Simul-tst-COMMON for this checkpoint:
-pending (infer 10333150 + repair 10333556, eval 10333151).
+the `top5-axis5` flagship is not a training-size artifact. Simul-tst-COMMON for this checkpoint
+(infer 10333150 + repair 10333556, eval 10333151): done, see the table below.
 
 ## Results — Simul-tst-COMMON, monotonic refs (seg 960 / 1920 / 2880 / 3840)
 
 | system | BLEU | XCOMET | LongYAAL CU ms |
 |---|---|---|---|
 | **this run** | 20.8† / 42.8 / 45.0 / **45.9** | .769† / .840 / .857 / .860 | 15495† / 2078 / 2442 / 2884 |
-| **matched 12,500** (seed 42, eval 10333151) | 23.9‡ / 31.8‡ / 39.9‡ / 42.2‡ | .800 / .828 / .830 / .846 | 9768‡ / 16170‡ / 29340‡ / 4262‡ |
+| **matched 12,500** (seed 42, eval 10333151) | 23.9‡ / 31.8‡ / 39.9‡ / 42.2‡ | .800 / .828 / .830 / .846 | 9976‡ / 16478‡ / 29549‡ / 3775‡ |
 | `top5-axis5` flagship | 27.5 / 32.1 / 34.1 / 34.2 | .831 / .859 / .867 / **.872** | 3535 / 1543 / 2409 / 2855 |
 | hibiki (ref-based) | 38.3 / 40.4 / 40.8 / 41.1 | .838 / .861 / .866 / .869 | 1282 / 1849 / 2429 / 2870 |
 | EAST-even | 40.1 / 43.7 / 44.2 / 43.6 | .765 / .817 / .837 / .846 | 1107 / 1900 / 2620 / 3243 |
-| EAST-Qwen3.6 teacher (eval 10343937) | 40.1 / 45.3 / 46.5 / 46.7 | .755 / .806 / .832 / .843 | 1108 / 1920 / 2722 / 3390 |
+| EAST-Qwen3.6 teacher (eval 10343937) | 40.1 / 45.3 / 46.5 / 46.7 | .755 / .806 / .832 / .843 | 1125 / 1871 / 2573 / 3113 |
 | Simul-MuST-C-Qwen3.6 teacher (eval 10352246) | 40.2 / 45.1 / 45.6 / 45.7 | .773 / .813 / .818 / .819 | 1156 / 1932 / 2411 / 2862 |
 
 chrF this run: 28.3 / 36.7 / 38.7 / 39.0. † seg960 is degenerate (see hygiene) and should be
@@ -127,9 +143,10 @@ within baseline hygiene, so the BLEU gain is real surface-form change, not infla
    onto the canonical greedy manifold — achieved here by changing the probe (Qwen3.6) and the
    candidate distribution (ambiguity futures), not by post-editing or re-timing.
 2. **COMET dips 0.01–0.04**, most at ACL seg960 (.748 vs .787). Under the rank-by-COMET rule
-   the flagship still wins. Whether the loss is adequacy or a training-size artifact is open.
-3. **Confounds.** (a) 17,306 vs 12,500 training instances; (b) probe *and* samplers changed
-   together; (c) QE survivor rate 43 % vs 46 %.
+   the flagship still wins. The loss is not a training-size artifact on ACL (matched 12,500 control: XCOMET .767 / .791 / .803 / .799
+   vs .748 / .787 / .796 / .798); whether it is adequacy or the probe / sampler change is open.
+3. **Confounds.** (a) 17,306 vs 12,500 training instances (resolved on ACL by the matched 12,500 rerun, see the outcome note
+   under the title); (b) probe *and* samplers changed together; (c) QE survivor rate 43 % vs 46 %.
 4. **seg960 timing pathology on TED** reappears (cf. anchor40k, bestof5), suggesting the new
    targets teach slightly larger bursts (max commit per chunk should be measured).
 
@@ -238,7 +255,9 @@ buy fewer restarts (the sentence-aware join handles those on the probe side). Th
 carry-over WRITE steps sit mostly a few chunks into the new unit (46 mid-unit, 5 fragment
 starts, 4 sentence starts), and 21/73 had a sampler prefix of ≤2 words.
 
-Design options for the sampler prefix (decision pending, see RESEARCH_TODO):
+Design options for the sampler prefix (decision pending in 2026-09, see RESEARCH_TODO; **outcome added 2026-12-20:** the
+v4 / v5 recipe uses `--future-source-window-mode sentence-anchor` with source-only context, i.e. option A, see
+[[consensus-v5-oracle-recipe]] and [[consensus-method-evolution]]):
 - **A. punctuation anchor** — prefix = observed text after the last `. ! ?`; ignores the
   comma-fragment units, no 2-unit cap, no LLM call. Cheapest fix for the 262 mid-sentence resets.
 - **B. A + previous full sentence** — always prepend the previous sentence (or only when the
@@ -313,7 +332,10 @@ Independent check (three-lens workflow, 2026-09-06 evening, scripts in scratchpa
   (seg2880 46.7 vs 46.1, seg3840 47.0 vs 46.1); at seg960 the 17,306-row run is the worse one
   (20.8 vs 23.9). Evidence that matched is more loop-prone is weak and post hoc
   (pooled Fisher p = 0.36, one seed per run).
-- Fix order: A history-level loop brake in `infinisst_omni.py` (periodic-turn, interjection-only,
+- (**Superseded, note 2026-12-20:** an agent-side loop brake was dropped, `concepts/idea-log.md` row 2026-09-06, because the
+  baselines share the same train-infer-eval chain; the loops' main cause was the missing `<|im_end|>` loss on empty turns,
+  fixed with `empty_turn_end_w0.5` / `w0.2`: [[2026-09-train-test-horizon-gap]], [[megatron-swift]].)
+  Fix order: A history-level loop brake in `infinisst_omni.py` (periodic-turn, interjection-only,
   and 2-turn-repeat detectors → write `''` to history, return READ; 23 % of training turns are
   empty so this is in-distribution) first, with `--presence-penalty 0.4` as a zero-code parallel
   arm; then C a Silero-VAD generation gate (audio kept in history); D converter-level non-speech
@@ -345,22 +367,22 @@ train-infer-eval pipeline, and a decoding-time brake would help only our systems
 100-case bundle 6.1 % of chunks have empty ASR text (in-clip silence) and 26/156 of those still
 commit a (grounded, lagged) delta; whether that or the delta style drives the susceptibility is
 not established (see [[2026-09-ambiguity-12500-tst-failure-audit]] for the read-only audit).
-Decision pending with the mentor: report as-is with the loop diagnostics, and treat the fix as
+Decision pending with the mentor (2026-09; outcome: data-side fixes only, agent brake dropped, see the note above): report as-is with the loop diagnostics, and treat the fix as
 a data-side question (non-speech turns with empty targets, delta style) rather than an agent change.
 Outputs: `<ckpt>/evaluation/simul_tst_common/en-zh/seg<N>/instances.log`; local copies and the
 analysis scripts in the session scratchpad `tst_bundle/`, `tst_audio_rms.json`.
-Fix candidates (none applied yet; the inference agent is `scripts/infer/infinisst_omni.py`):
+Fix candidates (none applied; the inference agent is `scripts/infer/infinisst_omni.py`; see the superseded note above):
 history-level loop brake (drop a turn that repeats the previous turns or is interjection-only,
 return READ), `--repetition-penalty` > 1, an energy/VAD gate for non-speech chunks, and
 training turns with non-speech audio and empty targets.
 
-## Next
+## Next (status of the 2026-09-06 list; the first item is done; the other items have no recorded outcome)
 
-- **In progress:** matched 12,500-instance rerun, seed 42, sampled from the same 17,306-row
+- **Done (outcome 2026-12-20):** matched 12,500-instance rerun, seed 42, sampled from the same 17,306-row
   full manifest. Resample job 10328626 completed and verified exactly 12,500 rows; training
-  job 10328627 and automatic ACL + Simul-tst evaluation launcher 10328628 are queued.
+  job 10328627 and the ACL + Simul-tst evaluation launcher 10328628 ran; results are the "matched 12,500" rows above.
 - Per-sentence COMET diff vs flagship on tst seg3840 (July forensics recipe).
-- Inspect tst seg960 outputs; consider an inference-time repetition brake.
+- Inspect tst seg960 outputs; consider an inference-time repetition brake (the brake was dropped, see the superseded note above).
 - Sampler ablations on an ambiguity-stratified set (Qwen-only 20/40, + larger Gemma-4 12B/31B):
   metric = fraction of ambiguity steps where a sampler produces ≥1 cue-carrying future.
 - Sampler-window redesign: pick between options A/B/C above (punctuation anchor, + previous

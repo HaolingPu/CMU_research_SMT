@@ -1,4 +1,17 @@
+---
+title: Three-case boundary pilot (job 10335059, abandoned) and the 2026-09-06 experiment-sheet draft
+type: experiment
+tags: [synthesis, sentence-boundary, pilot, superseded, sheet]
+sources:
+  - /home/haolingp/slurm_runs/boundary-pilot-3cases-20260906-1823/run_manifest.json
+  - ../outputs/teacher_baseline_audits/2026-09-07-east-12500/verified_scores.json
+created: 2026-09-06
+updated: 2026-12-20
+---
+
 # Boundary pilot and experiment-sheet entry (2026-09-06)
+
+> **Outcome (added 2026-12-20):** the three-case pilot (job 10335059) was abandoned at 7 of 15 verified outputs and replaced by the 50-case pilot [[2026-09-source-only-boundary-50cases]] (its "Predecessor"); its flags shipped in the v4 35k run ([[consensus-method-evolution]]). The sheet entry below is a 2026-09-06 draft: whether row 54 of the shared sheet was ever filled is not recorded. The Simul-tst-COMMON rows it calls pending now exist in [[2026-09-east-qwen36-teacher-results]] (Ambiguity 12.5K). The BLEU column E is the pre-2026-09-14 asymmetric NFKC score (see [[checkpoint-evaluation]]); LongYAAL and XCOMET-XL are unaffected.
 
 ## Verified trained-model result (not the new boundary pilot)
 
@@ -91,7 +104,7 @@ Output directory on compute nodes:
 `/data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_pilots/boundary-pilot-3cases-20260906-1823`.
 Submitted as job **10335059** at 2026-09-06 14:25 EDT (2 L40S GPUs, preempt_qos,
 requeue enabled, three-hour limit). Started at 14:25:34 EDT on `babel-q9-16`;
-latest check: RUNNING (startup), not completed.
+latest check on 2026-09-06: RUNNING (startup); final state: abandoned at 7/15 verified outputs (2026-09-07).
 The runtime manifest is `run_manifest.json` in that run directory; it contains
 the four runtime file SHA-256 hashes, variant flags, exclusions and row IDs.
 The remote checkout was pulled with `--ff-only` before staging isolated runtime
@@ -103,7 +116,7 @@ on 10329385 and 10329241, plus `afterany:10335059`. This prevents the new
 2-GPU pilot from overlapping the later 16-GPU evaluation plus 8-GPU generation
 phase. Current ambiguity evaluation is not delayed by this guard. Recorded in
 the root and EAST baseline manifests. Account usage at submission was 4 GPUs;
-the pilot adds 2. Remove/replace the guard only after a fresh cap audit.
+the pilot adds 2. Remove/replace the guard only after a fresh cap audit. (Moot since 2026-09-07: launcher 10329386 was replaced by 10344232 and then 10345373.)
 
 Verification before submission: 19 local unit tests passed, shell syntax passed,
 all three TSV row IDs were verified on a compute node, new flags imported with

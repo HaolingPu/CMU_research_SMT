@@ -1,10 +1,22 @@
-# Future Suffix ICL Prompt (Opt-In, Not Yet GPU-Tested)
+---
+title: Future suffix-ICL prompt v3 (design note, text format, superseded by JSON schema)
+type: experiment
+tags: [synthesis, prompt, suffix-icl, future-set, superseded]
+sources:
+  - ../codes/gigaspeech/future_sampling/ambiguity_sampler_prompt.py
+created: 2026-09-07
+updated: 2026-12-20
+---
+
+# Future Suffix ICL Prompt (design note, 2026-09-07; text format, superseded)
+
+> **Outcome (added 2026-12-20):** the title originally read "Opt-In, Not Yet GPU-Tested". It was GPU-tested the same day (50/50 cases, jobs 10345647 / 10345648, 2026-09-07 15:42 UTC). That evening the response format changed from the `Plausible` / `Contrastive` headings described below to a JSON object parsed with `json.loads` and requested through vLLM `structured_outputs`; the JSON version shipped as the v4 35k run. See [[2026-09-suffix-icl-v3-50cases]] (pilots and shipping), [[ambiguity-future-set]] (current description) and the rendered text-format prompt [[2026-09-future-suffix-icl-prompt-preview]]. The "47 unit tests" below is the 2026-09-07 count (later 37-49 on the pilot page).
 
 ## Status and Scope
 
 Implemented locally on 2026-09-07 after inspection of case
 `AUD0000000003_1015` in the completed 50-case source-only boundary pilot.
-No new generation job has been submitted and no model has been removed.
+As of this note's writing no new generation job had been submitted and no model had been removed.
 The frozen pilot runtime, previous outputs, translator prompt, filtering,
 consensus thresholds, and 12,500-row training recipe are unchanged.
 
@@ -34,7 +46,7 @@ The new prompt is `future_set_v3_suffix_icl`. The historical default remains
   the object of praised in both readings, independently of the outer ambiguity.
 
 The complete rendered system/user messages and request-building code are in
-[the prompt preview](2026-09-future-suffix-icl-prompt-preview.md). This is a local
+[[2026-09-future-suffix-icl-prompt-preview]]. This is a local
 preview, not a saved response or HTTP capture from a GPU run.
 
 The parser uses the `Plausible` and `Contrastive` headings rather than assuming

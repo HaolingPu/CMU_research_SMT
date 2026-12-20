@@ -23,9 +23,13 @@ sources:
   - ../../ablation_composition_20261206/multisent_20261208/joint_20261210/README.md
   - ../../ablation_composition_20261206/multisent_20261208/joint_20261210/launch_Usillong_evals.sh
   - ../../results_page_20261210/build_view_drop_hardv2.py
+  - ../../trunc_sentence_check_20261215/test_topup_20261216/gsv3_by_class_README.txt
+  - ../../single_item_audit_20261220/README.md
+  - ../../single_item_audit_20261220/hard_subset_print.txt
+  - ../../gap2_main_20261220/README.md
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Test sets and eval rules (zh, Nov-Dec 2026)
@@ -34,6 +38,12 @@ This page lists the Chinese test sets used from November to December 2026, and t
 sets are frozen, which were dropped and why, the final-audio rule, speech-only YAAL (Yet Another Average Lagging, the
 sentence-level latency), and what is left out of a score. All evals use 960 ms chunks. Gemma = the Gemma 4 31B judge with
 the WMT26 GEMBA-ESA prompt (0-100, read first; see [[llm-as-a-judge]]).
+
+> **Update (note 2026-12-20):** headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 ->
+> 218 items, control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From
+> 2026-12-20 the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak /
+> not-hard items removed by id; item files unchanged). The table below is the state of 2026-12-13 and gives the size of each
+> full test file; the headline subsets are in "Headline items (2026-12-16 to 12-20)" further down.
 
 ## The sets (state on 2026-12-13)
 
@@ -52,13 +62,16 @@ plus control and the three talk sets. Hard test v2 is no longer run; its old sco
 2026-12-10 20:55; `joint_20261210/README.md` decision 5; `launch_Usillong_evals.sh` = Usil's launcher without the hard v2 line.
 Reasons given with the decision (not in a run file, not re-checked here): v3 overlaps v2's real half and gives the same
 conclusions; v2 is the largest eval; on synthesized speech, Gemma gaps under about 2.5 points are not readable on the 222.
+*(Note 2026-12-20: "222 + v3" is the set of files a system runs; what is reported from them is the headline subset in
+"Headline items (2026-12-16 to 12-20)".)*
 
 ## Clean 222 hard set
 - Built 2026-10-13 (RUN_BOARD, v3c entry) from the earlier 288-item hard set. Items whose cue came more than 6 s after the
   word were removed. Three review agents read every reference: 205 ok, 17 fixed (15 reference edits, 2 span-only), 0 deleted.
 - Inference runs on the full 288-item audio; scoring keeps the 222 and uses the fixed references
-  (`faa_eval_clean_20261013/score_clean.py`). **Only the 222 is ever reported**; 288-item numbers are never shown
-  (`archive/HANDOFF_2026-10-28_retrain_eval.md`; see [[2026-10-31-dev-set-audit]]).
+  (`faa_eval_clean_20261013/score_clean.py`). **Never more than the 222 is reported**; 288-item numbers are never shown
+  (`archive/HANDOFF_2026-10-28_retrain_eval.md`; see [[2026-10-31-dev-set-audit]]). *(Note 2026-12-20: since 12-18 the headline
+  is the 218 single + same-sentence items of the 222, and since 12-20 the 176-item hard subset; see "Headline items" below.)*
 - Audit 2026-11-15 (`archive/testset_audit_20261115/AUDIT.md`), asked for before v5 was scored:
   - overlap with the v5 training set: 0 (94 test lemmas; lemma, stem, word form, sentence and (lemma, cue) pair all 0);
   - mechanical check: 0 problems on 222 items;
@@ -67,6 +80,50 @@ conclusions; v2 is the largest eval; on synthesized speech, Gemma gaps under abo
     (ST .631 -> .689, word-align .446 -> .500, Hibiki .649 -> .698); the ranking does not change.
 - **Decision (Haoling 2026-11-15): frozen. No list or item changes.** v5 and later are scored with the same lists as v4.
 - Limit: 94 lemmas only, too small to see 5-point sense differences (`hard_test_v2_20261122/README.md`, decisions D27 / D28).
+
+## Headline items (2026-12-16 to 12-20)
+Added 2026-12-20. This section holds the current scoring rule; the sections above describe the files as built.
+
+**Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items, control 100,
+GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20 the clean-222
+headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard items removed by
+id; item files unchanged).**
+
+- **Item classes.** An item is *single* (the source is one sentence), *same-sentence* (several sentences, the word and its
+  cue in one sentence) or *cross-sentence* (the cue is in a later sentence). Class rule: `row_class()` of
+  `trunc_sentence_check_20261215/assembly_census.py` (a sentence ends at . ? ! outside abbreviations and initials).
+- **GigaSpeech v3 split (Haoling 2026-12-16; `trunc_sentence_check_20261215/test_topup_20261216/gsv3_by_class_README.txt`,
+  BABEL `test/gsv3_by_class_20261216/`).** Cross-sentence items are not deleted: they form an ablation set in their own
+  folder. The v3 files and audio are not changed; every system still runs all 568 items and scoring reads the id lists
+  (`ids.tsv`).
+
+  | v3 class | near | middle | far | total |
+  |---|---|---|---|---|
+  | same-sentence (headline) | 181 | 136 | 85 | 402 (mn 317 + far 85) |
+  | cross-sentence (ablation) | 18 | 67 | 81 | 166 |
+
+  Only 3 of the 402 same-sentence items are single-sentence clips; the others are clips of 2+ sentences, because the v3
+  miner cut each clip one sentence after the cue's sentence.
+- **Clean 222 and control.** Clean 222 = 215 single + 3 same-sentence + 4 cross, so the headline is 218 items. Control 100
+  is all single, so it is unchanged.
+- **176 hard subset (Haoling 2026-12-20, "drop the weak and not-hard items";
+  `single_item_audit_20261220/README.md`, `hard_subset_print.txt`).** Four Claude Sonnet readers (high effort), rules written
+  first, read 218 single items (215 of clean 222 + 3 of GigaSpeech v3): 176 hard, 26 weak, 16 not hard; no wrong label or
+  reference found. The 3 same-sentence clean-222 items were read under the same rules (2 hard, 1 not hard). Of the 218
+  headline items of clean 222, 176 stay (174 single + 2 same-sentence) and 42 are removed (26 weak + 15 single not hard + 1
+  same-sentence not hard = 26 weak + 16 not hard; `removed_easy.tsv`); the 4 cross items stay a separate ablation. The
+  test files are not changed (the subset is an id list), and GigaSpeech v3 is not cut (its 399 same-sentence items were not
+  audited). The readers saw the answer, so the 42 can be off in either direction (README, "Limits").
+  Gemma (0-100) on the clean 222, headline 218 -> hard 176: NatCp (natural arm) 70.60 -> 67.61, NoXCp 75.77 -> 72.59,
+  NoX-Pad 77.44 -> 75.76, Usil 77.41 -> 75.45, NoX-Pad Hibiki 79.34 -> 77.56 (`hard_subset_print.txt`). Gaps shift, e.g.
+  NoX-Pad minus NatCp +6.84 -> +8.14; NoX-Pad minus its word-align +12.19 -> +13.31.
+- **Near-bucket rule decided 2026-12-20 (gap-2 main set, `gap2_main_20261220/README.md`, Rules 3).** At inference the first
+  write comes after 3 chunks (2.88 s), so a cue heard before that never has to wait. Test near = gap 2 with the cue's MFA end
+  after 2.88 s; gap-1 items are reported apart, not deleted from the files; middle and far are unchanged. Every clean-222 /
+  hard-176 cue ends at 3.46 s or later, so the cue rule drops none of them. On GigaSpeech v3 the rule is applied to the
+  existing outputs by id (`v3_near_rule.py`, review GO 2026-12-20, no re-run): of the 181 same-sentence near items, 113 are
+  gap 1 and 68 gap 2, and the new near set (gap 2, cue after 2.88 s) has 49 items. Extra near items from the test top-up scan
+  are still being built (README, "New near items").
 
 ## Hard test v2 (built 2026-11-22, dropped 2026-12-10 / 12-12)
 Source: `hard_test_v2_20261122/README.md`.
@@ -97,6 +154,9 @@ Source: `gigaspeech_hard_v3_20261201/README.md` (rules written 2026-12-01 before
   - 118 of 402 mn items and 51 of 166 far items come from a recording that also gave rows to the v6 training set C. This
     may favour C-trained models.
   - 104 of 199 near items have both words inside the first model turn (2.88 s); they test little of the waiting decision.
+- **Split by class (2026-12-16, after this section was written):** the 568 files are unchanged; scoring reads id lists
+  (see "Headline items" above). Same-sentence 402 = near 181 / middle 136 / far 85; cross-sentence 166 = near 18 / middle 67 /
+  far 81. So the headline far set is 85 items, not 166 (`gsv3_by_class_README.txt`).
 
 ## MuST-C: not used
 - `mustc` (643 TED clips from MuST-C en-zh train) was added 2026-11-26 as an extra final-audio test
@@ -140,4 +200,5 @@ Source: `gigaspeech_hard_v3_20261201/README.md` (rules written 2026-12-01 before
 ## Related
 [[2026-11-hard-set-v5]] · [[2026-11-hard-set-v6-pipeline]] · [[2026-12-v6-results-notes]] · [[2026-10-retrain-results-notes]] ·
 [[2026-10-v3c-retrain-results]] · [[2026-10-31-dev-set-audit]] · [[gigaspeech]] · [[mfa]] · [[llm-as-a-judge]] ·
-[[simul-tst-common]] · [[acl-6060]] · [[2026-09-realsi-eval]] · [[babel-cluster]]
+[[simul-tst-common]] · [[acl-6060]] · [[2026-09-realsi-eval]] · [[babel-cluster]] · [[2026-12-single-sentence-pivot]] ·
+[[2026-12-progress-since-1215-meeting]]

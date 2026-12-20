@@ -8,10 +8,12 @@ sources:
   - /data/user_data/haolingp/code/OmniSTEval (data.py, io.py NFKC patch, uncommitted; lab PR #70)
   - https://github.com/pe-trik/OmniSTEval/blob/main/omnisteval/scoring.py#L41-L58
 created: 2026-09-23
-updated: 2026-09-23
+updated: 2026-12-20
 ---
 
 # Why consensus has much higher BLEU than Hibiki / word-align at tied XCOMET
+
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 The question Haoling kept asking through 2026-09-16…23: consensus v5 beats Hibiki by 3–7 corpus BLEU and word-align
 by 6–11, yet XCOMET-XL is within ±0.01. "The wording differs" was not accepted as an answer, so the gap was
@@ -88,16 +90,18 @@ Error spans (XCOMET): the top three systems draw ~1.75 spans/sentence covering 3
    consensus was ~7 BLEU *behind* (formal register); the switch to Qwen3.6 + the ambiguity future set gained +7.7 / +11.7.
 3. But the translator is **not** the explanation: [[2026-09-hibiki-qwen36-translator-control]] rebuilt Hibiki with
    Qwen3.6 and gained only ~1 BLEU; consensus still leads by +3.7…+5.5 (Simul-tst). The EAST teacher-swap gain
-   ([[2026-09-east-qwen36-teacher-results]], +1.5…+4.3) did not transfer to Hibiki.
+   ([[2026-09-east-qwen36-teacher-results]], +1.5…+3.1 BLEU on Simul-tst at 1920-3840 ms, −0.8…+1.0 on ACL; corrected 2026-12-20 from "+1.5…+4.3") did not transfer to Hibiki.
 4. The corpus **region** matters for word-align: its published 12.5k came from the whole corpus, consensus's from the
-   head; matching the utterances lifts word-align +2.6…+4.0 BLEU on ACL ([[2026-09-wordalign-matched-utterances]]).
+   head; matching the utterances lifts word-align +2.7…+4.0 BLEU on ACL ([[2026-09-wordalign-matched-utterances]]).
 
-## Current conclusion (for the paper)
+## Conclusion as of 2026-09-23 (the paper framing at that date)
+
+> **Superseded in part (note 2026-12-20):** the reference-free GigaSpeech line was paused on 2026-10-16; in-domain the consensus data advantage does survive training ([[data-quality-and-domain-transfer]]), and the paper headline is now the single-sentence hard sets scored by Gemma ([[2026-12-single-sentence-pivot]]).
 
 Consensus matches the reference-based methods on meaning (XCOMET tie, reference-free XCOMET equal or slightly behind),
 is genuinely ahead at 960 ms, and its large BLEU lead is style agreement with the reference — mostly grammar-word
 choice — not better translation. The honest claim is "same meaning quality without ever seeing the future", not
-"higher translation quality". Independent confirmation is being sought with [[llm-as-a-judge]].
+"higher translation quality". Independent confirmation was sought with [[llm-as-a-judge]]: the judge also tied (ACL 1920, matched trio 79.8 / 80.1 / 81.2; TASER consensus 81.01, word-align matched 81.21, Hibiki matched 81.78; see [[2026-09-talk-error-analysis]]).
 
 ## Artefacts
 

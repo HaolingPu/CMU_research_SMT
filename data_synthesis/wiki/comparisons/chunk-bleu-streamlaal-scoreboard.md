@@ -6,10 +6,12 @@ sources:
   - user-provided results table (Haoling, 2026-09-05; pre-2026-06 training runs, 12.5K instances each)
   - ckpts/infinisst-omni/gigaspeech-zh-consensus-ambiguity-q38-gemma-q36-fsetv2-prefixnorm-strict-40k-r1-20260831-s-bsz4/v0-20260906-013823-hf/evaluation/*/en-zh/seg*/scores.tsv
 created: 2026-09-05
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Chunk-level BLEU / StreamLAAL scoreboard (ACL 6060 dev, en→zh)
+
+> **Ranking rule superseded (2026-12-08):** the Gemma 4 judge (WMT26 GEMBA-ESA, no reasoning) leads every table, XCOMET second; compare at each latency, never averaged over chunk sizes; report mean / SD / CV. See [[2026-11-test-sets-and-eval-rules]].
 
 This is the **second metric family** used in the project, distinct from the longform numbers in
 [[scoreboard]]:

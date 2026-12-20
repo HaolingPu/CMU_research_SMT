@@ -1,7 +1,20 @@
+---
+title: Complete suffix-ICL v3 prompt and LLM call (text-format preview, superseded)
+type: experiment
+tags: [prompt, suffix-icl, preview, superseded]
+sources:
+  - ../codes/gigaspeech/future_sampling/ambiguity_sampler_prompt.py
+  - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
+created: 2026-09-07
+updated: 2026-12-20
+---
+
 # Complete Suffix ICL Prompt and LLM Call
 
+> **Superseded (note 2026-12-20):** this is the text-format prompt of 2026-09-07 (numbered lists under `Plausible` / `Contrastive` headings). The same evening it was replaced by a JSON-schema request (`{"plausible": [...], "contrastive": [...]}` via vLLM `structured_outputs`; code `ambiguity_sampler_prompt.py:210`, `:243`), which is what the v4 35k run used; see [[2026-09-suffix-icl-v3-50cases]]. The system-message rules and the five ambiguity examples are still the content of the prompt; only the output-format instructions in the user message differ. `_sample_coordinated_future_set` is now at `consensus_decoding_token_id_level_instruct.py:1107` (the line number below is the 2026-09-07 one). The v3 results exist (50/50 pilot cases, 2026-09-07; v4 35k run); the "no results yet" sentence at the end is the state at writing.
+
 This is a local preview of the revised `future_set_v3_suffix_icl`, not a model
-response or an HTTP capture. No GPU job was submitted for this revision.
+response or an HTTP capture. No GPU job had been submitted for this revision when this was written.
 
 Rendered directly from `ambiguity_sampler_prompt.py` using case 1015, chunk 8:
 - Observed source prefix: `This giant was even more furious than the first`.

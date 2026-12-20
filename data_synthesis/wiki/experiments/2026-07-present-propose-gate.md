@@ -6,11 +6,13 @@ sources:
   - ../codes/gigaspeech/future_sampling/experimental/consensus_decoding_present_propose.py
   - ../codes/gigaspeech/future_sampling/experimental/run_present_propose_smoke500.sbatch
 created: 2026-07-19
-updated: 2026-11-04
-status: smoke500 launched (job 9370692)
+updated: 2026-12-20
+status: SUPERSEDED 2026-09-05 - smoke500 (job 9370692) timed 500/500, never analysed
 ---
 
 # Present-proposes / futures-verify gate (register fix #3, ref-free)
+
+> **Outcome (added 2026-12-20):** never executed beyond the smoke timing run. The smoke500 output was never analysed (07-26 status report: timing run complete, paired analysis not run) and the 2026-09-05 probe and future-set swap made it moot ([[2026-09-ambiguity-fsetv2-40k]]). The protocol and gates below are the plan as written on 2026-07-19; none of the later steps ("if smoke passes") ran.
 
 Successor to [[2026-07-present-rank-winner]], whose negative result relocated the
 register bias: with the flagship strict gate kept, re-ranking survivors by the

@@ -3,10 +3,10 @@ title: Megatron-LM / SWIFT (training)
 type: entity
 tags: [tool, training, framework]
 sources:
-  - scripts/train/train_EAST_s.sh
-  - scripts/train/launch_container.sh
+  - scripts/train/train_EAST_s.sh (archived: tag archive/consensus-v3-r8-st-20261212)
+  - scripts/train/launch_container.sh (archived: tag archive/consensus-v3-r8-st-20261212)
 created: 2026-06-01
-updated: 2026-09-23
+updated: 2026-12-20
 ---
 
 # Megatron-LM / SWIFT (training)
@@ -15,6 +15,8 @@ The training framework: SWIFT's Megatron CLI fine-tuning [[qwen3-omni]] with **L
 alpha 32), MoE-aware configs. Standard hyperparameters across the ~23 variants: micro-batch 1 /
 global-batch 4 on 4×L40S, LR 1e-4 (warmup 5%, min 1e-5), 1 epoch, save/eval every 200 steps,
 audio chunks 15360 samples (960ms), max len 2048, full gradient checkpointing.
+
+> **Current setup (note 2026-12-20):** since late November 2026 the trainings run on 2 GPUs of at least 80 GB (RTX_PRO_6000, H100 or H200) with expert parallel 2 and a 2 h limit (2-GPU smoke test 2026-11-24; 2 h limit and the 80 GB GPU filter from 2026-11-29), same global batch 4; since 2026-11-25 many also run on Modal (2 x H100). Only `scripts/train/train_v6f5sUsil_consensus-ST_s_2gpu.sh` is left on main (other `train_*.sh` are in `archive/*-20261212` tags). LoRA rank 32 / alpha 32, LR 1e-4, min LR 1e-5, save / eval every 200 steps and max length 2048 are unchanged. The 4×L40S figures in this page are the September 2026 setup. All current runs use the empty-turn-end loss weight (`empty_turn_end_w0.2` in every experiment name), see "Superseded: on the 12.5k corpus `w0.2` beats `w0.5`" below.
 
 Runs in a Docker/modelscope image (`scripts/train/launch_container.sh`). Scripts:
 `scripts/train/train_*.sh` (EAST, refined-EAST, Simul-MuST-C, LA, PA, consensus, hibiki, …).
@@ -136,8 +138,8 @@ template, or impose the wait as an external gate at both train and test time —
 buys quality by spending latency, not by teaching the policy.
 
 **Fixing it is a training-framework change, not a decode-time patch**, so it does not conflict with
-[[shared-pipeline-fairness]] — but it changes every arm, so every existing checkpoint would need
-retraining before the numbers are comparable again. That is a mentor decision.
+the shared-pipeline fairness rule (no method-specific fixes to the shared train / infer / eval chain) — but it changes every arm, so every existing checkpoint would need
+retraining before the numbers are comparable again. That was a mentor decision. **Outcome (added 2026-12-20):** the empty-turn-end loss weight (`empty_turn_end_w<w>`, plugins in `scripts/train/plugins/`) was adopted; every experiment since September carries `empty_turn_end_w0.2` and all arms use it.
 
 ### Result: the loops drop by two orders of magnitude, but do not reach zero (2026-09-10)
 
@@ -153,7 +155,7 @@ degenerate units are not always short.
 |---|---|---|---|---|---|
 | consensus 12.5k, **stock** | **26/27** | 22/27 | 11/27 | 12/27 | `嘘！` x **8,526** |
 | consensus 12.5k + `w0.5` | 2/27 | 2/27 | 3/27 | 3/27 | — |
-| consensus 12.5k + `w0.2` | (pending) | 4/27 | 2/27 | 4/27 | `。谢谢` x 169 |
+| consensus 12.5k + `w0.2` | not recorded | 4/27 | 2/27 | 4/27 | `。谢谢` x 169 |
 | 35k + `w0.5` | 3/27 | 3/27 | 1/27 | **4/27** | `，直到我们关心人权和基本尊严` x **176** |
 | hibiki, **stock** | **24/27** | 13/27 | 18/27 | 8/27 | `嘘！` x 17 |
 | hibiki + `w0.5` | 1/27 | 2/27 | 2/27 | 1/27 | — |
@@ -206,7 +208,7 @@ brake a runaway. And ACL 6060 dev has only **5 talks**, so one blown talk moves 
 20 % -- segment-level ACL numbers need that caveat, while Simul-tst's 27 talks are far steadier.
 A decode-time repetition circuit-breaker (force `<|im_end|>` after N repeats of a unit) would cover
 the failure a weight cannot, but it lives in `scripts/infer/`, shared with the baselines, so it is
-a mentor decision -- see [[shared-pipeline-fairness]].
+a mentor decision (working rule: shared-pipeline fairness, no method-specific fixes to the shared train / infer / eval chain).
 
 ### Superseded: on the 12.5k corpus `w0.2` beats `w0.5` everywhere (2026-09-11)
 
@@ -260,7 +262,7 @@ headers end at file size, 28,010 tensors = index, config/tokenizer md5 identical
 [[2026-09-hibiki-qwen36-translator-control]] and [[2026-09-wordalign-matched-utterances]]; details in [[babel-cluster]].
 
 ## Related
-- [[qwen3-omni]], [[infinisst-omni]], [[dataset-conversion-pipeline]], [[la-n-vs-wait-k]], [[2026-09-train-test-horizon-gap]], [[babel-cluster]] (runs as 4×L40S `general` sbatch — mind the 2-day MaxTime).
+- [[qwen3-omni]], [[infinisst-omni]], [[dataset-conversion-pipeline]], [[la-n-vs-wait-k]], [[2026-09-train-test-horizon-gap]], [[babel-cluster]] (September 2026: 4×L40S `general` sbatch, mind the 2-day MaxTime; from 2026-11-24 see the "Current setup" note above).
 
 ## Sources
 - code: `scripts/train/train_*.sh`, `launch_container.sh`

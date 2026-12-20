@@ -6,7 +6,7 @@ sources:
   - https://wiki.babel.cs.cmu.edu/index.php/BABEL
   - live config — sinfo / scontrol show partition / sacctmgr show qos (2026-06-20)
 created: 2026-06-20
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Babel HPC Cluster (SLURM)
@@ -21,6 +21,11 @@ wiki.babel.cs.cmu.edu/index.php/Agent_etiquette): one ssh call that gathers ever
 about 30 min; no loops or waiters on the login node; never ssh from the login node into a compute node (start a short
 `srun -p lilab` CPU job instead). `/data` is not mounted on the login nodes: read it from a job. The three places (Mac,
 login node, compute node) and where the data and per-row cases are: `AGENTS.md` at the repo root.
+
+> **Off campus (note 2026-12-20).** From 2026-12-18 CMU blocks incoming connections from off campus, so `ssh babel` from the
+> Mac needs the campus VPN (announced by the BABEL admin in #babel-babble, 2026-12-15; not checkable from the repo). If
+> `ssh babel` times out, suspect the VPN first and do not retry in a loop. BABEL had a maintenance day on 2026-12-16 (offline
+> from the morning; back about 17:40 EST the same day, queue intact; RUN_BOARD 2026-12-16 14:49 PST).
 
 All training/synthesis/eval jobs here are `sbatch`
 (see [[megatron-swift]], [[synthesis-pipeline]], [[streaming-inference]], [[checkpoint-evaluation]]).
@@ -41,6 +46,12 @@ submitted to `general` (max 2 d) hangs silently. **Always set `--time` ≤ parti
 when overriding a preempt script's partition, override `--time` too. (This exact mistake stalled
 the `top5-axis5-qwenasr` QE rerun — fixed with `scontrol update jobid=<id> TimeLimit=01:00:00`.)
 
+> **Not for this project's account (note 2026-12-20).** Haoling's account (`leili`) has only `lilab_qos`, `preempt_qos` and
+> `preempt_cpu_qos`: no `normal` QoS, so the `general` partition is refused ("Invalid qos specification"; RUN_BOARD
+> 2026-12-02 11:10: "no `normal` QoS"), and the `cpu_qos` / `array_qos` / `debug_qos` rows below are not available to it
+> either. In practice every job goes to `preempt` (24 GPUs) or `lilab` (8 GPUs). CPU-only jobs go to `lilab` or to
+> `preempt_cpu_qos`, not to `preempt_qos` without a GPU.
+
 ## QoS limits (per user)
 
 | QoS | MaxGPU (TRESPU) | MaxJobsPU (running) | MaxSubmitPU | MaxCPU | preemptable by |
@@ -57,15 +68,18 @@ the `top5-axis5-qwenasr` QE rerun — fixed with `scontrol update jobid=<id> Tim
 ## GPU request syntax
 
 `--gres=gpu:<type>:<n>`. Types present: **L40S** (most common here, 46 GB), L40, A6000, 6000Ada,
-RTX_PRO_6000, A100_40GB, A100_80GB, H200, H100. This project's runs use `gpu:L40S` (train 4×,
-synthesis/timing 2×, QE/MetricX 1× per shard).
+RTX_PRO_6000, A100_40GB, A100_80GB, H200, H100. In 2026-09 to 10 this project's runs used `gpu:L40S` (train 4×,
+synthesis/timing 2×, QE/MetricX 1× per shard). *Since 2026-11-24 (note 2026-12-20):* trainings use 2 GPUs of at least 80 GB; since 2026-11-29 with
+`--gres=gpu:2 --constraint="RTX_PRO_6000|H100|H200" --time=02:00:00` (2 x L40S runs out of memory; A100_80GB is left out;
+`scripts/train/train_v6f5sUsil_consensus-ST_s_2gpu.sh`), some trainings ran on Modal (2 x H100). FP8 Qwen3.8 vLLM jobs
+(translation) must avoid H100 / H200 / RTX_PRO_6000 (they die at start): `--constraint="L40S|L40|6000Ada|A6000|A100_80GB"`.
 
 ## Storage / quota (the AutoFS gotcha)
 
 | Path | Size | Scope |
 |---|---|---|
 | `/home/<user>` | **100 GB** | all nodes |
-| `/data/user_data/<user>` | **500 GB** | **only compute nodes with an active job** |
+| `/data/user_data/<user>` | **500 GB default; Haoling's quota is 10-11 TB** (note 2026-12-20) | **only compute nodes with an active job** |
 | `/data/datasets`, `/data/models` | community | compute nodes |
 | `/scratch` | local SSD/NVMe | per-node; **files >28 d auto-expunged when >65 % full** |
 | `/compute/<node>` | — | each node's scratch, exported cluster-wide |
@@ -76,6 +90,12 @@ looks empty / `df` reports nonsense. This explains the transient "Disk quota exc
 seen mid-session that later showed 2.8 TB free — and why `/data/user_data` is invisible off-node.
 The frozen-reference TSVs and consensus outputs live under `/data/user_data/haolingp/...`; the
 source manifests under `/data/group_data/li_lab/siqiouya/...` ([[gigaspeech]]).
+
+*Full disk (note 2026-12-20).* `/data/user_data/haolingp` hit its 10 TB quota on 2026-11-23 (an export died with "Disk quota
+exceeded", RUN_BOARD 2026-11-23 11:37) and its 11 TB quota on 2026-12-16 (EDQUOT; every `tt_detect_part_a` failure since
+01:08 EST was "Disk quota exceeded", not a bad node; RUN_BOARD 2026-12-16 23:12 PST). On 2026-12-20 it was 98 % full with 212 G
+free; a training needs about 73 GB, and any cleanup is Haoling's call. When tasks fail fast, check quota (and inodes) before
+blaming a node.
 
 ## Job-submission rules of thumb (learned here)
 
@@ -115,7 +135,8 @@ source manifests under `/data/group_data/li_lab/siqiouya/...` ([[gigaspeech]]).
    decision for Haoling. A 1-GPU job with a ≤ 2 h limit on preempt backfills within minutes, while the same script
    with a 24 h limit is estimated days out — always lower inherited limits (`scontrol update TimeLimit=`).
 10. **`--export=ALL,VAR=a,b,c` splits on commas** — one value per job.
-11. **Account priority, not hardware, is the usual wait**: with fairshare at ~0.73 and ~40 of Haoling's own de/ja array
+11. **Account priority, not hardware, is the usual wait** (2026-09 snapshot; the fairshare factor later fell to 0.026 (2026-11-19) and its priority term
+    was 194 of 5000 (2026-12-02), RUN_BOARD 2026-12-02 11:10): with fairshare at ~0.73 and ~40 of Haoling's own de/ja array
     tasks ahead in the queue, a 4-GPU training sat 20+ h; widening the GPU constraint did not move the estimate.
     `QOSMaxGRESPerUser` (24 GPUs) shows up as the reason only when the account itself is full.
 12. `babel-x9-20` (6000Ada): all 4 ranks died in the first `broadcast_object_list` with a UnicodeDecodeError
@@ -202,6 +223,23 @@ an infra hang from a genuine model stall, which would show a non-zero count that
 These six are excluded in `scripts/infer/infer_slurm.sh`, `infer_slurm_simultst.sh` and
 `INFER_EXCLUDE` in `scripts/submit_v3json_35k.sh`. Worth reporting to `#babel-babble`: corrupt
 shared memory hits any multi-GPU job on the cluster, not only ours.
+
+### Bad nodes since 2026-11 (added 2026-12-20; not a census)
+Nodes that failed our jobs quickly (vLLM "not healthy", launcher exited, GPU / driver errors) and were added to exclude lists
+(`ExcNodeList`, job files; sources are RUN_BOARD lines of the date):
+
+| node | what happened | RUN_BOARD |
+|---|---|---|
+| `babel-w9-28` (lilab) | fails vLLM jobs at start-up ("WorkerProc initialization failed", 3 retries); exclude it from anything moved to lilab; a job whose ExcNodeList holds lilab's only nodes is cancelled at once (BadConstraints) | 2026-12-08 (memory `reference_babel_lilab_partition`); `launch_final_960.sh` excludes it, 2026-12-16 |
+| `babel-w9-26` | NoX-Pad Gemma jobs and 9 wnoxc timing tasks failed in 1 s; driver died there | 2026-12-17 |
+| `babel-x5-32` | 3 wnoxc timing tasks and 1 scan task failed in 11-34 s; node drained 16:34 EST (GPU count mismatch) | 2026-12-17 |
+| `babel-n9-32` | 4 of 4 wnat2 detection tasks "vLLM not healthy" / timeout | 2026-12-18 19:40 PST |
+| `babel-w9-20` | 3 wnat2 timing / detection tasks failed in 11-38 s, launcher exited | 2026-12-19 05:56 PST |
+| `babel-p5-16` | part_b detection failures in 13-14 s; wv7w TTS shards failed with `/tmp` full | 2026-12-19 19:57 PST, 2026-12-20 07:56 EST |
+| `babel-o9-28` | part_b detection "vLLM not healthy" | 2026-12-20 12:56 / 13:56 EST |
+
+lilab's other node, `babel-n5-20`, was fine for the same vLLM jobs. Moving a vLLM job to lilab therefore means adding
+`babel-w9-28` to its ExcNodeList first, so it can only land on `babel-n5-20`.
 
 ## See also
 - [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): group-data package for a second account; /data invisible on the login node, so sbatch scripts live in home

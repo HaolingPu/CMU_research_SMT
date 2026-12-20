@@ -5,9 +5,9 @@ tags: [consensus, waiting, ambiguity, future-aware, training-data, word-align]
 sources:
   - /home/haolingp/slurm_runs/wait_mining_20261004/ (mine_waits.py, wait_position.py, summary.txt, spans.tsv, examples.md, run_manifest.txt)
   - raw/experiments/2026-10-04-wait-mining/ (local copies of examples.md and summary.txt)
-  - decode outputs (read-only): /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/consensus-v5oracle-latin-aud-35k-20260929{,-segale} and consensus-v5oracle-latin-podyou-26k-20260929{,-segale}
+  - timing outputs (read-only): /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/consensus-v5oracle-latin-aud-35k-20260929{,-segale} and consensus-v5oracle-latin-podyou-26k-20260929{,-segale}
 created: 2026-10-04
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Where the consensus data waits, and how many of those waits are about word sense
@@ -88,6 +88,12 @@ candidate tokens and the token the true continuation prefers. Labels assigned by
 
 Upweighting "rows with long waits" would mostly add word-order waits, i.e. more latency everywhere, and few sense
 waits. A sense-targeted recipe first needs the sense waits labelled. Proposed (not started, 2026-10-04):
+
+> **Outcome (added 2026-12-20):** this plan was never run. The run board ends at "Waiting on Haoling: LLM-judge labels of all
+> long waits" (RUN_BOARD 1866, 2026-10-04) and has no later entry for it. On 2026-10-09 the work moved to the ambiguity-aware
+> sampler, where detection lists the ambiguous word itself and the timing step holds it until its `settled_chunk`
+> ([[2026-10-ambiguity-sampler-v3]], [[timing-pipeline]]). No decision "dropped" is recorded either; treat the steps below as
+> not pursued.
 
 1. **Label every long wait** with an LLM judge on BABEL. Inputs per wait: the source heard so far, the text committed so
    far, the competing candidates, the text finally written. Question: is the disagreement about the meaning of a word or

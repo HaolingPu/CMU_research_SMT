@@ -7,7 +7,7 @@ sources:
   - /home/haolingp/slurm_runs/consensus_v5_even3src_20260928/profiling/agents2/ (aggregate style-vs-decoder study, REPORT_zh.md)
   - data_synthesis/codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py (run commit cb8503f; same code for the functions below)
 created: 2026-09-28
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # The Latin hold: why podcast/YouTube consensus targets wait before English terms
@@ -110,7 +110,7 @@ dropped by min_horizon 2; synonym_split = 2–4 tokens in the step-0 intersectio
   non-native speakers (untested).
 - Not proven causal: 5 ACL talks, one training and one decode per model. nolongwait kept ~86 % of the Latin holds (holds at
   row start and inside 11.52 s turns are untouched by the ≥ 7.68 s rule), and its stalls are still 15 / 16 before English
-  terms — but it has fewer holds and more stalls than even_mix (16 vs 9 at 1920–3840), so run-to-run noise may be ~2x.
+  terms — but it has fewer holds and more stalls than even_mix (15 vs 9 at 1920–3840: 6 / 6 / 3 vs 6 / 2 / 1), so run-to-run noise may be ~2x.
 - Training timing of terms: mean delay from hearing to writing a Latin term — even_mix 4.66 s (31 % held to the last turn),
   consensus_v5 3.20 s, Hibiki 1.67 s, word-align 0.46 s. Average lag is not higher: even_mix vs consensus_v5 +0.03 s.
 
@@ -142,10 +142,12 @@ same first token).
   glosses 4–6x more often than the reference.
 - Costs of relaxing (devil's advocate, confirmed): ~2–6 / 320 ordinary English words (supposedly, cottage — already present in
   today's final output); pure-English turns 28 / 304 releases; glosses would be written on time rather than removed.
-- Side observation (to verify): the probe temperature / top-p may not change the returned logprobs (vLLM returns raw logprobs
+- Side observation (to verify; still not verified as of 2026-12-20, no result in the wiki or RUN_BOARD): the probe temperature / top-p may not change the returned logprobs (vLLM returns raw logprobs
   by default), which would explain why the oracle and non-oracle timing runs look alike.
 
-**Recommendation (inference, pending a pilot):** remove the `ascii_letters` rule in `_disallowed_generation_token_reason`
+> **Outcome (added 2026-12-20):** the pilot ran (section 4c) and the recommendation was adopted as option C (section 4d).
+
+**Recommendation (inference, pending a pilot; done, see the outcome above):** remove the `ascii_letters` rule in `_disallowed_generation_token_reason`
 (used by both the vote and the commit), keep the other filters and the unanimous vote; no heard-word restriction; no special
 rule for person names (a token rule cannot create a Chinese name; decide name policy separately); handle glosses at commit
 (drop a "（English）" gloss right after its Chinese name, do not commit a lone "（" at a chunk end); apply the same gloss /
@@ -154,7 +156,7 @@ rule and a test `test_japanese_probe_drops_latin_letters_like_chinese` to update
 (500 with holds, 500 random) with the new vs old rule; accept if holds wait ≥ 2 chunks less, latency down, COMET not lower,
 ≤ 1 % rows with new English not in the reference, gloss rate near the reference, 50 pure-English turns look fine.
 
-**Pilot running (approved 2026-09-28 23:40):** `/home/haolingp/slurm_runs/consensus-v5oracle-latinfix-pilot-20260928/`
+**Pilot (approved 2026-09-28 23:40; finished, result in section 4c):** `/home/haolingp/slurm_runs/consensus-v5oracle-latinfix-pilot-20260928/`
 — the same 1,000 podcast/YouTube rows timed with the v5 oracle recipe, old rule vs `--allow-latin-tokens` (run-local
 timing copy; the flag relaxes both the vote filter and the commit sanitize), paired futures via a fixed sampler seed;
 result in `summary.txt`.
@@ -228,7 +230,7 @@ Even mix 4,166 audiobook / 4,167 podcast / 4,167 YouTube from the re-timing runs
 7,563 / 7,906), trained like every w0.2 model (12,375 rows after the 1 % split). ACL 60/60: **no silence > 10 s at any
 chunk size** (longest gap 9 s; old even mix 19 / 6 / 2 / 1, consensus v5 2 / 0 / 1 / 0). XCOMET mean / SD / CV and BLEU ±
 bootstrap SD at 960 / 1920 / 2880 / 3840: .7893 / .160 / .203 — 49.10 ± 0.87; .8129 / .141 / .174 — 53.10 ± 0.89; .8153 /
-.149 / .183 — 54.45 ± 0.85; .8114 / .145 / .179 — 53.99 ± 0.82; LongYAAL 1767 / 2245 / 2793 / 3293 ms. Paired XCOMET vs
+.149 / .183 — 54.57 ± 0.85; .8114 / .145 / .179 — 54.02 ± 0.82 (BLEU from scores.tsv, SD from the bootstrap; corrected 2026-12-20 from 54.45 / 53.99, which come from the bootstrap table); LongYAAL 1767 / 2245 / 2793 / 3293 ms. Paired XCOMET vs
 consensus v5: 4-chunk average +0.0057 [+0.0015, +0.0099], p 0.009; 1920 +0.0126 (p 0.0009); 960 / 3840 not significant.
 So fixing the Latin hold turns the diverse-source mix from worse than audiobook-only into slightly better on ACL, at the same
 latency. Table: board §12; scores `…/consensus_v5latin_even3src_20260929/segment_scores_20261002/`.
@@ -238,7 +240,9 @@ Simul-tst COMMON (eval scores.tsv) at 960 / 1920 / 2880 / 3840: BLEU 47.38 / 50.
 1500 / 1988 / 2501 / 2998 ms: **XCOMET higher at every chunk size (+.003 to +.010) at the same latency, BLEU 1.2–2.3
 lower** (highest XCOMET of all w0.2 models on Simul-tst; figure `scripts/plots/out/final_comparison_even_20260930/`).
 Gaps > 10 s on Simul-tst are alike for every system (26 / 22 / 24 / 28 here, v5 26 / 24 / 26 / 26, old even mix 30 / 25 /
-26 / 30): they follow the talks' own pauses, so the stall problem was specific to ACL. Per-sentence XCOMET mean / SD / CV
+26 / 30): they follow the talks' own pauses. (Note 2026-12-20: these raw counts include about 25 audio pauses every model shares, so they
+cannot show whether a model stalls more; section 4 shows the old even mix does stall more on TED once the shared pauses are
+removed, and that count was not redone for this model.) Per-sentence XCOMET mean / SD / CV
 on Simul-tst: .8625 / .143 / .166, .8733 / .135 / .155, .8775 / .134 / .153, .8775 / .134 / .153 (v5: .8575 / .144 / .168,
 .8700 / .135 / .155, .8678 / .139 / .160, .8715 / .138 / .158); paired XCOMET vs v5 +.0050 / +.0033 / +.0096 / +.0060,
 4-chunk average **+.0060 [+.0042, +.0077], p .0001**, every level significant after Holm (1920 weakest, p .044); BLEU
@@ -247,7 +251,7 @@ Word-align and Hibiki-Qwen3.6 rebuilt on exactly these 12,500 utterances (same a
 [[2026-10-even-mix-method-comparison]] — consensus beats word-align on Simul-tst and ties it on ACL, and has a small
 XCOMET-only edge over Hibiki on Simul-tst; fixing the multiplier at 1 gives no gain.
 
-## 5. Proposed fixes and tests (status 2026-09-29: C adopted, P1 A/B still running)
+## 5. Proposed fixes and tests (status 2026-09-29: C adopted, P1 A/B still running; outcomes added 2026-12-20 in the table)
 
 | # | what | cost | decision rule |
 |---|---|---|---|
@@ -255,6 +259,8 @@ XCOMET-only edge over Hibiki on Simul-tst; fixing the multiplier at 1 gives no g
 | P1 | cheapest decisive test, no re-timing: A = even_mix with its ~713 Latin-hold rows replaced by clean same-source spares; B = the same number of random non-hold rows replaced (control) | 2 trainings + ACL 960/1920 + TED 960 | supports: A ≤ 6 stalls > 10 s while B ≥ ~15; refutes: A still ≥ 15, before English terms; 7–14 → another seed |
 | P2 | timing fix (data side): (a) allow a token with ASCII letters if its letters are a case-insensitive substring of an English word already heard; (b) run sentence-end completion also for mid-chunk sentence ends; (c) recognize "shouldn't." / "no." as ends. Pilot: re-time ~300 hold rows with full verbose | pilot ≈ one timing task; full re-timing ≈ the oracle re-timing | (a) could release 90–98 % of holds (term heard in 590 / 612); (b) shortens long holds ~1.35x. Accept if ≥ 80 % of holds end within 1 chunk of hearing the term, [] stops < 0.5 % of READs, no leaked "the / a", BLEU not lower. Risks: case / subword splits (Kubernetes vs kubernetes, B1 vs B-1), ASR spellings |
 | P3 | keep the oracle re-timing running as a test | running | predicted: Latin holds unchanged and the oracle even mix still stalls before English terms; if it does not, the Latin story weakens |
+
+> **Outcomes (added 2026-12-20).** P0 done: nolongwait ACL silences > 10 s 15 / 6 / 6 / 3 vs even mix 19 / 6 / 2 / 1, so the long-wait filter did not help and run-to-run noise looked large (RUN_BOARD 2026-09-28 21:00, 2026-09-29 03:00). P1 done: supports the Latin-hold story (section 4c'). P2 superseded: option C, English tokens allowed, adopted 2026-09-29 (section 4d) and verified (section 4e). P3: the oracle re-timing was paused 2026-09-29 at 14,561 / 26,000 rows and replaced by the English-allowed run ([[consensus-v5-oracle-recipe]], "Runs that follow this recipe"); its paired result is in section 1.
 
 Also recommended by the aggregate study: extra training seeds for even_mix and consensus_v5 (needs a training-seed option),
 and an audiobook-only control with even_mix's hours / steps (71.7 h / 644 steps vs 82.7 h / 742).

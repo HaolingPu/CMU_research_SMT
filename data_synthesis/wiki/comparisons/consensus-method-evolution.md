@@ -14,10 +14,14 @@ sources:
   - scripts/submit_v3json_35k.sh
   - /home/haolingp/submit35k.sh
 created: 2026-09-10
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # The five versions of the consensus method, and what each change bought
+
+> **Since October (note 2026-12-20).** This lineage ends with the 2026-09 data. Later method steps: design v3 (2026-10-10,
+> timing a fixed reference, [[2026-10-ambiguity-sampler-v3]]), the cross-sentence timing fix (2026-11-17) and sentence-end
+> completion plus a padded last clip (2026-12-17, NoXCp); see [[timing-pipeline]] and [[consensus-timing]].
 
 [[consensus-timing]] has been revised four times since the first production run. This page is
 the lineage: what each version is, why it was built, and what it bought, with every number at all
@@ -43,7 +47,7 @@ not the training size: `v3json-boundary-35k` 12,500 rows; `ambiguity-40k-…-n12
 | | **v1 futures-200** | **v2 five-axis** | **v3 ambiguity-ICL** | **v4 sentence boundary** | **v5 oracle + sampled probe** |
 |---|---|---|---|---|---|
 | checkpoint / run | `consensus-topk5` | `consensus-top5-axis5` (J_40k) | `ambiguity-…-fsetv2-…-40k-r1-20260831`, n12500 seed42 | `v3json-boundary-q38-gemma-q36-strict-35k-20260908` | `v3json-oracle-probe-35k-20260912` (done 2026-09-13) |
-| when | 2026-05/06 | 2026-06 | 2026-08-31 → 09-06 | 2026-09-08 → 09-11 | 2026-09-12 → |
+| when | 2026-05/06 | 2026-06 | 2026-08-31 → 09-06 | 2026-09-08 → 09-11 | 2026-09-12 → 09-13 (done) |
 | futures per step | **200** undirected (100 + 100, two base models) | **20** directed: 5 axes × 4 | **20 per sampler** = 10 plausible + 10 contrastive, planned jointly; ≤ 40 raw | same, but fewer survive (v3 prompt allows < 10 per group; ~13.5 raw/step) | same **+ 1 oracle voter** (true continuation) |
 | samplers | base `google/gemma-4-E2B` + `Qwen3-4B-Base` | instruct `gemma-4-E2B-it` + `Qwen3-30B-A3B-Instruct-2507` (targeted prefill with an axis hint) | instruct `gemma-4-E2B-it` + `Qwen3.8-27B-FP8` | same | same |
 | sampler prompt | plain continuation sampling | per-axis instruction prepended | `future_set_v2_two_groups`, generic ambiguity prompt | `future_set_v3_suffix_icl`: 5 in-context ambiguity demos, literal-suffix fit, vLLM JSON-schema output | same |
@@ -53,11 +57,11 @@ not the training size: `v3json-boundary-35k` 12,500 rows; `ambiguity-40k-…-n12
 | commit gate | intersection, top-k 5 | intersection, top-k 5 (`min_voters_ratio` 0.75 in the shared script vs 1.0 in the wiki — unresolved) | `min_voters_ratio` **1.0**, top-k 6, min horizon 2 | same | same, oracle counted in `num_futures` |
 | candidate filter | none | none | prefix-repeat reject, per-model/group dedupe (opening word ≤ 1, Jaccard ≥ 0.65), prefix normalization | same | same |
 | training rows | 12,764 | 12,500 | 12,500 | 12,500 (+ turn-end loss fix w0.5) | 12,500 (+ fix) |
-| **ACL BLEU** 960/1920/2880/3840 | 32.44 / 35.21 / 34.73 / 37.42 | 34.91 / 39.61 / 40.12 / 40.14 | 40.78 / 47.41 / 48.48 / 48.42 | **45.03** / 46.75 / **48.95** / 48.40 | pending |
-| **ACL XCOMET** | .7773 / .7965 / .7986 / .8059 | .7867 / **.8083** / **.8117** / **.8174** | .7671 / .7906 / .8027 / .7987 | **.7930** / .8005 / .8055 / .8091 | pending |
-| **ACL LongYAAL ms** | 1319 / 1883 / 2378 / 2855 | 1461 / 2176 / 2745 / 3107 | 1431 / 2126 / 2756 / 3243 | 2182 / 2438 / 2796 / 3289 | pending |
-| **Simul-tst BLEU** | — | 27.5 / 32.1 / 34.1 / 34.2 | 23.92 / 31.80 / 39.87 / 42.20 (loops; w0.2 fix: 42.70 / 44.88 / 45.86 / 45.42) | 43.09 / 46.09 / 46.09 / 45.25 | pending |
-| **Simul-tst XCOMET** | — | .831 / .859 / .867 / **.872** | .8000 / .8280 / .8303 / .8455 (w0.2: .8566 / .8614 / .8633 / .8646) | .8587 / .8664 / .8667 / .8589 | pending |
+| **ACL BLEU** 960/1920/2880/3840 | 32.44 / 35.21 / 34.73 / 37.42 | 34.91 / 39.61 / 40.12 / 40.14 | 40.78 / 47.41 / 48.48 / 48.42 | **45.03** / 46.75 / **48.95** / 48.40 | not recorded on this page (corpus-BLEU lead over Hibiki / word-align: [[2026-09-bleu-xcomet-gap-analysis]]) |
+| **ACL XCOMET** | .7773 / .7965 / .7986 / .8059 | .7867 / **.8083** / **.8117** / **.8174** | .7671 / .7906 / .8027 / .7987 | **.7930** / .8005 / .8055 / .8091 | .7901 / .8003 / .8070 / .8086 (trained at w0.2; [[2026-09-trained-model-significance]]) |
+| **ACL LongYAAL ms** | 1319 / 1883 / 2378 / 2855 | 1461 / 2176 / 2745 / 3107 | 1431 / 2126 / 2756 / 3243 | 2182 / 2438 / 2796 / 3289 | not recorded on this page |
+| **Simul-tst BLEU** | — | 27.5 / 32.1 / 34.1 / 34.2 | 23.92 / 31.80 / 39.87 / 42.20 (loops; w0.2 fix: 42.70 / 44.88 / 45.86 / 45.42) | 43.09 / 46.09 / 46.09 / 45.25 | not recorded on this page |
+| **Simul-tst XCOMET** | — | .831 / .859 / .867 / **.872** | .8000 / .8280 / .8303 / .8455 (w0.2: .8566 / .8614 / .8633 / .8646) | .8587 / .8664 / .8667 / .8589 | .8575 / .8700 / .8678 / .8715 (w0.2; [[2026-09-trained-model-significance]]) |
 
 Reference-based hibiki for scale (stock): ACL 43.02 / 45.70 / 46.25 / 46.76 BLEU, .7800 / .8122 /
 .8139 / .8202 XCOMET; Simul-tst 38.32 / 40.36 / 40.82 / 41.05, .8376 / .8608 / .8655 / .8691.
@@ -191,8 +195,11 @@ copied to the synthesis probe.
 have vetoed **5 of 2,141 committed steps (0.23 %)**; the probe change on 500 rows moved char-BLEU by
 **−0.03 (95 % CI −0.54 … +0.49)** with **zero repetition in either arm**. Both are null at synthesis
 level; the 35k run ([[2026-09-v3json-oracle-probe-35k]]) tests whether anything survives training.
-Timed 16,027 / 35,000 as of 2026-09-12 14:20 EDT. Compare against the v4 row above (same recipe,
-same turn-end fix, same 12,500 rows); the two flags are confounded with each other.
+*Outcome (added 2026-12-20):* the run finished 2026-09-13 and was trained at w0.2 and evaluated; XCOMET is in the v5 column
+of the table above (ACL .7901 / .8003 / .8070 / .8086, Simul-tst .8575 / .8700 / .8678 / .8715; against v4: ACL within .003
+at every chunk size; Simul-tst .001 lower at 960, .001 higher at 2880, .004 and .013 higher at 1920 and 3840; no paired test
+against v4 was run). The v4 column was trained at w0.5, the v5 checkpoint at w0.2, so the comparison is not clean on the
+turn-end weight. The two flags are confounded with each other.
 
 ## Three caveats that belong next to these numbers
 
@@ -201,9 +208,9 @@ same turn-end fix, same 12,500 rows); the two flags are confounded with each oth
    (matched-12,500 + `empty_turn_end_w0.5`) *wrecks* ACL — seg960 40.78 → 28.81 BLEU with 40 % of
    the output missing — while the 35k corpus is unaffected. The inference is that the timing change
    carries the gain and additionally makes the corpus robust to the loss fix. That is an inference,
-   not a verified result. v5 inherits the same fix, so v4 vs v5 is clean on this axis.
+   not a verified result. v5 inherits the same fix (but at w0.2, the v4 column at w0.5; see the outcome note under Change 3).
 2. **COMET has not fully returned to `top5-axis5`.** At seg1920/2880/3840 the June checkpoint is
-   still ahead by .008–.013. Since [[comet-vs-bleu-ranking]] says rank by COMET, the honest framing
+   still ahead by .006–.008 on ACL (.0078 / .0062 / .0083; corrected 2026-12-20, the page said .008–.013). Since [[comet-vs-bleu-ranking]] says rank by COMET, the honest framing
    is: three revisions bought **+8 BLEU** and still owe **.008 COMET** against the old COMET leader.
 3. **The shipped v3-JSON arm is 1.2 char-BLEU *below* the boundary-only arm** (45.73 vs 46.95).
    It was chosen for committing earliest (LAAL 5.38 vs 6.23) — a deliberate quality-for-latency
@@ -212,8 +219,10 @@ same turn-end fix, same 12,500 rows); the two flags are confounded with each oth
 
 ## Where `v3json-boundary` (v4) actually ranks (2026-09-11)
 
-Against all 14 evaluated configurations, it is first in **4 of 16** metric × test-set × latency
-cells, and every one of those is at seg960:
+Against all 14 evaluated configurations, the table marks it first in **5 of 16** metric × test-set × latency
+cells (corrected 2026-12-20: the page said "4 of 16, every one at seg960", which its own table contradicts; the ranking
+itself is a 2026-09-11 snapshot not reproduced elsewhere in the wiki). Three of the five are at seg960 (both XCOMET cells and
+ACL BLEU); the others are ACL BLEU at seg2880 and Simul-tst BLEU at seg1920:
 
 | | seg960 | seg1920 | seg2880 | seg3840 |
 |---|---|---|---|---|
@@ -222,8 +231,9 @@ cells, and every one of those is at seg960:
 | Simul-tst BLEU | 2nd | **1st** | 2nd | **6th** |
 | Simul-tst XCOMET | **1st** | 2nd | 3rd | **7th** |
 
-It owns the low-latency regime and fades above it. From seg1920 up, **hibiki leads XCOMET on both
-test sets** (.8202 ACL / .8724 Simul-tst @3840 vs .8091 / .8589) and `top5-axis5` is still second
+It owns the low-latency regime and fades above it. On ACL, from seg1920 up, **hibiki leads XCOMET**
+(.8122 / .8139 / .8202 vs .8005 / .8055 / .8091); on Simul-tst it leads only at seg3840 (.8691 vs .8589; corrected
+2026-12-20 from ".8724" and "both test sets from seg1920", which the stock-hibiki row above contradicts), and `top5-axis5` is still second
 on ACL XCOMET. Since [[comet-vs-bleu-ranking]] says rank by COMET, "best model" is defensible only
 at low latency. Part of the seg3840 drop is one talk looping ×176 (worth ≈ 0.95 corpus BLEU — see
 [[2026-09-train-test-horizon-gap]]); the rest is other models catching up. Its seg3840 arm is also

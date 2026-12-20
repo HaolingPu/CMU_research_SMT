@@ -6,15 +6,17 @@ sources:
   - /home/haolingp/slurm_runs/east_salami_v3c_20261015/ (east_gen.py, salami_gen.py, build_trajectories.py, build_trajectories_punct.py, post_punct.sbatch, diagnose_east_salami.py, run_manifest.txt)
   - /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/east_salami_v3c_20261015/ (east/, salami/, trajectories/)
   - ../codes/gigaspeech/fix_llm_raw.py
-  - ../codes/gigaspeech/east/stage1_llm.sh
-  - ../codes/gigaspeech/salami/stage1_llm.sh
+  - ../codes/gigaspeech/east/stage1_llm.sh (archived: tag archive/consensus-v3-r8-st-20261212)
+  - ../codes/gigaspeech/salami/stage1_llm.sh (archived: tag archive/consensus-v3-r8-st-20261212)
   - EAST paper, arXiv 2504.09570 (Fu et al., 2025), section 3.1
   - Simul-MuST-C paper, EMNLP 2024 (Makinae et al.), sections 3.1-3.2
 created: 2026-10-16
-updated: 2026-10-17
+updated: 2026-12-20
 ---
 
 # EAST and Simul-MuST-C on the v3c set: why they score low
+
+> **Retired data (note 2026-12-20):** v3 / v3c was retired 2026-10-29 and v4 replaces it ([[2026-10-v3-retired]]); the EAST / Simul-MuST-C v4 results (and German, Japanese) are in [[2026-10-retrain-results-notes]]. The no-QE-filter decision below still stands.
 
 ## Setup
 

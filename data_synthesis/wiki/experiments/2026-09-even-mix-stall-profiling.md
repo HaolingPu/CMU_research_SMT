@@ -6,7 +6,7 @@ sources:
   - /home/haolingp/slurm_runs/consensus_v5_even3src_20260928/profiling/ (REPORT.md, agents/, train/, infer/, testsets/)
   - workflow wf_cb052201-8d8 (5 investigators, 2 skeptics, synthesis), 2026-09-28
 created: 2026-09-28
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 > Context: [[data-quality-and-domain-transfer]] (board §12). The even 1/3-source consensus model (audiobook + podcast +
@@ -131,7 +131,7 @@ In one run (seg1920, talk 2022.acl-long.268) the stall lasted 107.5 s. The model
 ### P4. The agent has no way out of a wait, and every model runs on contexts training never covered (inference, shared by all models). Strong, but it does not separate the models.
 
 **What we see**
-- In `code/infinisst_omni.py`:
+- In `scripts/infer/infinisst_omni.py` (called `code/infinisst_omni.py` in the profiling folder; line numbers checked against the repo copy 2026-12-20):
   - lines 355–360 append every assistant turn to the history, including empty ones;
   - lines 375–381 return ReadAction on an empty output;
   - SamplingParams (lines 210–218) has no min_tokens, no seed and no logprobs;
@@ -189,7 +189,7 @@ In one run (seg1920, talk 2022.acl-long.268) the stall lasted 107.5 s. The model
 - There is one random draw per condition.
   - `transformers.set_seed(998244353)` (line 75) runs in the SimulEval driver and never reaches vLLM.
   - `LLM(...)` (lines 201–209) and SamplingParams pass no seed, and the engine runs with seed=0.
-  - A plain rerun would likely give the same output.
+  - A plain rerun would likely give the same output (on the same GPU type; after a GPU change or a resumed job the same seed gives a different draw, see [[2026-12-seed-and-decode-noise]]).
 - Chunk size is confounded with domain. even_mix on Simul-tst exists only at seg2880, and at seg2880 even_mix shows no excess on ACL either (over 10 s: 2 vs 1; over 30 s: 1 vs 1). So "only on ACL" is untested.
 - About 64 tests were run (thresholds × comparators × test sets). The 10 s threshold was chosen after looking at the data.
 
@@ -224,6 +224,7 @@ In one run (seg1920, talk 2022.acl-long.268) the stall lasted 107.5 s. The model
 | F9 | Evaluation | Stall, omission and English metrics | P6, P7 | Adds reports only |
 
 **F1. Data: cut the long-wait tail.**
+> **Outcome (added 2026-12-20): refuted.** The `nolongwait` retrain (the 163 rows dropped) did not remove the stalls: ACL silences > 10 s at 960 / 1920 / 2880 / 3840 ms were 15 / 6 / 6 / 3 vs 19 / 6 / 2 / 1 for the unfiltered even mix, with an English collapse at 960 (RUN_BOARD 2026-09-28 17:15 and 2026-09-29 03:00); [[2026-09-latin-hold-ascii-filter]] lists "dropping >= 7.68 s rows fixes it" as refuted.
 - **Change.** In the even_mix build, drop the rows with a mid-row wait of 7.68 s or more: 163 rows, 144 of them POD/YOU. Replace them with spare POD/YOU rows, if the pool has them, so the row and step counts stay the same.
 - **Fairness.** Apply the same rule to all four sets. consensus_v5 loses 52 rows. wordalign (longest mid-row wait 11.52 s) and hibiki (14.40 s) lose few; this was not counted. A lighter version uses 10 s: 60 vs 19 rows.
 - **Check before training.** Rerun `agents/train_waits/row_stats.py` and `hazard.py`. Target: rows with a wait of 7.68 s or more at 0.45% or less, and continuation after 5 empty turns at 0.55 or less.
@@ -232,6 +233,7 @@ In one run (seg1920, talk 2022.acl-long.268) the stall lasted 107.5 s. The model
 - **Pipeline.** Data only, so allowed.
 
 **F2. Data: make the consensus targets release Latin terms on time.**
+> **Outcome (added 2026-12-20): adopted and verified.** Since 2026-09-29 the timing step allows English tokens by default (`BLOCK_LATIN_TOKENS = False`, commit `4de99ed`); the even mix rebuilt that way had no ACL silence > 10 s at any chunk size, and the row swap (latinswap) gave 2 / 0 / 0 / 0: [[2026-09-latin-hold-ascii-filter]] sections 4c'-4e, [[consensus-v5-oracle-recipe]].
 - **Change, option 1.** In the consensus vote, compare Latin spans after lowercasing and removing spaces. Count "kept in English" and a known transliteration as agreement.
 - **Change, option 2.** Force a commit of the leading candidate after about 3 s without agreement.
 - **Cheaper variant** in `convert2swift_consensus.py`: move a Latin-start turn's text back to the chunk where its English word ends. This needs word timestamps, which are not in the local files.
@@ -287,6 +289,8 @@ In one run (seg1920, talk 2022.acl-long.268) the stall lasted 107.5 s. The model
 
 Use the talk as the unit, pool over seeds, and fix the metric before looking. On the training side, without changing the trainer: score each checkpoint offline on one fixed validation set shared by all methods. Report separate losses for the `<|im_end|>` of empty turns, the first token of non-empty turns, and the other response tokens.
 
+> **Outcomes of the rest (added 2026-12-20).** F5 / F6 (agent changes) were not made: an agent-side fix for one method was dropped, `concepts/idea-log.md` row 2026-09-06. F7 (cache length) was tested differently in December: Usil with 60/30, 30/15 and 16/8 chunks, Gemma within noise except ACL at 16/8 (-2.3 to -3.5), recommendation keep 60/30 (`cache_ablation_20261214/REPORT_cache.md`, 2026-12-15; see [[2026-12-long-rows]]). F8 / E4 (seeds): [[2026-12-seed-and-decode-noise]]. F4 (long rows): [[2026-12-long-rows]] (H-long, Usil-long, Usil-xl: no gain). E2 was done: the old even mix has Simul-tst gaps > 10 s of 30 / 25 / 26 / 30 vs 26 / 24 / 26 / 26 for v5 ([[2026-09-latin-hold-ascii-filter]] section 4e). No outcome is recorded for E1, E3, E6, E7, F3, F9. The plan below is the 2026-09-28 plan, not current guidance.
+
 **Suggested order**
 1. Run E1–E3 and E7 first. They need no retraining and no pipeline change.
 2. Retrain with F1, with F3 as the control.
@@ -324,6 +328,7 @@ Use the talk as the unit, pool over seeds, and fix the metric before looking. On
 - **How to read it.** It confirms the problem if even_mix is higher in most seeds and most talks. It refutes it if the 28 vs 3 does not come back.
 
 **E5. Filter and retrain** (the first fix test; about 35 min of training plus decodes).
+> **Outcome (added 2026-12-20): done as `nolongwait`, refuted; see the F1 outcome above.**
 - **What to run.** Apply the F1 rule and retrain even_mix. Also train the F3 control. Decode ACL seg960 and seg1920 with 3 seeds.
 - **Confirms P3 if:** stalls over 10 s per hour at seg960/1920 fall to consensus_v5's level (25 vs 2 stalls now), and persistence at terms drops from 17/76 toward 1/48.
 - **If unchanged:** P3 is not the cause. Check the F3 control and F2.
@@ -363,7 +368,7 @@ Use the talk as the unit, pool over seeds, and fix the metric before looking. On
 - **"Retrain and check that 6/20 drops to 1/20."** Underpowered: the baseline contrast itself is only p=0.09.
 - **Wordings rated too strong.** Three claims are plausible but untested: "wait begets wait", "the cache causes the lock-in" (1 case) and "the extra POD/YOU examples cause even_mix's failure".
 
-The scripts and outputs are in `/private/tmp/claude-501/-Users-haolingpu-Desktop-research/3cf7a6aa-0652-4f69-ac7c-59c753fab293/scratchpad/profiling/agents/`, in the folders `stall_stats/`, `broken_talk/`, `train_waits/`, `code_mechanism/`, `train_dynamics/`, `skeptic/` and `reviewer/`.
+The scripts and outputs were in `/private/tmp/claude-501/-Users-haolingpu-Desktop-research/3cf7a6aa-0652-4f69-ac7c-59c753fab293/scratchpad/profiling/agents/`, in the folders `stall_stats/`, `broken_talk/`, `train_waits/`, `code_mechanism/`, `train_dynamics/`, `skeptic/` and `reviewer/`.
 
 ## Follow-up (2026-09-28): are the long training waits real pauses, or the method holding back?
 

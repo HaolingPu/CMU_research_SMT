@@ -8,10 +8,12 @@ sources:
   - scripts/train/submit_wordalign_turnend.sh, scripts/train/train_wordalign_s.sh
   - scripts/plots/plot_turn_end_quality_latency.py
 created: 2026-09-23
-updated: 2026-09-23
+updated: 2026-12-20
 ---
 
 # Word-align baseline retrained with the empty-turn loss fix
+
+> **Note (added 2026-12-20):** scores on this page come from the 2026-09 runs on the original unpadded audio, and headlines use chunk averages. Since 2026-11-17 / 2026-11-27 only the final audio (intro cut, 5 s end pad) is reported, with speech-only YAAL, and quality is compared per latency, so these numbers are not comparable with the December tables.
 
 Run `wordalign_turnend_20260914` (2026-09-14 → 16): the word-alignment baseline (`s_origin`, Siqi's
 `manifests/train_s_zh_origin.jsonl`, 12,500 rows) retrained with the `empty_turn_end_w<w>` loss plugin at both
@@ -32,6 +34,8 @@ w0.2 `gigaspeech-zh-s_origin-bsz4-empty_turn_end_w0.2/v0-20260915-091217-hf`.
 | Simul-tst | w0.5 | 1350 / 41.66 / .8461 / 47.43 | 1534 / 42.48 / .8603 / 48.07 | 2112 / 43.02 / .8662 / 48.35 | 2684 / 43.31 / .8725 / 48.60 |
 | Simul-tst | w0.2 | 1131 / 40.11 / .8399 / 45.96 | 1629 / 42.67 / .8646 / 47.97 | 2127 / 42.71 / .8688 / 48.12 | 2612 / 43.54 / .8728 / 48.86 |
 
+**Note (2026-12-20):** the ACL w0.5 BLEU cells here (43.21 / 45.35 / 46.44) are 0.09-0.10 above the uniform `corpus_scores.tsv` (43.12 / 45.26 / 46.34; 47.98 and every other cell agree; Simul-tst 1920 is 42.47 there vs 42.48 here). `sheet_rows_wordalign.tsv` is on BABEL only, so the values are left as pasted; use `corpus_scores.tsv` when comparing.
+
 The sheet's "pre punctuation fix" BLEU column was reconstructed (predictions vs RAW references) so the rows line up
 with older entries; it reproduces EAST-even's pre-fix numbers exactly. Word-align is the fastest baseline
 (LongYAAL 1.1–2.8 s) and the lowest BLEU; its XCOMET matches hibiki's at 1920+.
@@ -40,7 +44,7 @@ with older entries; it reproduces EAST-even's pre-fix numbers exactly. Word-alig
 
 Its 12,500 utterances were sampled from the **whole** 565,640-row corpus (median row 329,709) while consensus and
 hibiki used the head (rows 0–34,986 and 0–12,999). Only 245 utterances overlap with consensus. Rebuilt on the consensus
-ids in [[2026-09-wordalign-matched-utterances]] (+2.6…+4.0 BLEU on ACL).
+ids in [[2026-09-wordalign-matched-utterances]] (+2.7…+4.0 BLEU on ACL).
 
 ## Ops lessons (recorded in [[babel-cluster]])
 

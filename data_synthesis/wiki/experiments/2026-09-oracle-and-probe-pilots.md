@@ -11,7 +11,7 @@ sources:
   - /data/user_data/haolingp/data_synthesis/outputs/gigaspeech/consensus_decoding_prod/{oracle-n1-50cases-20260911,oracle-5veto-20260911,probe500-20260911s,ab5veto-20260911}
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
 created: 2026-09-12
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Oracle-future audit, oracle vote A/B, and probe-sampling pilots
@@ -81,7 +81,7 @@ The first attempts to let the oracle vote crashed: jobs 10402842/10402844 and th
 the oracle became voter N+1; fixed with `voter_labels`). A second set, `oracle-5veto-20260911`
 (jobs 10404271–10404273, control 41.28 / oraclevote 43.73 / both 45.02 char-BLEU), ran **without a
 fixed sampler seed**, so the three arms drew different futures and were retired as
-non-attributable (still listed in the viewer as `veto5_*`, marked 作废). The attributable run is
+non-attributable (still listed in the viewer as `veto5_*`, marked 作废). **Note (2026-12-20):** [[oracle-future-vote]] and the 09-12 notes file (`data_synthesis/reports/consensus_method_versions_notes_2026-09-12.md`) give the same three numbers (41.28 / 43.73 / 45.02) to the seeded `ab5veto` run, so the two sources disagree on which run they belong to; the BABEL manifests were not checked and the numbers are left as they were. The attributable run is
 `ab5veto` (seed 1015 on all arms, full per-future distributions, `COMPACT_VERBOSE=0`):
 
 | arm | oracle | probe | notes |
@@ -93,8 +93,8 @@ non-attributable (still listed in the viewer as `veto5_*`, marked 作废). The a
 Under a live vote `would_veto` is 0 by construction (338/338 steps voted, 0 vetoes in the log),
 because a token the oracle refuses is never committed. Five cases only, chosen because they are
 the ones the oracle disagrees on, so their BLEU means are a mechanism check, not an estimate.
-Viewer: `http://127.0.0.1:8768/ab5_both/index.html#case=AUD0000000014_274` (local server;
-bundle root `/private/tmp/trajectory-viewer-source-only50-20260907`).
+Viewer (was a local server during the 2026-09 session, not live now): `http://127.0.0.1:8768/ab5_both/index.html#case=AUD0000000014_274`
+(bundle root `/private/tmp/trajectory-viewer-source-only50-20260907`).
 
 ## 4. Powered probe test: greedy vs sampled on 500 rows (`probe500-20260911s`, jobs 10404698/10404699)
 

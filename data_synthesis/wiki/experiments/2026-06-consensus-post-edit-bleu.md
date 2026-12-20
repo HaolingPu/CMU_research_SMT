@@ -7,17 +7,20 @@ sources:
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
   - ../codes/gigaspeech/future_sampling/run_J_smoke5_retranslate.sbatch
 created: 2026-06-01
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Consensus Post-Edit to Recover BLEU — a Triple Negative Result
+
+> **Narrowed (note 2026-12-20, first flagged 2026-09-05):** only "post-hoc editing cannot close the BLEU gap" survives. The gap itself is not structural: it closed while staying reference-free and future-blind after the probe and future-set swap, see [[2026-09-ambiguity-fsetv2-40k]] and [[consensus-method-evolution]].
 
 **Question.** [[consensus-timing]] scores ~5–8 BLEU below reference-based synthesis
 ([[east]], hibiki, word-align/`s_origin`) on [[acl-6060]] (see [[scoreboard]]). Can an LLM
 **post-edit** step recover that BLEU without abandoning consensus's value (ref-free, no
 [early-commitment](#why-conservatism-is-the-frontier))?
 
-**Answer: no.** Three post-edit variants were tried; all regress vs raw consensus at
+**Answer: no.** Three post-edit variants were tried (re-translation, free polish, strict minimal edit; the
+trained soft-vote below is a fourth data point, not a post-edit); all regress vs raw consensus at
 synthesis-time char-BLEU (vs the frozen LLM reference, 5-case smoke). The BLEU gap is
 **structural**, not recoverable by editing.
 
@@ -38,12 +41,12 @@ that constraint. (Framing mirrors the memory note `project_consensus_reffree_vs_
 | strict minimal-edit polish | 52.4 | −4 | ties/loses; injects bad punctuation |
 | free re-translation | 46.2 | −11 | anticipation / early commitment |
 | free polish | 12.8 | −44 | embellishment / hallucination (len-ratio 2.36×) |
-| soft-vote (trained, ACL6060) | — | −2 to −4 | looser commit → worse (see below) |
+| soft-vote (trained, ACL6060; a trained ACL BLEU delta, not synthesis-time) | — | −1.4 to −4.0 | looser commit → worse (see below) |
 
 1. **soft-vote** — loosen the hard top-k intersection to a `min_voters_ratio=0.75` majority
    (the `consensus-top5-axis5-sv` ckpt, [[min-p-sampling]] / [[majority-vote]] family). Trained
-   + evaluated: lost ~2–4 BLEU vs hard `top5-axis5` on [[acl-6060]] (seg960 30.9 vs 34.9),
-   COMET ~tied. **Loosening hurts → the gap is NOT "too conservative."**
+   + evaluated: lost 1.4–4.0 BLEU vs hard `top5-axis5` on [[acl-6060]] (seg960 30.9 vs 34.9),
+   COMET −0.024 at seg960, about tied from seg1920. **Loosening hurts → the gap is NOT "too conservative."**
 
 2. **free re-translation** — use consensus only as a timing/boundary oracle, discard its tokens,
    let the instruct model re-translate the *revealed-so-far* source forward from the committed

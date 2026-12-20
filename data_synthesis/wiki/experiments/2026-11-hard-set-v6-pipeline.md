@@ -24,7 +24,7 @@ sources:
   - ../../archive/pipeline_bug_hunt_20261202/FINDINGS.md
   - ../../RUN_BOARD.md
 created: 2026-11-18
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Hard ambiguity dataset v6 — pipeline and launch (zh)
@@ -39,6 +39,14 @@ yields and gotchas are `hard_set_v6_design_20261117/V5_CHAIN_MAP.md`.
 > (D24 / D25). On 2026-11-30 Haoling chose **version C** (`hard_ambiguity_v6/zh_f5sC`, 12,000 rows) as the zh version.
 > The pipeline as it ran, stage by stage: [[ambiguity-data-synthesis]]. New sections below: decisions D10–D32, the arms,
 > the choice of C, v4 against C, the swap version, the top-ups after C, and the bug hunt.
+>
+> **Later (note 2026-12-20; the page above stops at 2026-12-13).** Main system: Usil, tentatively (Haoling 2026-12-14).
+> NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp
+> timing recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2
+> main set (`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows.
+> Version C is therefore the 2026-11 reference set and the base of the Usil family, not the current training set. What changed
+> since 12-15 (single-sentence setting, v7r / v7w rows, natural arm): [[2026-12-single-sentence-pivot]] and
+> [[2026-12-progress-since-1215-meeting]]. Headline test rules: [[2026-11-test-sets-and-eval-rules]].
 
 ## What a row is
 An English utterance where an ambiguous word (e.g. *bank*) comes early, the context keeps two senses open, and a later word —
@@ -47,10 +55,10 @@ translation before the cue arrives (or wait). Used both as training data for the
 hard test set (the test set itself, cleaned 222 items, stays frozen).
 
 ## Why v6 (v5 < v4)
-v5 (frozen 2026-11-16, 10,400 rows: 8,232 synthetic + 2,168 mined speech) trained a weaker sense model than v4 (12,500 rows).
+v5 (frozen 2026-11-15, 10,400 rows: 8,232 synthetic + 2,168 mined speech) trained a weaker sense model than v4 (12,500 rows).
 Final-audio scores at 960 ms (2026-11-18, `faa_zh_pad2s_20261027/clean_scores_seg960.tsv`, control `faa_eval_ctrlpad_20261010`):
 
-| set | system | XCOMET | COMET-22 | sense correct | YAAL CU |
+| set | system | XCOMET | COMET-22 | sense correct | YAAL CU (2 s-padded source) |
 |---|---|---|---|---|---|
 | hard, clean 222 | v5 ST | .809 | .854 | **.559** | 1,040 ms |
 | hard, clean 222 | v4 ST (3 runs) | .803 / .810 / .808 | .848–.851 | **.613 / .653 / .658** | 1,189–1,300 ms |
@@ -142,7 +150,7 @@ cap; see [[ambiguity-data-synthesis]] §9.)*
 ### Changes from v5 in one list
 No prefix judge; lower gate (v5: prefix open ≤ 0.707, retry at 0.9); uncommon pairs; no zh sense-pair step; no speech
 merged check; clips always include the next sentence; END-time chunk gaps from the start; cross-sentence timing fix;
-new detection prompt; one post-timing check instead of the decoder rules and end-dump filter. *(The last point held for the
+new detection prompt; one post-timing check instead of the timing rules (`decoder_rules_v5.py`) and end-dump filter. *(The last point held for the
 first v6 release only; C uses D8 plus the v5 timing rules, filter D, the hard test v2 reserve and a silence cap.)*
 
 ## How it runs (2026-11-18)
@@ -231,8 +239,11 @@ not followed for C. Far rows → D14, then v6t / v6tf. POS step → D12.)*
 - spaCy POS filter on mined rows needs an install (Haoling's OK); counts reported with and without it. *Done (D12).*
 - Detection prompt: an 11-17 test found no gain from `code_v31` over `code_v30`; Haoling chose `code_v31`. *Used for every
   v6 wave.*
-- The cross-sentence fix leaves one TODO: after the cue, the rest of a finished sentence waits for the vote. *No record of a
-  fix found.*
+- The cross-sentence fix leaves one TODO: after the cue, the rest of a finished sentence waits for the vote. *Addressed
+  2026-12-17 / 12-18, not in the v6 arms of this page: on 2026-12-17 it turned out that `--hold-across-sentences` had switched
+  sentence-end completion OFF in every v6 arm (a non-final sentence was finished at its own full stop in only 29.0-46.5 % of
+  sentence ends, cue in a later / the same sentence; word-align 99.5-99.8 %). New rule: completion on, last clip zero-padded to 960 ms (NoX-Pad, NoXCp; see
+  [[2026-12-progress-since-1215-meeting]]).*
 - B2 runs only on the Mac; half 2's rows go through the same B2 run there. *Done (parts a + b, 2026-11-20).*
 
 ## What happened after 2026-11-18 (summary)

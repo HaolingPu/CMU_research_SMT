@@ -3,7 +3,7 @@ title: Ambiguity 12,500 - Simul-tst failure and training-filter audit
 type: experiment
 tags: [audit, consensus, repetition, filtering, domain, eval]
 created: 2026-09-06
-updated: 2026-09-06
+updated: 2026-12-20
 ---
 
 # Ambiguity 12,500: Simul-tst failure audit
@@ -28,8 +28,8 @@ recipe. The later sentence-boundary pilot was not part of its synthesis.
 
 - ACL: 5 conference-presentation recordings, 468 reference segments. Actual
   filenames include `2022.acl-long.268.wav` and `2022.acl-long.367.wav`; references
-  describe NLP papers. The existing [[acl-6060]] page calls them TED-derived;
-  that description does not match these inputs. Both sets contain long audio:
+  describe NLP papers. The existing [[acl-6060]] page called them TED-derived
+  (corrected there 2026-09-11); that description did not match these inputs. Both sets contain long audio:
   ACL recordings here span 577-737 seconds, so duration alone does not explain
   the failure.
 - Simul-tst-COMMON: 27 TED recordings, 2,853 reference segments, our July 11
@@ -202,6 +202,11 @@ all 15 weight shards exist, but its score files are ACL-only and it is absent fr
 the Simul-tst wiki table. This is scoped to the wiki and inspected checkpoint
 root, not a claim that no copy exists anywhere. It needs inference/scoring only,
 not retraining, if this missing historical comparison is requested.
+(Note 2026-12-20: moot. MuST-C is not usable for new work, no rights, decided 2026-12-01.)
+
+> **Outcome (added 2026-12-20):** both teacher-only controls finished; results in [[2026-09-east-qwen36-teacher-results]] and
+> the "EAST-Qwen3.6 / Simul-MuST-C teacher" rows of [[2026-09-ambiguity-fsetv2-40k]]. The scheduling state below is the
+> 2026-09-06 snapshot.
 
 The NEW Qwen3.6 teacher-only controls are separate. At this audit EAST training
 10329385 was pending Priority after data preparation completed; Simul generation
@@ -210,6 +215,12 @@ both ACL and Simul-tst evaluations after their respective training stages.
 Do not submit duplicate chains to obtain those forthcoming results.
 
 ## Next discriminating test
+
+> **Superseded (note 2026-12-20):** the cause of the loops that start at character 0 was found later: the model was never trained
+> to emit `<|im_end|>` on an empty turn, fixed with `empty_turn_end_w0.5` / `w0.2`, which removes that mode
+> ([[2026-09-train-test-horizon-gap]], [[megatron-swift]]). The sentence-boundary change mentioned at the end of this page was
+> adopted later as v4 ([[consensus-method-evolution]]). No record exists that the paired `ted_1375` prefix-removal diagnostic
+> below was run; read the text below as the 2026-09-06 plan, not as current guidance.
 
 Keep training frozen at 12,500 rows, seed 42 and the existing LoRA recipe.
 First run a separately labeled, small paired inference diagnostic on

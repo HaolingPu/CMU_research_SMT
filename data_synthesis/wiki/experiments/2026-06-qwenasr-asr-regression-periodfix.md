@@ -14,10 +14,12 @@ sources:
   - ../codes/gigaspeech/split_src_text_full_spacy.py
   - ../codes/gigaspeech/split_src_text_full_punct.py
 created: 2026-06-26
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # New qwenasr ASR regresses vs the old-asr 5-axis baseline; period-fix is not the cure
+
+> **Outcome (added 2026-12-20):** the win1-vs-win3 test below was never run; the qwenasr line was abandoned in July (status report `data_synthesis/reports/consensus_status_report_2026-07-26.html`: "New Qwen-ASR transcription ... Abandoned"), and [[2026-09-ambiguity-fsetv2-40k]] says win3 "was confounded with the ASR change and never isolated". So the cause of the regression is narrowed (segmentation and the period artifact are ruled out) but not settled: it is the qwenasr transcription content or the timing window.
 
 **Question.** The production baseline is the old-asr **5-axis** consensus model
 ([[2026-06-consensus-axis5-vs-futures200]], the COMET leader on [[scoreboard]]). We re-ran the
@@ -27,8 +29,9 @@ the new data's **句号 (sentence-period) artifact** — fixable by period-fix �
 quality itself? This page settles it with a controlled period-fix ablation.
 
 **Answer.** The new ASR is genuinely worse data: **−4 to −6 BLEU / −0.05 COMET at every latency**,
-and **period-fix recovers only +1–2 BLEU** — nowhere near closing the gap. The regression root
-cause is **ASR/segmentation quality, not the period artifact**. QE filtering and period-fix both
+and **period-fix recovers only +1–2 BLEU** — nowhere near closing the gap. The regression is
+real and **not the period artifact**; the later runs below also rule out segmentation, leaving the qwenasr
+transcription content or the timing window (win1 vs win3, never isolated; see the Outcome note above). QE filtering and period-fix both
 help on the margin but cannot make the new ASR match the old.
 
 ## ASR lineage (what "old" vs "new" mean here)
@@ -183,8 +186,9 @@ buys ~+2–4 BLEU but doesn't close it. (Note: the `-qwenasr` 5-axis runs use `q
 
 ## Findings
 
-1. **The new qwenasr ASR is the regression root cause** — a structural −4–6 BLEU / −0.05 COMET data
-   penalty vs old asr, reproduced across two timing methods (win3 and 5-axis).
+1. **The regression travels with the new qwenasr data** — a −4–6 BLEU / −0.05 COMET penalty vs old asr,
+   reproduced across two timing methods (win3 and 5-axis). Whether the cause is the transcription content or the
+   timing window is not isolated (findings 6-7; 2026-12-20: never run).
 2. **Period-fix is NOT the cure.** The 句号 artifact it removes is worth only ~+1.2 BLEU / ~0 COMET.
    It's a real, cheap polish (keep it on), but it does not explain or fix the regression. This
    **corrects the earlier hypothesis** that the period artifact was the main driver.
@@ -212,7 +216,7 @@ buys ~+2–4 BLEU but doesn't close it. (Note: the `-qwenasr` 5-axis runs use `q
    to its win3 self — if win1 recovers a big slice, win3 was a real confound; if not, the residual is
    pure qwenasr transcription content. See "Open: win1 vs win3" below.
 
-## Open: win1 vs win3 (in progress)
+## Open: win1 vs win3 (never run; abandoned July 2026)
 
 The one variable never isolated between ① (34.9–40.1 BLEU) and every regressed new-asr run is the
 **consensus timing future-source window**: ① used `win1`, ②③④⑤b all used `win3`
@@ -221,12 +225,12 @@ The one variable never isolated between ① (34.9–40.1 BLEU) and every regress
 all win3 runs regress, yet none of them is a win1 run on qwenasr, and ① is the only win1 run and also
 the only old-asr run, so ASR-source and window are still perfectly confounded at win1.
 
-**Test being run:** re-time the fixed ⑤b clausesplit manifest at **win1**, identical downstream
+**Test planned (never run):** re-time the fixed ⑤b clausesplit manifest at **win1**, identical downstream
 (pfix → QE≤3 → length → sample 12.5k → train → 4-seg eval), so `win1-clausesplit − ⑤b(win3)` isolates
 the window alone on new asr. Outcomes: (a) win1 ≫ win3 → the "regression" was substantially a timing
 setting, revisit whether new asr is actually worse; (b) win1 ≈ win3 → window is neutral and the
 residual is qwenasr transcription content (frozen-reference pairing), and split/window are both dead
-ends. Result pending.
+ends. Result: not run (2026-12-20: the qwenasr line was abandoned; see the Outcome note under the title).
 
 ## Caveats
 - Trained eval only (synthesis-time BLEU is non-predictive — memory

@@ -1,12 +1,12 @@
 ---
 title: Consensus Timing
 type: concept
-tags: [synthesis, timing, ref-free]
+tags: [synthesis, timing, reference-based-since-design-v3]
 sources:
   - ../codes/gigaspeech/future_sampling/consensus_decoding.py
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
 created: 2026-06-01
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Consensus Timing
@@ -35,6 +35,10 @@ or JSON-guided output.
   translation.
 
 ## Before design v3
+
+> **Historical (note 2026-12-20).** This section and "What actually improves consensus" to "The BLEU gap is structural" below
+> describe the reference-free decoder of 2026-06 to 2026-09. Since design v3 (2026-10-10) every method, consensus included, is
+> reference-based, so the "ref-free" claims there no longer describe the current step.
 
 Reference-free [[future-sampling]] variant: **two base models** (e.g. Gemma4-E2B + Qwen3-4B)
 sample futures in parallel, an instruct model supplies next-token distributions, and consensus
@@ -65,8 +69,10 @@ ASR** (`asr_filtered`, prod root `J_40k`) — it is the canonical old-asr+QE bas
 Re-running the audio through a **new ASR** (Qwen-ASR + spaCy sub-sentence split) *regresses* trained
 eval by −4–6 BLEU / −0.05 COMET vs the old-asr 5-axis baseline, across *both* the win3 and 5-axis
 timing methods. The new ASR's chunk-start 句号 artifact is a red herring: period-fix recovers only
-~+1.2 BLEU. The regression is an ASR/segmentation **data-quality** penalty, not a timing-method or
-period-handling issue. See [[2026-06-qwenasr-asr-regression-periodfix]].
+~+1.2 BLEU. The regression travels with the qwenasr data (it also appears under the same 5-axis method), and segmentation
+granularity and period handling are ruled out. *Corrected 2026-12-20:* the cause is narrowed, not settled: the qwenasr
+transcription content or the timing window (win1 vs win3) were never isolated, and the qwenasr line was abandoned in July.
+See [[2026-06-qwenasr-asr-regression-periodfix]].
 
 **Refinement (2026-07-11):** sentence-level forensics ([[2026-07-simul-tst-common-rescore]])
 show much of the vs-hibiki gap is **candidate-distribution style, not future-blindness**:
@@ -108,7 +114,7 @@ feature already at its fluency frontier.
 Gemma-4-E2B), and the probe with Qwen3.6-35B, keeping the strict gate. Trained result: BLEU
 47.8 @ACL-3840 (flagship 40.1, hibiki 46.8) and 45.9 @tst-3840 (hibiki 41.1) — the ~7 BLEU
 deficit is gone while staying ref-free and future-blind — but XCOMET falls 0.01–0.04 (.798 vs
-.817 @ACL-3840). **Contradiction with the 'structural cost' claim below is flagged, not
+.817 @ACL-3840). **Contradiction with the 'structural cost' claim above is flagged, not
 resolved**: the gap was recoverable by changing the candidate distribution and probe; only the
 post-hoc route (edit / select / re-time) remains dead. Confounds: 17,306 vs 12,500 training
 instances; probe and samplers changed together.
@@ -125,11 +131,17 @@ full table with every latency is [[consensus-method-evolution]]:
 4. **sentence boundary** (`v3json-boundary-35k`, 2026-09-08): source-only sampler window anchored
    at the sentence, direct completion at sentence end, v3 suffix-ICL prompt with JSON schema. COMET
    back, earliest commits.
-5. **oracle vote + sampled probe** (`v3json-oracle-probe-35k`, 2026-09-12, running): the true source
+5. **oracle vote + sampled probe** (`v3json-oracle-probe-35k`, 2026-09-12; done 2026-09-13, adopted as the canonical recipe 2026-09-28): the true source
    continuation votes as future N+1 and the probe distribution is sampled (0.6 / 0.95 / 20). See
    [[oracle-future-vote]], [[2026-09-oracle-and-probe-pilots]], [[2026-09-v3json-oracle-probe-35k]].
 
-## Current pipeline (2026-12-13)
+## Current pipeline (2026-12-20)
+Since 2026-12-17 the timing recipe for new rows is NoXCp's: sentence-end completion on (`--hold-across-sentences` off) and the
+last clip zero-padded to 960 ms ([[timing-pipeline]], "Since 2026-12-17"). Main system: Usil, tentatively (Haoling 2026-12-14).
+NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing
+recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set
+(`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows.
+
 The version lineage above stops at 2026-09. The timing step as it runs now (Nov-Dec 2026: detection → `list_settled.tsv` →
 anchored ratio vote with the true continuation as yardstick, arm SX with the cross-sentence fix; word-align and Hibiki on
 the same rows; the timing rules, filter D, the silence limit, D8 and the "still waits" check; cost and known failures) is
@@ -144,4 +156,4 @@ v5 timing rules came back as filters.
 - 2026-10-16: v3c results of the ST consensus timing step against baselines and the WA-hold / WT ablations: [[2026-10-v3c-retrain-results]].
 
 ## See also
-- [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): timing arm SX with the cross-sentence fix (`code_v31`, `--hold-across-sentences`); one post-timing row check (D8) replaces the decoder rules
+- [[2026-11-hard-set-v6-pipeline]] — v6 hard set (2026-11): timing arm SX with the cross-sentence fix (`code_v31`, `--hold-across-sentences`); the design used one post-timing row check (D8) instead of the decoder rules, but C applies the v5 timing rules again as filters (from v6f5, 2026-11-26; see "Current pipeline")

@@ -9,7 +9,7 @@ sources:
   - scripts/infer/infer_slurm_simultst.sh
   - ckpts/infinisst-omni/*/evaluation/*/en-zh/seg*/instances.log (delays arrays)
 created: 2026-09-11
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Why repetition survives the turn-end fix — the train/test horizon gap
@@ -19,7 +19,7 @@ adds sentence-boundary flags that shorten the targets. Both should have removed 
 repetition. Residual loops remain. Is the cause the synthesis data or the training?
 
 **Answer. Neither.** Both are clean, measured directly. What is left is a **horizon mismatch**:
-every training row is at most **30 decode steps over ≤28.8 s of audio**, while evaluation runs
+every training row is at most **30 turns over ≤28.8 s of audio**, while evaluation runs
 **88–1481 steps over 3.6–23.7 minutes**. The KV-cache trim at `infinisst_omni.py:362` fires at
 step 60 — a regime **no training row ever reached**.
 
@@ -65,7 +65,7 @@ Against that, Simul-tst-COMMON is 27 talks, median **7.9 min**, max **23.7 min**
 | | training | evaluation |
 |---|---|---|
 | audio per sequence | **≤ 28.8 s** (median 25.9 s) | **3.6 – 23.7 min** |
-| decode steps | **≤ 30** (p50 4, p90 15) | **88–371** @seg3840, **223–1481** @seg960 |
+| steps (training: turns; evaluation: decode steps) | **≤ 30** (p50 4, p90 15) | **88–371** @seg3840, **223–1481** @seg960 |
 | KV-cache trims seen | **0** (trim fires at step 60) | 1–24 per talk |
 
 Chunk duration is a second, independent mismatch. Training chunks are **~5.4 s** for
@@ -75,6 +75,13 @@ segment sizes of 960/1920/2880/3840 ms — the closest tested size is 1.4× smal
 on 1 and 2 (67 % of rows) rather than spread over 1–12. Whether `multiplier` is literally a count
 of 960 ms base chunks is **not verified**; if it is, only 4 of its 12 values correspond to a tested
 segment size.
+
+> **Correction (note 2026-12-20):** it is. The converter draws a per-row multiplier uniformly from 1–12 and cuts the clips
+> at `CHUNK_SAMPLES * multiplier` with `CHUNK_SAMPLES = 15360` (960 ms at 16 kHz)
+> (`archive/refactor_2026-09-13/scripts/train/convert2swift_consensus.py:20, 85-86`). So the "~5.4 s" above is an average over
+> rows whose chunk is 0.96–11.5 s, and about a third of the rows (4,278 of 12,500 in consensus_v5, 4,552 in even_mix, see
+> [[2026-09-even-mix-stall-profiling]], low-priority list) use exactly a tested size. "No tested segment size matches" in
+> implication 3 below is therefore too strong.
 
 ## Two repetition modes, and the fix only kills one
 
@@ -196,13 +203,15 @@ what matters is what a loop *costs*, which needs a per-talk computation.
 
 1. **Lengthening the training horizon is the structural fix.** Concatenating consecutive GigaSpeech
    segments into 60–120-step rows would let the model see at least one cache trim. Data-side, so
-   per [[shared-pipeline-fairness]] it is a mentor decision.
+   per the working rule (shared-pipeline fairness, no method-specific fixes to the shared train / infer / eval chain) it is a mentor decision.
 2. **A decode-time repetition circuit-breaker** covers what a loss weight cannot. Lives in
    `scripts/infer/`, shared with the baselines — also a mentor decision.
 3. **Chunk-size coverage is worth checking** before the next sweep: training chunks are ~5.4 s and
-   no tested segment size matches.
+   no tested segment size matches (corrected above: about a third of rows match).
+
+> **Outcomes (added 2026-12-20).** (1) Long rows were tried as data: H-long gave no gain, Usil-long about Usil quality, Usil-xl no gain over Usil-long ([[2026-12-long-rows]]); an inference-side cache-length test (60/30 vs 30/15 vs 16/8 chunks) found Gemma within noise except ACL at 16/8, recommendation keep 60/30 (`cache_ablation_20261214/REPORT_cache.md`, 2026-12-15). (2) The agent-side circuit-breaker was dropped (`concepts/idea-log.md` row 2026-09-06, which cites this page). (3) A fixed multiplier of 1 was tested: it ties or wins at 960 ms and loses at 2880 / 3840 ms ([[2026-10-even-mix-method-comparison]]); since 2026-10-09 training uses multiplier 1 and evaluation 960 ms only.
 
 ## Related
 - [[megatron-swift]], [[consensus-method-evolution]], [[consensus-timing]], [[simul-tst-common]],
-  [[acl-6060]], [[east]], [[infinisst-omni]], [[shared-pipeline-fairness]],
+  [[acl-6060]], [[east]], [[infinisst-omni]],
   [[comet-vs-bleu-ranking]], [[2026-09-ambiguity-fsetv2-40k]]

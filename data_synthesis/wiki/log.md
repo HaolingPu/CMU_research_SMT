@@ -203,7 +203,7 @@ Append-only. See [[WIKI.md]] for format.
 ## [2026-09-27] ingest | Talk-domain error analysis (XCOMET spans, latency, blind labels)
 - source: `/home/haolingp/slurm_runs/xcomet_error_analysis_20260927/` (results/, labels/, run_manifest.txt); TASER ACL 1920 result from Haoling (Hibiki matched 81.78 / word-align matched 81.21 / consensus 81.01, n.s.)
 - added: [[2026-09-talk-error-analysis]]; updated: [[data-quality-and-domain-transfer]] (latency factor)
-- key facts: consensus training targets lag +0.54 s vs word-align, +0.22 s vs Hibiki; its model is 450–730 ms slower on ACL and trails at equal latency by 0.01–0.017 XCOMET; per-sentence deltas correlate ~0.1 across chunk sizes (noise); English-term errors ~1/3 of ACL lost points, equal for all; blind labels: ~2/3 of major spans not real errors, real errors 36 / 35 / 28 of 120.
+- key facts: consensus training targets lag +0.54 s vs word-align, +0.22 s vs Hibiki; its model is 235–730 ms (mean ~420 ms) slower than word-align on ACL (corrected 2026-12-20) and trails at equal latency by 0.01–0.017 XCOMET; per-sentence deltas correlate ~0.1 across chunk sizes (noise); English-term errors ~1/3 of ACL lost points, equal for all; blind labels: ~2/3 of major spans not real errors, real errors 36 / 35 / 28 of 120.
 - contradictions: none; refines the (B) reading — on talks the tie also reflects latency and metric noise, not only domain.
 
 ## [2026-09-28] ingest | Even-mix model stall / English-collapse profiling
@@ -303,7 +303,7 @@ Append-only. See [[WIKI.md]] for format.
 
 ## [2026-10-10] update | v3 evals, slow release after the cue → H4, full H4 decode
 - updated: [[2026-10-ambiguity-sampler-v3]] (sections 7, 8, open items)
-- key facts: trained on the same R8 text, consensus ≈ Hibiki quality at half the latency (padded hard set .792 / 1.47 s vs .798 / 2.98 s), word-align fastest but guesses the ambiguous word (sense .392); late release came from the "still possible" check question and the ratio floor; H4 (decide check + no floor) cuts last-chunk-only rows 16 → 2 and LAAL 7.4 → 5.5 s; full 12.5k H4 decode launched 15:33; short eval sets get 2 s trailing silence
+- key facts: trained on the same R8 text, consensus ≈ Hibiki quality at half the latency (padded hard set .792 / 1.47 s vs .798 / 2.98 s), word-align fastest but guesses the ambiguous word (sense .392); late release came from the "still possible" check question and the ratio floor; H4 (decide check + no floor) cuts last-chunk-only rows 16 → 2 and LAAL 7.4 → 5.5 source words (unit corrected 2026-12-20; RUN_BOARD 3175); full 12.5k H4 decode launched 15:33; short eval sets get 2 s trailing silence
 
 ## [2026-10-15] ingest | Hibiki paper §3.2 (data synthesis), walkthrough
 - added: [[hibiki-contextual-alignment-walkthrough]]
@@ -481,3 +481,170 @@ Done after two cold-read tests (one repo-only, one that had to reach BABEL and r
 - repo: AGENTS.md got "Where things are: Mac, BABEL login node, BABEL compute node" (paths checked on BABEL 2026-12-13);
   its audio / latency rules now separate talks (2 s pad, LongYAAL) from sentence sets (5 s pad, speech-only YAAL).
 - not changed: the lag-0 vs lag-2 comparison and the talk p-value contradiction are already in [[2026-12-baselines-on-v6]].
+
+## [2026-12-16] ingest | Single-sentence pivot (status page)
+- new: [[2026-12-single-sentence-pivot]] (sources: TSC/REPORT_zh.md, ASSEMBLY_zh.md, DATA_PLAN_v2_zh.md, PLAN_20261215_after_meeting.md, phase1_20261216/DESIGN.md + PHASE0_RESULTS.md, long_rows_20261215/README.md, test_topup_20261216/README.md, RUN_BOARD)
+- updated: index.md; back-links in [[2026-12-long-rows]] and [[2026-12-data-composition-ablation]]
+- Haoling asked for it (2026-12-16 ~02:00) so Codex can check the progress; the hourly checks keep it current.
+- correction recorded: Siqi's long table is the same GigaSpeech XL audio as the v3 miner's pool (no new sentences by itself).
+- 06:40 update: BABEL maintenance 12/16 (offline all day, back 12/17); waiting jobs and the after-maintenance checks recorded on the page.
+- ~13:30 update: Delta checked (no inputs there, nothing moved); top-up Sonnet screen written and calibrated on v3's E set (93 % of v3's same-sentence items kept); ~14:30: review GO with changes applied, re-calibrated with pinned settings: 95 %.
+- ~13:28 update: second reader (Claude) on Codex's NoX cue audit (nox_cue_audit_20261216/claude_review/REVIEW.md): speech far 0/30 must wait to the labelled cue under both readers; loss is in the labels (cue late, other sense not live), not in ST timing; 5+ chunk waits only in synthetic far (7/30); proposed a labels-only minimal-change plan, nothing run.
+- 14:49 update: BABEL back after the maintenance, queue intact; phase-1 follow-ups done, Gemma running; draw 2 queued; scan part_a 48/157; ms1c_filter failed at its md5 gate (bare-hash file), fix under review.
+- 15:40 update: ms1c_filter resubmitted (11529876); phase-1 Gemma done; draw 2 half scored, SwapX hard failed on babel-p9-24 (relaunch next call); scan part_a 58/157.
+- 15:50 update: Sonnet screen on the NoX cue audit (136 agreed rows): fails in both draws (hard kept 54 / 52 of 68, 62 needed; not hard filtered 61 / 57, 55 needed). Causes in nox_cue_audit_20261216/claude_review/screen_check/FAILURE_ANALYSIS.md: the gloss pair is not the audits' question on 17 hard rows; Chinese judgement both ways. Fixes proposed, not applied.
+- 16:10 update: draw-2 SwapX hard relaunched (11529964/65, babel-p9-24 excluded); ms1c_filter stopped: 1,943 of 4,998 rows pass (< 2,500, timing rules fail 37.9 %), waits on Haoling; phase-1 draw 1 fetched and scored (PHASE1_RESULTS.md, being checked); scan part_a 66/157.
+- 16:47 update: no failures; draw 2 waits only on A's and B's hard sets (decoding); B's SwapX rows match the local rebuild (2,347 cross rows, same sha256); scan part_a 75/157; secondary_phase1.py fixed after review round 1 (D1 split into late / no full stop), round 2 running.
+- 17:33 update: no failures; both draw-2 hard inferences were preempted (A's restarted, B's queued), so the draw-2 diagnostic waits; scan part_a 83/157; PHASE1_RESULTS.md revision 2 built, its final check found 3 number errors and over-strong readings, being fixed.
+- 17:46 update: PHASE1_RESULTS.md revision 2 got its final-check fixes (3 number errors, ~14 over-strong readings; new reviewed-pending script extra_checks_phase1.py for T - U, the content split and s.3's D1 caveat). Results entry added to [[2026-12-single-sentence-pivot]] section 3; index line updated. Re-check of the fixes running (wf_cfdd2e08-a0c).
+- 18:40 update: no failures; A's draw-2 hard inference was preempted again, so A's and B's both wait in the preempt queue (the draw-2 diagnostic waits); scan part_a 90/157. PHASE1_RESULTS.md re-check (wf_cfdd2e08-a0c) done: 21 of 22 findings confirmed and applied (A - B +5.2 -> +5.1, noise limits in items, equality with U not shown, the D1 "against B" reading dropped, hard222 COMET-22 SD / CV computed by extra_checks_phase1.py); review of these changes running (wf_c27af9b1-12a).
+- 18:44 update: review of the re-check fixes (wf_c27af9b1-12a, code + document lenses with second readers, both GO with changes; no number wrong, the six hard222 COMET-22 values recomputed blind). The results entry in [[2026-12-single-sentence-pivot]] section 3 is replaced by the re-checked one (A - B exact-count +5.1, equality with U not shown, joined sentences "may add" to A's lateness against B and T alike, not stated as fact). The page's md5 line for build_table_phase1.py now notes its docstring-only change (572b5c38c897; edited 18:21, logged here).
+- 19:40 update: no failures; draw 2 scored (A, B hard sets done), the check script started the draw-2 `end_completion_diag.py` run (11531015); Phase 1 on hold (data audit first, `data_audit_20261216/`), so its draw-2 numbers are not written up; scan part_a 95/157.
+- 20:40 update: no failures; draw-2 diagnostic 11531015 done (Phase 1 on hold); scan part_a 96/157 (slow: preempt Priority; not moved to lilab, which serves the forked session's natural arm v6f5sGsil). Data audit: `data_audit_20261216/PLAN.md` (46 % of NoX hard by both readers; 80 % of synthetic rows open with a FORMS phrase); label correction with the unchanged Sonnet screen being built.
+- 21:40 update: no failures; scan part_a 99/157; natural-arm select done (forked session); the forked session runs v7 writer tests (draft + revised arms); Sonnet relabel screen of the 12,705 NoX rows running on the Mac (`data_audit_20261216/relabel/`).
+- 22:40 update: scan part_a 101/157; 6 detection tasks failed fast on babel-u9-24 / babel-x5-32 (driver resubmits; diagnosis + node exclusion in review); two forked-session lilab failures reported to it; relabel screen 167/255 batches.
+- 23:12 update: /data/user_data/haolingp at its 11 TB quota; all scan failures were EDQUOT (not bad nodes); part_a driver stopped and 8 tasks held (max 3/8 submissions spent); deletion decision pending Haoling.
+- 23:45 data audit: NoX relabel done with the unchanged Sonnet screen, 12,653 / 12,705 rows (`data_audit_20261216/relabel/nox_labels_v1.tsv`, $71.25): wait on 68 % of synthetic and 36 % of speech rows; 2,761 synthetic rows not called wait; template openers equally common among kept and not-kept rows (82 % / 81 %).
+- 23:52 update: no new failures; scan part_a paused (quota), 101/157; relabel done; deletion decision pending Haoling.
+- 12-17 00:50 update: NoX-Pad step 1 done (train-inference mismatch confirmed: a short last clip gets 2-10 audio tokens in training, 12 at inference); build job 11533215 (`nox_pad_20261217/`, Haoling + Codex plan); training waits for /data/user_data room. Natural arm v6f5sNsil keeps the old version (Usil timing, unpadded); in review.
+- 12-17 00:53 check: no new failures; NoX-Pad build passed its data checks on all 12,705 rows (9,908 padded), token check running; scan paused (quota).
+- 12-17 01:40 check: NoX-Pad built + token check passed (md5 093fe3a7); training waits for inodes (0 free); natural arm started (draw 11533527, driver 11533528); no new failures.
+- 12-17 02:40 check: cleanup v2 done (667 GB free); NoX-Pad training 11533915 + eval waiter 11533916 submitted; natural draw done (35,000 items), cut 11533564 failed before the cleanup ended, resubmit next check.
+- 12-17 03:40 check: NoX-Pad training running; natural cut failed on a df flag bug (fix in review); scan part_a resumed.
+- 12-17 04:40 check: NoX-Pad trained, evals launched; natural cut done (35,000 clips), MFA running; scan part_a 108/157.
+- 12-17 05:40 check: NoX-Pad evals all but tst done; natural select 26,000 rows, translation running; scan part_a 123/157.
+- 12-17 06:40 check: NoX-Pad waits on tst only; step-4 scripts copied, follow-ups held; natural translating; scan part_a 129/157.
+- 12-17 07:40 check: NoX-Pad evals all scored; step-4 follow-ups 11535428-34 submitted; natural translating; scan 129/157.
+- 12-17 08:05: NoXCp (wave wnoxc) started by the forked session after Haoling's OK; natural keeps the old version.
+- 12-17 08:40 check: natural translation complete; babel-w9-26 failed NoX-Pad Gemma jobs and 9 wnoxc timing tasks in 1 s (checking / reported).
+- 12-17 09:40 NoX-Pad draw 1: end-of-speech failures 34.6 % -> 7.6 %, Gemma +1.27; sense on GigaSpeech v3 -0.032 (guardrail fails); YAAL vs Usil +144/+201 ms on two sets.
+- 12-17 10:05 check: natural completion + pad installed; natural decode table done (25,999 rows); NoX-Pad RESULTS.md reviewed GO; scan driver successor to check.
+- 12-17 10:40 check: scan part_a driver died on babel-w9-26; exclude fix in review, restart next ssh. Natural waits behind wnoxc.
+- 12-17 11:40 check: scan part_a restarted (w9-26 excluded for driver, detection, merge); natural waits behind wnoxc; no new failures.
+- 12-17 12:40 check: scan part_a 145/157; wnoxc timing continues; natural waits; one 1-s failure on babel-w9-24 (watch).
+- 12-17 13:40 check: scan part_a 154/157; babel-x5-32 suspect (4 fast failures), wnoxc fork told; natural waits.
+- 12-17 14:40 check: scan part_a all 157 shards complete, merge done; part_b at the next check (cap 4). Natural waits behind wnoxc.
+- 12-17 ~14:45: Usil-Pad + baselines-pad approved by Haoling, queued after natural.
+- 12-17 15:40 check: scan part_a DONE (far 158 + far(7) 31, middle 641, near 4,468); part_b started (cap 4); Sonnet screen next.
+- 12-17 16:40 check: part_b running (4/1,382); Sonnet screen on part_a started (2,102 items); wnoxc slow, natural waits.
+- 12-17 17:20: Sonnet screen on part_a done; selected far 29 / middle 177 / near 60; far is short.
+## [2026-12-17] update | natural: no silence step, renamed v6f5sNatCp; wnoxc driver died on babel-w9-26, final_drive.sh excludes it
+## [2026-12-17] update | natural NatCp + final_drive.sh exclude installed on BABEL; wnoxc driver restarted
+## [2026-12-17] check | 17:43 PST: no failures; natural step 4 setup started, step 5 waits for wnoxc
+## [2026-12-17] check | 18:40 PST: no failures; wnat2 SETUP_OK; natural waits for wnoxc; part_b 15/1,382
+## [2026-12-17] check | 19:40 PST: nothing to repair; wnoxc 4 tasks running; natural waits; part_b 16/1,382
+## [2026-12-17] check | 20:40 PST: nothing to repair; wnoxc 126 done; natural waits; part_b 20/1,382
+## [2026-12-17] update | part_b queue_cap 4 -> 12 (Haoling)
+## [2026-12-17] check | 22:05 PST: nothing to repair; wnoxc cancels are by design; part_b cap 12 in effect; no Usil-Pad recorded
+## [2026-12-17] check | 22:40 PST: nothing to repair; wnoxc timing tasks all done, report pending; part_b 22/1,382
+## [2026-12-17] check | 23:40 PST: wnoxc FINAL_REPORT (12,705 timed); natural wnat2 final stage started; part_b 27/1,382
+## [2026-12-18] check | 00:40 PST: nothing to repair; NoXCp train pending; wnat2 detection 12/813; part_b 36/1,382
+## [2026-12-18] change | natural wnat2 queue cap 10 -> 20 (Haoling)
+## [2026-12-18] check | 01:40 PST: 24/24 preempt running slots; NoXCp training blocked by our own limit -> part_b pause planned
+## [2026-12-18] submit | NoX-Pad baselines (word-align, Hibiki; no silence + pad); part_b paused for NoXCp training
+## [2026-12-18] check | 02:40 PST: NoXCp training running; NoX-Pad baselines built; wnat2 detection 74/813
+## [2026-12-18] check | 03:40 PST: NoXCp training done; 6 NoXCp eval jobs failed on babel-w9-26, resubmitted; wnat2 detection 99/813
+## [2026-12-18] check | 04:40 PST: word-align baseline trained; w9-26 excluded in the eval launchers; NoXCp evals 5/7; wnat2 137/813
+## [2026-12-18] check | 05:40 PST: Hibiki baseline trained; babel-p5-16 excluded for wnat2; NoXCp evals 6/7; wnat2 176/813
+## [2026-12-18] check | 06:40 PST: nothing to repair; NoXCp 6/7; baselines 6/7 and 4/7; wnat2 208/813
+## [2026-12-18] check | 07:40 PST: NoXCp evals 7/7 (fork told); word-align 7/7, Hibiki 6/7; wnat2 237/813
+## [2026-12-18] check | 08:40 PST: baselines all scored, follow-ups (Gemma, YAAL, diag) submitted; wnat2 278/813
+## [2026-12-18] result | NoXCp: full stops on time (+12.9 points) and faster, but Gemma -1.75 vs NoX-Pad (guardrail fails)
+## [2026-12-18] check | 09:40 PST: Hibiki Gemma v3 resubmitted off babel-p5-24; other baseline follow-ups done; wnat2 320/813
+## [2026-12-18] result | NoX-Pad baselines: consensus-ST beats word-align everywhere; ~equal to Hibiki on sentence sets (Hibiki 1.3-2.4 s slower), best on all talks
+## [2026-12-18] check | 11:40 PST: nothing failed; wnat2 393/813; part_b stalled on priority; top-up step 2 prep started
+## [2026-12-18] top-up | part_a blind reading: 222 of 266 pass both readers (far 23, middle 123, near 50 provisional)
+## [2026-12-18] analysis | Usil / NoX-Pad / NoXCp recomputed on no-cross items (completion_retime_20261217/nocross_20261218): NoX-Pad = Usil in Gemma (-0.07), NoXCp -1.65 (bound -2.73)
+## [2026-12-18] test set | GigaSpeech cross-sentence set (166, speech only) built; all arms + baselines scored by class without cross items (nocross_20261218/RESULTS.md)
+## [2026-12-18] check | 12:40 PST: nothing failed; wnat2 detection 421/813; part_b 109/1,382 waiting
+## [2026-12-18] check | 13:40 PST: nothing to repair; wnat2 detection 459/813 (~38/h); part_b 109/1,382
+## [2026-12-18] data | v7w: second v7 writer run packaged for Wilson (30,151 requests, 40 shards); staged; message for Haoling to send
+## [2026-12-18] check | 14:40 PST: no repair (wnat2 TIMEOUT on x5-32, driver resubmits); wnat2 detection 499/813
+## [2026-12-18] check | 15:40 PST: no repair; wnat2 detection 536/813; pool speech screen (9,317 rows) running
+## [2026-12-18] check | 16:40 PST: no repair; wnat2 detection 578/813; pool screen 172/187
+## [2026-12-18] result | unused speech pool screened: 9,317 rows, wait 3,353 (near 2,840 / middle 400 / far 113); all hard speech 3,838 / 715 / 237
+## [2026-12-18] check | 17:40 PST: no repair; wnat2 detection 605/813; part_b 110/1,382
+## [2026-12-18] data | part_b detection split: Wilson's account takes shards 500-1381 (recipe pushed 23addd61); our driver's elsewhere rule installed
+## [2026-12-18] check | 18:40 PST: no repair; babel-n9-32 failed 3 more wnat2 detection tasks (diagnose next check); wnat2 detection 628/813
+## [2026-12-18] check | 19:40 PST: no new failure; babel-n9-32 confirmed bad (4/4 vLLM not healthy), exclude edit in review; wnat2 detection 668/813
+## [2026-12-18] check | 20:40 PST: babel-n9-32 and babel-x5-32 added to the wnat2 / part_b job files' exclude lists; wnat2 detection 708/813; wilsonz not started
+## [2026-12-18] build | mix A speech rows: 4,477 (near 2,000 hard; middle 715 hard + 893 not hard; far 237 hard + 632 not hard), review GO
+## [2026-12-18] check | 21:40 PST: no failure; wnat2 detection 741/813; part_b 112/1,382; wilsonz not started
+## [2026-12-18] page | v7 on the pipeline web page (v7_pipeline.html + index v7 section, yellow = new); review fixes 5 claims; version 1797660344-1163
+## [2026-12-18] check | 22:40 PST: no failure; wnat2 detection 771/813; part_b 112/1,382; wilsonz none
+## [2026-12-18] check | 23:40 PST: no repair; wnat2 detection 810/813, timing queued; part_b 115/1,382 (1 fail on p5-16, driver retries)
+## [2026-12-18] update | v7w writer + part_b 500-1381 move from Wilson to 雨林 (YULIN_PROMPT.md, review GO); cross-sentence Sonnet screen handed to its own session
+## [2026-12-19] update | night supervision: hourly check adds 雨林's v7w + part_b runs, 雨林's Sonnet pass (Slack DM), cross-sentence screen
+## [2026-12-19] check | 12-19 00:56 PST check: no repair; wnat2 timing 7/325; part_b 122/1,382; 雨林 v7w 24 running (34/40 shards started, 4,897 first halves), run B queued; tarball not yet; /data/user_data/haolingp 97 % full (374 GB free).
+## [2026-12-19] audit | Sonnet screen of all 9,498 cross-sentence rows: 4,663 wait (49 %), 4,030 true cross (synthesized 3,094 of 4,514, speech 936 of 4,984); $53.27; data_audit_20261216/cross_screen_20261219
+## [2026-12-19] check | 12-19 01:56 PST check: no repair; wnat2 timing 12/325; part_b 129/1,382; 雨林 v7w 14,129/30,151 first halves, run B 4/882; 雨林's tarball in place (2,241,896 B, 04:06 EST), fetch next check; cross screen verified (4,663 wait / 4,030 true cross).
+## [2026-12-19] check | 12-19 02:56 PST check: no repair; wnat2 timing 16/325; part_b 131/1,382; 雨林 v7w 23,252/30,151 first halves. 雨林's Sonnet pass fetched + scored: v7r wait 2,793/6,259, kept after naturalness 2,584 (near 1,463 / mid 684 / far 437) vs ~3,800 expected; old wait rows 382/7,374 BROKEN; v7r_post/README.md. Steps 5-6 wait for Haoling.
+## [2026-12-19] check | 12-19 03:56 PST check: no repair; our preempt tasks all wait on Priority (timing 17/325, part_b 131/1,382, no gain this hour; lilab excluded by fs_decode.sbatch, no normal QoS: nothing to move); 雨林 v7w 26,474/30,151 first halves, run B 4/882.
+## [2026-12-19] check | 12-19 04:56 PST check: no repair (2 never-started wnat2 timing tasks cancelled by the driver); wnat2 timing 22/325; part_b 131/1,382; 雨林 v7w 27,070/30,151 first halves, run B 4/882.
+## [2026-12-19] check | 12-19 05:56 PST check: repair: babel-w9-20 excluded from wnat2 timing/detection (3 tasks failed in 11-38 s, qwen38 launcher exited; exclude_w920_20261219.py, review GO; 9 pending arrays updated); wnat2 timing 28/325; part_b 131/1,382; 雨林 v7w 27,139/30,151 first halves, 3,445 judged; run B 4/882.
+## [2026-12-19] check | 12-19 06:56 PST check: no new failure, no repair; manifest correction appended (w9-20 per-task updates were no-ops); wnat2 timing 30/325; part_b 131/1,382; 雨林 v7w 20,479 judged, run B 4/882.
+## [2026-12-19] check | 12-19 07:56 PST check: no repair; wnat2 timing 35/325; part_b 131/1,382; 雨林 v7w 37,346 judged lines, run B 4/882.
+## [2026-12-19] check | 12-19 08:56 PST check: no repair; wnat2 timing stuck at 35/325 this hour (Priority; ~3.5 tasks/h since 02:56 PST); part_b 132/1,382; 雨林 v7w 5/40 shards finished, run B 5/882.
+## [2026-12-19] check | 12-19 09:56 PST check: no repair (1 preemption); wnat2 timing 38/325; part_b 135/1,382; 雨林 v7w 18/40 shards finished, run B 5/882.
+## [2026-12-19] check | 12-19 10:56 PST check: no repair; wnat2 timing 44/325; part_b 139/1,382; 雨林 v7w 33/40 shards finished, run B 10/882.
+## [2026-12-19] check | 12-19 11:50 PST check: no repair; wnat2 timing 55/325; part_b 145/1,382; 雨林 v7w 34/40 shards finished, run B 15/882.
+## [2026-12-19] decision | 12-19 ~12:10 PST Haoling: cross set = 4,030 true-cross waits (cross_set_v1_ids.txt); 633 own-sentence waits kept (hard) -> single-sentence pool after a sentence cut (not done); middle/far hard counts in mix_A README (3,409 / 1,735).
+## [2026-12-19] check | 12-19 11:57 PST check: no failure, no repair; wnat2 timing 55/325 (5 running); part_b 145; 雨林 v7w 34/40, run B 15/882.
+## [2026-12-19] decision | 12-19 ~12:05 PST Haoling: do not drop old not-hard synthesized rows yet; tagged old vs new in mix_A_20261218/synth_v1/synth_rows.tsv (review GO); no new writer run before v7w's screen.
+## [2026-12-19] update | 12-19 ~12:15 PST: data distribution (training + test, near/middle/far x synthesized/speech) in data_audit_20261216/DISTRIBUTION_20261219.md; main-system question: NoX-Pad (ties Usil, no 2 s silence) not NoXCp (Gemma -1.6); far short in training (hard 1,735) and test (GigaSpeech same-sentence far 85 vs 200).
+## [2026-12-19] update | 12-19 ~12:25 PST: DISTRIBUTION_20261219.md rewritten as a data inventory (Haoling: not per training set). Hard rows: speech 3,838 / 715 / 237, old synthesized 2,588 / 2,010 / 1,061 (not hard 1,241 / 1,049 / 749, 278 of them BROKEN), v7r 1,463 / 684 / 437; v7w ~+2,400 / 1,350 / 1,000 to come. New Qwen speech scan estimate from part_a (5,000 sentences -> 181 middle, 31 far, 35 GPU-h): 50k sentences ~350 GPU-h -> ~1,800 middle, ~310 far. Haoling considers asking Siqi to run one; part_b's surplus (~1,600 middle, ~270 far vs test need ~65 / ~115) could feed training if the test exclusion became per chosen item (her call).
+## [2026-12-19] decision | 12-19 ~12:40 PST Haoling: part_a / part_b screen-passing rows past the test quota (~100-200 per bucket) go to training (leak rule per chosen test item's recording); new 50k-sentence GigaSpeech speech scan for training middle / far, run by 思琦 (package data_audit_20261216/speech_scan_20261219/, recipe data/recipes/speech_scan_detect/; in review, not started)
+## [2026-12-19] check | 12:44 PST: no failure; wnat2 timing 63/325; part_b ours 155, 雨林 25/882; v7w 34/40; speech scan input build 11561845 pending; /data/user_data/haolingp 97 % full
+## [2026-12-19] update | 13:20 PST: speech scan input built (50,000 sentences, 12,531 recordings) and branch speech-scan-detect pushed; ready to send to 思琦. Haoling asks whether speech far must match near/middle; answered (weak 1+2 rows: own-chunk 101 = no wait; cross far 235 = real waits but cross is ablation-only)
+## [2026-12-19] decision | ~13:25 PST Haoling: "Accept fewer far": speech far stays smaller; no weak rows counted as far; cross rows stay ablation-only; far mostly synthesized
+## [2026-12-19] ingest | Progress since the 2026-12-15 meeting (Haoling: write everything since the meeting into the wiki)
+- added: [[2026-12-progress-since-1215-meeting]]
+- updated: [[2026-12-single-sentence-pivot]] (link at the top), [[2026-12-data-composition-ablation]] (link under Sources), index.md
+- contradictions: none found; numbers copied from the sources listed in the page's frontmatter
+## [2026-12-19] lint | fact check of [[2026-12-progress-since-1215-meeting]] (Sonnet agent, ~120 claims): 8 fixed (BROKEN 382 includes speech, word-align / Hibiki ranges per system, 15 writer examples, NoXCp 12,389 rows, wnat2 draw 20,000 + 15,000, screen 79-89 % over three draws, top-up includes some near)
+## [2026-12-19] check | 13:57 PST (16:57 EST): no repair (1 preemption, 4 driver cancels); wnat2 timing 92/325; part_b ours 191, 雨林 run B 50/882; v7w 36/40 shards finished, all 30,151 first halves; speech scan out/ empty (思琦 not started); /data 97 %
+## [2026-12-19] check | 14:57 PST (17:57 EST): no repair; wnat2 timing 124/325; part_b ours 228, 雨林 run B 74/882; v7w 36/40 finished (4 running); speech scan not started
+## [2026-12-19] check | 15:57 PST (18:57 EST): no repair; wnat2 timing 144/325; part_b ours 244, 雨林 run B 88/882; v7w 36/40 finished; speech scan not started
+## [2026-12-19] check | 16:57 PST (19:57 EST): no repair; wnat2 timing 170/325; part_b ours 261, 雨林 run B 103/882; v7w 38/40 finished; speech scan not started
+## [2026-12-19] check | 17:57 PST (20:57 EST): nothing failed; wnat2 timing 202/325; part_b ours 280, 雨林 run B 121/882; v7w 38/40 finished; speech scan not started
+## [2026-12-19] check | 18:57 PST (21:57 EST): 雨林's v7w writer COMPLETE (30,151/30,151 first halves, 0 aborted, 254 GPU-h, writer 883f725d = v7c); step 6 (items, filters, Sonnet screen) waits for Haoling. Ours: nothing failed; wnat2 timing 228/325; part_b ours 300, 雨林 run B 139/882; speech scan not started
+## [2026-12-19] check | 19:57 PST (22:57 EST): repair: babel-p5-16 (7 part_b detection failures in 13-14 s) appended to part_b fs_detect.sbatch --exclude (+ job_files.sha256, backup, pending task ExcNodeList); wnat2 timing 254/325; part_b ours 318, 雨林 run B 153/882; speech scan not started
+## [2026-12-19] check | 20:57 PST (23:57 EST): no repair (1 wnat2 timing TIMEOUT on x5-20, driver resubmits); p5-16 log = vLLM not healthy; wnat2 timing 296/325; part_b ours 340, 雨林 run B 165/882; speech scan not started
+## [2026-12-19] update | v7w step 6 started (Haoling: Sonnet pass on Haoling's login): items 14,037, same sentence 11,690 (near 5,671 / mid 3,383 / far 2,636), gates as v7r, 234 + 293 batches running; v7r.26 / v7r.35 note from 雨林 = already rerun 12-19
+## [2026-12-19] check | 21:59 PST (00:59 EST): wnat2 timing done, natural chain at word-align (11566833); no repair; part_b ours 364, 雨林 run B 185/882; v7w Sonnet pass started (screen 1/234, natural 7/293); kept_v7w.py review GO
+## [2026-12-19] check | 22:57 PST (01:57 EST): natural filter 11567389 stopped by design: only 7,444 long rows pass (8,000 per kind; 15,789 in all, short 8,345); wnat3 top-up vs train on what passes waits for Haoling; v7w naturalness 293/293, screen 60/234 (v7w.40/.41 to rerun); part_b ours 395, 雨林 201/882
+## [2026-12-19] decision | Haoling: training sets ~12,000 rows; natural arm 6,000 long + 6,000 short (no wnat3), word-align + Hibiki on the same rows; main and downstream sets ~12,000 too
+## [2026-12-19] decision | Haoling: v7r + v7w kept rows go downstream tonight (translation -> timing); timing recipe NoXCp (sentence-end completion)
+## [2026-12-20] check | 02:59 EST: no failures; natural 12k training pending; wv7r translating; part_b 404 + 212; v7w screen 128/234
+## [2026-12-20] check | 03:56 EST: natural 12k training running, both baselines submitted; wv7r translated, must-guess submitted; v7w screen 191/234
+## [2026-12-20] result | v7w Sonnet pass: 6,570 kept rows (near 3,276 / mid 1,864 / far 1,430), $86 total; wave wv7w set up
+## [2026-12-20] check | 04:56 EST: natural 12k training done, evals running; wv7r TTS synthesized; wv7w translating; part_b 435 + 231
+## [2026-12-20] check | 05:56 EST: NatCp evals all but tst done; wv7r final setup; wv7w translated, must-guess; part_b 454 + 247
+## [2026-12-20] run | 06:24 EST: wv7r timing (NoXCp) started; NatCp Gemma + YAAL submitted; wv7w must-guess 4,395 -> B2
+## [2026-12-20] check | 06:56 EST: only preemptions; NatCp follow-ups ended; word-align training running; wv7r detection 9/36; wv7w TTS queued
+## [2026-12-20] result | NatCp (natural 12k) first Gemma: lower on hard/control at ~200-400 ms lower YAAL; Simul-tst +0.57 over Usil; baselines pending
+## [2026-12-20] check | 07:56 EST: wv7w TTS shards 7-8 failed on babel-p5-16 (/tmp full), repair in review; NatCp word-align trained, evals running
+## [2026-12-20] repair | 08:29 EST: wv7w TTS shards 7-8 resubmitted (11571284) + MFA 11571285 + merge 11571286
+## [2026-12-20] check | 08:56 EST: only preemptions; wv7r timing running (0/15 done); wv7w TTS repair jobs ended; NatCp word-align evals running
+## [2026-12-20] run | 09:26 EST: wv7w merged 2,692 rows (near 1,330 / mid 984 / far 378); wave table 11571936; wv7r timing 9/15
+## [2026-12-20] check | 09:56 EST: wv7r timing 15/15 done; wv7w setup; NatCp word-align evals done, Gemma follow-ups in review
+## [2026-12-20] run | 10:14 EST: NatCp word-align Gemma + YAAL submitted (report_natcpB); wv7r report job; wv7w SETUP_OK, go after wv7r's driver
+## [2026-12-20] check | 10:56 EST: wv7r fully timed (1,136/1,136); wv7w detection + timing started (driver 11572712); word-align Gemma v3 done
+## [2026-12-20] check | 11:56 EST: no failures; wv7w detection 17/85; word-align Gemma ended (check on fetch); Hibiki training pending
+## [2026-12-20] result | 12:26 EST: natural arm word-align Gemma: consensus-ST +6.8 on hard222 (single+same), +3.6 to +5.2 elsewhere, talks +4.5 to +5.7; WA 230-425 ms faster
+## [2026-12-20] check | 12:56 EST: 3 part_b detect tasks failed on babel-o9-28 (driver resubmits); wv7w detection 39/85; Hibiki pending
+## [2026-12-20] audit | single test items: 176 hard / 26 weak / 16 not hard; NatCp 38 % vs 52-59 % right on hard, equal on easy
+## [2026-12-20] check | 13:56 EST: babel-o9-28 vLLM not healthy (part_b retried); wv7w detection 62/85; Hibiki pending
+## [2026-12-20] decision | clean 222 hard subset: 176 headline items kept, 42 weak / not-hard removed (id list; files unchanged)
+## [2026-12-20] check | 14:56 EST: hard176_cells failed (item-score glob), fixed to run per system; part_b 1 preemption; wv7w detection 79/85; Hibiki pending
+## [2026-12-20] decision | gap-2 main set: near gap 1 + cue before 2.88 s leave training, v7 middle/far join; test near = gap 2 with cue after 2.88 s
+## [2026-12-20] result | near gap-2 test top-up: screen 711 -> 265 pass; 170 read blind, 115 ok for both (85 gap 2 for both)
+## [2026-12-20] check | 15:27 EST: no failures; census, page rerun, v7 word-align submitted; wv7w timing queued (0/34)
+## [2026-12-20] decision | consensus first: the gap-2 arm trains consensus ST only; its word-align / Hibiki wait for a /data cleanup (Haoling)
+## [2026-12-20] lint | wiki audit: ~290 issues fixed on ~90 pages (272 audit rows + 9 mechanical + 20 from two review passes)
+- audit: 10 Sonnet readers against a dated facts sheet (`wiki_audit_20261220/`, Mac only, gitignored): REPORT.md, findings_G1..G10.md (each ends with a fix status), FIX_RULES.md
+- current state: index.md gets a "Current state (2026-12-20)" block; the pivot and progress pages get one too; one wording on every page for the main system (Usil tentative, NoX-Pad open, NoXCp recipe for new rows, gap-2 set), the test rules (single + same-sentence, 218 / 176) and de/ja (cancelled 12-18)
+- updated hubs: idea-log (rows 12-14 to 12-20), timing-pipeline (completion-off consequence, 12-17 recipe, new waves), test-sets rules (headline items, 176 subset, gap-2 near rule), long-rows (Usil-xl result, cache ablation), german-v6 (12-14 report, cancelled), babel-cluster (QoS, quota, VPN)
+- numbers corrected: fsetv2 latency cells were LongLAAL under a LongYAAL label; sampler-v3 LAAL is in source words; v3c ranking; translator-control +0.6…+0.8; word-align matched +2.7…+4.8; EAST teacher +1.5…+3.1; data-quality 235–730 ms; 29.0–46.5 % of sentence ends; NoXCp vs NoX-Pad −1.59 without cross items; Qwen3.5-122B dropped 2026-07-19
+- old pages: dated outcome / superseded notes (history kept); frontmatter added to six September pages; four pages added to the index; broken links fixed (`shared-pipeline-fairness` → plain text, `synthesis-bleu-not-predictive` → [[comet-vs-bleu-ranking]])
+- left open: values only on BABEL (e.g. Hibiki 3326 vs 3430, control MetricX 1.97 vs 1.98) are flagged in place, not changed; no page merged or deleted

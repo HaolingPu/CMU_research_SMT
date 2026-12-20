@@ -6,14 +6,14 @@ sources:
   - ../codes/gigaspeech/east/pipeline.sh
   - ../codes/gigaspeech/salami/pipeline.sh
 created: 2026-06-01
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Synthesis Pipeline
 
-> **Note (2026-12-13).** This page describes the older EAST / SALAMI / future pipeline over a GigaSpeech manifest.
-> The hard-ambiguity data used now (v6, version C) is built by a different pipeline: LLM-written and mined sentences,
-> translation, review, timing and filters. See [[ambiguity-data-synthesis]].
+> **Note (2026-12-13, updated 2026-12-20).** This page describes the older EAST / SALAMI / future pipeline over a GigaSpeech manifest.
+> The hard-ambiguity data used now (v6, version C, and the December arms) is built by a different pipeline: LLM-written and mined sentences,
+> translation, review, timing and filters. See [[ambiguity-data-synthesis]] and [[timing-pipeline]].
 
 The end-to-end offline data-synthesis pipeline that turns a [[gigaspeech]] manifest into
 streaming simultaneous-translation training data. Shared shape across [[east]], [[salami]], and
@@ -38,8 +38,8 @@ The committed token chunks rest on a ~960ms grid (15360 samples @ 16kHz); see
 - [[east]]: English-only, no `fix_llm_raw`.
 - [[salami]]: adds `fix_llm_raw` (`--sync_zh_punct`) + salami→offline mapping + `--allow-one-word`.
 - Future methods ([[future-sampling]], [[consensus-timing]]) replace stage 1's segmentation
-  with online READ/WRITE decisions; current prod variant: [[ambiguity-future-set]]
-  ([[2026-09-ambiguity-fsetv2-40k]]). Before SEGALE, verify exactly 40,000 unique utt_ids and,
+  with online READ/WRITE decisions; the 2026-09 prod variant (not the current one, see the note at the top):
+  [[ambiguity-future-set]] ([[2026-09-ambiguity-fsetv2-40k]]). Before SEGALE, verify exactly 40,000 unique utt_ids and,
   if task dirs overlap, build the one-JSON-per-utt symlink view with
   `future_sampling/external_runner/dedupe_decode_root.py`; resubmit the post-timing chain with
   `scripts/resubmit_ambiguity_40k_post.sh` (SEGALE → QE → filter → convert → train → eval on

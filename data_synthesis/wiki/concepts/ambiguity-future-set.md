@@ -7,10 +7,12 @@ sources:
   - ../codes/gigaspeech/future_sampling/consensus_decoding_token_id_level_instruct.py
   - ../codes/gigaspeech/future_sampling/scripts/qwen38/serve_qwen38_gemma_colocated.sh
 created: 2026-09-05
-updated: 2026-11-04
+updated: 2026-12-20
 ---
 
 # Ambiguity Future Set
+
+> **Superseded (note 2026-12-20):** this is the 2026-09 sampler (Gemma-4-E2B-it + Qwen3.8-27B, 20 futures each). Design v3 (2026-10-10) replaced it and became the standard timing step: Qwen3.8 only, up to 6 natural futures plus up to 2 targeted futures per reading of each listed ambiguous word, voted against the true continuation (rho 0.05 natural / 0.2 targeted, epsilon 0.02, at least 4 futures, else READ); Gemma-4-E2B is started but never called. Current description: [[timing-pipeline]] ("Settings actually in effect"), [[consensus-timing]], [[2026-10-ambiguity-sampler-v3]].
 
 Successor to the 5-axis sampler in [[consensus-timing]] / [[future-sampling]]. Instead of
 five hand-written narrative axes, one generic prompt (`future_set_v2_two_groups`) asks an

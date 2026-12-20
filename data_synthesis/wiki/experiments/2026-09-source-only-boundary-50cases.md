@@ -1,4 +1,18 @@
+---
+title: Source-only sentence-boundary pilot, 50 cases (synthesis only)
+type: experiment
+tags: [synthesis, consensus, sentence-boundary, pilot, v4]
+sources:
+  - ../outputs/trajectory_reviews/archives/source-only-sentence-boundary-50cases-20260907-023037/pilot_summary.json
+  - ../outputs/trajectory_reviews/archives/source-only-sentence-boundary-50cases-20260907-023037/case_comparison.csv
+  - ../codes/gigaspeech/future_sampling/sentence_boundary_helpers.py
+created: 2026-09-07
+updated: 2026-12-20
+---
+
 # Source-only sentence-boundary pilot: 50 cases
+
+> **Outcome (added 2026-12-20):** the boundary flags tested here (source-only sampler context, sentence anchor, sentence-end completion with matched punctuation) shipped in the v4 35k run and recovered COMET at all four latencies ([[consensus-method-evolution]], Change 2); the prompt change followed in [[2026-09-suffix-icl-v3-50cases]]. "No 40K follow-up is authorized here" below is the 2026-09-07 scope. The three-hour monitor and the repair job chain below (10340823_2, 10344232, ...) are the state at the time; launcher 10344232 was replaced by 10345373 ([[2026-09-east-qwen36-teacher-results]]). Predecessor: [[2026-09-boundary-pilot-three-cases]].
 
 ## Scope and status
 
@@ -87,7 +101,7 @@ All raw boundary deltas and corrections are stored in `boundary_audit` and logs.
 
 ## Reliability and verification
 
-The earlier three-case job `10335059` remains preserved and incomplete (7/15
+The earlier three-case job `10335059` ([[2026-09-boundary-pilot-three-cases]], the Predecessor of this pilot) remains preserved and incomplete (7/15
 verified outputs). This new run does not overwrite it or trust its DONE markers.
 
 The harness now exits on TERM/INT and failed timing pipelines. It validates

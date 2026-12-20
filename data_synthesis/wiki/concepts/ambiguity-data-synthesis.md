@@ -12,10 +12,21 @@ sources:
   - ../../de_usil_plan_20261210/notes_zh_recipe.md
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Ambiguity data synthesis pipeline (v6, as run)
+
+> **Since 2026-12-15 (note 2026-12-20).** This page is the pipeline as it ran up to version C and the December arms. Changes
+> after the 2026-12-15 meeting are on [[2026-12-progress-since-1215-meeting]] (sections 2-4) and
+> [[2026-12-single-sentence-pivot]]: single-sentence main data (cross-sentence rows out of the main set, kept as an ablation),
+> the Sonnet "is it really hard" screen on every row source, the v7 synthesized writer (waves `wv7r`, `wv7w`), the natural
+> arm, and the timing recipe NoXCp (completion on, last clip padded to 960 ms; [[timing-pipeline]], "Since 2026-12-17").
+> Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has been the open alternative since
+> 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on,
+> last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`,
+> tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows. The `--hold-across-sentences` timing of
+> section 9 is the one every v6 arm up to 2026-12-16 used.
 
 The whole data side of the hard lexical-ambiguity set, end to end, as it ran for Chinese (zh) from 2026-11-18 to the
 release chosen on 2026-11-30: **version C** (`zh_f5sC`, 12,000 rows). How C was chosen, the arms and every decision:
@@ -205,7 +216,9 @@ The English half is shared (lexicon, writer, judge, settle cue, TTS, MFA, merge 
 translation and must-guess take the language (`deja/langs_v6.py`; German references whitespace-normalised); B2 uses a German
 copy of the prompt; rows with a zh clip reuse it; detection and SX timing need the `code_v31` German patch and
 `--target-lang`; D8 compares after whitespace normalisation. German had 37,668 rows after the merge; the zh-only later steps
-(far top-up, near speech, Qwen row check, near read) never ran for it (notes_zh_recipe §7). Now: [[2026-12-german-v6]].
+(far top-up, near speech, Qwen row check, near read) never ran for it (notes_zh_recipe §7). History: [[2026-12-german-v6]].
+German and Japanese jobs were held 2026-12-15 and cancelled 2026-12-18 12:16 PST; they restart only with new submissions after
+the zh direction is fixed, and only on Haoling's word.
 
 ## Known issues (`archive/pipeline_bug_hunt_20261202/FINDINGS.md`, 2026-12-02; none changes the frozen C rows)
 W1: the writer check still has the "under 18 words" and "cue ≥ 2 words after" rules dropped on 2026-11-10 (lost yield

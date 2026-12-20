@@ -3,13 +3,15 @@ title: LLM-as-a-judge (WMT25 setup) for the consensus-vs-Hibiki adequacy tie
 type: concept
 tags: [eval, llm-judge, gemini, wmt25, adequacy]
 sources:
-  - scripts/analysis/llm_judge/ (judge.py, README.md, data/, scores/)
+  - scripts/analysis/llm_judge/ (judge.py, README.md, data/, scores/) (archived: tag archive/mac-feature-home-checkout-20261212; removed from main 2026-12-12)
   - Lavie et al. 2025, "Findings of the WMT25 Shared Task on Automated Translation Evaluation Systems", ACL Anthology 2025.wmt-1.24 (section 4.1.3, Appendix A, Table 4, section 4.4.2)
 created: 2026-09-23
-updated: 2026-11-18
+updated: 2026-12-20
 ---
 
 # LLM-as-a-judge (WMT25 setup)
+
+> **Superseded as the main judge (note 2026-12-20):** the judge that leads every results table since 2026-12-08 is Gemma 4 31B-IT, the WMT26 GEMBA-ESA prompt, reference-based, no reasoning (0-100; first run 2026-10-27). It is described in [[2026-10-retrain-results-notes]] (section "Gemma 4 judge on the hard sets") and its use in tables in [[2026-11-test-sets-and-eval-rules]]. The Gemini 2.5 Pro run below was a one-off ACL 1920 ms check in September 2026 and is kept as history.
 
 **Why.** The claim "consensus matches the best baseline on meaning" rests on XCOMET alone
 ([[2026-09-bleu-xcomet-gap-analysis]]). An independent judge that never sees the reference and was not used to filter
@@ -46,8 +48,8 @@ answer with only a whole number; then the source segment and the translation.
 - **Consensus v5 w0.2, ACL 1920 ms (done):** 449 / 468 scored, **mean 79.8, median 96**; 60 % of sentences ≥ 90,
   19 % < 50; 19 empty provider errors never retried. Score-0 cases include sentences whose resegmented hypothesis is
   empty.
-- **Hibiki-Qwen3.6 (unmatched, stopped at 362 / 468 on Haoling's call, 2026-09-24)**: waiting for the Hibiki rebuilt on
-  the consensus utterances ([[2026-09-hibiki-qwen36-matched]]) instead. Partial paired result on 244 sentences:
+- **Hibiki-Qwen3.6 (unmatched, stopped at 362 / 468 on Haoling's call, 2026-09-24)**: replaced by the Hibiki rebuilt on
+  the consensus utterances ([[2026-09-hibiki-qwen36-matched]]; its result is the "Hibiki matched" bullet below). Partial paired result on 244 sentences:
   consensus − Hibiki-Qwen3.6 = **+0.81, permutation p 0.64** (98 better / 77 tie / 69 worse) → no difference.
   Report `scores/report_consensus_vs_hibiki_qwen36.acl_6060.seg1920.txt`.
 - **Word-align matched (done 2026-09-24):** 465 / 468 scored, mean 80.1, median 98, $9.90. Paired on 446 sentences:
@@ -60,7 +62,7 @@ answer with only a whole number; then the source segment and the translation.
 - Budget: the OpenRouter key has its own total-spend limit, separate from the account balance (a 403 "Key limit
   exceeded (total limit)" stopped the first Hibiki run at $15); raised by Haoling to $20, then $35. Check it free with
   `GET https://openrouter.ai/api/v1/key` (`limit`, `limit_remaining`, `usage`).
-- Scope beyond ACL 1920 undecided: the other 3 chunk sizes ≈ $30 per system at defaults.
+- Scope beyond ACL 1920 was never extended (the other 3 chunk sizes ≈ $30 per system at defaults); the Gemma 4 judge took over from 2026-10-27 (banner above).
 - Recommended design beyond the paper's (not run): a pairwise A/B/tie prompt, both orders, a validation pair with a known
   gap, a second judge family on a subset.
 - Rejected: routing through a subscription coding agent (Codex) — not reproducible, harness contaminates the prompt,

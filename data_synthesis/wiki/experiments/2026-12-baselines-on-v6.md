@@ -13,9 +13,11 @@ sources:
   - ../../ablation_composition_20261206/report_UsilB/ (UsilB_report.md, Usillag0_report.md, LAG0_SAME_LATENCY_RULE.md)
   - ../../ablation_composition_20261206/report_UsilES/UsilES_report.md
   - ../../hard_set_v6_design_20261117/DESIGN.md
+  - ../../nox_pad_20261217/baselines_20261218/report_noxpadB/RESULTS.md
+  - ../../natural_arm_20261217/report_natcp/quick_gemma_natcp_print.txt
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Baselines trained on the v6 rows (version C and Usil) against consensus-ST
@@ -31,13 +33,37 @@ comparison the baselines train on the same rows as our method; only the targets 
   hard-222, where consensus-ST wins (+8.37).
 - No report allows an overall same-latency claim (needs 5 counted wins; the most any pair reached is 2, C against lag 0).
 
+> **Later baselines (note 2026-12-20).** This page covers baselines on C's and Usil's rows (2026-11-28 to 12-12). Two newer
+> sets are not in it:
+> - **NoX-Pad rows** (12,705 non-cross-sentence Usil rows, no silence, last clip zero-padded to 960 ms; 2026-12-18,
+>   `nox_pad_20261217/baselines_20261218/report_noxpadB/RESULTS.md`): consensus-ST is clearly better than word-align (Gemma
+>   +12.02 / +7.38 / +6.00 / +6.86 on hard-222 / control / GigaSpeech v3 mn / far, Holm-clear; word-align 308-820 ms faster); equal to
+>   Hibiki on most sets (Hibiki 1.3-2.4 s slower, a lower bound); talks: consensus-ST highest Gemma on all three. That file's own note:
+>   its GigaSpeech and pooled numbers include cross-sentence items; the no-cross version is
+>   `completion_retime_20261217/nocross_20261218/RESULTS.md`.
+> - **NatCp rows** (natural arm, 12,000 rows = 6,000 long + 6,000 short natural rows, timing recipe NoXCp; 2026-12-20,
+>   `natural_arm_20261217/report_natcp/quick_gemma_natcp_print.txt`): NatCp consensus-ST beats its own word-align on every set,
+>   single + same-sentence items only: Gemma hard-222 70.60 vs 63.77 (+6.83), control +3.92, GigaSpeech v3 mn +3.59, far +5.21,
+>   talks +4.92 / +4.47 / +5.69 (ACL / Simul-tst / RealSI); word-align is 231-425 ms faster in speech-only YAAL. **Hibiki on NatCp's
+>   rows is still pending** (training not finished on 2026-12-20).
+> Every baseline on this page was timed with `--hold-across-sentences` (sentence-end completion OFF) and, on Usil rows, with the
+> 2 s silence rule; NoX-Pad / NatCp baselines have no silence and a padded last clip.
+> **Main system (note 2026-12-20):** Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has been the open alternative since
+> 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on,
+> last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`,
+> tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows.
+> **Test rules (note 2026-12-20):** Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items,
+> control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20
+> the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard
+> items removed by id; item files unchanged). The tables on this page are older: all 222 items, cross-sentence items included.
+
 ## Systems and recipes
 
 - **consensus-ST**: our method; consensus timing ([[consensus-timing]]) decides after which chunk each reference piece is written.
 - **Version C**: the v6 hard-ambiguity training set chosen 2026-11-30, 12,000 rows (10,716 synthesized + 1,284 real speech;
   [[2026-12-v6-results-notes]], [[2026-11-hard-set-v6-pipeline]]).
-- **Usil**: the best data-composition arm and the base of every later run (trained 2026-12-09; whether it is the paper's
-  main system is Haoling's call, open on 2026-12-13). It has 18,000 rows: arm S's 12,000 synthesized rows plus arm H's 6,000
+- **Usil**: the best data-composition arm and the base of the later runs (trained 2026-12-09; main system: Usil, tentatively,
+  Haoling 2026-12-14; see the note at the top). It has 18,000 rows: arm S's 12,000 synthesized rows plus arm H's 6,000
   GigaSpeech speech rows. Every row ends with 2 silent 960 ms chunks; in 30 % of the rows the last speech target moves into the
   first silent chunk (`ablation_composition_20261206/report_Usil/Usil_report.md`).
 
