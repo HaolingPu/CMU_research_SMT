@@ -648,3 +648,93 @@ Done after two cold-read tests (one repo-only, one that had to reach BABEL and r
 - numbers corrected: fsetv2 latency cells were LongLAAL under a LongYAAL label; sampler-v3 LAAL is in source words; v3c ranking; translator-control +0.6…+0.8; word-align matched +2.7…+4.8; EAST teacher +1.5…+3.1; data-quality 235–730 ms; 29.0–46.5 % of sentence ends; NoXCp vs NoX-Pad −1.59 without cross items; Qwen3.5-122B dropped 2026-07-19
 - old pages: dated outcome / superseded notes (history kept); frontmatter added to six September pages; four pages added to the index; broken links fixed (`shared-pipeline-fairness` → plain text, `synthesis-bleu-not-predictive` → [[comet-vs-bleu-ranking]])
 - left open: values only on BABEL (e.g. Hibiki 3326 vs 3430, control MetricX 1.97 vs 1.98) are flagged in place, not changed; no page merged or deleted
+## [2026-12-20] result | gap-2 set census: 12,536 rows (near 3,195 gap 2 / middle 5,578 / far 3,763); screen-hard 7,918 (63 %), NoXCp part 57 %, v7 all hard
+## [2026-12-20] result | results page: Hard set on the 176-item subset (live 1797800321-fb1a); Usil consensus vs word-align 75.45 vs 62.94 Gemma
+## [2026-12-20] decision | gap-2 set = hard rows only (at most 7,918; real speech 1,006 = 13 %); adding untimed pool hard speech asked
+## [2026-12-20] plan | training mix targets (all hard, synthesized 2/3 : speech 1/3, far / middle first) -> ~8,100 rows with the pool's speech timed; test cut plan (v3: ambiguous sentence only, 22.7 words vs training 22.3)
+## [2026-12-20] fix | length census review: training 24.3 words on whole rows (not 22.3); test cut now B = ambiguous sentence + next one when <= 30 words (25.6) recommended, A = ambiguous only (22.7); references 383 of 401 auto, 18 by hand; SYN0079003383_0 cross-sentence
+## [2026-12-20] check | 16:57 EST: no failures since 15:51; wv7w timing 24 of 34 tasks (was 2; the gap-2 builder waits for it); wv7r final stage done (1,136 rows timed, 17.6 GPU-h); NatCp Hibiki training 11568369 running since ~16:37; part_b detection 821 of 1,382 shards (yulinx run B 442 of 882); speech scan for 思琦 not started; nothing repaired
+## [2026-12-20] decision | pool speech timing approved (wave wpool, 1,584 hard rows the gap-2 rule keeps; 2 : 1 mix ~7,770 rows); test cut B approved (v3 same-sentence items, 25.6 words)
+## [2026-12-20] decision | training keeps early-cue near gap-2 rows (Haoling ~14:20 PST; test keeps the 2.88 s rule); wave wpool 1,942 rows; 2 : 1 mix ~9,200 rows (~12,400 with part_b)
+## [2026-12-20] check | 17:25 EST: wave wpool submitted (11577003 / 11577004); test cut B staged, submit at 17:56 (env check path fixed); wv7w 28/34; NatCp Hibiki requeued
+## [2026-12-20] decision | train v6f5sG2Cp on ~9,200 rows once wpool is timed (Haoling ~14:40 PST); part_b cap 24, wpool cap 12 (24 GPUs)
+## [2026-12-20] check | 17:56 EST: wv7w timing done, wpool next; test cut B job 11577736; part_b cap 24 but nice 2000 keeps it at the queue's bottom (nice 100 planned, draft for 雨林); NatCp Hibiki evals running
+## [2026-12-20] check | 18:28 EST: test cut B built (mn 317 / far 84, words 25.1 / 27.4); wpool timing started; part_b nice 100 + cap 8 during the timing; Hibiki NatCp exported
+## [2026-12-20] check | 18:56 EST: wpool timing 1 of 12 running (2-GPU slots scarce); NatCp Hibiki training complete (iter 506), evals mostly scored; builder inputs checked, review running
+## [2026-12-20] check | 19:56 EST: no failures; wpool timing 9 of 25; gap-2 builder staged; cut-B evals staged, checks passed, setup stopped on make_eval_v3.py's 19-system assert (fix make_eval_cutB.py in review); NatCp Hibiki tst/hard still running
+## [2026-12-20] run | 20:27 EST: cut-B evals set up (make_eval_cutB.py fix): smoke 11579644/45, waiters cutB_launch 11579646 + cutB_followups 11579647 (afterok), own cap 6; NatCp Hibiki ACL/RealSI evals skipped as already scored (to verify)
+## [2026-12-20] check | 20:56 EST: wpool timing done (FINAL_REPORT 20:52); g2cp_build 11579915 submitted; cut-B smoke tests passed, v6f5sC done, v6f5sS running; NatCp Hibiki ACL/RealSI scores written by preempted attempts (sizes match word-align)
+## [2026-12-20] run | 21:27 EST: v6f5sG2Cp built (6,538 rows; pool 820 of 1,942 passed; near 14 %), training 11580176 + eval waiter 11580177 submitted; NatCp Hibiki evals all done (ACL XCOMET 0.801 at +1.2 s LongYAAL vs word-align)
+## [2026-12-20] check | 21:56 EST: pool 820 of 1,942 pass (S's late-timing rule 437, ST silence 83, empty list 63); new rows' last-chunk share .289 (v6 C .324); G2Cp training pending (Priority); cut-B eval cap 10; NatCp Hibiki Gemma + YAAL submitted
+## [2026-12-20] check | 22:56 EST: G2Cp training running (256 it, ~16 min); part_b cap 24, cut-B eval cap 30; NatCp Hibiki Gemma + YAAL done; cut-B Gemma v6f5sH TIMEOUT (rerun next ssh)
+## [2026-12-20] check | 23:27 EST extra ssh: G2Cp trained (23:17) + evals launched; G2Cp = cut B's 17th system (launch and waiter restart retry next check); v6f5sH Gemma rerun; natural Hibiki +2.6..+6.9 Gemma over NatCp on sentence sets at +1.5..2.2 s; srun stdin bug fixed
+## [2026-12-20] check | 23:56 EST: G2Cp launched on cut B (eval_cap 33), followups waiter on 17; G2Cp ACL + RealSI scored, rest running; G2Cp Gemma follow-ups in review
+## [2026-12-21] check | 00:56 EST: G2Cp evals scored except tst; G2Cp follow-ups on BABEL, submit step fixed (sacct -s CD read as empty); cut B 12 of 17 systems judged; part_b our shards done
+## [2026-12-21] check | 01:56 EST: G2Cp all evals scored, Gemma + YAAL follow-ups submitted (11582329-33); cut B 16 of 17 judged, outputs line-checked; sacct -s needs -E
+## [2026-12-21] check | 02:56 EST: cut B done for 17 systems (RESULTS_*_cutB.md); G2Cp Gemma + YAAL done, fetch guard fix (empty repetition lists)
+## [2026-12-21] result | 03:27 EST: G2Cp first version = NoXCp on hard 176 (72.63), 3 below NoX-Pad / Usil, lowest on talks
+## [2026-12-21] check | 03:56 EST: no failures; cut B split by the new near rule (49 items: Usil 77.0, word-align 73.7, G2Cp 71.9)
+## [2026-12-21] decision | G2Cp's word-align / Hibiki wait for the second version (Haoling: "等第二版")
+## [2026-12-21] run | 04:49 EST: random control RndCp (6,538 random NoXCp rows) submitted; part_b early merge prepared
+## [2026-12-21] plan | 05:15 EST: more training rows: 85 %-hard and all-eligible gap-2 arms + a second NoXCp seed (2 verifiers); part_b early merge submitted
+## [2026-12-21] run | 05:16 EST: data-volume arms G85Cp, GallCp, NoXCps2 submitted (review NO-GO fixed: 12 NoXCp lines share a template opener with the test signature)
+## [2026-12-21] run | 05:57 EST: G85Cp 9,549 / GallCp 10,494 lines built; part_b early merge OK (36,672 sentences; candidates far 1,249, far(7) 240, middle 4,511)
+## [2026-12-21] run | 06:58 EST: part_b Sonnet screen started on the early merge's 6,000 far / far(7) / middle rows (8,859 items)
+## [2026-12-21] check | 07:56 EST: no failures; four trainings still pend on priority; part_b screen 138 of 178 batches
+## [2026-12-21] result | 08:13 EST: part_b Sonnet screen: 2,431 of 6,000 pass; 1,646 hard under the gap-2 rule (near gap 2 383, middle 1,012, far 251)
+## [2026-12-21] check | 08:56 EST: RndCp training running; three data-volume trainings pend; morning report written
+## [2026-12-21] check | 09:56 EST: RndCp, G85Cp trained (evals running); GallCp, NoXCps2 training; G85Cp gsv3 far shard 0 failed
+## [2026-12-21] check | 10:27 EST: far shard 0 = vLLM start failure (repair next); GallCp, NoXCps2 preempted and requeued; report_volume staged
+## [2026-12-21] check | 10:57 EST: RndCp evals done, Gemma + YAAL submitted; cut B 17 -> 19 (RndCp, G85Cp); far shard repair postponed to 11:28 (guard order)
+## [2026-12-21] check | 11:28 EST: GallCp, NoXCps2 training again; RndCp Gemma done; cut-B RndCp, G85Cp launched; far shard repair at 11:58
+## [2026-12-21] check | 11:58 EST: RndCp quick Gemma (hard 176 = G2Cp = NoXCp; below NoXCp on control and talks); GallCp trained; NoXCps2 retrains; G85Cp far shard rerun; GallCp mn shard failed on babel-p9-24
+## [2026-12-21] check | 12:29 EST: NoXCps2 not retrained (correction; evals launched 12:12); G85Cp evals done, Gemma + YAAL started; cut B to 21 systems; GallCp mn shard, two control evals and a held ACL eval to repair at 12:59
+## [2026-12-21] check | 12:59 EST: G85Cp quick Gemma (hard 176 = G2Cp; v3 mn +2.6, v3 far -1.2, same latency); repairs submitted; GallCp hard timed out on babel-n9-32 (rerun 13:30); part_b all shards in, merging
+## [2026-12-21] check | 13:30 EST: GallCp hard + RealSI timed out on babel-n9-32, relaunched; cut B 21-system tables (G85Cp +0.7 / +1.2 over G2Cp, same latency); NoXCp joins cut B at 14:00; part_b DONE
+## [2026-12-21] check | 14:00 EST: all data-volume evals done, follow-ups submitted; NoXCp joins cut B (22 systems); part_b final +272 far / +71 far (7) / +894 middle rows over the early merge; rest screen asked by Haoling
+## [2026-12-21] check | 14:31 EST: NoXCp joins cut B, first v6 training-noise unit (cut B mn 2.15, far 0.97); NoXCps2 v3 Gemma timed out (rerun); part_b final fetched, part_b2 screen of 1,237 rows started
+## [2026-12-21] check | 15:01 EST: GallCp full Gemma (hard 176 73.18, as every Cp arm); NoXCps2 v3 Gemma rerun 11586994; part_b2 screen 329 hard rows (part_b total 1,975); Codex's G2Cp label finding verified (672 re-screen gap-1 rows, distance mix differs from RndCp)
+## [2026-12-21] check | 15:58 EST: four data-volume arms complete; noise unit |NoXCps2 - NoXCp| ~2 Gemma per set (hard 176 1.95); rule 2: GallCp = G2Cp on pooled hard sets, so no volume gain; G2Cp has 911 re-screen gap-1 rows (13.9 %)
+## [2026-12-21] check | 17:02 EST: queue empty, no failures; every watched item finished -> hourly check cron a7afd856 deleted (its own stop rule)
+## [2026-12-21] decision | hard 176 frozen (Haoling): clean-222 headline = 12-20 hard 176, final; Sonnet-screen check 181 hard / 176 / both 167, agree 195 of 218 (gs_test150_20261221/clean222_screen/compare_1220_print.txt)
+## [2026-12-21] decision | GigaSpeech 150-per-group test list frozen: main far / near / middle 150 each (450 recordings), spares 30 / 150 / 128; step 4 on BABEL still to run (gs_test150_20261221/README.md)
+## [2026-12-21] result | GigaSpeech 150-per-group: Opus blind reading of the 581 unread rows, 515 pass ($8.96); 32 failed main rows replaced by spares, main still 150 / 150 / 150 (gs_test150_20261221/final_after_reading.tsv)
+## [2026-12-21] decision | GigaSpeech hard test is now 388 items (near 127 / middle 150 / far 111), every item passes the strict check; the 433-item eval stopped and replaced (gs150_replacements_20261221/README.md)
+## [2026-12-22] ingest | today's experiments for the P0 goal (training signal for ambiguous words)
+- added: [[2026-12-training-signal]]
+- updated: [[2026-12-progress-since-1215-meeting]], [[idea-log]], [[2026-11-test-sets-and-eval-rules]], index
+- contradictions: "sense rate" is called term accuracy from 2026-12-22; older pages keep the old name
+## [2026-12-23] ingest | today's findings: hard test rule, loss weight, errors left at weight 1 (Haoling: "都记录进这个 wiki page 里")
+- added: [[2026-12-test-rule-and-weight-findings]]
+- updated: [[2026-12-training-signal]], [[2026-11-test-sets-and-eval-rules]], [[idea-log]], index
+- contradictions: the 2026-12-22 page gives w1 - held 1 = +7.1 on 114 real-speech items; 39 of them break the present cue or gap rule and 3 have no word times, on the 72 others it is +5.9 (-1.2 to 13.0). Set 1 counts 203 / 192 / 81 are superseded by 60. The new page lists every corrected number
+
+## [2026-12-23] ingest | the four fixed test sets (Haoling: "定好以后就不要再碰了")
+- added: [[2026-12-fixed-test-sets]]
+- updated: [[2026-12-test-rule-and-weight-findings]] (pointer; its synthesized numbers are on the first 121 of now 200 items), index
+
+## [2026-12-24] update | The four fixed test sets
+- First results on sets 1 and 2 added (Babelfish, natural word alignment / Hibiki / held, hard data weight 1); Hy-SimulMT pending.
+- Set 3 (317) added: natural word alignment and Hibiki next to future consensus, hard data weight 1, Babelfish, Hy-SimulMT.
+
+## [2026-12-25] update | The four fixed test sets
+- R11 (new hard set, real speech : synthesized 1 : 1) on sets 1 and 2: 56.6 / 55.1, against natural consensus 40.5 / 17.8; checks against models that only wait longer and by known words.
+
+## [2026-12-25] update | The four fixed test sets
+- Haoling: items the original Qwen3-Omni cannot translate with the whole sentence leave. Set 1 215 -> 157, set 2 200 -> 119, set 3 317 -> 296; new scores, removed items as training rows, refill count.
+- Final (Haoling): 157 / 119 / 296, no refill, removed items not used for training.
+
+## [2026-12-25] update | The four fixed test sets
+- Two tables for the final sets 1 (157) and 2 (119): six natural 10,000-row models and R11 with term accuracy by Sonnet and Qwen, Gemma, MetricX, XCOMET, COMET-22, BLEU, chrF and delay.
+- Babelfish-SimulST and Hy-SimulMT added to both tables (Qwen term accuracy, BLEU, chrF, delay new).
+- Section on R11 against the natural model at the same speed (is it only waiting?): +6.5 on set 1, +23.9 on set 2.
+- Section on the six natural models at the same speed: consensus = Hibiki lag 2 on hard words; the four faster models need a run with a hold.
+- Section on why the lead on the talks is small (explanation for the paper): words that need waiting are rare, consensus waits only where futures disagree; what the paper can and cannot say.
+- Label for the two evaluation settings (old start: no writing in the first 2.88 s; new start: from the first chunk on, all evaluations since 2026-12-25 17:25 PST) with the new-start term accuracy.
+- Open problem recorded: word alignment is unstable on the talks (10,000 against 12,000 natural rows; breakdowns on Simul-tst); set aside until the four-latency results.
+- [[timing-pipeline]]: the detection step is dropped; targeted futures come from the label of the source (`no_detection_20261225/PLAN.md`).
+
+## [2026-12-26] ingest | Everything since the call with Siqi of 2026-12-25: 36 models at four latencies (Haoling: "更新到我们的 wiki 里面")
+- added: [[2026-12-36-models-four-latencies]]
+- updated: [[timing-pipeline]], [[2026-12-fixed-test-sets]], [[2026-11-test-sets-and-eval-rules]], [[2026-12-german-v6]], [[2026-12-training-signal]], [[idea-log]], index
+- contradictions: scores from before 2026-12-25 17:25 PST use the old 2.88 s start and are not comparable with the new ones; the index gave the test-set sizes of 12-23 (215 / 200 / 317), now 157 / 119 / 296

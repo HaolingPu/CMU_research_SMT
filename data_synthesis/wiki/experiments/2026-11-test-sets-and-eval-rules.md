@@ -27,9 +27,11 @@ sources:
   - ../../single_item_audit_20261220/README.md
   - ../../single_item_audit_20261220/hard_subset_print.txt
   - ../../gap2_main_20261220/README.md
+  - ../../gs_test150_20261221/clean222_screen/compare_1220_print.txt
+  - ../../gs_test150_20261221/README.md
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 # Test sets and eval rules (zh, Nov-Dec 2026)
@@ -44,6 +46,20 @@ the WMT26 GEMBA-ESA prompt (0-100, read first; see [[llm-as-a-judge]]).
 > 2026-12-20 the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak /
 > not-hard items removed by id; item files unchanged). The table below is the state of 2026-12-13 and gives the size of each
 > full test file; the headline subsets are in "Headline items (2026-12-16 to 12-20)" further down.
+>
+> **FROZEN (Haoling 2026-12-21): the clean-222 headline is the hard 176, final.** "我觉得就用 176 吧…这个就固定了".
+> No re-labelling, re-auditing or swapping of these 176 ids unless Haoling explicitly asks; no open item remains on
+> them. Check behind it: "Hard 176 frozen" below.
+
+> **Update (2026-12-23): the rule for a hard test item is written down on [[2026-12-test-rule-and-weight-findings]]**: the cue word must BEGIN after 2.88 s (the
+> first write), it is at least 2 chunks after the ambiguous word, two blind translators who see only the words before the cue get it wrong, and the
+> whole sentence settles it. Under it the new real-speech set 1 has 60 items (it grows by the speech scan, frozen 2026-12-26) and the synthesized set 2 has
+> 121 of 150. The hard 176 and the 388 below stay frozen as they are; 38 of the 388 have a cue that begins before 2.88 s.
+
+> **Update (2026-12-26): the present rules.** Sets: real speech 157, synthesized 119, may-guess 296 and the talks ACL 5, TED 27, RealSI 10 ([[2026-12-fixed-test-sets]]). Since
+> 2026-12-25 17:25 PST every system may write from the first chunk on (before: not in the first 2.88 s), and every model is scored at chunks of 0.96 / 1.92 / 2.88 /
+> 3.84 s. A mean can hide a silent model, so the outputs are checked for silence and loops before a score is used (`multi_latency_20261225/eval/health.py`).
+> Tables: [[2026-12-36-models-four-latencies]].
 
 ## The sets (state on 2026-12-13)
 
@@ -117,6 +133,14 @@ id; item files unchanged).**
   Gemma (0-100) on the clean 222, headline 218 -> hard 176: NatCp (natural arm) 70.60 -> 67.61, NoXCp 75.77 -> 72.59,
   NoX-Pad 77.44 -> 75.76, Usil 77.41 -> 75.45, NoX-Pad Hibiki 79.34 -> 77.56 (`hard_subset_print.txt`). Gaps shift, e.g.
   NoX-Pad minus NatCp +6.84 -> +8.14; NoX-Pad minus its word-align +12.19 -> +13.31.
+- **Hard 176 frozen (Haoling 2026-12-21: "就用 176 吧…这个就固定了").** Last check before the freeze: the whole clean 222
+  through the Sonnet screen used for every training and test-top-up row (`trunc_sentence_check_20261215/test_topup_20261216/
+  screen_prompt.txt`, one reader per item and wrong sense, $1.31; `gs_test150_20261221/clean222_screen/`). Screen hard = OPEN
+  at the word or leaning to the wrong meaning; leaning to the right meaning = weak. Of the 218 headline items the screen calls
+  181 hard, the 12-20 audit 176, both 167; the two agree on 195 of 218 (89 %). Of the hard 176, 167 are screen-hard and 9
+  lean to the right meaning (`compare_1220_print.txt` lines 2 and 6). Research-Codex noted that 25 items with 2+ wrong senses
+  can change screen label with the sense paired (the script keeps the first passing pair). Decision: the headline stays the
+  12-20 hard 176 (`single_item_audit_20261220/hard_subset_ids.txt`), unchanged; the screen numbers are a check only.
 - **Near-bucket rule decided 2026-12-20 (gap-2 main set, `gap2_main_20261220/README.md`, Rules 3).** At inference the first
   write comes after 3 chunks (2.88 s), so a cue heard before that never has to wait. Test near = gap 2 with the cue's MFA end
   after 2.88 s; gap-1 items are reported apart, not deleted from the files; middle and far are unchanged. Every clean-222 /
@@ -124,6 +148,28 @@ id; item files unchanged).**
   existing outputs by id (`v3_near_rule.py`, review GO 2026-12-20, no re-run): of the 181 same-sentence near items, 113 are
   gap 1 and 68 gap 2, and the new near set (gap 2, cue after 2.88 s) has 49 items. Extra near items from the test top-up scan
   are still being built (README, "New near items").
+
+## GigaSpeech hard test, 150 per group (list frozen 2026-12-21)
+- Asked by Haoling 2026-12-21: about 150 real-speech items each for near (gap 2, cue after 2.88 s), middle (gap 3-4) and far
+  (gap 5-7), every item hard; single or same-sentence only; training words allowed only with another cue; no training
+  sentence or recording. Built in `gs_test150_20261221/` (README, `pick_150.py`, `final_pick.tsv`).
+- Hard label = the same Sonnet screen as every training row: OPEN at the word or leaning to the wrong meaning; leaning to the
+  right meaning (weak) is out. Sources: v3 cut B items + the screen passes of part_a, part_a near2, part_b, part_b2, part_b near2.
+- **Frozen (Haoling 2026-12-21, "我的 test set 现在请你固定"):** main 150 / 150 / 150 (450 items, 450 recordings, mean 23.5-24.9
+  words) plus ordered spares. Step 4 on BABEL (translation, reference, MFA, audio cut, 960 ms gap check) is still to run; an item
+  it cannot build is replaced by the next spare of its group, nothing else changes.
+- **Opus blind reading (Haoling 2026-12-21: "为什么不能用 Claude 开个 Opus 直接去读一下呀"):** the 581 rows no reader had read
+  (main 280, spares 301) got the top-up's two blind readers (v3's rule 1: both must say ok) with Opus, $8.96: 515 pass. 32 main
+  rows failed (far 16, near 11, middle 5; meaning not forced 19, same Chinese 14, decided at the word 10 reader answers) and were
+  replaced by the next spare of their group. Main is still 150 / 150 / 150 (`gs_test150_20261221/final_after_reading.tsv`,
+  `apply_reading_print.txt`); readers: Opus 268, Sonnet 182 (v3's and the top-up's). Far now has 12 v3 items that share a
+  recording (not a segment) with training; far has 13 spares left. Paper wording: the readers see the words after the marked
+  word, so this is not a strict prefix-only blind reading.
+- **Now 388 items (Haoling 2026-12-21, "换成 388 题"): near 127 / middle 150 / far 111** (`gs150_replacements_20261221/`, README).
+  Step 4 and the measured gaps had left 433 main items. 107 of them failed the strict check that v3 used as a hard rule (94: "not
+  ambiguous before the cue"; the loose screen only asks for a chance of about 1 in 5) and left; 43 unused built rows that pass it and
+  20 v3 spares came in (one of them for a sentence that was in the list twice). Every item now passes the strict check. Fixed before any score was seen; the 433-item eval was stopped.
+- **First full results on the 388 items (2026-12-22), 10 systems:** [[2026-12-training-signal]]. From 2026-12-22 the "sense rate" is called **term accuracy**.
 
 ## Hard test v2 (built 2026-11-22, dropped 2026-12-10 / 12-12)
 Source: `hard_test_v2_20261122/README.md`.

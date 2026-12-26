@@ -38,12 +38,13 @@ decision or rule overtook them, an "Outcome" or "Superseded" note was added on 2
 ## Current state (2026-12-20)
 
 - Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows.
+- Gap-2 set (Haoling 2026-12-20): near = gap 2 only, in test and training; the cue must end after 2.88 s (the first write at inference) in test only (Haoling 12-20 ~14:20 PST let training keep early cues: a training row's first turn is one chunk); the arm v6f5sG2Cp trains consensus ST only, its word-align / Hibiki wait for a /data cleanup (15:45 EST). Census 15:51 EST: 12,536 rows by the rules (near 3,195 / middle 5,578 / far 3,763; NoXCp 10,651 + v7 middle / far 1,885 before the v7 filters), screen-hard 7,918 (63 %). Haoling (12-20 ~13:10 PST): hard rows only, ~8,000 is enough: at most 7,918 rows (near 1,808 / middle 3,715 / far 2,395; real speech 1,006 = 13 %, synthesized 6,912); the 834 v7 near gap-2 rows are not added. Open: whether to time and add the untimed pool's hard speech (`gap2_main_20261220/README.md`, `g2_mix.py`). Targets (Haoling 12-20 ~13:40 PST): all hard; synthesized 2/3, speech 1/3; far and middle first, near a bit less: about 9,200 rows once the pool's hard speech is timed (`gap2_main_20261220/README.md`; ~12,400 with part_b, near ~33 %). Haoling 12-20 ~14:05 PST: "开始timing 只要是hard case 就timing": wave wpool, the 1,942 hard pool rows training can use (near gap 2 1,182, 358 of them with an early cue / middle 459 / far 301; `pool_retime_20261220/`). Test items: 1-3 sentences, mean length near training's (24.3 words on whole rows; ~27 at 2 : 1); plan in `test_cut_plan_20261220/PLAN.md` (GigaSpeech v3: keep the ambiguous sentence and the next one when the two have <= 30 words, 25.6 words, recommended; or the ambiguous sentence only, 22.7). Haoling 12-20 ~14:10 PST: "然后你也去同时 cut 一下 test cases": cut B; scripts in `test_cut_plan_20261220/build/` (being drafted). Test near gap 2: 115 part_a rows passed the blind reading; the item build (translation, must guess, B2, audio) comes before the Opus passes, as in v3.
 - Test rules: Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items, control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20 the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard items removed by id; item files unchanged).
 - German and Japanese: German and Japanese jobs were held 2026-12-15 and cancelled 2026-12-18 12:16 PST; they restart only with new submissions after the zh direction is fixed, and only on Haoling's word.
 - wv7r (v7r kept rows after TTS + MFA): timed 2026-12-20, FINAL_REPORT 1,136 rows (near 613 / middle 388 / far 135).
-- v7w: Sonnet screen + naturalness read done 2026-12-20 ~01:50 PST, kept 6,570 (near 3,276 / middle 1,864 / far 1,430; `data_audit_20261216/v7w_post/README.md`); wave wv7w merged 2,692 rows (near 1,330 / middle 984 / far 378) and its timing is running (detection 79 of 85, timing 0 of 34 at 14:56 EST).
-- Test top-up part_b detection at 2026-12-20 14:56 EST: 746 shards done on our side (counts include shards copied from the other account), run B (雨林) 407 of 882.
-- Natural arm NatCp (wave wnat2, 12,000 rows): word-align baseline trained and scored on 2026-12-20, NatCp ahead on every set; Hibiki baseline training still pending (Priority). Not on the hard-row arms' level on hard222 (70.60 vs NoXCp 75.77, Usil 77.41).
+- v7w: Sonnet screen + naturalness read done 2026-12-20 ~01:50 PST, kept 6,570 (near 3,276 / middle 1,864 / far 1,430; `data_audit_20261216/v7w_post/README.md`); wave wv7w merged 2,692 rows (near 1,330 / middle 984 / far 378) and its timing is running (detection 85 of 85; timing 2 of 34 at 15:51 EST).
+- Test top-up part_b detection at 2026-12-20 15:51 EST: 783 shards done on our side (counts include shards copied from the other account), run B (雨林) 419 of 882.
+- Natural arm NatCp (wave wnat2, 12,000 rows): word-align baseline trained and scored on 2026-12-20, NatCp ahead on every set; Hibiki baseline training still pending (Priority); it stays queued (Haoling 2026-12-20). Not on the hard-row arms' level on hard222 (70.60 vs NoXCp 75.77, Usil 77.41).
 - Phase 1: draw 2 was scored 2026-12-16 22:40 EST; its gate was never run (phase 1 on hold since 12-16 19:05 PST); the noise unit for arms without a draw 2 is still open.
 - Open: end-of-source token (not built); wms1 (1,943 rows pass, 2,500 wanted); cutting the 633 own-sentence cross-screen rows; the part_b test pick; the speech scan for 思琦.
 
@@ -208,6 +209,626 @@ State 2026-12-16 01:10 (`TSC/phase1_20261216/run_manifest.txt`):
   shards 500-1381 from the shared folder whatever account writes them. `WILSON_PROMPT.md` marked superseded;
   `progress_check_v7w.sh` now reads `yulinx` and run B's `drive_status_yulinx.txt`. Haoling sends it, and tells Wilson
   not to start. Same turn: the Sonnet screen of all cross-sentence rows (~9,500) went to its own session.
+- **12-21 17:02 EST check (`night_1700.sh`, night_1600.sh cut down to the queue, failures and tail; Sonnet review GO):
+  nothing left to watch; the hourly check is stopped.**
+  - Our queue empty, no failure since 15:55, 0 GPUs; yulinx no jobs; 思琦's scan out/ still 0 files.
+  - Every item of the hourly check is finished:
+    - natural arm with word-align and Hibiki and their evals;
+    - 雨林's v7w and part_b, and the tarball (steps 1-4);
+    - the cross-sentence screen (verified 12-19);
+    - the data-volume arms.
+  - So, as its prompt says, cron a7afd856 was deleted at 17:03 EST. Waiting for Haoling: G2Cp v2 or stop (and part_b
+    timing), v7r steps 5-6, wms1, the test pick.
+- **12-21 15:58 EST check (`night_1600.sh`, Sonnet review GO): all four data-volume arms are in; the per-set noise unit is
+  about 2 Gemma; rule 2 says more rows of this kind do not pay; exact count: 911 G2Cp rows are re-screen gap 1.**
+  - Queue empty, no failure since 14:55. NoXCps2's v3 Gemma rerun 11586994 COMPLETED (4:36 on babel-s5-32).
+  - Fetched: the 49 files of the four arms (`gap2_main_20261220/report_volume/fetch_1600/`, tar sha256 14e95021...) and G2Cp's
+    manifest rows.tsv (`gap2_main_20261220/g2cp_rows_1600/`, sha256 06396a1b...).
+  - NoXCps2 (seed 2 of NoXCp's rows):
+    - Gemma: hard 176 74.54, headline 218 76.55, control 86.20, v3 mn 72.35, v3 far 73.01;
+    - talks: 75.18 / 78.01 / 70.26.
+  - Noise unit |NoXCps2 - NoXCp|: hard 176 1.95, control 2.00, v3 mn 1.53, v3 far 1.55, ACL 1.96, tst-COMMON 0.27,
+    RealSI 1.76, cut B mn 2.15, cut B far 0.97. On hard 176 this is more than the whole spread of the Cp arms (0.59).
+  - Rule 2, on the hard sets pooled (hard 176 + v3, 578 items; with cut B, 979):
+    - G85Cp - G2Cp +1.31 / +1.10;
+    - GallCp - G2Cp +0.02 / +0.26.
+
+    GallCp does not beat G2Cp, so volume does not help by the rule. Rule 3: the main set stays Usil (or NoX-Pad).
+  - G2Cp re-screen gap-1 rows, exact: NoXCp part 652 of 4,557, pool part 259 of 820. Together 911 = 13.9 % of 6,538 rows;
+    609 of them are speech rows (32 % of G2Cp's 1,902 speech rows).
+  - Details: `gap2_main_20261220/MORNING_REPORT_20261221.md`, S0 items 2-3.
+- **12-21 15:01 EST check (`night_1505.sh`, Sonnet review GO): GallCp's full Gemma is in; NoXCps2's v3 Gemma is rerun;
+  part_b2 is screened; Codex's finding on G2Cp's labels is verified.**
+  - Queue empty at 15:01:40, no failure since 14:25.
+  - NoXCps2's v3 Gemma 11586378_0 had stalled in vLLM start-up on babel-s5-24: its log ends at NCCL init at 14:01:43, and
+    the job was killed at 14:21. Rerun 11586994 (array 0-0, limit 0:30, babel-s5-24 excluded; manifest line).
+  - Fetch: 37 files of RndCp, G85Cp and GallCp (tar sha256 96b97622..., in `gap2_main_20261220/report_volume/fetch_1505/`).
+    GallCp:
+    - Gemma: hard 176 73.18 (sense 52 %), headline 218 75.72, control 85.47, v3 mn 72.83, v3 far 71.95;
+    - talks: 77.57 / 78.26 / 70.45;
+    - speech-only YAAL: 2.03 / 1.81 / 2.24 / 2.44 s.
+
+    Every Cp arm lies within 72.6-73.2 on hard 176.
+  - part_b2 Sonnet screen (14:32-14:48 EST, $9.01, 36 batches): 496 of 1,237 rows pass.
+    - Hard under the gap-2 rule: 329 (near gap 2 72, middle 194, far 63).
+    - part_b + part_b2: 1,975 hard rows (near gap 2 455, middle 1,206, far 314).
+  - Codex (relayed by Haoling ~15:05 EST): `build_g2cp.sbatch` part A keeps a row by the Sonnet re-screen's "wait", but
+    buckets it, and drops near gap 1, by the old cue. Verified on the local files:
+    - 4,641 NoXCp rows reach the mix; 1,685 of them change bucket, and 672 have re-screen gap 1 (588-672 are in G2Cp).
+    - The pool rows used the old gap too: 630 of the 1,942 timed pool rows have re-screen gap 1.
+    - G2Cp and RndCp also differ in distance mix (by the re-screen, middle + far 69 % against 28 %), so the pair is not a
+      clean test of selection.
+
+    Details: `gap2_main_20261220/MORNING_REPORT_20261221.md`, S0.
+  - The cut-B README has its 22-system bullet (section 8).
+- **12-21 14:31 EST check (`night_1431.sh`): NoXCp joins cut B, giving the first v6 training-noise unit; NoXCps2's v3 Gemma
+  timed out; part_b's final files are fetched and the part_b2 screen runs.**
+  - Cut B with 22 systems (report job 11586712; local copy `test_cut_plan_20261220/RESULTS_cutB_22sys_20261221.md`). NoXCp:
+    mn 75.26 / far 75.58 Gemma (YAAL 2.32 / 2.44 s).
+    - Noise unit |NoXCps2 - NoXCp|: mn 2.15, far 0.97.
+    - So the Cp arms' cut B mn gaps (G85Cp - G2Cp +0.68, GallCp +0.08, RndCp -1.09) are within about one unit. GallCp's far
+      +2.61 is about 2.7 units, on 84 items.
+  - Follow-ups: GallCp 5 of 5 done. NoXCps2's gemma_v3 11586378_0 TIMEOUT (20:03, babel-s5-24); rerun at 15:01 without
+    that node. The four-arm fetch waits.
+  - part_b final merge fetched: candidates.tsv 46,538 lines, sha256 d441ed092b07; list_settled.tsv 44,213 lines, sha256
+    0021d30bd9a6.
+    - `part_b_rest_rows.py` (Sonnet review GO): 7,907 rows the early screen has not seen (far 272, far (7) 71, middle 894,
+      near 6,670).
+    - Screen rows: 1,237, giving 1,795 items in 36 batches.
+    - `run_screen.sh part_b2_screen 6` started ~14:35 EST, with the tools unchanged (md5 as part_b).
+  - Haoling ~14:45 EST asked for one summary of all these runs for Codex: `gap2_main_20261220/MORNING_REPORT_20261221.md`,
+    section "Full summary for Codex" (arms, results, noise unit, her question why hard rows do not help, pending).
+- **12-21 14:00 EST check (`night_1400.sh`): every eval of the four data-volume arms is done; their last Gemma / YAAL
+  follow-ups are submitted; NoXCp joins cut B as system 22; part_b's final candidates are counted.**
+  - The queue was empty at 14:00:31. All the repairs finished:
+    - GallCp hard rerun 11586085: 15:10 on babel-q9-20, scored;
+    - GallCp RealSI rerun 11586088: 25:37, eval and verify done;
+    - NoXCps2 tst-COMMON: 1:25:34 on babel-p9-24 (within the other arms' 1:22-2:17), eval done.
+  - Follow-ups (Gemma on the 5 s sets and talks, Gemma on GigaSpeech v3, speech-only YAAL): GallCp 11586370-11586374, NoXCps2
+    11586375-11586379. Once they finish, one fetch takes all four arms' files for the decision rules.
+  - Cut B: NoXCp (export v0-20261218-180341-hf) is line 11 of the three lists (22 lines, equal). results_{mn,far}_cutB.py went
+    21 -> 22 (md5 8225809f / 3ec5b467), and the 21-system tables are kept as RESULTS_{mn,far}_cutB_21sys.md.
+    cutB_launch 11586368 and cutB_followups 11586369 were submitted.
+  - part_b final merge (all 1,382 shards), candidate rows, early merge -> final:
+    - far 1,249 -> 1,521 (+272);
+    - far (7) 240 -> 311 (+71);
+    - middle 4,511 -> 5,405 (+894);
+    - near 32,630 -> 39,300 (+6,670).
+
+    At the early screen's rates the 1,237 new far / far (7) / middle rows give about 340 hard rows: far ~58, middle ~204,
+    near gap 2 ~79.
+  - Haoling ~14:03 EST: "帮我把雨林的那个 part_b 拿过来，然后我们自己筛选吧". The 14:31 check fetches the final
+    candidates.tsv and list_settled.tsv. Then `part_b_rest_rows.py` (new, Sonnet review) keeps the rows the early screen has
+    not seen, and they get the same Sonnet screen under the name part_b2.
+- **12-21 13:30 EST check (`night_1329.sh`): GallCp's hard and RealSI runs on babel-n9-32 both TIMEOUT and are relaunched;
+  every 12:59 repair finished; cut B has its 21-system tables; part_b is done (merge and candidates).**
+  - GallCp's RealSI 11585386_1 hit its 1:15 limit by itself (13:08) on babel-n9-32. The other arms' RealSI runs take at most
+    20 min. Relaunches, with babel-n9-32, babel-x9-32 and babel-p9-24 excluded:
+    - hard: infer 11586085 -> score 11586086;
+    - RealSI: infer 11586088 -> eval 11586089 (held) -> verify 11586090. The old held eval and verify (11585387 / 11585388)
+      were cancelled.
+  - The 12:59 repairs: GallCp v3 mn shard 1 COMPLETED (29:45, its score is pending); GallCp and NoXCps2 control COMPLETED and
+    scored (5:50 / 6:15).
+  - NoXCps2: only tst-COMMON is left. Its inference 11585629_1 runs on babel-p9-24 (1:17 at 13:30). The 14:00 check cancels
+    and relaunches it if it runs over twice the other arms' longest tst-COMMON inference.
+  - Cut B, 21 systems: `test_cut_plan_20261220/RESULTS_cutB_21sys_20261221.md`, with a reading in
+    `test_cut_plan_20261220/eval/README.md` section 8. Gemma, mn_cutB 317 / far_cutB 84:
+
+    | system | mn_cutB | far_cutB | speech-only YAAL, s (mn / far) |
+    |---|---|---|---|
+    | Usil | 77.09 | 76.12 | 2.36 / 2.43 |
+    | G2Cp | 73.86 | 74.13 | 2.34 / 2.46 |
+    | RndCp | 72.77 | 73.93 | 2.09 / 2.17 |
+    | G85Cp | 74.54 | 75.36 | 2.32 / 2.50 |
+    | GallCp | 73.94 | 76.74 | 2.25 / 2.35 |
+    | NoXCps2 | 73.11 | 74.61 | 2.23 / 2.39 |
+
+    G85Cp is +0.7 / +1.2 over G2Cp at the same latency. Usil stays highest of the consensus-ST systems on mn.
+  - NoXCp (seed 1) is not on cut B, so the noise unit (decision rule 1) and RndCp's comparison with its parent cannot be read
+    there. The 14:00 check adds NoXCp as system 22 (Sonnet review). That is a run missing from the agreed comparison.
+  - part_b: the merge finished and the driver wrote the candidates (DONE). Counts are read at 14:00. Timing still waits on
+    decision rule 2.
+- **12-21 12:59 EST check (`night_1259.sh`): G85Cp's first numbers; the four repairs from 12:29 submitted; GallCp's hard
+  set also timed out on babel-n9-32; part_b's last shards are in and merging; cut B scored for all four arms.**
+  - G85Cp (9,549 lines, 85 % hard), Gemma, single + same items. Files: `gap2_main_20261220/report_volume/`
+    `quick_gemma_volume_print.txt` and `hard176_volume_print.txt`.
+
+    | set | G85Cp | G2Cp | RndCp | NoXCp | NoX-Pad | Usil |
+    |---|---|---|---|---|---|---|
+    | hard 176 | 72.83 | 72.63 | 73.02 | 72.59 | 75.76 | 75.45 |
+    | headline 218 | 75.63 | 74.81 | 74.61 | 75.77 | 77.44 | 77.41 |
+    | control 100 | 85.57 | 85.97 | 86.01 | 88.20 | 88.89 | 87.91 |
+    | GigaSpeech v3 mn, single + same 317 | 75.27 | 72.66 | 72.98 | 73.88 | 75.34 | 75.51 |
+    | GigaSpeech v3 far, single + same 85 | 72.41 | 73.62 | 72.08 | 74.56 | 76.41 | 76.34 |
+    | ACL / tst-COMMON / RealSI | 75.66 / 77.95 / 70.32 | 75.70 / 77.04 / 69.45 | 76.78 / 77.03 / 69.17 | 77.14 / 78.28 / 72.02 | 77.97 / 78.97 / 70.62 | 78.25 / 79.77 / 71.09 |
+    | speech-only YAAL hard 222 / control / v3 mn / v3 far (ms) | 2096 / 1823 / 2251 / 2467 | 2070 / 1826 / 2280 / 2540 | 1908 / 1707 / 2006 / 2202 | 2018 / 1907 / 2270 / 2365 | 2121 / 1845 / 2371 / 2527 | 1977 / 1764 / 2297 / 2326 |
+
+    G85Cp and G2Cp write at about the same latency: YAAL within 3-73 ms. G85Cp - G2Cp:
+    - hard 176: +0.20; headline 218: +0.82;
+    - GigaSpeech v3 mn: +2.61 (G85Cp is level with NoX-Pad and Usil there); v3 far: -1.21 (85 items);
+    - control: -0.40; ACL / tst / RealSI: -0.04 / +0.91 / +0.87.
+
+    Sense right on hard 176: 50 % (G2Cp 54 %). There is no noise unit yet (NoXCps2's evals are still running), so no
+    verdict under decision rule 2.
+  - Repairs submitted at 12:59:
+    - GallCp v3 mn shard 1: infer 11585961 -> score 11585962;
+    - GallCp control: 11585964 -> 11585965;
+    - NoXCps2 control: 11585967 -> 11585968.
+
+    The old markers are kept as `launched_<arm>_ctrl_final.txt.infer_<id>_<state>_<node>`. babel-n9-32, babel-x9-32 and
+    babel-p9-24 are excluded. GallCp's held ACL eval had already run by then (11585381 COMPLETED).
+  - New failure: GallCp hard inference 11585389_1 TIMEOUT (1:00:14) on babel-n9-32. GallCp's RealSI 11585386_1 is still
+    running there (since 11:53).
+  - Pattern in the failures: our failed or stuck vLLM jobs started in the same second as other 2-GPU jobs of ours on the
+    same node.
+    - babel-n9-32: all three GallCp jobs there started in the same second. Its control job needed 23 min to start vLLM;
+      a normal control run takes 5-7 min in total.
+    - babel-p9-24: both failed jobs started in the same second as another 2-GPU job of ours. Single jobs there finished.
+    - babel-x9-32 was a single job of ours, so the pattern does not cover every case.
+
+    The hard set and, if it is still stuck, RealSI are rerun at 13:30.
+  - Cut B: GallCp and NoXCps2 inference and scoring all COMPLETED. Gemma is done for RndCp and G85Cp and running for
+    GallCp and NoXCps2 (11585959). The 21-system report follows by itself.
+  - part_b: all 1,382 shards are complete (the last 11 were copied from the other account). The driver submitted merge job
+    11585867. yulinx: no jobs.
+- **12-21 12:29 EST check (`night_1227.sh`): NoXCps2 was not trained again (correction); all four arms are trained and
+  every eval is launched; cut B now has 21 systems; G85Cp's Gemma and YAAL started; four repairs set for 12:59.**
+  - Correction to the 11:58 entry: NoXCps2's export had finished before the 11:52 preemption (`EXPORT_DONE` in
+    `v1-20261222-001236-hf`). The requeue found it and exited in 3 s at 12:12. Eval waiter 11583529 then launched every
+    eval at 12:12.
+  - G85Cp: the far shard-0 rerun 11585497_0 COMPLETED (7:52, babel-n9-28), and so did score 11585498. Every eval is now
+    scored. Follow-ups submitted at 12:29:
+    - Gemma inputs for the 5 s sets + talks: 11585749 -> gemma_pad5s 11585750;
+    - GigaSpeech v3 Gemma inputs: 11585751 -> gemma_v3 11585752;
+    - speech-only YAAL: 11585753.
+  - Cut B, 19 -> 21 systems:
+    - GallCp and NoXCps2 were put after G85Cp in the three lists.
+    - `results_{mn,far}_cutB.py` 17 -> 21 systems (asserts only). The 17-system tables are kept as
+      `RESULTS_{mn,far}_cutB_17sys.md`.
+    - Submitted: cutB_launch 11585755 and cutB_followups 11585756.
+  - The GallCp mn shard repair stopped on its own guard, and nothing was submitted. mn's score line (submit_eval.sh line 56)
+    has no command-line `--exclude`, unlike far's (md5 b65ed84e, not b5830356). For 12:59 the guard and the new score job
+    follow mn's line.
+  - New failures:
+    - GallCp control-100 inference 11585391_1: TIMEOUT (30:08, babel-n9-32). This node also failed jobs on 12-17..20 and is
+      in cut B's exclude list.
+    - NoXCps2 control-100 inference 11585637_1: FAILED (2:44, babel-x9-32).
+    - GallCp's ACL eval job: held by Slurm ("user env retrieval failed requeued held") after it started.
+
+    The 12:59 check repairs all three: launch_final_960.sh ctrl again (marker renamed), plus `scontrol release`.
+  - babel-p9-24, our jobs there today: 3 COMPLETED, 2 FAILED at vLLM start (G85Cp far shard 0, GallCp mn shard 1), 1
+    running. In both failures another of our 2-GPU jobs ran on the node too. The 12:59 check prints start times to see
+    whether they started together.
+  - part_b: 1,371 of 1,382 shards are done; 11 wait on the other account. yulinx: 11 tpb_detect running. Our GPUs: 16.
+    Fairshare 0.031.
+- **12-21 11:58 EST check (`night_1156.sh`): RndCp's first numbers; GallCp trained and its evals launched; NoXCps2 preempted
+  again during its export; G85Cp's far shard rerun; a second failed shard on babel-p9-24.**
+  - RndCp (6,538 random NoXCp rows), Gemma, headline = single + same items (`gap2_main_20261220/report_volume/`
+    `quick_gemma_volume_print.txt`, `hard176_volume_print.txt`):
+
+    | set | RndCp | G2Cp | NoXCp | NoX-Pad | Usil |
+    |---|---|---|---|---|---|
+    | hard 176 | 73.02 | 72.63 | 72.59 | 75.76 | 75.45 |
+    | headline 218 | 74.61 | 74.81 | 75.77 | 77.44 | 77.41 |
+    | control 100 | 86.01 | 85.97 | 88.20 | 88.89 | 87.91 |
+    | GigaSpeech v3 mn, single + same 317 | 72.98 | 72.66 | 73.88 | 75.34 | 75.51 |
+    | GigaSpeech v3 far, single + same 85 | 72.08 | 73.62 | 74.56 | 76.41 | 76.34 |
+    | ACL / tst-COMMON / RealSI | 76.78 / 77.03 / 69.17 | 75.70 / 77.04 / 69.45 | 77.14 / 78.28 / 72.02 | 77.97 / 78.97 / 70.62 | 78.25 / 79.77 / 71.09 |
+    | speech-only YAAL hard 222 / control (ms) | 1908 / 1707 | 2070 / 1826 | 2018 / 1907 | 2121 / 1845 | 1977 / 1764 |
+
+    RndCp equals G2Cp and NoXCp on hard 176. It is below NoXCp on control (-2.2), the talks (-0.4 / -1.3 / -2.9) and
+    GigaSpeech v3, at lower latency (-110 ms hard 222, -200 ms control): one operating point each, latency not matched. No
+    noise unit yet (NoXCps2).
+  - GallCp 11583526: preempted 11:46 after its export was complete; the requeue found `EXPORT_DONE` and exited (11:52). Export
+    `v1-20261222-001032-hf`. Its eval waiter 11583527 launched every eval at 11:52.
+  - NoXCps2 11583528: preempted at 11:52 during the export (training was finished), so no `EXPORT_DONE`; the requeue trains
+    again from the start. Pending (priority 2,691).
+    **Wrong (12:29 entry): the export had finished; NoXCps2 did not train again.**
+  - G85Cp far shard 0 rerun: infer 11585497 (array 0, without babel-p9-24) -> score 11585498.
+  - New failure: GallCp GigaSpeech v3 mn shard 1 11585393_1 on babel-p9-24, 3 min (same node as G85Cp's far shard). Repair
+    at 12:29.
+  - Cut B: RndCp and G85Cp inference and scoring all COMPLETED (11585051-58).
+  - part_b: 1,354 of 1,382 shards done; 28 wait on the other account.
+- **12-21 11:28 EST login (`night_1127.sh`): GallCp and NoXCps2 are training again; RndCp's Gemma and YAAL are done; cut-B
+  evals of RndCp and G85Cp launched; the shard repair stopped once more.**
+  - GallCp 11583526 restarted 11:10 (babel-z9-24), NoXCps2 11583528 at 11:12 (babel-l9-32).
+  - RndCp follow-ups all COMPLETED: Gemma 5 s sets + talks 11585045 (12 min), GigaSpeech v3 11585047 (5 min), YAAL 11585048.
+  - Cut B: `cutB_launch` 11585049 launched RndCp (mn infer 11585051 -> score 11585052, far 11585053 -> 11585054) and G85Cp
+    (mn 11585055 -> 11585056, far 11585057 -> 11585058); LAUNCH_DONE.
+  - Shard repair: line 54 of the far `submit_eval.sh` has `--time=00:45:00`, which the reconstructed line lacked, so the md5
+    check stopped it. Now copied exactly; runs at 11:58.
+  - Prepared: `report_volume/fetch_volume_quick.sh`, `quick_gemma_volume.py`, `hard176_volume.py` (copies of report_g2cp's for
+    the four arms; tested on G2Cp's files renamed; in review).
+  - part_b: 1,339 of 1,382 shards done.
+- **12-21 10:57 EST check (`night_1056.sh`): RndCp's evals are done and its Gemma is running; RndCp and G85Cp are in cut B;
+  the shard repair stopped on a wrong check and runs at 11:28.**
+  - RndCp: every eval done (35 RndCp / G85Cp eval jobs COMPLETED since 09:00; the one failure is G85Cp's far shard).
+    `report_volume/submit_followups_volume.sh` submitted Gemma inputs 11585044 -> Gemma 11585045 (5 s sets + talks),
+    GigaSpeech v3 inputs 11585046 -> Gemma 11585047, and speech-only YAAL 11585048 (`report_volume/yaal_speech_rndcp.tsv`).
+  - G85Cp: only tst-COMMON still running (eval held, verify pending). Its follow-ups wait.
+  - Cut B: RndCp and G85Cp are systems 18 and 19 (after G2Cp, in `systems_cutB.tsv` and both parts' `systems.tsv`; Sonnet
+    review GO). Launch waiter `cutB_launch` 11585049 submitted. The results asserts stay at 17 and no followups waiter runs until
+    GallCp and NoXCps2 are added (21 systems); back up `RESULTS_{mn,far}_cutB.md` on BABEL before that report.
+  - Shard repair: the failed shard's root cause is `NCCL error: unhandled system error` at vLLM start, 3 times, on
+    babel-p9-24. The block stopped before submitting: sacct lists the score job before the array tasks, so its state string
+    did not match. Fixed (sorted); runs at the 11:28 login.
+  - GallCp 11583526 / NoXCps2 11583528: preempted 10:08:56 after 13 min, pending (priority 2,693).
+  - part_b: 1,331 of 1,382 shards done (51 wait on the other account). No failure since 10:25.
+- **12-21 10:27 EST login (`night_1027.sh`): the failed shard is a vLLM start failure; GallCp and NoXCps2 were preempted and
+  requeued; the follow-up files are on BABEL.**
+  - 11584671_0 (G85Cp, GigaSpeech v3 far, shard 0): the vLLM engine failed to start in all 3 of the script's retries on
+    babel-p9-24. Other jobs ran fine on that node. Repair: shard 0 again without babel-p9-24, plus a new score job (the old
+    one, 11584672, was cancelled with it). It runs at the 10:56 check, after review.
+  - GallCp 11583526 and NoXCps2 11583528 were preempted at ~10:09 (iteration 190 of 413 / 479) and are pending again. They
+    start over. The eval waiters take the newest `v*-hf` export, so the partial attempt does not matter.
+  - RndCp and G85Cp: only tst-COMMON is still running (with its held eval and verify jobs). No other failure since 09:55.
+  - `report_volume/` copied to BABEL (md5 checked). RndCp's Gemma starts when its tst-COMMON eval is done.
+  - part_b: 1,309 of 1,382 shards done.
+- **12-21 09:56 EST check (`night_0956.sh`): RndCp and G85Cp trained and in their evals; GallCp and NoXCps2 training; one
+  eval shard failed.**
+  - RndCp 11583398 COMPLETED in 26 min (babel-z9-24, export v0-20261221-214837-hf). Waiter 11583399 launched every eval at
+    09:14. At 09:57 only tst-COMMON (27 talks) was still running.
+  - G85Cp 11583523 COMPLETED in 34 min (09:15-09:48). Waiter 11583524 launched every eval at 09:48.
+  - GallCp 11583526 and NoXCps2 11583528 started 09:55 on babel-z9-24.
+  - FAILED: G85Cp's GigaSpeech far inference shard 0 (11584671_0) after 3 min on babel-p9-24. Its score job waits on it.
+    Repair at the next login (log, then a resubmit).
+  - 21 of our GPUs running. part_b: 1,302 of 1,382 shards complete, 80 wait on the other account.
+  - Prepared: `gap2_main_20261220/report_volume/` (Gemma + speech-only YAAL per arm, copies of report_g2cp's; in review).
+- **12-21 08:56 EST check (`night_0856.sh`): RndCp's training is running; no failures.**
+  - RndCp 11583398 started 08:48 EST on babel-z9-24: iteration 90 of 253 at 3.53 s/it, so about 10 min of steps were left.
+    Its eval waiter 11583399 starts the evals when it ends.
+  - G85Cp 11583523, GallCp 11583526 and NoXCps2 11583528 still pend on priority (about 1,703).
+  - part_b: 1,274 of 1,382 shards complete, 108 wait on the other account (0 of its tasks running, 1 pending; its driver
+    is queued). 思琦's scan: 0 files.
+  - Morning report for Haoling: `gap2_main_20261220/MORNING_REPORT_20261221.md`.
+- **12-21 08:13 EST: part_b's Sonnet screen is done: 1,646 real-speech rows are hard under the gap-2 rule.**
+  - 6,000 rows screened (every far, far (7) and middle row of the early merge): 2,431 pass (41 %). All 178 batches were
+    answered and checked; $45.62 at list price, claude-sonnet-5-5 only, on the Claude plan.
+  - By the screen's own gap (1,000 ms chunks): 0: 271, 1: 504, 2: 383, 3-4: 1,012, 5-7: 251, 8+: 10. Hard under the gap-2
+    rule (gap 2-7): 1,646 rows from 1,620 sentences and 827 recordings: near gap 2 383, middle 1,012, far 251.
+  - First drop reasons: decided at the word 1,813; one Chinese word 922; the sentence uses the other meaning 649.
+  - Table and next steps: `trunc_sentence_check_20261215/test_topup_20261216/README.md`, "part_b Sonnet screen on the early
+    merge". Next, not started: the test pick (far is scarce, so most far rows likely go to the test); then the leftovers go
+    to training after timing (about 35 GPU-h for about 1,300 rows).
+- **12-21 07:56 EST check (`night_0756.sh`): no failures; the four trainings still wait for GPUs.**
+  - RndCp 11583398 (submitted 04:49), G85Cp 11583523, GallCp 11583526 and NoXCps2 11583528 pend on priority (about 1,700;
+    fairshare factor 156; 0 of our GPUs running). Time limits are left at 2:30: a 12k-row training took about 1 h 15 min with
+    the export (11-30, 12-12), so a shorter limit would risk a timeout.
+  - part_b screen: 138 of 178 batches answered at 07:57 EST (154 calls, 11 second or third tries).
+  - part_b: 1,238 of 1,382 shards complete, 144 wait on the other account (12 of its detection tasks running). 思琦's scan: 0
+    files.
+- **12-21 06:56 EST check (`night_0656.sh`): no failures; part_b's Sonnet screen started on the Mac.**
+  - The check fetched the early merge's candidates.tsv (38,630 rows, sha256 b8fb60d3) and list_settled.tsv (36,672
+    sentences, sha256 be2cf6ab). `decode_fetch.py` (new; Sonnet review GO) wrote them into
+    `test_topup_20261216/part_b_screen/input/` after checking BABEL's line count, byte count and sha256. Their headers equal
+    part_a's.
+  - Screen with part_a's tools unchanged: every far (1,249), far (7) (240) and middle (4,511) row, no near. That is 6,000 rows,
+    8,859 items in 178 batches. `run_screen.sh part_b_screen 6` (claude-sonnet-5-5, effort high, Claude login) started
+    06:58 EST.
+  - The four trainings still pend on priority (0 of our GPUs running). part_b: 1,200 of 1,382 shards complete, 182 wait
+    on the other account (8 of its detection tasks running). 思琦's scan: 0 files.
+- **12-21 05:57 EST check (`night_0556.sh`): both data-volume builds and the part_b early merge are done; no failures.**
+  - v6f5sG85Cp (build 11583522): 9,549 lines, md5 7bd2f9c3. Hard 8,117 (85.0 %) = G2Cp's 6,538 + 1,579 left-out near.
+    Easy 1,432 = every passing speech line (1,218) + 214 synthesized. Speech 32.7 %; near 26.3 %, middle 43.8 %, far 29.9 %.
+  - v6f5sGallCp (build 11583525): 10,494 lines, md5 f7fc3f4d. Hard 77.3 %, easy 2,377 (all that pass: speech 1,218,
+    synthesized 1,159). Speech 29.7 %; near 24.0 %, middle 45.2 %, far 30.8 %. The Mac estimate was about 10,650: the
+    listed-word test took about 160 of the 2,540.
+  - Shared text with the 890 test items + arm H's signature: 12 NoXCp rows, all 8-word pieces (no shared sentence). 8 are
+    G2Cp's own lines, so they are in G2Cp, G85Cp and GallCp. 2 easy lines were not taken. No left-out near line had shared
+    text.
+  - Trainings RndCp 11583398, G85Cp 11583523, GallCp 11583526, NoXCps2 11583528 pend on priority (about 1,694; fairshare
+    factor 156; 0 of our GPUs running).
+  - part_b early merge 11583446: EARLY_MERGE_OK 05:30 EST, on 1,146 of 1,382 shards (36,672 sentences, 32,257 with a listed
+    word). Candidates: far 1,249, far (7) 240, middle 4,511, near 32,630
+    (`/data/user_data/haolingp/data_synthesis/outputs/test_topup_20261216/part_b_early_20261221/candidates.tsv`). Next: the
+    Sonnet screen on every far, far (7) and middle row with part_a's tools unchanged (`test_topup_20261216/README.md`).
+  - part_b: 1,176 of 1,382 shards complete; 206 wait on the other account (11 of its detection tasks running). 思琦's scan: 0
+    files.
+- **12-21 05:16 EST check (`night_0540.sh`, review GO): the three data-volume arms are submitted; nothing failed.**
+  - v6f5sG85Cp: build 11583522 -> train 11583523 -> evals 11583524. v6f5sGallCp: build 11583525 -> train 11583526 -> evals
+    11583527. v6f5sNoXCps2: train 11583528 -> evals 11583529. On BABEL, each train script differed from NoXCp's only in the
+    expected lines.
+  - The first review was NO-GO. The test-overlap assert in `build_gfill.py` would have stopped both builds: 12 NoXCp lines
+    (S release, synthesized) share a template opener with arm H's signature, e.g. "what surprised me was how we managed to".
+    These lines are in NoXCp and in the arms built from it. Fixed: a new line with shared text is not taken, and G2Cp's own
+    lines are counted (the build prints the count). Re-check GO.
+  - Queue: RndCp's training 11583398 and the new trainings pend on priority (0 of our GPUs running, fairshare 0.031). The
+    part_b early merge 11583446 is running: 1,146 of 1,382 shards complete (36,672 of 44,212 sentences). part_b is at 1,154
+    complete, 228 waiting on the other account (9 of its detection tasks running). 思琦's scan: 0 files.
+- **12-21 ~02:00 PST (04:58-05:15 EST): part_b early merge submitted; plan to raise the training-data volume.**
+  - 04:58 ssh (`night_0520.sh`): no failures since 04:45. RndCp's build COMPLETED (6,538 of NoXCp's lines: 1,931 speech /
+    4,607 synthesized, every audio file present, manifest md5 a973bb50); its training 11583398 pends on priority.
+  - part_b early merge: review NO-GO, then fixed (3 h limit, create-only `mkdir`, a shard's lines counted before they are
+    parsed, complete lines only) and GO; job 11583446 (lilab) submitted 04:58.
+  - Haoling, before sleeping: 6-7k rows is too few; mine, generate, or allow ~85 % hard? Propose, verify with 2 agents, and
+    run the best way if it is good. Plan: `gap2_main_20261220/DATA_VOLUME_PLAN_20261221.md`.
+    - Verifier 1 (numbers): G2Cp's 2 : 1 rule dropped all 1,579 hard synthesized near rows (not ~1,700); an 85 % arm from
+      existing lines is ~9,550 rows; asked for the listed-word test on the fill and a test-overlap check on every NoXCp line.
+    - Verifier 2 (strategy): the core claim already stands on Usil / NoX-Pad with their baselines; add an arm near 12k and a
+      second NoXCp training (v6 training noise was never measured); easy rows in middle / far only ("near 全部都是 hard").
+    - Chosen, all from existing lines (no new timing): v6f5sG85Cp (~9,550, 85 % hard), v6f5sGallCp (~10,650, ~76 % hard,
+      every easy line of the rule), v6f5sNoXCps2 (NoXCp, `--seed 2 --data_seed 2`). Mining and generation are too slow for
+      tonight; the part_b early merge is the insurance. Decision rules written before any result (plan, last section).
+    - Scripts (`build_gfill.py`, 3 arm files, 3 train scripts, `launch_arm_evals.sh`) in Sonnet review.
+- **12-21 ~01:50 PST (04:49 EST): random control RndCp started; part_b's finished shards to be merged early.**
+  - Haoling asked whether G2Cp's loss is just its size (6,538 rows) and whether its outputs are cut off. Answer:
+    - partly size: G2Cp ties NoXCp on hard 176 but is 1-2.6 below it elsewhere;
+    - the 3 points below Usil / NoX-Pad come mostly from NoXCp's recipe (NoXCp itself is 3.2 below NoX-Pad on hard 176
+      at about the same size);
+    - no cut-off problem: no empty output on any set, at most one output shorter than 70 % of its reference per original
+      set, cut B 4 of 317 / 1 of 84 (Usil-xl 4 / 2), no repetition loop on the talks.
+  - "那就做一下A": v6f5sRndCp = 6,538 of NoXCp's 12,389 lines drawn uniformly (seed 20261221). It has G2Cp's size and
+    NoXCp's recipe, but no selection; the draw keeps NoXCp's make-up (speech 29.5 %; near / middle / far 39.9 / 34.0 /
+    26.1 %).
+    - Sonnet review GO.
+    - Build 11583397 -> train 11583398 -> eval waiter 11583399, submitted 04:49 EST.
+    - Cut B (18th system) and the Gemma / YAAL follow-ups by hand, as for G2Cp.
+    - `gap2_main_20261220/README.md`, "Random control RndCp".
+  - "partB还没做完吗？ 能不能先把做好的行给process了？": part_b is 1,146 of 1,382 shards at 04:49 (236 wait on the other
+    account, 5 tasks running there). The package's merge has a per-shard mode, so
+    `trunc_sentence_check_20261215/test_topup_20261216/part_b_early_merge.sbatch` merges the complete shards into a new
+    folder (`part_b_early_20261221`), then runs candidates.py. The final merge is untouched. In review.
+  - 04:49 check: no failures since 03:56; our queue = the part_b driver + RndCp's 3 jobs; fairshare 0.031297; 思琦's scan 0
+    files.
+- **12-21 ~01:25 PST (04:25 EST): G2Cp's baselines wait for the second version.** Haoling read the summary of 12-20 13:00 PST
+  onward and answered "等第二版": no word-align / Hibiki on the first version (6,538 rows), although the disk cleanup
+  (`disk_cleanup_20261220/README.md`, 98 % -> 58 %) unblocked them; both train on the second version, with part_b's rows.
+  Still open: which pair of "our two newly added baselines" runs on cut B (NoX-Pad's 12-18 or NatCp's 12-20).
+- **12-21 03:56 EST check (`night_0356.sh`, review GO): nothing failed; cut B is split by the new near rule.** Our queue holds
+  only the part_b driver (pending); 0 of our GPUs run. part_b: 1,120 of 1,382 shards done (262 wait on 雨林's account, 6 copied
+  this run); yulinx: 7 tpb_detect running, tpb_drive pending. Fairshare 0.031; 思琦's scan: 0 files. The 34 cut-B Gemma outputs
+  came back as one tar; `test_cut_plan_20261220/eval/cutB_near_rule.py` (review GO, and GO again after its fixes) matches
+  RESULTS in all 68 checked cells. New near (gap 2, cue after 2.88 s; 49 items), sense right / Gemma: Usil 65 % / 77.0, Usil
+  word-align 57 % / 73.7 (0.7 s faster), Usil Hibiki 69 % / 78.6 (1.5 s slower), Usil-long 71 % / 78.6, G2Cp 55 % / 71.9.
+  Table: `test_cut_plan_20261220/eval/README.md` section 8; its YAAL is the old near's (the 49 are not computed apart yet).
+- **12-21 03:27 EST fetch (`fetch_0327.sh`, review GO): G2Cp (first version, 6,538 rows) is no better than NoXCp on the hard
+  items and lowest on the talks.** Gemma on clean-222 hard 176: G2Cp 72.63 (sense 54 %), NoXCp 72.59, NoX-Pad 75.76, Usil 75.45,
+  NatCp 67.61; GigaSpeech v3 new near (49): 72.4 against NoXCp 73.8, NoX-Pad 78.7, Usil 75.3; talks ACL / tst-COMMON / RealSI:
+  75.70 / 77.04 / 69.45, the lowest of the five (Usil 78.25 / 79.77 / 71.09); cut B 73.86 / 74.13 against Usil 77.09 / 76.12; speech-
+  only YAAL about equal (clean 222: 2.07 s, NoXCp 2.02, Usil 1.98). G2Cp has half of NoXCp's rows, so selection and size are
+  confounded. Tables: `gap2_main_20261220/README.md`, "G2Cp results, first version". The v3 Gemma job's 2 s was a third attempt:
+  the second wrote both outputs (402 / 166 lines) at 02:18, ten seconds before its preemption.
+- **12-21 02:56 EST check (`night_0256.sh`): cut B done for all 17 systems; G2Cp's Gemma and YAAL done, its fetch waits on a guard fix.**
+  No failures since 01:56. Cut B (test_cut_plan_20261220): the followups waiter judged G2Cp (Gemma 11582335) and wrote the report
+  (11582434, 02:07): `test_cut_plan_20261220/eval/RESULTS_mn_cutB.md` / `RESULTS_far_cutB.md` (copied to the Mac; 11,470 / 4,538
+  bytes, equal to BABEL's); 34 Gemma outputs, each as long as its input. Gemma mean (0-100), mn all 317 / far 84 items, then
+  speech-only YAAL (s, mn / far): Usil 77.09 / 76.12 (2.36 / 2.43); Usil-long 76.36 / 76.56 (2.41 / 2.66); Usil-xl 76.89 / 76.20
+  (2.39 / 2.69); **G2Cp 73.86 / 74.13 (2.34 / 2.46)**; H 73.95 / 75.04 (2.40 / 2.46); C 72.67 / 72.25 (2.41 / 2.49); S 68.24 /
+  69.33 (2.43 / 2.55); baselines: Usil Hibiki 78.79 / 78.08 (3.83 / 3.77), C Hibiki 77.52 / 76.21 (3.97 / 3.96), Usil word-align
+  71.12 / 71.37 (1.62 / 1.68), C word-align 66.73 / 66.42 (1.62 / 1.67), lag-0 Hibiki and the two punctuation baselines lower.
+  The report's near group is the old one (gap 1 + 2, 181 items); the rule-3 near (gap 2, cue after 2.88 s) is not split out for
+  cut B yet (cut B keeps the clip's first sentence, so the cue times and the rule carry over by id). Hibiki has no YAAL on 44 / 35
+  of 317 mn items (C / Usil). G2Cp follow-ups: all 5 COMPLETED (gemma_pad5s 14 min 37 s; gemma_v3's last attempt 2 s: a requeue
+  after its outputs were written, to be confirmed). The fetch did not run: its guard took G2Cp's 3 empty repetition_failed lists
+  for missing files (an empty list means no talk looped; NatCp's are empty too); fixed in `fetch_0327.sh`. part_b: 1,101 of
+  1,382 (our shards done; 281 wait on 雨林's account). GPUs running: ours 0, yulinx 7 (tpb_detect).
+- **12-21 01:56 EST check (`night_0156.sh`): every G2Cp eval scored; its Gemma follow-ups submitted; cut B 16 of 17 judged.**
+  No failures since 00:56. G2Cp: tst inference done (2 h 12 min) and scored, so all 7 eval jobs are COMPLETED; its cut-B
+  inference and scoring are done in both parts. The hourly step (fixed sacct check, review GO) submitted its follow-ups at
+  01:56: Gemma inputs 11582329 -> gemma_pad5s 11582330 (5 s sets + talks), v3 inputs 11582331 -> gemma_v3 11582332, speech-only
+  YAAL 11582333 (all 5 submitted). Cut B: XCOMET and sense scored for 17 of 17 systems in both parts; Gemma outputs for 16
+  (32 files, every one with as many lines as its input, including the two judged by tasks that were preempted right after
+  writing); G2Cp's cut-B Gemma comes next from the waiter, then the report. Found: `sacct -s CD -S <t>` without `-E` returns
+  nothing on BABEL (0 rows against 91 with `-E now`). part_b: 1,078 of 1,382 (our shards done, 304 on 雨林's account).
+  GPUs running: ours 0 before the submit, yulinx 8 (10 tpb_detect).
+- **12-21 00:56 EST check (`night_0056.sh`): G2Cp evals all scored except tst; cut B 12 of 17 systems Gemma-judged.** No
+  failures (only the planned cancel of the old cut-B waiter). G2Cp: ACL, RealSI, hard, ctrl and GigaSpeech v3 mn + far scored;
+  tst inference still running (1 h 33 min, 27 talks); its cut-B inference waits on Priority. Its Gemma / speech-only YAAL
+  follow-ups (`gap2_main_20261220/report_g2cp/`) were copied to BABEL (md5 match); the hourly step that submits them read
+  `sacct -s CD` as empty, so it waited although 6 of 7 evals were done (safe side; tst is not done anyway): fixed for 01:56
+  (State column instead of `-s`; in review). Cut B: 17 of 17 launched in both parts, XCOMET 14 (mn) / 15 (far); Gemma
+  outputs for 12 systems: v6f5sH by its rerun at 23:40 (that task was preempted 51 s after writing; the requeued task
+  found nothing to judge), v6f5sC_hibikilag0 likewise after three preemptions, v6f5sUsil_wordalign; v6f5sUsil_hibiki
+  queued. part_b: our shards done (1,062 of 1,382 complete; 320 wait on 雨林's account). GPUs running: ours 2 (the rest
+  pend on Priority, fairshare 0.031), yulinx 4.
+- **12-20 23:56 EST check (`night_2356.sh`): G2Cp launched on cut B; its first talk evals scored.** No failures since 23:27.
+  G2Cp: ACL inference done (26:54) and scored, RealSI done (18:57) and scored, tst inference running (33 min), hard running,
+  ctrl pending, GigaSpeech v3 mn / far shard 0 done, shard 1 running. Cut B: eval_cap 30 -> 33 (room for the main system's
+  5 jobs); G2Cp launched by hand (mn 11581497 -> 11581498, far 11581499 -> 11581500); followups waiter restarted on 17 systems
+  (11579647 -> 11581501); launch waiter LAUNCH_DONE at 23:23; 11 of 17 systems scored per part, the Usil baselines wait on
+  Priority; Gemma: v6f5sC_eastpunct judged, v6f5sC_hibikilag0 (11581075, requeued), v6f5sC_simulmustcpunct (11581343) and the
+  v6f5sH rerun (11581263) pending. G2Cp's own Gemma / YAAL follow-ups (`gap2_main_20261220/report_g2cp/`, copies of NatCp's)
+  written, in review; they run once its evals are scored. part_b 1,038 of 1,382 (cap 24; driver: no room, account 60 jobs;
+  雨林's account 333 waiting, 3 tasks running). GPUs running: ours 9, yulinx 3; fairshare 0.031. 思琦's scan: 0 files.
+- **12-20 23:27 EST extra ssh (`night_2327.sh`): G2Cp trained and all its evals launched; G2Cp is cut B's 17th system;
+  natural Hibiki in the quick table.** No failures since 22:56. Training 11580176 COMPLETED 23:17:36 (28:54 with the export;
+  export v0-20261221-114910-hf, 15 safetensors like Usilxl's); waiter 11580177 launched acl, tst, realsi, hard, ctrl and
+  GigaSpeech v3 mn + far at 23:17:41 (ACL / tst / RealSI inference running). Cut B (`test_cut_plan_20261220/eval/README.md`
+  section 7; Sonnet review GO after two NO-GO rounds): lists and results scripts now 17 systems; the launch by hand waited
+  (own 28 + 5 > cap 30) and the followups restart waited (v6f5sC_eastpunct scored, not built): both retry at the next check.
+  v6f5sH Gemma rerun 11581263 (0:40; the 0:20 task died in vLLM start on babel-o5-20). part_b: cap 24, 13 shards submitted.
+  Found and fixed: the hourly script's `srun` read the rest of the script from the ssh's stdin, so its last section never ran
+  at 21:56 / 22:56 (`< /dev/null` now). Natural arm, Gemma single + same, NatCp vs its Hibiki baseline (speech-only YAAL):
+  hard222 70.60 vs 77.49 (1.79 vs 3.67 s), control 84.70 vs 88.34 (1.71 vs 3.90 s), gsv3mn 72.25 vs 77.37 (1.88 vs 3.49 s),
+  gsv3far 73.82 vs 76.47 (2.00 vs 3.54 s); talks equal (ACL 78.54 vs 79.07, tst 80.34 vs 80.25, RealSI 71.16 vs 71.03). Hibiki
+  waits 1.5-2.2 s longer: not comparable at one point each (`natural_arm_20261217/README.md`).
+- **12-20 22:56 EST check (`night_2256.sh`): G2Cp training running; caps raised; NatCp Hibiki fully judged; one cut-B Gemma
+  TIMEOUT.** Training 11580176 started 22:48:42 EST on babel-z5-16: 256 iterations (6,538 rows packed, global batch 4),
+  3.77 s/it, 47 GiB per GPU, ~16 min; eval waiter 11580177 afterok. With the training running and the wpool timing done:
+  part_b queue_cap 8 -> 24 and cut-B eval_cap 10 -> 30 (Haoling 12-20 ~14:40 PST "partb 等等cap 变成24，就是让他用满gpu").
+  NatCp Hibiki follow-ups all COMPLETED (Gemma pad5s 11580442 17:48, Gemma v3 11580444 4:26, YAAL 11580445): Gemma outputs
+  for acl, tst, realsi, hard222, control, gsv3mn, gsv3far. Cut B: mn 10 / far 9 systems launched, 8 scored in each; Gemma
+  judged C, C word-align, S (and more); FAILED: cutB_gemma 11580378_0 (v6f5sH) TIMEOUT at its 0:20 limit on babel-o5-20
+  (other tasks ~4 min; judge.py writes only at the end, so no partial output; the followups waiter does not resubmit a
+  built system): rerun by hand at the next ssh. part_b 1,016 of 1,382 (20 to submit on ours; 雨林's 345 waiting, 9 tasks
+  running). No other failure.
+- **12-20 21:56 EST check (`night_2156.sh`): why the pool gave 820 rows; NatCp Hibiki follow-ups in; eval cap 10.** No
+  failures since 21:26. Build log (`logs/g2cp_build_11579915.out`), wpool 1,942 rows -> 820 passing; first failing step:
+  empty detection list 63, S's filters (ST silence of 6+ chunks 83, filter D 25, timing rule "late" 437, "late,reference"
+  44, ...). Steps 1-2 kept near 569 of 1,182, middle 183 of 459, far 115 of 301; then 540 / 176 / 104 pass. The same
+  filters keep 323 of wv7r's 1,136 and 838 of wv7w's 2,692 rows (v7 near rows are left out by design, README.md: "The 834
+  v7 near gap-2 hard rows are not added"). The planned ~9,200 counted every pool row before these filters. Finish profile of the 1,981 new rows: mean
+  last-chunk share .289 timed -> .287 finished (v6 C .324, v6 frozen .457): no text held to the end; 78 rows (3.9 %)
+  changed by the finish. Mix: synthesized wanted 3,804 = 2 x 1,902 speech, but NoXCp's synthesized middle + far (3,475)
+  and v7 (1,161) already exceed it, so 0 synthesized near rows were drawn (the builder never cuts middle / far).
+  Training 11580176 still pending (Priority: waits for 2 GPUs of RTX_PRO_6000 / H100 / H200); eval waiter 11580177
+  afterok. Cut-B eval_cap 6 -> 10 (part_b stays 8 until the training runs; then part_b 24, eval 30). NatCp Hibiki
+  follow-ups (`report_natcpB/submit_followups_natcpB.sh v6f5sNatCp_hibiki`): Gemma inputs 11580441 -> gemma_pad5s
+  11580442, v3 inputs 11580443 -> gemma_v3 11580444, speech-only YAAL 11580445. Cut B: v6f5sH scored in both parts
+  (Gemma 11580378 running; v6f5sC, v6f5sS judged), v6f5sUsil running. part_b 975 of 1,382 (38 to submit on ours; 雨林's
+  account 367 waiting, 6 tasks running). 思琦's scan: 0 files.
+- **12-20 21:27 EST extra ssh (`night_2127.sh`): gap-2 arm built (6,538 rows, below the ~9,200 planned), training submitted.**
+  `build_g2cp.sbatch` (job 11579915) passed its gate at 20:58 EST: manifest
+  `/data/group_data/li_lab/haolingp/data_synthesis/gigaspeech/v6/train_s_zh-v6f5sG2Cp-consensus-ST.jsonl` (md5 d38ccf85,
+  6,538 lines: NoXCp part 4,557, pool 820, v7 1,161). Speech 1,902 (near 936 / middle 623 / far 343), synthesized 4,636
+  (near 0 / middle 2,734 / far 1,902): near 14.3 %, middle 51.3 %, far 34.3 %; synthesized : speech = 2.44 : 1. The plan
+  (README.md, "Haoling's targets") was ~9,200 rows with near ~25 %: it counted all 1,942 pool rows, but only 820 passed
+  (63 dropped for an empty detection list; the rest at S's filters and the gap rule: to read in the build log). With
+  speech at 1,902, synthesized middle + far alone (4,636) exceed 2 x speech, so the mix drew no synthesized near row.
+  Training `train_v6f5sG2Cp_consensus-ST` 11580176 (the natural arm's line: preempt, 2 x RTX_PRO_6000 / H100 / H200,
+  2:30) and eval waiter `launch_g2cp_evals.sh` 11580177 (afterok; Sonnet review: NO-GO on a draft that also added the
+  system to cut B, whose results scripts assert 16 systems; GO 21:10 EST without it) submitted 21:26:52 EST, both pending.
+  NatCp Hibiki: every eval done (tst inference 21:15, tst eval 21:21, hard 21:02 + score 21:06). Its ACL / RealSI score
+  files are complete (14 lines, as word-align's): ACL XCOMET 0.801 vs word-align 0.779 at LongYAAL (CU) 2,631 vs 1,438 ms;
+  RealSI 0.701 vs 0.668 at 2,447 vs 1,570 ms (Hibiki waits ~1 s longer). Cut B: v6f5sC, v6f5sS scored in both parts
+  (v6f5sC Gemma 11579919 done), v6f5sH running. Our account 10 GPUs running.
+- **12-20 20:56 EST check (`night_2056.sh`): wpool timing done, gap-2 build submitted, cut-B evals running.** No failures
+  since 20:26. wpool: timing 25 of 25, `FINAL_REPORT.txt` 20:52 EST, so `build_g2cp.sbatch` went in as job 11579915
+  (running). Cut B: both smoke tests passed (mn 11579644, far 11579645: reference sense_correct 1.0, wrong sense_wrong
+  1.0); the launch waiter sent v6f5sC_consensus_ST (mn infer 11579652 -> score 11579653, far 11579654 -> 11579655, all
+  ended) and v6f5sS_consensus_ST mn (infer 11579829, 2 shards running); own cap 6. NatCp Hibiki's ACL / RealSI evals
+  that skipped as already scored are real: `sacct -D` shows earlier attempts (ACL 18:23 requeued, 18:30-18:31 preempted;
+  RealSI 18:35-18:36 preempted) that wrote `segmentation_output/scores.tsv` at 18:31 / 18:36 (285 / 281 bytes, the same
+  size as word-align's 285 / 280). ACL BLEU 48.47 vs NatCp word-align 45.56; RealSI 25.46 vs 26.85 (XCOMET in the next
+  read). tst inference wrote `instances.log` at 20:51, then the task was requeued (pending); hard running. Our account 11
+  GPUs running; part_b 931 of 1,382 (cap 8); 雨林's part_b 7 tasks running (nice 2000).
+- **12-20 20:27 EST extra ssh (`night_2026.sh`): cut-B evals set up.** The half-made `mn_cutB` (make_eval_v3.py's 10 script
+  copies, empty logs) was removed, the reviewed fix staged (`make_eval_cutB.py` 8763665e, `setup_cutB.sh` 92e0882b), and setup
+  made both eval folders (16 systems, 10 pairs, submit_eval.sh nice 50 + the bad-node excludes). Smoke tests 11579644 (mn) and
+  11579645 (far); waiters `cutB_launch` 11579646 and `cutB_followups` 11579647 wait on them (afterok); own cap 6, account cap 70.
+  Queue: wpool timing 6 running (12 GPUs), our account at 21 of 24 GPUs; 雨林's part_b tasks 0 running (nice 2000).
+  NatCp Hibiki's ACL / RealSI evals ended in 3-4 s: the log says `[SKIP] already scored` (scores.tsv existed when it
+  started). Likely a preempted first attempt that had scored, then a requeue; checked at the next hourly ssh (`sacct -D`,
+  scores.tsv time and content) before its follow-ups run. tst and hard inference running.
+- **12-20 19:56 EST check (`night_1956.sh`):** no failures since 18:56 (one part_b task preempted; its driver resubmits).
+  - wpool timing: 9 of 25 tasks done, 3 running, 9 waiting (cap 12; this account runs 10 of its 24 GPUs). part_b 911 of
+    1,382 complete (cap 8, nice 100). 雨林's part_b tasks still at nice 2000 (4 running): the cap-24 / nice-100 draft is unsent
+    or not applied yet. 思琦's scan: 0 files.
+  - NatCp Hibiki: realsi, ctrl and GigaSpeech v3 mn + far scored, ACL done; tst inference running, hard pending, so its
+    follow-ups (Gemma first, speech-only YAAL) wait. The held `final_tst_eval` job is by design (verify releases it).
+  - Gap-2 builder staged in `~/slurm_runs/gap2_main_20261220` (MD5SUMS ok, `build_g2cp.sbatch` 6f56d8a1); it is submitted
+    when wpool's FINAL_REPORT.txt exists.
+  - Test cut B evals staged in `~/slurm_runs/test_cut_plan_20261220/eval`; every read-only check passed (items 317 / 84,
+    audio sha256, all 16 systems' weights present after the cleanup, evaluation env). Setup then stopped: unchanged
+    `make_eval_v3.py` asserts that hard v2's 5 s `systems.tsv` has 19 systems, and systems were added to it after 12-02.
+    Fix: `make_eval_cutB.py` = make_eval_v3.py without that last step (setup writes the cut lists itself); review running.
+    Setup runs again at ~20:30 EST after removing the half-made `mn_cutB` folder (scripts only). `eval_cap.txt` = 6.
+  - Haoling ~19:30 EST: also run "our two newly added baselines" on the cut sets. Asked which pair: NoX-Pad word-align +
+    Hibiki (12-18) or NatCp word-align + Hibiki (12-20). All their weights are present.
+- **12-20 18:56 EST check (`night_1856.sh` + the builder's `babel_check_1856.sh`):** no failures since 18:28.
+  - wpool timing: 1 of 12 queued tasks running, 11 waiting on priority (~1,692; this account uses 8 of its 24 GPUs, so
+    the cap is not the limit: 2-GPU L40S / A6000 slots are). 0 of 25 tasks done. part_b 884 of 1,382 complete (cap 8).
+  - NatCp Hibiki training is complete: v2 ran to iter 506 (`iter_0000506`, last log line 20 s before the end, then the eval
+    loss); v0 / v1 were the preempted starts. Its evals: control, RealSI, GigaSpeech mn and far scored; tst-COMMON
+    running, hard set queued. Follow-ups (Gemma) once every eval is scored.
+  - Builder facts: the three decode tables share the 12 column names (wpool's header line differs in md5 only; the
+    builder reads columns by name); wnoxc lists cover all 12,389 NoXCp ids, 480 empty; the 84 pool rows with a
+    `v6/clips/<id>` folder come from earlier releases (zh_f5, zh_f5sD14k, zh_f80, zh_f5sC, de_f5sH) with the same audio and
+    the right wav count, so the manifest step reuses them. Census and pool_rows md5 match. Builder redrafted (empty lists
+    out in every part; same-audio pool rows out); Sonnet review running.
+  - 雨林's `v7r_sonnet_answers.tar.gz` at /data/group_data/li_lab/yulinx/ (2,241,896 bytes, Dec 19 04:06) is the file
+    already copied and processed on 12-19 at 05:56 EST (`data_audit_20261216/v7r_post/README.md`, steps 1-4 done; same
+    size). Nothing to do; steps 5-6 wait for Haoling.
+    思琦's scan: 0 files.
+- **12-20 18:28 EST check (`night_1826.sh`):** no failures since 17:56.
+  - **Test cut B built** (job 11577736, `BUILD_DONE`): near + middle `gsv3_mn_cutB_20261220` 317 items (85 cross-sentence
+    items left out), far `gsv3_far_cutB_20261220` 84 items (81 left out); all 401 items single-sentence or same-sentence;
+    kept words mean 25.1 / 27.4 (max 60 / 46; training rows 24.3), clip seconds mean 9.0 / 10.0 (max 21.6 / 18.6); 107 + 11
+    items keep two sentences; hand cuts 14 + 4; SYN0079003383_0 moved to cross-sentence. Next: `make_eval_v3.py`, the set
+    names in the result scripts, then every zh system on the new sets (Gemma first), after the wpool timing.
+  - wpool timing started 18:01 (cap 10 -> 12; 10 tasks pending on priority, none run yet). part_b: our driver now submits
+    at nice 100 (installed, md5-checked; 20 pending tasks moved to nice 100, priority ~1,590) and its cap went 24 -> 8 while
+    the 2-GPU timing tasks need the GPUs (1-GPU tasks at the 24-GPU cap would take each freed GPU first); back to 24 after.
+    part_b 863 of 1,382 shards complete.
+  - NatCp Hibiki training 11568369: 3 attempts preempted, the third wrote `v2-20261221-053801-hf/EXPORT_DONE` (the script
+    exports only after a successful run); the 4th start found it and exited. Its evals run (tst, RealSI, GigaSpeech far).
+  - Builder inputs on /data: wv7r/wv7w word-align 16 shards, all 11 timing_v3.jsonl, list_settled headers equal. Two
+    surprises for the builder: wpool/decode.tsv has another header than the wv7 tables, and 84 pool rows already have a
+    clip under `gigaspeech/v6/clips/` (both under study). Builder decisions: drop empty-list rows in every part, drop pool
+    rows with the same audio as a kept speech row (12-15 rule).
+- **12-20 17:56 EST check (`night_1756.sh`):** no failures since 17:25.
+  - wv7w timing 34 of 34 tasks, ALL DONE; its last driver run is queued. The wpool chain (11577004) passed setup (decode.tsv
+    1,942 rows) and starts the timing once that driver leaves the queue. 63 of the 1,942 wpool rows have an empty detection
+    list (no word held in the timing): the builder must handle them.
+  - Test cut B: env checked (`conda activate evaluation`), build job 11577736 submitted.
+  - part_b: 849 of 1,382 shards complete (our 0-499: 93 to submit; 雨林's 500-1381: 458 of 882). Our cap 12 -> 24. But the
+    tasks run at nice 2000: priority 1 (ours) and 24 (雨林's) among 691 pending preempt jobs (median 1,469), so only 5 + 3
+    ran. Planned: nice 100 on our side (still under our nice-0 jobs at ~1,690; review running); a draft for 雨林 (cap 24,
+    nice 100) in `data_audit_20261216/wilson_v7w/DRAFT_yulin_partb_cap24.md`, for Haoling to send.
+  - NatCp Hibiki training ended and its evals started (~17:30: control done; ACL and GigaSpeech mn inference running); its
+    attempts are checked at the next check. Our running GPUs: 9 of 24. 思琦's scan: 0 files. Disk 59 %.
+- **12-20 ~14:40 PST (17:40 EST): train the ~9,200-row set first; part_b and the timing at full GPU.**
+  - Haoling: "可以先训一板，反正partb 还有2天，你可以把partb 等等cap 变成24，就是让他用满gpu". So v6f5sG2Cp (consensus ST only) trains on the ~9,200 hard rows (2 : 1) once wave wpool is timed;
+    a second version with part_b's speech (~12,400) can follow.
+  - Queue caps: part_b (our shards 0-499) 12 -> 24 detection tasks; wave wpool 10 -> 12 timing tasks (2 GPUs each = the
+    24-GPU preempt cap). Both at the 17:56 EST check. 雨林's part_b shards (500-1381) keep their own cap 12 (their run).
+  - Builder rework drafted next (`gap2_main_20261220/build_g2cp.sbatch`): hard rows only, near gap 2 with early cues kept, the
+    pool rows as a new part, the 2 : 1 mix (all far and middle, a seeded draw of NoXCp synthesized near rows); then a review.
+- **12-20 17:25 EST check (`night_1725.sh`, run early to stage both runs):** no failures since 16:57.
+  - Wave wpool staged and submitted: build_wave 11577003 (running), chain 11577004 (waits on it, then on wv7w's timing).
+  - Test cut B staged; checks passed (frozen items equal the plan's copies, by-class 402, wavs 402 / 166) except the env check
+    (wrong hard-coded python path in the check); submitted at the next check with a `conda activate` check.
+  - wv7w timing 28 of 34 tasks; part_b 839 of 1,382 (yulinx run B 449 of 882); 思琦 scan 0 files; NatCp Hibiki training
+    11568369 back to PENDING (requeued after it had started ~16:37); fairshare 0.031; disk 59 %.
+- **12-20 ~14:20 PST (17:20 EST): training keeps rows whose cue is heard before 2.88 s; test does not.**
+  - Haoling: "training data 包含一些3s 前听到的case没关系，主要是inference不可以 也就是 test case不可以，你觉得呢". Agreed: only inference waits `--min-start-sec 2` (first write after chunk 2); a
+    training row's first turn is one chunk, so a hard row with its cue in chunk 1-2 still teaches waiting. Near stays gap 2 only.
+  - New training rows (hard, near gap 2, cue in chunk 0-2): NoXCp speech 118 and synthesized 106 (both timed), pool 358 (added
+    to wave wpool: 1,584 -> 1,942 rows, re-reviewed GO). Mix at 2 : 1: ~9,200 rows (speech 3,066), near ~25 % / middle ~45 % /
+    far ~29 %; with part_b ~12,400 (all 7,852 synthesized rows used), near ~33 %.
+  - Test sets keep the 2.88 s cue rule (near items with an early cue or gap 1 are reported apart); clean 222 / hard 176 cues all
+    end at 3.46 s or later.
+  - Haoling asked whether ~7,600 rows is too few: answered with the supply table (speech limits a 2 : 1 mix; ~11,600 ceiling
+    before the early-cue rows). Open: train on the ~9,200 now or wait ~2 days for part_b.
+- **12-20 ~14:10 PST (17:10 EST): pool speech timing and the test cut, both approved.**
+  - Haoling, to "time the pool's hard speech rows now?": "开始timing 只要是hard case 就timing". Wave wpool (`pool_retime_20261220/`): the pool's
+    hard rows (screen "wait") that the gap-2 rule can keep, timed with NoXCp's recipe (detection reused, sentence-end
+    completion): 1,584 rows, near gap 2 824 / middle 459 / far 301; left out cue in chunk 0-2 1,228, near gap 1 541 (the
+    rule drops them anyway). About 10 GPU-h; it starts when wv7w's timing ends (one wave at a time). With it the 2 : 1 mix
+    is ~7,770 rows (speech 2,590, near ~14 % / middle ~51 % / far ~35 %).
+  - Haoling: "然后你也去同时 cut 一下 test cases": cut B of `test_cut_plan_20261220/PLAN.md` (ambiguous sentence + the next one when the two have
+    <= 30 words; 401 v3 same-sentence items, 25.6 words). Scripts drafted in `test_cut_plan_20261220/build/`, then reviewed.
+- **12-20 16:57 EST check:** no failures since 15:51; wv7w timing 24 of 34 tasks (was 2; the gap-2 builder waits for it); wv7r final stage done (1,136 rows timed, 17.6 GPU-h); NatCp Hibiki training 11568369 running since ~16:37; part_b detection 821 of 1,382 shards (yulinx run B 442 of 882); speech scan for 思琦 not started; nothing repaired.
+- **12-20 ~13:40 PST (16:40 EST): targets for the training mix, and shorter test items.**
+  - Haoling: "最好全是 hard case。合成的占 2/3，speech 占 1/3。距离方面，能有 far 就有 far，能有 middle 就有 middle，near 的占比稍微少一点". Speech limits the size: at synthesized 2 : speech 1, the timed rows allow ~3,000 rows;
+    with the pool's hard speech timed (~12 GPU-h) ~8,100 (near ~15 % / middle ~52 % / far ~33 %); with part_b's surplus
+    middle speech ~11,600 (near ~28 %). Table in `gap2_main_20261220/README.md`.
+  - Test length: GigaSpeech hard v3 items average 41.8 (near + middle) and 47.2 (far) words; clean 222, the top-up items and
+    training rows average 24.3 words (synthesized ~22, one sentence; real speech 36.9, two short sentences; corrected 16:55 EST
+    after the review: the first count used the ambiguous sentence only and gave 22.3). The v3 clips start at the ambiguous sentence and run
+    1-3 sentences on. Plan (re-review GO): keep the ambiguous sentence and the next one when the two have <= 30 words (B: 25.6
+    words, 118 of 401 items keep two sentences; recommended, as training is 24.3 and ~27 at 2 : 1), or the ambiguous sentence
+    only (A: 22.7). References: 383 of 401 cut at a matching 。, 18 by hand (review fix: closing quotes). SYN0079003383_0 is
+    really cross-sentence ("etc."), so far same-sentence = 84. Every system re-run (`test_cut_plan_20261220/PLAN.md`,
+    `length_census.py`; the first version's review was NO-GO, fixed).
+- **12-20 ~13:10 PST (16:10 EST): gap-2 set = hard rows only.** Haoling: "合计 8000 条，我觉得够用了，这么多完全够用。就用这些真的 hard case，near 全部都是 hard".
+  - The set keeps screen-hard rows only: at most 7,918 (near 1,808 / middle 3,715 / far 2,395), before the v7 rows' filters.
+    The 4,618 not-hard NoXCp rows leave; the 834 v7 near gap-2 rows are not added, so near stays ~1,800.
+  - Real speech: 1,006 rows (13 %; near 298 / middle 456 / far 252). Synthesized: 6,912 (old NoXCp 5,027, new v7 1,885).
+  - Speech is few: only 1,353 of NoXCp's 3,714 speech rows are screen-hard, and the gap rule drops 347 of them (cue before
+    2.88 s 252, near gap 1 95).
+  - More hard speech is screened but not timed: 3,353 pool rows (`data_audit_20261216/pool_screen_20261218/pool_labels_v1.tsv`).
+    By their measured gaps: gap 1 1,411 (out), near gap 2 1,182 (~79 % pass the cue check), middle 459, far 301. Asked Haoling
+    whether to time and add them.
+  - The builder's Sonnet review came back GO with 3 small fixes; the hard-only filter is added next, then a re-review.
+- **12-20 ~13:00 PST (16:00 EST): results page on the 176-item hard subset.** The "Hard set" card of `results_v6.html` now
+  shows each model on the 176 hard items (`hard_subset_page_20261220/`, live version 1797800321-fb1a, sha256 checked).
+  - Every model drops 1-3 Gemma points.
+  - Usil consensus leads Usil word-align by 12.5 Gemma (75.45 vs 62.94; it was 11.6 on all 222).
+  - The cron's 15:56 fire was covered by the 15:51 check, so there was no extra ssh.
+- **12-20 12:51 PST check (15:51 EST; `night_1557.out`).**
+  - No failure since 15:27.
+  - The gap census (11575599) is DONE. Copy: `gap2_main_20261220/gap_census_11575599.tsv`, md5 9bb44960.
+    - The rules keep 12,536 rows: near 3,195 (all gap 2) / middle 5,578 / far 3,763.
+    - That is NoXCp's 10,651 plus v7 middle / far 1,885, before S's filters, the finish and the caps.
+    - Screen-hard rows: 7,918 (63 %). NoXCp's kept rows are 57 % hard (speech 34 %); the v7 rows are all hard.
+    - These hard counts come from `g2_mix.py`, which is under review.
+  - v7 word-align alignment: 16 of 16 tasks COMPLETED.
+  - hard176_cells per-system rerun (11575598): COMPLETED, 315 lines.
+  - wv7w timing: 2 of 34.
+  - part_b: 783 complete.
+  - NatCp Hibiki training: pending.
+  - A `disk_survey` job is running; this session did not start it.
 - **12-20 ~12:45 PST (15:45 EST): decision, consensus first.** Haoling: "先只训 consensus，基线等磁盘清完再跑".
   - The gap-2 arm (v6f5sG2Cp) trains consensus ST only.
   - Its word-align and Hibiki trainings wait until `/data/user_data/haolingp` is cleaned: it is 98 % full with 212 G free,

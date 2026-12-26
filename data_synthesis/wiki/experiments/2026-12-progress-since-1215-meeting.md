@@ -21,7 +21,7 @@ sources:
   - ../../trunc_sentence_check_20261215/test_topup_20261216/README.md
   - ../../trunc_sentence_check_20261215/long_rows_20261215/README.md
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 # Progress since the 2026-12-15 meeting (zh)
@@ -35,15 +35,24 @@ The meeting set four points: show the zh main message first; train and test on s
 token against unfinished endings (Siqi's preference); take cross-sentence cases out of the main claim. The ACL deadline is
 2027-01-04.
 
+## Goal from 2026-12-22 (P0)
+
+After the 2026-12-22 meeting with Siqi the first goal (P0, Haoling) is to find out **whether the training signal is strong enough and whether the
+model can learn ambiguous cases at all**. Everything run on 2026-12-22 for it, with numbers and status: [[2026-12-training-signal]]. In short:
+trained on hard rows, the model is only 3.6-3.9 points above the natural-speech model in term accuracy on the 388-item test; on its own training
+rows it gets 75.4 % (natural-speech model 58.6 %, 203 rows); three models with a weighted waiting loss are trained and wait for their scores.
+The sections below describe the state up to 2026-12-20.
+
 ## Current state (2026-12-20)
 
 - Main system: Usil, tentatively (Haoling 2026-12-14). NoX-Pad has been the open alternative since 2026-12-17; no later decision is recorded. New training rows use the NoXCp timing recipe (sentence-end completion on, last clip zero-padded to 960 ms; Haoling 2026-12-19 ~23:15 PST), and the gap-2 main set (`gap2_main_20261220/README.md`, tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows.
+- Gap-2 set (Haoling 2026-12-20): near = gap 2 only, in test and training; the cue must end after 2.88 s (the first write at inference) in test only (Haoling 12-20 ~14:20 PST let training keep early cues: a training row's first turn is one chunk); the arm v6f5sG2Cp trains consensus ST only, its word-align / Hibiki wait for a /data cleanup (15:45 EST). Census 15:51 EST: 12,536 rows by the rules (near 3,195 / middle 5,578 / far 3,763; NoXCp 10,651 + v7 middle / far 1,885 before the v7 filters), screen-hard 7,918 (63 %). Haoling (12-20 ~13:10 PST): hard rows only, ~8,000 is enough: at most 7,918 rows (near 1,808 / middle 3,715 / far 2,395; real speech 1,006 = 13 %, synthesized 6,912); the 834 v7 near gap-2 rows are not added. Open: whether to time and add the untimed pool's hard speech (`gap2_main_20261220/README.md`, `g2_mix.py`). Targets (Haoling 12-20 ~13:40 PST): all hard; synthesized 2/3, speech 1/3; far and middle first, near a bit less: about 9,200 rows once the pool's hard speech is timed (`gap2_main_20261220/README.md`; ~12,400 with part_b, near ~33 %). Haoling 12-20 ~14:05 PST: "开始timing 只要是hard case 就timing": wave wpool, the 1,942 hard pool rows training can use (near gap 2 1,182, 358 of them with an early cue / middle 459 / far 301; `pool_retime_20261220/`). Test items: 1-3 sentences, mean length near training's (24.3 words on whole rows; ~27 at 2 : 1); plan in `test_cut_plan_20261220/PLAN.md` (GigaSpeech v3: keep the ambiguous sentence and the next one when the two have <= 30 words, 25.6 words, recommended; or the ambiguous sentence only, 22.7). Haoling 12-20 ~14:10 PST: "然后你也去同时 cut 一下 test cases": cut B; scripts in `test_cut_plan_20261220/build/` (being drafted). Test near gap 2: 115 part_a rows passed the blind reading; the item build (translation, must guess, B2, audio) comes before the Opus passes, as in v3.
 - Test rules: Headline test numbers use single + same-sentence items only (from 2026-12-18: clean 222 -> 218 items, control 100, GigaSpeech v3 mn 317 of 402, far 85 of 166); cross-sentence items are a separate ablation. From 2026-12-20 the clean-222 headline is the 176-item hard subset (`single_item_audit_20261220/hard_subset_ids.txt`; 42 weak / not-hard items removed by id; item files unchanged).
 - German and Japanese: German and Japanese jobs were held 2026-12-15 and cancelled 2026-12-18 12:16 PST; they restart only with new submissions after the zh direction is fixed, and only on Haoling's word.
 - v7r: wave `wv7r` timed on 2026-12-20 (FINAL_REPORT 1,136 rows; after TTS + MFA near 613 / middle 388 / far 135).
-- v7w: Sonnet screen + naturalness read finished 2026-12-20 ~01:50 PST, kept 6,570 (near 3,276 / middle 1,864 / far 1,430; `data_audit_20261216/v7w_post/README.md`); wave `wv7w` merged 2,692 rows (near 1,330 / middle 984 / far 378) and its timing started (detection 79 of 85, timing 0 of 34 at 14:56 EST).
-- Test top-up part_b detection at 2026-12-20 14:56 EST: 746 shards done on our side (counts include shards copied from the other account), 雨林's run B 407 of 882.
-- Natural arm NatCp: word-align baseline trained and scored on 2026-12-20, NatCp ahead on every set; Hibiki baseline training still pending.
+- v7w: Sonnet screen + naturalness read finished 2026-12-20 ~01:50 PST, kept 6,570 (near 3,276 / middle 1,864 / far 1,430; `data_audit_20261216/v7w_post/README.md`); wave `wv7w` merged 2,692 rows (near 1,330 / middle 984 / far 378) and its timing is running (detection 85 of 85; timing 2 of 34 at 15:51 EST).
+- Test top-up part_b detection at 2026-12-20 15:51 EST: 783 shards done on our side (counts include shards copied from the other account), 雨林's run B 419 of 882.
+- Natural arm NatCp: word-align baseline trained and scored on 2026-12-20, NatCp ahead on every set; Hibiki baseline training still pending; it stays queued (Haoling 2026-12-20).
 - Phase 1 draw 2 was scored on 2026-12-16 (22:40 EST); its gate was never run (phase 1 on hold since 12-16 19:05 PST). The noise unit for arms without a draw 2 is still open.
 
 ## 1. What we changed in the recipe
@@ -56,7 +65,7 @@ Each change was tested as its own training arm (consensus-ST, 960 ms chunks, one
 | Silence step: 2 all-zero chunks after the speech, last target moved into them | NoXsil | 9.4 % unfinished (-13.2 points against NoX) | Works, but loses to Usil on Gemma, sense and latency guardrails |
 | Silence chunks with nothing moved | NoXsil0 | 29.0 %, worse than no silence | Dropped: the gain comes from the move, not the zeros |
 | **Pad the last speech clip of every training row to 960 ms** (as at inference), no silence step | **NoX-Pad** (`v6f5sNoXpad`) | **2.5 % unfinished** (NoX 22.6 %, Usil 8.9 %); Gemma equal to Usil on the 720 single + same-sentence items (+0.08) | Best end behaviour so far; the open alternative to Usil as main system (no decision recorded; see "Current state") |
-| Sentence-end completion in timing: every sentence's Chinese is finished at its own full stop (`--hold-across-sentences` off) | NoXCp (re-timed wave `wnoxc`) | First inner full stop on time on 296 of 380 items (NoX-Pad 247); 4.6 % unfinished; but Gemma -1.59 against NoX-Pad (bound -2.65, guardrail fails) | Not adopted as a main arm itself; its timing recipe is used in the natural arm and, since 2026-12-19 ~23:15 PST (Haoling), for the new v7 rows and the ~12,000-row main set (gap-2 set built on NoXCp's 12,389 rows, 2026-12-20) |
+| Sentence-end completion in timing: every sentence's Chinese is finished at its own full stop (`--hold-across-sentences` off) | NoXCp (re-timed wave `wnoxc`) | First inner full stop on time on 296 of 380 items (NoX-Pad 247); 4.6 % unfinished; but Gemma -1.59 against NoX-Pad (bound -2.65, guardrail fails) | Not adopted as a main arm itself; its timing recipe is used in the natural arm and, since 2026-12-19 ~23:15 PST (Haoling), for the new v7 rows and the ~12,000-row main set (gap-2 set built on NoXCp's 12,389 rows, 2026-12-20; hard rows only, at most 7,918, Haoling 12-20 ~13:10 PST) |
 | Baselines on the same rows: no silence, padded last clip | word-align and Hibiki on NoX-Pad's rows | see section 5 | Done |
 | End-of-source token | none | not built | Open |
 

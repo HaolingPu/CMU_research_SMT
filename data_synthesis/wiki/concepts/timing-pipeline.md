@@ -10,7 +10,7 @@ sources:
   - ../../ablation_composition_20261206/multisent_20261208/
   - ../../RUN_BOARD.md
 created: 2026-12-13
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 # Timing pipeline (as run, Nov-Dec 2026)
@@ -27,9 +27,17 @@ timing-setting and detection ablations of 2026-11-04 are [[2026-11-decoder-ablat
 > tentative arm v6f5sG2Cp, started 2026-12-20) is built on NoXCp's 12,389 rows. The SX arm described below (with
 > `--hold-across-sentences`) built every v6 arm up to 2026-12-16 (Usil among them).
 
+> **No detection since 2026-12-25 22:45 EST (Haoling, after a call with 思琦).** Step 2 is replaced by a script: a hard row gets one
+> entry (the word, two meanings and cue that came with its source), a natural or easy row an empty list. Steps 1 and 3 to 5
+> are unchanged. Reason: the detection had our word and cue right in only 43 to 51 % of the labelled rows, and at most 83.5 % of
+> the natural rows had targeted futures. Files and numbers: `no_detection_20261225/PLAN.md`.
+> **Done since (2026-12-26):** natural set timed again (9,659 rows) and R12 (8,936 rows, filled to 10,000). The cue's own chunk is hit more often (54.7 -> 72.9 %
+> synthesized, 52.3 -> 67.4 % real speech, 300 test rows); 10.6 % of the R12 rows failed the filters after the new draw. German waves are timed the same way.
+> Results: [[2026-12-36-models-four-latencies]].
+
 ## The chain in one list
 1. **Input table** (`<wave>_decode.tsv`): source chunks (`src_trajectory`) + reference per row; rows come in **waves**.
-2. **Detection** (`fs_detect.sbatch`) + **merge** (`fs_merge.sbatch`) → `list_settled.tsv` (ambiguity list + `settled_chunk`).
+2. **Until 2026-12-25: detection** (`fs_detect.sbatch`) + **merge** (`fs_merge.sbatch`) → `list_settled.tsv` (ambiguity list + `settled_chunk`).
 3. **Consensus timing, arm SX** (`fs_decode.sbatch`) → `timing/SX/per_utt/*.json`, one file per row.
 4. **Baseline timing** on the same input table: word-align and Hibiki (job files in `final_stage/ref/`).
 5. **Filters** → candidate ids → **freeze** (`post_v6/freeze_v6.py`: D8, duplicates, caps, seeded draw per gap bucket).
