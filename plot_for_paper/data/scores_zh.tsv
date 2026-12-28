@@ -1,0 +1,259 @@
+test_set	model	chunk_s	extra_wait_s	delay_s	metric	value	half_width
+hard_real	ours_hard	0.96	0.0	2.99	term_accuracy	70.5	5.1464
+hard_real	ours_hard	0.96	0.0	2.99	term_accuracy_qwen	69.6	5.2559
+hard_real	ours_hard	0.96	0.0	2.99	gemma	75.9	2.1274
+hard_real	ours_hard	0.96	0.0	2.99	metricx	3.16	0.3035
+hard_real	ours_hard	0.96	0.0	2.99	xcomet	0.767	0.0199
+hard_real	ours_hard	0.96	0.0	2.99	comet22	0.840	0.0108
+hard_real	ours_hard	0.96	0.0	2.99	bleu	44.3	
+hard_real	ours_hard	0.96	0.0	2.99	chrf	38.4	
+hard_real	ours_natural	0.96	0.0	2.21	term_accuracy	52.5	6.3821
+hard_real	ours_natural	0.96	0.0	2.21	term_accuracy_qwen	51.9	6.2257
+hard_real	ours_natural	0.96	0.0	2.21	gemma	70.6	2.2056
+hard_real	ours_natural	0.96	0.0	2.21	metricx	3.36	0.2722
+hard_real	ours_natural	0.96	0.0	2.21	xcomet	0.742	0.0199
+hard_real	ours_natural	0.96	0.0	2.21	comet22	0.835	0.0089
+hard_real	ours_natural	0.96	0.0	2.21	bleu	42.8	
+hard_real	ours_natural	0.96	0.0	2.21	chrf	37.0	
+hard_real	hibiki_lag2	0.96	0.0	3.83	term_accuracy	63.4	6.2414
+hard_real	hibiki_lag2	0.96	0.0	3.83	term_accuracy_qwen	63.8	6.1162
+hard_real	hibiki_lag2	0.96	0.0	3.83	gemma	75.4	2.2369
+hard_real	hibiki_lag2	0.96	0.0	3.83	metricx	2.95	0.2425
+hard_real	hibiki_lag2	0.96	0.0	3.83	xcomet	0.773	0.0200
+hard_real	hibiki_lag2	0.96	0.0	3.83	comet22	0.846	0.0091
+hard_real	hibiki_lag2	0.96	0.0	3.83	bleu	44.3	
+hard_real	hibiki_lag2	0.96	0.0	3.83	chrf	38.4	
+hard_real	hibiki_lag0	0.96	0.0	1.88	term_accuracy	46.7	6.3196
+hard_real	hibiki_lag0	0.96	0.0	1.88	term_accuracy_qwen	47.3	6.1944
+hard_real	hibiki_lag0	0.96	0.0	1.88	gemma	66.0	2.1587
+hard_real	hibiki_lag0	0.96	0.0	1.88	metricx	3.77	0.2706
+hard_real	hibiki_lag0	0.96	0.0	1.88	xcomet	0.717	0.0196
+hard_real	hibiki_lag0	0.96	0.0	1.88	comet22	0.820	0.0100
+hard_real	hibiki_lag0	0.96	0.0	1.88	bleu	40.9	
+hard_real	hibiki_lag0	0.96	0.0	1.88	chrf	35.2	
+hard_real	word_alignment	0.96	0.0	1.83	term_accuracy	44.3	6.1788
+hard_real	word_alignment	0.96	0.0	1.83	term_accuracy_qwen	45.5	6.2570
+hard_real	word_alignment	0.96	0.0	1.83	gemma	65.8	2.2369
+hard_real	word_alignment	0.96	0.0	1.83	metricx	3.84	0.2972
+hard_real	word_alignment	0.96	0.0	1.83	xcomet	0.715	0.0199
+hard_real	word_alignment	0.96	0.0	1.83	comet22	0.820	0.0099
+hard_real	word_alignment	0.96	0.0	1.83	bleu	39.1	
+hard_real	word_alignment	0.96	0.0	1.83	chrf	33.6	
+hard_real	simul_must_c	0.96	0.0	1.86	term_accuracy	41.6	6.2414
+hard_real	simul_must_c	0.96	0.0	1.86	term_accuracy_qwen	39.2	6.2414
+hard_real	simul_must_c	0.96	0.0	1.86	gemma	54.2	2.0335
+hard_real	simul_must_c	0.96	0.0	1.86	metricx	4.98	0.3285
+hard_real	simul_must_c	0.96	0.0	1.86	xcomet	0.641	0.0202
+hard_real	simul_must_c	0.96	0.0	1.86	comet22	0.788	0.0113
+hard_real	simul_must_c	0.96	0.0	1.86	bleu	36.5	
+hard_real	simul_must_c	0.96	0.0	1.86	chrf	31.4	
+hard_real	east	0.96	0.0	1.75	term_accuracy	39.6	6.1162
+hard_real	east	0.96	0.0	1.75	term_accuracy_qwen	38.5	5.9285
+hard_real	east	0.96	0.0	1.75	gemma	49.7	1.9710
+hard_real	east	0.96	0.0	1.75	metricx	5.89	0.3879
+hard_real	east	0.96	0.0	1.75	xcomet	0.610	0.0214
+hard_real	east	0.96	0.0	1.75	comet22	0.765	0.0124
+hard_real	east	0.96	0.0	1.75	bleu	34.4	
+hard_real	east	0.96	0.0	1.75	chrf	29.8	
+hard_real	babelfish	0.96	0.0	2.35	term_accuracy	53.5	7.8213
+hard_real	babelfish	0.96	0.0	2.35	term_accuracy_qwen	52.9	7.8369
+hard_real	babelfish	0.96	0.0	2.35	gemma	77.4	2.5184
+hard_real	babelfish	0.96	0.0	2.35	metricx	2.28	0.2456
+hard_real	babelfish	0.96	0.0	2.35	xcomet	0.820	0.0202
+hard_real	babelfish	0.96	0.0	2.35	comet22	0.855	0.0074
+hard_real	babelfish	0.96	0.0	2.35	bleu	34.1	
+hard_real	babelfish	0.96	0.0	2.35	chrf	31.3	
+hard_real	hy_simulmt	0.96	0.0	1.93	term_accuracy	50.3	7.8525
+hard_real	hy_simulmt	0.96	0.0	1.93	term_accuracy_qwen	51.0	7.8525
+hard_real	hy_simulmt	0.96	0.0	1.93	gemma	70.2	2.7218
+hard_real	hy_simulmt	0.96	0.0	1.93	metricx	3.85	0.3535
+hard_real	hy_simulmt	0.96	0.0	1.93	xcomet	0.727	0.0221
+hard_real	hy_simulmt	0.96	0.0	1.93	comet22	0.821	0.0117
+hard_real	hy_simulmt	0.96	0.0	1.93	bleu	44.2	
+hard_real	hy_simulmt	0.96	0.0	1.93	chrf	38.1	
+hard_synthesized	ours_hard	0.96	0.0	3.07	term_accuracy	69.5	6.5221
+hard_synthesized	ours_hard	0.96	0.0	3.07	term_accuracy_qwen	71.6	6.4323
+hard_synthesized	ours_hard	0.96	0.0	3.07	gemma	76.5	2.4436
+hard_synthesized	ours_hard	0.96	0.0	3.07	metricx	2.96	0.3701
+hard_synthesized	ours_hard	0.96	0.0	3.07	xcomet	0.776	0.0217
+hard_synthesized	ours_hard	0.96	0.0	3.07	comet22	0.849	0.0137
+hard_synthesized	ours_hard	0.96	0.0	3.07	bleu	50.2	
+hard_synthesized	ours_hard	0.96	0.0	3.07	chrf	43.2	
+hard_synthesized	ours_natural	0.96	0.0	2.22	term_accuracy	26.7	6.9354
+hard_synthesized	ours_natural	0.96	0.0	2.22	term_accuracy_qwen	31.1	7.0432
+hard_synthesized	ours_natural	0.96	0.0	2.22	gemma	64.5	2.6412
+hard_synthesized	ours_natural	0.96	0.0	2.22	metricx	3.43	0.3378
+hard_synthesized	ours_natural	0.96	0.0	2.22	xcomet	0.728	0.0214
+hard_synthesized	ours_natural	0.96	0.0	2.22	comet22	0.835	0.0106
+hard_synthesized	ours_natural	0.96	0.0	2.22	bleu	45.5	
+hard_synthesized	ours_natural	0.96	0.0	2.22	chrf	38.7	
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	term_accuracy	40.3	7.7619
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	term_accuracy_qwen	45.8	7.8697
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	gemma	70.2	2.6951
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	metricx	3.04	0.2875
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	xcomet	0.764	0.0203
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	comet22	0.850	0.0093
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	bleu	48.0	
+hard_synthesized	hibiki_lag2	0.96	0.0	4.00	chrf	41.2	
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	term_accuracy	22.3	6.1807
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	term_accuracy_qwen	26.3	6.5581
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	gemma	59.3	2.5154
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	metricx	3.91	0.3414
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	xcomet	0.692	0.0201
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	comet22	0.821	0.0110
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	bleu	42.5	
+hard_synthesized	hibiki_lag0	0.96	0.0	1.95	chrf	36.2	
+hard_synthesized	word_alignment	0.96	0.0	1.80	term_accuracy	19.3	5.8573
+hard_synthesized	word_alignment	0.96	0.0	1.80	term_accuracy_qwen	25.8	6.2886
+hard_synthesized	word_alignment	0.96	0.0	1.80	gemma	60.1	2.6951
+hard_synthesized	word_alignment	0.96	0.0	1.80	metricx	3.82	0.3306
+hard_synthesized	word_alignment	0.96	0.0	1.80	xcomet	0.702	0.0214
+hard_synthesized	word_alignment	0.96	0.0	1.80	comet22	0.819	0.0111
+hard_synthesized	word_alignment	0.96	0.0	1.80	bleu	41.6	
+hard_synthesized	word_alignment	0.96	0.0	1.80	chrf	35.4	
+hard_synthesized	simul_must_c	0.96	0.0	1.82	term_accuracy	17.0	5.8394
+hard_synthesized	simul_must_c	0.96	0.0	1.82	term_accuracy_qwen	22.1	6.2167
+hard_synthesized	simul_must_c	0.96	0.0	1.82	gemma	50.6	2.3178
+hard_synthesized	simul_must_c	0.96	0.0	1.82	metricx	4.87	0.3809
+hard_synthesized	simul_must_c	0.96	0.0	1.82	xcomet	0.638	0.0187
+hard_synthesized	simul_must_c	0.96	0.0	1.82	comet22	0.794	0.0115
+hard_synthesized	simul_must_c	0.96	0.0	1.82	bleu	37.9	
+hard_synthesized	simul_must_c	0.96	0.0	1.82	chrf	32.3	
+hard_synthesized	east	0.96	0.0	1.77	term_accuracy	20.0	6.1807
+hard_synthesized	east	0.96	0.0	1.77	term_accuracy_qwen	24.8	6.4682
+hard_synthesized	east	0.96	0.0	1.77	gemma	46.7	2.3178
+hard_synthesized	east	0.96	0.0	1.77	metricx	5.60	0.4240
+hard_synthesized	east	0.96	0.0	1.77	xcomet	0.617	0.0199
+hard_synthesized	east	0.96	0.0	1.77	comet22	0.770	0.0135
+hard_synthesized	east	0.96	0.0	1.77	bleu	35.6	
+hard_synthesized	east	0.96	0.0	1.77	chrf	30.4	
+hard_synthesized	babelfish	0.96	0.0	2.19	term_accuracy	21.8	7.4564
+hard_synthesized	babelfish	0.96	0.0	2.19	term_accuracy_qwen	24.4	7.7439
+hard_synthesized	babelfish	0.96	0.0	2.19	gemma	69.8	3.1802
+hard_synthesized	babelfish	0.96	0.0	2.19	metricx	2.52	0.2785
+hard_synthesized	babelfish	0.96	0.0	2.19	xcomet	0.793	0.0232
+hard_synthesized	babelfish	0.96	0.0	2.19	comet22	0.849	0.0088
+hard_synthesized	babelfish	0.96	0.0	2.19	bleu	34.9	
+hard_synthesized	babelfish	0.96	0.0	2.19	chrf	32.8	
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	term_accuracy	17.6	6.8815
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	term_accuracy_qwen	27.7	8.0853
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	gemma	61.0	3.2880
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	metricx	3.90	0.3719
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	xcomet	0.696	0.0239
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	comet22	0.818	0.0122
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	bleu	44.0	
+hard_synthesized	hy_simulmt	0.96	0.0	1.98	chrf	37.6	
+acl	ours_hard	0.96	0.0	1.72	gemma	76.84	1.8483
+acl	ours_hard	0.96	0.0	1.72	metricx	2.73	0.1903
+acl	ours_hard	0.96	0.0	1.72	xcomet	0.784	
+acl	ours_hard	0.96	0.0	1.72	bleu	47.8	
+acl	ours_natural	0.96	0.0	1.69	gemma	77.40	1.8301
+acl	ours_natural	0.96	0.0	1.69	metricx	2.69	0.1903
+acl	ours_natural	0.96	0.0	1.69	xcomet	0.788	
+acl	ours_natural	0.96	0.0	1.69	bleu	47.9	
+acl	hibiki_lag2	0.96	0.0	2.87	gemma	79.31	1.8483
+acl	hibiki_lag2	0.96	0.0	2.87	metricx	2.48	0.1721
+acl	hibiki_lag2	0.96	0.0	2.87	xcomet	0.804	
+acl	hibiki_lag2	0.96	0.0	2.87	bleu	48.6	
+acl	hibiki_lag0	0.96	0.0	2.09	gemma	76.37	1.9298
+acl	hibiki_lag0	0.96	0.0	2.09	metricx	2.71	0.1903
+acl	hibiki_lag0	0.96	0.0	2.09	xcomet	0.792	
+acl	hibiki_lag0	0.96	0.0	2.09	bleu	47.2	
+acl	word_alignment	0.96	0.0	1.57	gemma	74.98	1.9117
+acl	word_alignment	0.96	0.0	1.57	metricx	2.87	0.1993
+acl	word_alignment	0.96	0.0	1.57	xcomet	0.783	
+acl	word_alignment	0.96	0.0	1.57	bleu	45.4	
+acl	simul_must_c	0.96	0.0	1.48	gemma	60.44	2.0476
+acl	simul_must_c	0.96	0.0	1.48	metricx	3.79	0.2265
+acl	simul_must_c	0.96	0.0	1.48	xcomet	0.722	
+acl	simul_must_c	0.96	0.0	1.48	bleu	44.8	
+acl	east	0.96	0.0	1.40	gemma	57.04	2.0385
+acl	east	0.96	0.0	1.40	metricx	4.18	0.2537
+acl	east	0.96	0.0	1.40	xcomet	0.702	
+acl	east	0.96	0.0	1.40	bleu	42.8	
+acl	babelfish	0.96	0.0	1.97	gemma	85.98	1.4677
+acl	babelfish	0.96	0.0	1.97	metricx	2.04	0.1359
+acl	babelfish	0.96	0.0	1.97	xcomet	0.834	
+acl	babelfish	0.96	0.0	1.97	bleu	37.4	
+acl	hy_simulmt	0.96	0.0	2.64	gemma	77.37	1.9660
+acl	hy_simulmt	0.96	0.0	2.64	metricx	2.92	0.2174
+acl	hy_simulmt	0.96	0.0	2.64	xcomet	0.789	
+acl	hy_simulmt	0.96	0.0	2.64	bleu	53.5	
+ted	ours_hard	0.96	0.0	1.57	gemma	78.82	0.8146
+ted	ours_hard	0.96	0.0	1.57	metricx	2.09	0.0697
+ted	ours_hard	0.96	0.0	1.57	xcomet	0.849	
+ted	ours_hard	0.96	0.0	1.57	bleu	44.4	
+ted	ours_natural	0.96	0.0	1.44	gemma	80.12	0.8183
+ted	ours_natural	0.96	0.0	1.44	metricx	1.98	0.0661
+ted	ours_natural	0.96	0.0	1.44	xcomet	0.858	
+ted	ours_natural	0.96	0.0	1.44	bleu	45.3	
+ted	hibiki_lag2	0.96	0.0	2.53	gemma	80.41	0.8256
+ted	hibiki_lag2	0.96	0.0	2.53	metricx	1.95	0.0661
+ted	hibiki_lag2	0.96	0.0	2.53	xcomet	0.860	
+ted	hibiki_lag2	0.96	0.0	2.53	bleu	45.2	
+ted	hibiki_lag0	0.96	0.0	1.59	gemma	77.79	0.8623
+ted	hibiki_lag0	0.96	0.0	1.59	metricx	2.10	0.0734
+ted	hibiki_lag0	0.96	0.0	1.59	xcomet	0.851	
+ted	hibiki_lag0	0.96	0.0	1.59	bleu	44.2	
+ted	word_alignment	0.96	0.0	1.38	gemma	77.29	0.8880
+ted	word_alignment	0.96	0.0	1.38	metricx	2.20	0.0771
+ted	word_alignment	0.96	0.0	1.38	xcomet	0.846	
+ted	word_alignment	0.96	0.0	1.38	bleu	43.6	
+ted	simul_must_c	0.96	0.0	1.32	gemma	68.97	0.8770
+ted	simul_must_c	0.96	0.0	1.32	metricx	2.65	0.0844
+ted	simul_must_c	0.96	0.0	1.32	xcomet	0.806	
+ted	simul_must_c	0.96	0.0	1.32	bleu	47.4	
+ted	east	0.96	0.0	1.20	gemma	66.41	0.8623
+ted	east	0.96	0.0	1.20	metricx	2.90	0.0881
+ted	east	0.96	0.0	1.20	xcomet	0.798	
+ted	east	0.96	0.0	1.20	bleu	46.9	
+ted	babelfish	0.96	0.0	1.78	gemma	84.55	0.7633
+ted	babelfish	0.96	0.0	1.78	metricx	1.55	0.0514
+ted	babelfish	0.96	0.0	1.78	xcomet	0.894	
+ted	babelfish	0.96	0.0	1.78	bleu	33.5	
+ted	hy_simulmt	0.96	0.0	2.69	gemma	78.18	0.8917
+ted	hy_simulmt	0.96	0.0	2.69	metricx	2.16	0.0771
+ted	hy_simulmt	0.96	0.0	2.69	xcomet	0.854	
+ted	hy_simulmt	0.96	0.0	2.69	bleu	47.9	
+realsi	ours_hard	0.96	0.0	1.74	gemma	69.98	1.9915
+realsi	ours_hard	0.96	0.0	1.74	metricx	3.90	0.2529
+realsi	ours_hard	0.96	0.0	1.74	xcomet	0.695	
+realsi	ours_hard	0.96	0.0	1.74	bleu	26.9	
+realsi	ours_natural	0.96	0.0	1.62	gemma	70.95	2.0863
+realsi	ours_natural	0.96	0.0	1.62	metricx	3.73	0.2529
+realsi	ours_natural	0.96	0.0	1.62	xcomet	0.710	
+realsi	ours_natural	0.96	0.0	1.62	bleu	27.8	
+realsi	hibiki_lag2	0.96	0.0	2.66	gemma	72.70	2.0020
+realsi	hibiki_lag2	0.96	0.0	2.66	metricx	3.49	0.2318
+realsi	hibiki_lag2	0.96	0.0	2.66	xcomet	0.719	
+realsi	hibiki_lag2	0.96	0.0	2.66	bleu	27.7	
+realsi	hibiki_lag0	0.96	0.0	1.85	gemma	67.48	2.2444
+realsi	hibiki_lag0	0.96	0.0	1.85	metricx	3.99	0.2740
+realsi	hibiki_lag0	0.96	0.0	1.85	xcomet	0.690	
+realsi	hibiki_lag0	0.96	0.0	1.85	bleu	27.0	
+realsi	word_alignment	0.96	0.0	1.61	gemma	68.32	2.0442
+realsi	word_alignment	0.96	0.0	1.61	metricx	3.86	0.2529
+realsi	word_alignment	0.96	0.0	1.61	xcomet	0.701	
+realsi	word_alignment	0.96	0.0	1.61	bleu	27.4	
+realsi	simul_must_c	0.96	0.0	1.48	gemma	56.21	2.0126
+realsi	simul_must_c	0.96	0.0	1.48	metricx	5.11	0.2950
+realsi	simul_must_c	0.96	0.0	1.48	xcomet	0.620	
+realsi	simul_must_c	0.96	0.0	1.48	bleu	23.2	
+realsi	east	0.96	0.0	1.40	gemma	51.90	1.9704
+realsi	east	0.96	0.0	1.40	metricx	5.89	0.3161
+realsi	east	0.96	0.0	1.40	xcomet	0.596	
+realsi	east	0.96	0.0	1.40	bleu	23.7	
+realsi	babelfish	0.96	0.0	2.14	gemma	77.29	2.0653
+realsi	babelfish	0.96	0.0	2.14	metricx	2.69	0.1897
+realsi	babelfish	0.96	0.0	2.14	xcomet	0.785	
+realsi	babelfish	0.96	0.0	2.14	bleu	24.1	
+realsi	hy_simulmt	0.96	0.0	2.80	gemma	71.66	2.1390
+realsi	hy_simulmt	0.96	0.0	2.80	metricx	3.78	0.2740
+realsi	hy_simulmt	0.96	0.0	2.80	xcomet	0.716	
+realsi	hy_simulmt	0.96	0.0	2.80	bleu	30.1	
+hard_real	ours_natural_waits	0.96	0.0	2.19	term_accuracy	52.5	6.3762
+hard_real	ours_natural_waits	0.96	0.96	3.19	term_accuracy	60.1	6.2115
+hard_real	ours_natural_waits	0.96	1.92	3.99	term_accuracy	67.0	5.6798
+hard_synthesized	ours_natural_waits	0.96	0.0	2.24	term_accuracy	24.2	6.2693
+hard_synthesized	ours_natural_waits	0.96	0.96	3.26	term_accuracy	37.0	6.9155
+hard_synthesized	ours_natural_waits	0.96	1.92	4.02	term_accuracy	48.3	7.3211

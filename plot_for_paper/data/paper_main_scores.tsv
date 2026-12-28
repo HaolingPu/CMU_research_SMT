@@ -1,0 +1,1555 @@
+test_set	model	chunk_s	extra_wait_s	delay_s	metric	value	half_width
+acl	nat10ndx4_consensus	0.96	0.0	1.78	bleu	48.8573	
+acl	nat10ndx4_consensus	0.96	0.0	1.78	gemma	77.7436	1.9174
+acl	nat10ndx4_consensus	0.96	0.0	1.78	metricx	2.6797	0.1924
+acl	nat10ndx4_consensus	0.96	0.0	1.78	xcomet	0.7910	
+acl	nat10ndx4_consensus	1.92	0.0	2.37	bleu	50.1769	
+acl	nat10ndx4_consensus	1.92	0.0	2.37	gemma	82.6496	1.6456
+acl	nat10ndx4_consensus	1.92	0.0	2.37	metricx	2.5115	0.1730
+acl	nat10ndx4_consensus	1.92	0.0	2.37	xcomet	0.8078	
+acl	nat10ndx4_consensus	2.88	0.0	2.89	bleu	50.7895	
+acl	nat10ndx4_consensus	2.88	0.0	2.89	gemma	86.0791	1.4671
+acl	nat10ndx4_consensus	2.88	0.0	2.89	metricx	2.2885	0.1612
+acl	nat10ndx4_consensus	2.88	0.0	2.89	xcomet	0.8171	
+acl	nat10ndx4_consensus	3.84	0.0	3.38	bleu	51.5558	
+acl	nat10ndx4_consensus	3.84	0.0	3.38	gemma	84.1795	1.5280
+acl	nat10ndx4_consensus	3.84	0.0	3.38	metricx	2.3443	0.1671
+acl	nat10ndx4_consensus	3.84	0.0	3.38	xcomet	0.8170	
+acl	nat10x4_east	0.96	0.0	1.37	bleu	43.6227	
+acl	nat10x4_east	0.96	0.0	1.37	gemma	57.6645	1.9258
+acl	nat10x4_east	0.96	0.0	1.37	metricx	4.1023	0.2460
+acl	nat10x4_east	0.96	0.0	1.37	xcomet	0.7059	
+acl	nat10x4_east	1.92	0.0	2.00	bleu	44.9454	
+acl	nat10x4_east	1.92	0.0	2.00	gemma	61.8932	1.9549
+acl	nat10x4_east	1.92	0.0	2.00	metricx	3.8073	0.2285
+acl	nat10x4_east	1.92	0.0	2.00	xcomet	0.7251	
+acl	nat10x4_east	2.88	0.0	2.50	bleu	46.6359	
+acl	nat10x4_east	2.88	0.0	2.50	gemma	62.8098	1.9468
+acl	nat10x4_east	2.88	0.0	2.50	metricx	3.6700	0.2194
+acl	nat10x4_east	2.88	0.0	2.50	xcomet	0.7336	
+acl	nat10x4_east	3.84	0.0	3.01	bleu	45.8422	
+acl	nat10x4_east	3.84	0.0	3.01	gemma	62.9017	1.9175
+acl	nat10x4_east	3.84	0.0	3.01	metricx	3.7083	0.2294
+acl	nat10x4_east	3.84	0.0	3.01	xcomet	0.7349	
+acl	nat10x4_hibiki	0.96	0.0	3.27	bleu	47.5656	
+acl	nat10x4_hibiki	0.96	0.0	3.27	gemma	76.4380	2.2115
+acl	nat10x4_hibiki	0.96	0.0	3.27	metricx	2.8324	0.2099
+acl	nat10x4_hibiki	0.96	0.0	3.27	xcomet	0.7912	
+acl	nat10x4_hibiki	1.92	0.0	4.02	bleu	49.8378	
+acl	nat10x4_hibiki	1.92	0.0	4.02	gemma	84.1538	1.5798
+acl	nat10x4_hibiki	1.92	0.0	4.02	metricx	2.3587	0.1630
+acl	nat10x4_hibiki	1.92	0.0	4.02	xcomet	0.8150	
+acl	nat10x4_hibiki	2.88	0.0	5.64	bleu	51.0549	
+acl	nat10x4_hibiki	2.88	0.0	5.64	gemma	83.9487	1.6598
+acl	nat10x4_hibiki	2.88	0.0	5.64	metricx	2.3925	0.1730
+acl	nat10x4_hibiki	2.88	0.0	5.64	xcomet	0.8125	
+acl	nat10x4_hibiki	3.84	0.0	5.10	bleu	50.8962	
+acl	nat10x4_hibiki	3.84	0.0	5.10	gemma	83.5620	1.6063
+acl	nat10x4_hibiki	3.84	0.0	5.10	metricx	2.4236	0.1736
+acl	nat10x4_hibiki	3.84	0.0	5.10	xcomet	0.8098	
+acl	nat10x4_hibikilag0	0.96	0.0	1.83	bleu	46.4732	
+acl	nat10x4_hibikilag0	0.96	0.0	1.83	gemma	74.7222	2.0076
+acl	nat10x4_hibikilag0	0.96	0.0	1.83	metricx	2.7909	0.2119
+acl	nat10x4_hibikilag0	0.96	0.0	1.83	xcomet	0.7842	
+acl	nat10x4_hibikilag0	1.92	0.0	2.36	bleu	47.8215	
+acl	nat10x4_hibikilag0	1.92	0.0	2.36	gemma	81.1645	1.7129
+acl	nat10x4_hibikilag0	1.92	0.0	2.36	metricx	2.4990	0.1685
+acl	nat10x4_hibikilag0	1.92	0.0	2.36	xcomet	0.8052	
+acl	nat10x4_hibikilag0	2.88	0.0	3.10	bleu	50.5985	
+acl	nat10x4_hibikilag0	2.88	0.0	3.10	gemma	83.2842	1.6207
+acl	nat10x4_hibikilag0	2.88	0.0	3.10	metricx	2.4170	0.1675
+acl	nat10x4_hibikilag0	2.88	0.0	3.10	xcomet	0.8079	
+acl	nat10x4_hibikilag0	3.84	0.0	3.32	bleu	51.1358	
+acl	nat10x4_hibikilag0	3.84	0.0	3.32	gemma	83.7799	1.5732
+acl	nat10x4_hibikilag0	3.84	0.0	3.32	metricx	2.4063	0.1642
+acl	nat10x4_hibikilag0	3.84	0.0	3.32	xcomet	0.8144	
+acl	nat10x4_mustc	0.96	0.0	1.62	bleu	45.7595	
+acl	nat10x4_mustc	0.96	0.0	1.62	gemma	62.9808	1.9646
+acl	nat10x4_mustc	0.96	0.0	1.62	metricx	3.4888	0.2094
+acl	nat10x4_mustc	0.96	0.0	1.62	xcomet	0.7384	
+acl	nat10x4_mustc	1.92	0.0	2.17	bleu	48.4313	
+acl	nat10x4_mustc	1.92	0.0	2.17	gemma	68.4188	1.9536
+acl	nat10x4_mustc	1.92	0.0	2.17	metricx	3.2978	0.2087
+acl	nat10x4_mustc	1.92	0.0	2.17	xcomet	0.7560	
+acl	nat10x4_mustc	2.88	0.0	2.79	bleu	49.6836	
+acl	nat10x4_mustc	2.88	0.0	2.79	gemma	71.9081	1.8922
+acl	nat10x4_mustc	2.88	0.0	2.79	metricx	2.9029	0.1904
+acl	nat10x4_mustc	2.88	0.0	2.79	xcomet	0.7755	
+acl	nat10x4_mustc	3.84	0.0	3.28	bleu	50.9308	
+acl	nat10x4_mustc	3.84	0.0	3.28	gemma	73.8889	1.8560
+acl	nat10x4_mustc	3.84	0.0	3.28	metricx	2.8102	0.1827
+acl	nat10x4_mustc	3.84	0.0	3.28	xcomet	0.7832	
+acl	nat10x4_wordalign	0.96	0.0	1.45	bleu	45.5947	
+acl	nat10x4_wordalign	0.96	0.0	1.45	gemma	71.2885	2.0692
+acl	nat10x4_wordalign	0.96	0.0	1.45	metricx	3.0421	0.2036
+acl	nat10x4_wordalign	0.96	0.0	1.45	xcomet	0.7667	
+acl	nat10x4_wordalign	1.92	0.0	1.99	bleu	48.6567	
+acl	nat10x4_wordalign	1.92	0.0	1.99	gemma	80.9829	1.7517
+acl	nat10x4_wordalign	1.92	0.0	1.99	metricx	2.5187	0.1793
+acl	nat10x4_wordalign	1.92	0.0	1.99	xcomet	0.8051	
+acl	nat10x4_wordalign	2.88	0.0	2.62	bleu	49.5471	
+acl	nat10x4_wordalign	2.88	0.0	2.62	gemma	82.3568	1.5455
+acl	nat10x4_wordalign	2.88	0.0	2.62	metricx	2.4292	0.1690
+acl	nat10x4_wordalign	2.88	0.0	2.62	xcomet	0.8075	
+acl	nat10x4_wordalign	3.84	0.0	3.03	bleu	50.1688	
+acl	nat10x4_wordalign	3.84	0.0	3.03	gemma	83.5940	1.6037
+acl	nat10x4_wordalign	3.84	0.0	3.03	metricx	2.4828	0.1807
+acl	nat10x4_wordalign	3.84	0.0	3.03	xcomet	0.8116	
+acl	r13ndx4_consensus	0.96	0.0	1.62	bleu	46.3667	
+acl	r13ndx4_consensus	0.96	0.0	1.62	gemma	74.3355	1.9546
+acl	r13ndx4_consensus	0.96	0.0	1.62	metricx	2.8612	0.1970
+acl	r13ndx4_consensus	0.96	0.0	1.62	xcomet	0.7803	
+acl	r13ndx4_consensus	1.92	0.0	2.11	bleu	49.6243	
+acl	r13ndx4_consensus	1.92	0.0	2.11	gemma	81.2009	1.7085
+acl	r13ndx4_consensus	1.92	0.0	2.11	metricx	2.5068	0.1749
+acl	r13ndx4_consensus	1.92	0.0	2.11	xcomet	0.7982	
+acl	r13ndx4_consensus	2.88	0.0	2.68	bleu	50.4486	
+acl	r13ndx4_consensus	2.88	0.0	2.68	gemma	82.0812	1.7200
+acl	r13ndx4_consensus	2.88	0.0	2.68	metricx	2.3782	0.1739
+acl	r13ndx4_consensus	2.88	0.0	2.68	xcomet	0.8083	
+acl	r13ndx4_consensus	3.84	0.0	3.16	bleu	51.7814	
+acl	r13ndx4_consensus	3.84	0.0	3.16	gemma	83.0427	1.6834
+acl	r13ndx4_consensus	3.84	0.0	3.16	metricx	2.3975	0.1709
+acl	r13ndx4_consensus	3.84	0.0	3.16	xcomet	0.8119	
+acl	r13ndx4_east	0.96	0.0	1.43	bleu	42.9275	
+acl	r13ndx4_east	0.96	0.0	1.43	gemma	57.0513	1.9375
+acl	r13ndx4_east	0.96	0.0	1.43	metricx	4.0953	0.2417
+acl	r13ndx4_east	0.96	0.0	1.43	xcomet	0.7040	
+acl	r13ndx4_east	1.92	0.0	2.16	bleu	45.5629	
+acl	r13ndx4_east	1.92	0.0	2.16	gemma	61.2521	1.9960
+acl	r13ndx4_east	1.92	0.0	2.16	metricx	3.7530	0.2312
+acl	r13ndx4_east	1.92	0.0	2.16	xcomet	0.7290	
+acl	r13ndx4_east	2.88	0.0	2.57	bleu	45.7825	
+acl	r13ndx4_east	2.88	0.0	2.57	gemma	62.5470	1.9603
+acl	r13ndx4_east	2.88	0.0	2.57	metricx	3.6409	0.2266
+acl	r13ndx4_east	2.88	0.0	2.57	xcomet	0.7346	
+acl	r13ndx4_east	3.84	0.0	3.04	bleu	47.1035	
+acl	r13ndx4_east	3.84	0.0	3.04	gemma	63.3440	2.0191
+acl	r13ndx4_east	3.84	0.0	3.04	metricx	3.6301	0.2262
+acl	r13ndx4_east	3.84	0.0	3.04	xcomet	0.7375	
+acl	r13ndx4_hibiki	0.96	0.0	3.94	bleu	46.9668	
+acl	r13ndx4_hibiki	0.96	0.0	3.94	gemma	73.7671	2.2672
+acl	r13ndx4_hibiki	0.96	0.0	3.94	metricx	2.8991	0.2201
+acl	r13ndx4_hibiki	0.96	0.0	3.94	xcomet	0.7841	
+acl	r13ndx4_hibiki	1.92	0.0	7.47	bleu	46.5592	
+acl	r13ndx4_hibiki	1.92	0.0	7.47	gemma	76.9017	2.4399
+acl	r13ndx4_hibiki	1.92	0.0	7.47	metricx	2.8077	0.2294
+acl	r13ndx4_hibiki	1.92	0.0	7.47	xcomet	0.7873	
+acl	r13ndx4_hibiki	2.88	0.0	6.01	bleu	49.2450	
+acl	r13ndx4_hibiki	2.88	0.0	6.01	gemma	81.9209	1.7902
+acl	r13ndx4_hibiki	2.88	0.0	6.01	metricx	2.4897	0.1823
+acl	r13ndx4_hibiki	2.88	0.0	6.01	xcomet	0.8004	
+acl	r13ndx4_hibiki	3.84	0.0	4.11	bleu	48.2663	
+acl	r13ndx4_hibiki	3.84	0.0	4.11	gemma	80.8397	1.8604
+acl	r13ndx4_hibiki	3.84	0.0	4.11	metricx	2.5196	0.1734
+acl	r13ndx4_hibiki	3.84	0.0	4.11	xcomet	0.8032	
+acl	r13ndx4_hibikilag0	0.96	0.0	1.45	bleu	44.7145	
+acl	r13ndx4_hibikilag0	0.96	0.0	1.45	gemma	70.9038	2.2820
+acl	r13ndx4_hibikilag0	0.96	0.0	1.45	metricx	3.0840	0.2345
+acl	r13ndx4_hibikilag0	0.96	0.0	1.45	xcomet	0.7696	
+acl	r13ndx4_hibikilag0	1.92	0.0	2.16	bleu	47.7422	
+acl	r13ndx4_hibikilag0	1.92	0.0	2.16	gemma	79.4252	1.7803
+acl	r13ndx4_hibikilag0	1.92	0.0	2.16	metricx	2.5863	0.1785
+acl	r13ndx4_hibikilag0	1.92	0.0	2.16	xcomet	0.8008	
+acl	r13ndx4_hibikilag0	2.88	0.0	3.69	bleu	48.1995	
+acl	r13ndx4_hibikilag0	2.88	0.0	3.69	gemma	78.8868	2.0839
+acl	r13ndx4_hibikilag0	2.88	0.0	3.69	metricx	2.5800	0.2087
+acl	r13ndx4_hibikilag0	2.88	0.0	3.69	xcomet	0.7992	
+acl	r13ndx4_hibikilag0	3.84	0.0	5.64	bleu	50.1784	
+acl	r13ndx4_hibikilag0	3.84	0.0	5.64	gemma	82.3889	1.7644
+acl	r13ndx4_hibikilag0	3.84	0.0	5.64	metricx	2.4886	0.1770
+acl	r13ndx4_hibikilag0	3.84	0.0	5.64	xcomet	0.8054	
+acl	r13ndx4_mustc	0.96	0.0	1.58	bleu	45.4580	
+acl	r13ndx4_mustc	0.96	0.0	1.58	gemma	60.5833	2.0924
+acl	r13ndx4_mustc	0.96	0.0	1.58	metricx	3.8129	0.2300
+acl	r13ndx4_mustc	0.96	0.0	1.58	xcomet	0.7216	
+acl	r13ndx4_mustc	1.92	0.0	2.17	bleu	48.6543	
+acl	r13ndx4_mustc	1.92	0.0	2.17	gemma	67.6645	1.9399
+acl	r13ndx4_mustc	1.92	0.0	2.17	metricx	3.2769	0.2103
+acl	r13ndx4_mustc	1.92	0.0	2.17	xcomet	0.7562	
+acl	r13ndx4_mustc	2.88	0.0	2.85	bleu	50.4035	
+acl	r13ndx4_mustc	2.88	0.0	2.85	gemma	71.1795	1.9007
+acl	r13ndx4_mustc	2.88	0.0	2.85	metricx	2.9714	0.1879
+acl	r13ndx4_mustc	2.88	0.0	2.85	xcomet	0.7721	
+acl	r13ndx4_mustc	3.84	0.0	3.31	bleu	50.9658	
+acl	r13ndx4_mustc	3.84	0.0	3.31	gemma	73.1132	1.8923
+acl	r13ndx4_mustc	3.84	0.0	3.31	metricx	2.9742	0.1969
+acl	r13ndx4_mustc	3.84	0.0	3.31	xcomet	0.7769	
+acl	r13ndx4_wordalign	0.96	0.0	1.45	bleu	44.6031	
+acl	r13ndx4_wordalign	0.96	0.0	1.45	gemma	72.5556	2.0827
+acl	r13ndx4_wordalign	0.96	0.0	1.45	metricx	3.0524	0.2144
+acl	r13ndx4_wordalign	0.96	0.0	1.45	xcomet	0.7688	
+acl	r13ndx4_wordalign	1.92	0.0	1.99	bleu	48.1413	
+acl	r13ndx4_wordalign	1.92	0.0	1.99	gemma	79.0128	1.8092
+acl	r13ndx4_wordalign	1.92	0.0	1.99	metricx	2.6156	0.1832
+acl	r13ndx4_wordalign	1.92	0.0	1.99	xcomet	0.7986	
+acl	r13ndx4_wordalign	2.88	0.0	2.51	bleu	49.9534	
+acl	r13ndx4_wordalign	2.88	0.0	2.51	gemma	81.5491	1.6973
+acl	r13ndx4_wordalign	2.88	0.0	2.51	metricx	2.4068	0.1675
+acl	r13ndx4_wordalign	2.88	0.0	2.51	xcomet	0.8056	
+acl	r13ndx4_wordalign	3.84	0.0	2.98	bleu	50.2390	
+acl	r13ndx4_wordalign	3.84	0.0	2.98	gemma	82.7628	1.6851
+acl	r13ndx4_wordalign	3.84	0.0	2.98	metricx	2.4086	0.1722
+acl	r13ndx4_wordalign	3.84	0.0	2.98	xcomet	0.8100	
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	bleu	41.6351	
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	comet22	0.8255	0.0100
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	gemma	67.2675	2.1260
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	metricx	3.6592	0.2678
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	term_accuracy	47.2134	6.1697
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	term_accuracy_qwen	48.4873	6.0605
+hard_real	nat10ndx4_consensus	0.96	0.0	1.793777478681559	xcomet	0.7213	0.0204
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	bleu	44.7743	
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	comet22	0.8421	0.0089
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	gemma	73.7245	2.0271
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	metricx	3.1334	0.2479
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	term_accuracy	53.7420	6.4641
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	term_accuracy_qwen	53.1847	6.4998
+hard_real	nat10ndx4_consensus	1.92	0.0	2.3142046883521434	xcomet	0.7574	0.0205
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	bleu	45.5209	
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	comet22	0.8462	0.0090
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	gemma	75.4674	2.0848
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	metricx	2.9921	0.2526
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	term_accuracy	59.7930	6.4064
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	term_accuracy_qwen	59.4745	6.3607
+hard_real	nat10ndx4_consensus	2.88	0.0	2.836945506854048	xcomet	0.7655	0.0206
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	bleu	46.0475	
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	comet22	0.8496	0.0085
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	gemma	76.5239	1.9516
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	metricx	2.8618	0.2406
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	term_accuracy	61.3057	6.4349
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	term_accuracy_qwen	59.7134	6.3960
+hard_real	nat10ndx4_consensus	3.84	0.0	3.2922430221287837	xcomet	0.7735	0.0200
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	bleu	33.7633	
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	comet22	0.7519	0.0130
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	gemma	47.3846	1.9694
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	metricx	6.1555	0.3747
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	term_accuracy	32.0064	6.2123
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	term_accuracy_qwen	32.8025	5.8885
+hard_real	nat10x4_east	0.96	0.0	1.4627607606592883	xcomet	0.5895	0.0214
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	bleu	35.2494	
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	comet22	0.7781	0.0126
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	gemma	52.8901	2.0052
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	metricx	5.2871	0.3513
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	term_accuracy	38.7739	6.4326
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	term_accuracy_qwen	38.8535	6.2053
+hard_real	nat10x4_east	1.92	0.0	2.01291784021644	xcomet	0.6338	0.0216
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	bleu	35.8640	
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	comet22	0.7828	0.0119
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	gemma	53.6600	2.0623
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	metricx	5.2519	0.3526
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	term_accuracy	40.9236	6.7430
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	term_accuracy_qwen	40.6847	6.5971
+hard_real	nat10x4_east	2.88	0.0	2.4486856775585224	xcomet	0.6382	0.0217
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	bleu	36.0332	
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	comet22	0.7909	0.0117
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	gemma	55.5836	2.1120
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	metricx	4.9518	0.3503
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	term_accuracy	47.6115	6.7340
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	term_accuracy_qwen	47.9299	6.6854
+hard_real	nat10x4_east	3.84	0.0	2.873009316983055	xcomet	0.6503	0.0214
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	bleu	44.1301	
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	comet22	0.8407	0.0095
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	gemma	73.2357	2.1475
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	metricx	3.1043	0.2515
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	term_accuracy	58.5191	6.4130
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	term_accuracy_qwen	58.8376	6.1365
+hard_real	nat10x4_hibiki	0.96	0.0	3.3081480457880263	xcomet	0.7599	0.0199
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	bleu	45.0811	
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	comet22	0.8481	0.0088
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	gemma	76.5318	2.0719
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	metricx	2.8735	0.2384
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	term_accuracy	62.8185	6.4012
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	term_accuracy_qwen	60.5892	6.4705
+hard_real	nat10x4_hibiki	1.92	0.0	3.664637140046164	xcomet	0.7720	0.0208
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	bleu	45.7795	
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	comet22	0.8527	0.0088
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	gemma	78.3360	2.0752
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	metricx	2.7903	0.2391
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	term_accuracy	67.8344	6.0194
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	term_accuracy_qwen	66.3217	6.0090
+hard_real	nat10x4_hibiki	2.88	0.0	4.344444090372303	xcomet	0.7801	0.0205
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	bleu	46.3103	
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	comet22	0.8540	0.0082
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	gemma	78.6807	1.9106
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	metricx	2.7045	0.2154
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	term_accuracy	69.8248	5.8326
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	term_accuracy_qwen	67.2771	6.0207
+hard_real	nat10x4_hibiki	3.84	0.0	4.325513328543881	xcomet	0.7849	0.0200
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	bleu	38.6086	
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	comet22	0.8095	0.0106
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	gemma	62.1051	2.2461
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	metricx	4.0830	0.2778
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	term_accuracy	40.7643	5.9783
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	term_accuracy_qwen	40.6051	5.8854
+hard_real	nat10x4_hibikilag0	0.96	0.0	1.4466578111658315	xcomet	0.6914	0.0193
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	bleu	41.7694	
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	comet22	0.8314	0.0094
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	gemma	69.5390	2.0983
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	metricx	3.3652	0.2582
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	term_accuracy	49.6815	6.3164
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	term_accuracy_qwen	48.6465	6.2329
+hard_real	nat10x4_hibikilag0	1.92	0.0	1.8911379635528527	xcomet	0.7334	0.0198
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	bleu	42.9776	
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	comet22	0.8339	0.0099
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	gemma	70.8408	2.2926
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	metricx	3.2812	0.2603
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	term_accuracy	52.7866	6.4873
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	term_accuracy_qwen	52.2293	6.3533
+hard_real	nat10x4_hibikilag0	2.88	0.0	2.3585305907125536	xcomet	0.7489	0.0208
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	bleu	43.6198	
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	comet22	0.8409	0.0091
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	gemma	73.4204	2.1377
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	metricx	3.0731	0.2462
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	term_accuracy	55.8121	6.5771
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	term_accuracy_qwen	54.6975	6.3607
+hard_real	nat10x4_hibikilag0	3.84	0.0	2.7983479500681767	xcomet	0.7621	0.0204
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	bleu	35.7963	
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	comet22	0.7879	0.0112
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	gemma	54.0844	2.0129
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	metricx	4.9433	0.3263
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	term_accuracy	36.5446	6.1217
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	term_accuracy_qwen	37.2611	6.0042
+hard_real	nat10x4_mustc	0.96	0.0	1.7180187193654088	xcomet	0.6373	0.0202
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	bleu	38.1877	
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	comet22	0.8024	0.0108
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	gemma	58.5549	2.0629
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	metricx	4.4372	0.3097
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	term_accuracy	43.3121	6.4681
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	term_accuracy_qwen	43.3917	6.2681
+hard_real	nat10x4_mustc	1.92	0.0	2.1987373071352176	xcomet	0.6669	0.0196
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	bleu	39.3766	
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	comet22	0.8143	0.0104
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	gemma	62.3209	2.2005
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	metricx	4.0406	0.2932
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	term_accuracy	45.6210	6.5260
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	term_accuracy_qwen	45.3025	6.4828
+hard_real	nat10x4_mustc	2.88	0.0	2.7425238863605195	xcomet	0.6923	0.0206
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	bleu	39.9960	
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	comet22	0.8206	0.0102
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	gemma	64.6855	2.0998
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	metricx	3.8512	0.2877
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	term_accuracy	52.3089	6.6264
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	term_accuracy_qwen	51.6720	6.5941
+hard_real	nat10x4_mustc	3.84	0.0	3.1419036300590717	xcomet	0.7026	0.0200
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	bleu	39.1454	
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	comet22	0.8040	0.0118
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	gemma	61.4108	2.2466
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	metricx	4.2817	0.3179
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	term_accuracy	37.6592	6.1872
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	term_accuracy_qwen	39.7293	5.9961
+hard_real	nat10x4_wordalign	0.96	0.0	1.3822901745833132	xcomet	0.6783	0.0213
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	bleu	42.0078	
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	comet22	0.8285	0.0098
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	gemma	69.5040	2.1708
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	metricx	3.4438	0.2672
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	term_accuracy	50.4777	6.7075
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	term_accuracy_qwen	51.4331	6.6047
+hard_real	nat10x4_wordalign	1.92	0.0	1.8834232875251669	xcomet	0.7318	0.0206
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	bleu	42.8943	
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	comet22	0.8326	0.0095
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	gemma	70.6306	2.2002
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	metricx	3.4183	0.2700
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	term_accuracy	52.3885	6.5682
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	term_accuracy_qwen	53.7420	6.3763
+hard_real	nat10x4_wordalign	2.88	0.0	2.383883717707097	xcomet	0.7403	0.0207
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	bleu	43.9966	
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	comet22	0.8421	0.0095
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	gemma	74.0852	2.1382
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	metricx	3.0630	0.2509
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	term_accuracy	55.3344	6.6167
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	term_accuracy_qwen	55.2548	6.4438
+hard_real	nat10x4_wordalign	3.84	0.0	2.875334243609414	xcomet	0.7611	0.0202
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	bleu	42.4839	
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	comet22	0.8403	0.0084
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	gemma	73.6322	2.0117
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	metricx	3.2217	0.2522
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	term_accuracy	62.7389	5.7838
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	term_accuracy_qwen	64.3312	5.6999
+hard_real	r13ndx4_consensus	0.96	0.0	2.7522734211712603	xcomet	0.7532	0.0200
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	bleu	44.8159	
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	comet22	0.8504	0.0082
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	gemma	76.5661	1.9316
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	metricx	2.9009	0.2429
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	term_accuracy	66.3217	5.6992
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	term_accuracy_qwen	66.4013	5.7471
+hard_real	r13ndx4_consensus	1.92	0.0	2.84076650576357	xcomet	0.7746	0.0196
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	bleu	44.7595	
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	comet22	0.8496	0.0082
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	gemma	77.0088	1.9609
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	metricx	2.8477	0.2276
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	term_accuracy	66.7197	5.8557
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	term_accuracy_qwen	66.4013	5.7727
+hard_real	r13ndx4_consensus	2.88	0.0	3.2276923004364693	xcomet	0.7768	0.0197
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	bleu	45.7480	
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	comet22	0.8559	0.0077
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	gemma	79.1951	1.8027
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	metricx	2.7713	0.2189
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	term_accuracy	72.6115	5.3600
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	term_accuracy_qwen	72.4522	5.3261
+hard_real	r13ndx4_consensus	3.84	0.0	3.6645128110967944	xcomet	0.7872	0.0195
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	bleu	34.2597	
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	comet22	0.7656	0.0126
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	gemma	49.7818	1.9391
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	metricx	5.7506	0.3512
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	term_accuracy	37.1815	5.9405
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	term_accuracy_qwen	38.2166	5.7828
+hard_real	r13ndx4_east	0.96	0.0	2.227856101129081	xcomet	0.6077	0.0213
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	bleu	35.8335	
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	comet22	0.7861	0.0115
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	gemma	54.4896	1.9956
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	metricx	5.1272	0.3430
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	term_accuracy	40.7643	6.1520
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	term_accuracy_qwen	42.2771	6.0491
+hard_real	r13ndx4_east	1.92	0.0	2.93608762511505	xcomet	0.6442	0.0208
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	bleu	36.3463	
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	comet22	0.7901	0.0116
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	gemma	55.3806	2.0623
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	metricx	5.0510	0.3430
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	term_accuracy	42.6752	6.2817
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	term_accuracy_qwen	43.8694	6.1658
+hard_real	r13ndx4_east	2.88	0.0	3.3316017553651402	xcomet	0.6497	0.0212
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	bleu	36.7490	
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	comet22	0.7962	0.0112
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	gemma	57.0303	2.1266
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	metricx	4.8648	0.3506
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	term_accuracy	50.7962	6.4952
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	term_accuracy_qwen	50.5573	6.3373
+hard_real	r13ndx4_east	3.84	0.0	3.8630547513708824	xcomet	0.6597	0.0213
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	bleu	42.8688	
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	comet22	0.8377	0.0097
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	gemma	73.5764	2.2267
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	metricx	3.3961	0.2929
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	term_accuracy	66.4809	5.5967
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	term_accuracy_qwen	66.6401	5.6765
+hard_real	r13ndx4_hibiki	0.96	0.0	5.1962247818419645	xcomet	0.7485	0.0208
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	bleu	45.8864	
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	comet22	0.8512	0.0086
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	gemma	77.9650	2.0707
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	metricx	2.8824	0.2466
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	term_accuracy	73.8854	5.1083
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	term_accuracy_qwen	73.1688	5.1200
+hard_real	r13ndx4_hibiki	1.92	0.0	5.221027221367714	xcomet	0.7769	0.0202
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	bleu	45.2524	
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	comet22	0.8534	0.0084
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	gemma	78.5812	2.0541
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	metricx	2.8010	0.2393
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	term_accuracy	72.9299	5.3633
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	term_accuracy_qwen	72.2134	5.4212
+hard_real	r13ndx4_hibiki	2.88	0.0	4.897974686886203	xcomet	0.7839	0.0198
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	bleu	46.0873	
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	comet22	0.8567	0.0081
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	gemma	79.8726	1.9100
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	metricx	2.6826	0.2231
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	term_accuracy	74.7611	5.3203
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	term_accuracy_qwen	74.1242	5.4371
+hard_real	r13ndx4_hibiki	3.84	0.0	5.237421135554649	xcomet	0.7891	0.0192
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	bleu	39.2661	
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	comet22	0.8114	0.0118
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	gemma	64.8830	2.0716
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	metricx	3.9748	0.3185
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	term_accuracy	47.4522	5.5115
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	term_accuracy_qwen	47.8503	5.3281
+hard_real	r13ndx4_hibikilag0	0.96	0.0	2.490501700183505	xcomet	0.7024	0.0197
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	bleu	42.1241	
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	comet22	0.8314	0.0096
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	gemma	71.5263	1.9282
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	metricx	3.3230	0.2585
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	term_accuracy	53.9013	5.7471
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	term_accuracy_qwen	55.3344	5.8417
+hard_real	r13ndx4_hibikilag0	1.92	0.0	2.589370127133592	xcomet	0.7402	0.0190
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	bleu	42.7875	
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	comet22	0.8379	0.0092
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	gemma	72.4976	2.2553
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	metricx	3.2118	0.2652
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	term_accuracy	56.2898	6.1220
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	term_accuracy_qwen	56.3694	6.1579
+hard_real	r13ndx4_hibikilag0	2.88	0.0	2.7989574992845907	xcomet	0.7500	0.0201
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	bleu	44.1496	
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	comet22	0.8459	0.0080
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	gemma	74.5016	2.0090
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	metricx	3.0704	0.2337
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	term_accuracy	58.2006	6.0539
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	term_accuracy_qwen	57.9618	5.8833
+hard_real	r13ndx4_hibikilag0	3.84	0.0	3.0724954406382103	xcomet	0.7652	0.0195
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	bleu	36.8959	
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	comet22	0.8011	0.0110
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	gemma	58.4761	2.1808
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	metricx	4.4863	0.3190
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	term_accuracy	43.4713	6.2369
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	term_accuracy_qwen	45.2229	6.1774
+hard_real	r13ndx4_mustc	0.96	0.0	2.1287699238785422	xcomet	0.6666	0.0202
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	bleu	38.4797	
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	comet22	0.8112	0.0103
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	gemma	61.7850	2.0977
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	metricx	4.1088	0.2915
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	term_accuracy	46.2580	6.3570
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	term_accuracy_qwen	48.1688	6.3968
+hard_real	r13ndx4_mustc	1.92	0.0	2.5203772140646987	xcomet	0.6875	0.0197
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	bleu	39.2953	
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	comet22	0.8144	0.0107
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	gemma	63.4697	2.3130
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	metricx	3.9362	0.2918
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	term_accuracy	47.6115	6.6755
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	term_accuracy_qwen	47.7707	6.6474
+hard_real	r13ndx4_mustc	2.88	0.0	3.012994133602663	xcomet	0.6968	0.0206
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	bleu	40.2388	
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	comet22	0.8246	0.0099
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	gemma	65.4689	2.1053
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	metricx	3.7369	0.2819
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	term_accuracy	52.3885	6.5942
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	term_accuracy_qwen	53.1051	6.4496
+hard_real	r13ndx4_mustc	3.84	0.0	3.3803006773879862	xcomet	0.7120	0.0193
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	bleu	37.2447	
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	comet22	0.8003	0.0116
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	gemma	60.6624	2.3064
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	metricx	4.3166	0.3108
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	term_accuracy	39.8885	6.0232
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	term_accuracy_qwen	42.0382	5.8331
+hard_real	r13ndx4_wordalign	0.96	0.0	1.5489350370511208	xcomet	0.6684	0.0210
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	bleu	41.6464	
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	comet22	0.8257	0.0099
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	gemma	68.6632	2.1274
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	metricx	3.6160	0.2737
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	term_accuracy	50.1592	6.3243
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	term_accuracy_qwen	50.5573	6.4256
+hard_real	r13ndx4_wordalign	1.92	0.0	2.0006616847247956	xcomet	0.7173	0.0200
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	bleu	41.8457	
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	comet22	0.8284	0.0099
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	gemma	69.7022	2.3370
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	metricx	3.4946	0.2573
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	term_accuracy	53.3439	6.2085
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	term_accuracy_qwen	54.4586	6.1991
+hard_real	r13ndx4_wordalign	2.88	0.0	2.4547268947046015	xcomet	0.7306	0.0210
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	bleu	43.7260	
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	comet22	0.8402	0.0087
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	gemma	73.1354	2.0520
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	metricx	3.2418	0.2415
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	term_accuracy	58.5987	6.0868
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	term_accuracy_qwen	57.5637	6.1225
+hard_real	r13ndx4_wordalign	3.84	0.0	2.912107085031982	xcomet	0.7507	0.0193
+hard_real_guess	nat10ndx4_consensus	0.96	0.0	1.572925997873331	bleu	45.1071	
+hard_real_guess	nat10ndx4_consensus	0.96	0.0	1.572925997873331	comet22	0.8532	0.0089
+hard_real_guess	nat10ndx4_consensus	0.96	0.0	1.572925997873331	gemma	73.5608	2.1937
+hard_real_guess	nat10ndx4_consensus	0.96	0.0	1.572925997873331	metricx	2.8351	0.2199
+hard_real_guess	nat10ndx4_consensus	0.96	0.0	1.572925997873331	term_accuracy	61.9088	4.6647
+hard_real_guess	nat10ndx4_consensus	0.96	0.0	1.572925997873331	xcomet	0.7887	0.0177
+hard_real_guess	nat10ndx4_consensus	1.92	0.0	2.0336906065077915	bleu	48.5737	
+hard_real_guess	nat10ndx4_consensus	1.92	0.0	2.0336906065077915	comet22	0.8689	0.0075
+hard_real_guess	nat10ndx4_consensus	1.92	0.0	2.0336906065077915	gemma	78.9696	1.9486
+hard_real_guess	nat10ndx4_consensus	1.92	0.0	2.0336906065077915	metricx	2.4440	0.1871
+hard_real_guess	nat10ndx4_consensus	1.92	0.0	2.0336906065077915	term_accuracy	70.3125	4.4133
+hard_real_guess	nat10ndx4_consensus	1.92	0.0	2.0336906065077915	xcomet	0.8212	0.0160
+hard_real_guess	nat10ndx4_consensus	2.88	0.0	2.5533049997886934	bleu	49.6111	
+hard_real_guess	nat10ndx4_consensus	2.88	0.0	2.5533049997886934	comet22	0.8725	0.0076
+hard_real_guess	nat10ndx4_consensus	2.88	0.0	2.5533049997886934	gemma	80.8108	1.8551
+hard_real_guess	nat10ndx4_consensus	2.88	0.0	2.5533049997886934	metricx	2.2473	0.1694
+hard_real_guess	nat10ndx4_consensus	2.88	0.0	2.5533049997886934	term_accuracy	71.0304	4.3998
+hard_real_guess	nat10ndx4_consensus	2.88	0.0	2.5533049997886934	xcomet	0.8338	0.0153
+hard_real_guess	nat10ndx4_consensus	3.84	0.0	2.909739857554294	bleu	50.9059	
+hard_real_guess	nat10ndx4_consensus	3.84	0.0	2.909739857554294	comet22	0.8763	0.0074
+hard_real_guess	nat10ndx4_consensus	3.84	0.0	2.909739857554294	gemma	82.6655	1.8481
+hard_real_guess	nat10ndx4_consensus	3.84	0.0	2.909739857554294	metricx	2.1526	0.1777
+hard_real_guess	nat10ndx4_consensus	3.84	0.0	2.909739857554294	term_accuracy	75.3378	4.1520
+hard_real_guess	nat10ndx4_consensus	3.84	0.0	2.909739857554294	xcomet	0.8409	0.0155
+hard_real_guess	nat10x4_east	0.96	0.0	1.2575538343355628	bleu	35.2143	
+hard_real_guess	nat10x4_east	0.96	0.0	1.2575538343355628	comet22	0.7810	0.0131
+hard_real_guess	nat10x4_east	0.96	0.0	1.2575538343355628	gemma	50.6250	2.1320
+hard_real_guess	nat10x4_east	0.96	0.0	1.2575538343355628	metricx	5.0629	0.3382
+hard_real_guess	nat10x4_east	0.96	0.0	1.2575538343355628	term_accuracy	51.9426	4.8719
+hard_real_guess	nat10x4_east	0.96	0.0	1.2575538343355628	xcomet	0.6588	0.0188
+hard_real_guess	nat10x4_east	1.92	0.0	1.7693646720590404	bleu	38.2682	
+hard_real_guess	nat10x4_east	1.92	0.0	1.7693646720590404	comet22	0.8110	0.0106
+hard_real_guess	nat10x4_east	1.92	0.0	1.7693646720590404	gemma	58.1385	2.0187
+hard_real_guess	nat10x4_east	1.92	0.0	1.7693646720590404	metricx	4.0899	0.2670
+hard_real_guess	nat10x4_east	1.92	0.0	1.7693646720590404	term_accuracy	58.3193	4.8797
+hard_real_guess	nat10x4_east	1.92	0.0	1.7693646720590404	xcomet	0.7034	0.0177
+hard_real_guess	nat10x4_east	2.88	0.0	2.2002039165461955	bleu	39.2185	
+hard_real_guess	nat10x4_east	2.88	0.0	2.2002039165461955	comet22	0.8228	0.0100
+hard_real_guess	nat10x4_east	2.88	0.0	2.2002039165461955	gemma	61.0912	2.1106
+hard_real_guess	nat10x4_east	2.88	0.0	2.2002039165461955	metricx	3.9377	0.2645
+hard_real_guess	nat10x4_east	2.88	0.0	2.2002039165461955	term_accuracy	63.4291	4.7414
+hard_real_guess	nat10x4_east	2.88	0.0	2.2002039165461955	xcomet	0.7238	0.0171
+hard_real_guess	nat10x4_east	3.84	0.0	2.5992481216208225	bleu	39.9848	
+hard_real_guess	nat10x4_east	3.84	0.0	2.5992481216208225	comet22	0.8275	0.0102
+hard_real_guess	nat10x4_east	3.84	0.0	2.5992481216208225	gemma	63.0203	2.1296
+hard_real_guess	nat10x4_east	3.84	0.0	2.5992481216208225	metricx	3.6545	0.2570
+hard_real_guess	nat10x4_east	3.84	0.0	2.5992481216208225	term_accuracy	69.5946	4.4391
+hard_real_guess	nat10x4_east	3.84	0.0	2.5992481216208225	xcomet	0.7373	0.0172
+hard_real_guess	nat10x4_hibiki	0.96	0.0	3.213949657543553	bleu	48.6385	
+hard_real_guess	nat10x4_hibiki	0.96	0.0	3.213949657543553	comet22	0.8676	0.0097
+hard_real_guess	nat10x4_hibiki	0.96	0.0	3.213949657543553	gemma	78.7061	2.1395
+hard_real_guess	nat10x4_hibiki	0.96	0.0	3.213949657543553	metricx	2.4598	0.2538
+hard_real_guess	nat10x4_hibiki	0.96	0.0	3.213949657543553	term_accuracy	71.9595	4.1592
+hard_real_guess	nat10x4_hibiki	0.96	0.0	3.213949657543553	xcomet	0.8232	0.0171
+hard_real_guess	nat10x4_hibiki	1.92	0.0	3.545073207752443	bleu	50.5026	
+hard_real_guess	nat10x4_hibiki	1.92	0.0	3.545073207752443	comet22	0.8757	0.0068
+hard_real_guess	nat10x4_hibiki	1.92	0.0	3.545073207752443	gemma	82.1419	1.7777
+hard_real_guess	nat10x4_hibiki	1.92	0.0	3.545073207752443	metricx	2.2291	0.1644
+hard_real_guess	nat10x4_hibiki	1.92	0.0	3.545073207752443	term_accuracy	75.8446	4.0112
+hard_real_guess	nat10x4_hibiki	1.92	0.0	3.545073207752443	xcomet	0.8348	0.0153
+hard_real_guess	nat10x4_hibiki	2.88	0.0	4.321724971164108	bleu	51.1778	
+hard_real_guess	nat10x4_hibiki	2.88	0.0	4.321724971164108	comet22	0.8800	0.0071
+hard_real_guess	nat10x4_hibiki	2.88	0.0	4.321724971164108	gemma	84.3209	1.6400
+hard_real_guess	nat10x4_hibiki	2.88	0.0	4.321724971164108	metricx	2.0701	0.1581
+hard_real_guess	nat10x4_hibiki	2.88	0.0	4.321724971164108	term_accuracy	78.5895	3.8663
+hard_real_guess	nat10x4_hibiki	2.88	0.0	4.321724971164108	xcomet	0.8501	0.0146
+hard_real_guess	nat10x4_hibiki	3.84	0.0	4.149690219553902	bleu	51.1796	
+hard_real_guess	nat10x4_hibiki	3.84	0.0	4.149690219553902	comet22	0.8779	0.0072
+hard_real_guess	nat10x4_hibiki	3.84	0.0	4.149690219553902	gemma	83.4899	1.6576
+hard_real_guess	nat10x4_hibiki	3.84	0.0	4.149690219553902	metricx	2.0529	0.1511
+hard_real_guess	nat10x4_hibiki	3.84	0.0	4.149690219553902	term_accuracy	79.9831	3.8147
+hard_real_guess	nat10x4_hibiki	3.84	0.0	4.149690219553902	xcomet	0.8475	0.0147
+hard_real_guess	nat10x4_hibikilag0	0.96	0.0	1.3318213528732286	bleu	41.9605	
+hard_real_guess	nat10x4_hibikilag0	0.96	0.0	1.3318213528732286	comet22	0.8438	0.0090
+hard_real_guess	nat10x4_hibikilag0	0.96	0.0	1.3318213528732286	gemma	69.6993	2.3042
+hard_real_guess	nat10x4_hibikilag0	0.96	0.0	1.3318213528732286	metricx	3.0421	0.2363
+hard_real_guess	nat10x4_hibikilag0	0.96	0.0	1.3318213528732286	term_accuracy	59.2061	4.6099
+hard_real_guess	nat10x4_hibikilag0	0.96	0.0	1.3318213528732286	xcomet	0.7712	0.0171
+hard_real_guess	nat10x4_hibikilag0	1.92	0.0	1.7479900172128262	bleu	46.6108	
+hard_real_guess	nat10x4_hibikilag0	1.92	0.0	1.7479900172128262	comet22	0.8586	0.0084
+hard_real_guess	nat10x4_hibikilag0	1.92	0.0	1.7479900172128262	gemma	75.3649	2.1675
+hard_real_guess	nat10x4_hibikilag0	1.92	0.0	1.7479900172128262	metricx	2.5748	0.2006
+hard_real_guess	nat10x4_hibikilag0	1.92	0.0	1.7479900172128262	term_accuracy	65.1182	4.4871
+hard_real_guess	nat10x4_hibikilag0	1.92	0.0	1.7479900172128262	xcomet	0.8005	0.0165
+hard_real_guess	nat10x4_hibikilag0	2.88	0.0	2.1668835772380137	bleu	47.9703	
+hard_real_guess	nat10x4_hibikilag0	2.88	0.0	2.1668835772380137	comet22	0.8658	0.0079
+hard_real_guess	nat10x4_hibikilag0	2.88	0.0	2.1668835772380137	gemma	79.1926	1.9064
+hard_real_guess	nat10x4_hibikilag0	2.88	0.0	2.1668835772380137	metricx	2.3763	0.1727
+hard_real_guess	nat10x4_hibikilag0	2.88	0.0	2.1668835772380137	term_accuracy	69.8057	4.5229
+hard_real_guess	nat10x4_hibikilag0	2.88	0.0	2.1668835772380137	xcomet	0.8276	0.0151
+hard_real_guess	nat10x4_hibikilag0	3.84	0.0	2.6063320794789417	bleu	49.6745	
+hard_real_guess	nat10x4_hibikilag0	3.84	0.0	2.6063320794789417	comet22	0.8745	0.0070
+hard_real_guess	nat10x4_hibikilag0	3.84	0.0	2.6063320794789417	gemma	81.5845	1.7663
+hard_real_guess	nat10x4_hibikilag0	3.84	0.0	2.6063320794789417	metricx	2.1623	0.1669
+hard_real_guess	nat10x4_hibikilag0	3.84	0.0	2.6063320794789417	term_accuracy	73.1419	4.2076
+hard_real_guess	nat10x4_hibikilag0	3.84	0.0	2.6063320794789417	xcomet	0.8363	0.0152
+hard_real_guess	nat10x4_mustc	0.96	0.0	1.4953121471923743	bleu	37.9434	
+hard_real_guess	nat10x4_mustc	0.96	0.0	1.4953121471923743	comet22	0.8143	0.0107
+hard_real_guess	nat10x4_mustc	0.96	0.0	1.4953121471923743	gemma	57.3041	2.1924
+hard_real_guess	nat10x4_mustc	0.96	0.0	1.4953121471923743	metricx	4.1570	0.2725
+hard_real_guess	nat10x4_mustc	0.96	0.0	1.4953121471923743	term_accuracy	55.4054	4.8505
+hard_real_guess	nat10x4_mustc	0.96	0.0	1.4953121471923743	xcomet	0.7016	0.0179
+hard_real_guess	nat10x4_mustc	1.92	0.0	1.950581300937964	bleu	40.7226	
+hard_real_guess	nat10x4_mustc	1.92	0.0	1.950581300937964	comet22	0.8321	0.0095
+hard_real_guess	nat10x4_mustc	1.92	0.0	1.950581300937964	gemma	63.8514	2.1692
+hard_real_guess	nat10x4_mustc	1.92	0.0	1.950581300937964	metricx	3.5476	0.2466
+hard_real_guess	nat10x4_mustc	1.92	0.0	1.950581300937964	term_accuracy	60.7264	4.8600
+hard_real_guess	nat10x4_mustc	1.92	0.0	1.950581300937964	xcomet	0.7366	0.0174
+hard_real_guess	nat10x4_mustc	2.88	0.0	2.4739578222965903	bleu	42.7827	
+hard_real_guess	nat10x4_mustc	2.88	0.0	2.4739578222965903	comet22	0.8414	0.0089
+hard_real_guess	nat10x4_mustc	2.88	0.0	2.4739578222965903	gemma	67.4493	2.1828
+hard_real_guess	nat10x4_mustc	2.88	0.0	2.4739578222965903	metricx	3.2762	0.2152
+hard_real_guess	nat10x4_mustc	2.88	0.0	2.4739578222965903	term_accuracy	65.1605	4.7292
+hard_real_guess	nat10x4_mustc	2.88	0.0	2.4739578222965903	xcomet	0.7615	0.0164
+hard_real_guess	nat10x4_mustc	3.84	0.0	2.868426275385073	bleu	43.6551	
+hard_real_guess	nat10x4_mustc	3.84	0.0	2.868426275385073	comet22	0.8536	0.0082
+hard_real_guess	nat10x4_mustc	3.84	0.0	2.868426275385073	gemma	71.4223	2.0689
+hard_real_guess	nat10x4_mustc	3.84	0.0	2.868426275385073	metricx	2.9678	0.2124
+hard_real_guess	nat10x4_mustc	3.84	0.0	2.868426275385073	term_accuracy	70.0591	4.5022
+hard_real_guess	nat10x4_mustc	3.84	0.0	2.868426275385073	xcomet	0.7849	0.0162
+hard_real_guess	nat10x4_wordalign	0.96	0.0	1.202046588184644	bleu	41.6886	
+hard_real_guess	nat10x4_wordalign	0.96	0.0	1.202046588184644	comet22	0.8379	0.0090
+hard_real_guess	nat10x4_wordalign	0.96	0.0	1.202046588184644	gemma	68.4358	2.3419
+hard_real_guess	nat10x4_wordalign	0.96	0.0	1.202046588184644	metricx	3.3439	0.2372
+hard_real_guess	nat10x4_wordalign	0.96	0.0	1.202046588184644	term_accuracy	57.6436	4.6536
+hard_real_guess	nat10x4_wordalign	0.96	0.0	1.202046588184644	xcomet	0.7478	0.0177
+hard_real_guess	nat10x4_wordalign	1.92	0.0	1.6947195030675766	bleu	46.1825	
+hard_real_guess	nat10x4_wordalign	1.92	0.0	1.6947195030675766	comet22	0.8588	0.0079
+hard_real_guess	nat10x4_wordalign	1.92	0.0	1.6947195030675766	gemma	75.0304	2.0843
+hard_real_guess	nat10x4_wordalign	1.92	0.0	1.6947195030675766	metricx	2.7074	0.2056
+hard_real_guess	nat10x4_wordalign	1.92	0.0	1.6947195030675766	term_accuracy	65.1182	4.5435
+hard_real_guess	nat10x4_wordalign	1.92	0.0	1.6947195030675766	xcomet	0.7948	0.0164
+hard_real_guess	nat10x4_wordalign	2.88	0.0	2.166690432760024	bleu	48.1696	
+hard_real_guess	nat10x4_wordalign	2.88	0.0	2.166690432760024	comet22	0.8668	0.0076
+hard_real_guess	nat10x4_wordalign	2.88	0.0	2.166690432760024	gemma	80.0236	1.8675
+hard_real_guess	nat10x4_wordalign	2.88	0.0	2.166690432760024	metricx	2.3936	0.1734
+hard_real_guess	nat10x4_wordalign	2.88	0.0	2.166690432760024	term_accuracy	68.9189	4.5472
+hard_real_guess	nat10x4_wordalign	2.88	0.0	2.166690432760024	xcomet	0.8200	0.0159
+hard_real_guess	nat10x4_wordalign	3.84	0.0	2.6325530814872264	bleu	49.5359	
+hard_real_guess	nat10x4_wordalign	3.84	0.0	2.6325530814872264	comet22	0.8752	0.0063
+hard_real_guess	nat10x4_wordalign	3.84	0.0	2.6325530814872264	gemma	81.3243	1.8054
+hard_real_guess	nat10x4_wordalign	3.84	0.0	2.6325530814872264	metricx	2.1911	0.1586
+hard_real_guess	nat10x4_wordalign	3.84	0.0	2.6325530814872264	term_accuracy	75.3378	4.0700
+hard_real_guess	nat10x4_wordalign	3.84	0.0	2.6325530814872264	xcomet	0.8360	0.0145
+hard_real_guess	r13ndx4_consensus	0.96	0.0	2.511447360680983	bleu	47.4827	
+hard_real_guess	r13ndx4_consensus	0.96	0.0	2.511447360680983	comet22	0.8661	0.0099
+hard_real_guess	r13ndx4_consensus	0.96	0.0	2.511447360680983	gemma	79.4189	2.1897
+hard_real_guess	r13ndx4_consensus	0.96	0.0	2.511447360680983	metricx	2.4767	0.2567
+hard_real_guess	r13ndx4_consensus	0.96	0.0	2.511447360680983	term_accuracy	74.8311	3.8354
+hard_real_guess	r13ndx4_consensus	0.96	0.0	2.511447360680983	xcomet	0.8195	0.0194
+hard_real_guess	r13ndx4_consensus	1.92	0.0	2.59176725817282	bleu	49.6266	
+hard_real_guess	r13ndx4_consensus	1.92	0.0	2.59176725817282	comet22	0.8758	0.0072
+hard_real_guess	r13ndx4_consensus	1.92	0.0	2.59176725817282	gemma	82.1993	1.8591
+hard_real_guess	r13ndx4_consensus	1.92	0.0	2.59176725817282	metricx	2.1988	0.1799
+hard_real_guess	r13ndx4_consensus	1.92	0.0	2.59176725817282	term_accuracy	78.8851	3.5732
+hard_real_guess	r13ndx4_consensus	1.92	0.0	2.59176725817282	xcomet	0.8349	0.0160
+hard_real_guess	r13ndx4_consensus	2.88	0.0	3.023456046947056	bleu	50.5935	
+hard_real_guess	r13ndx4_consensus	2.88	0.0	3.023456046947056	comet22	0.8805	0.0065
+hard_real_guess	r13ndx4_consensus	2.88	0.0	3.023456046947056	gemma	84.6791	1.5597
+hard_real_guess	r13ndx4_consensus	2.88	0.0	3.023456046947056	metricx	2.0521	0.1588
+hard_real_guess	r13ndx4_consensus	2.88	0.0	3.023456046947056	term_accuracy	80.4476	3.5125
+hard_real_guess	r13ndx4_consensus	2.88	0.0	3.023456046947056	xcomet	0.8473	0.0153
+hard_real_guess	r13ndx4_consensus	3.84	0.0	3.331138013938495	bleu	50.8270	
+hard_real_guess	r13ndx4_consensus	3.84	0.0	3.331138013938495	comet22	0.8819	0.0063
+hard_real_guess	r13ndx4_consensus	3.84	0.0	3.331138013938495	gemma	84.6216	1.6292
+hard_real_guess	r13ndx4_consensus	3.84	0.0	3.331138013938495	metricx	2.0278	0.1465
+hard_real_guess	r13ndx4_consensus	3.84	0.0	3.331138013938495	term_accuracy	81.7145	3.3898
+hard_real_guess	r13ndx4_consensus	3.84	0.0	3.331138013938495	xcomet	0.8516	0.0142
+hard_real_guess	r13ndx4_east	0.96	0.0	1.905232155288082	bleu	36.2532	
+hard_real_guess	r13ndx4_east	0.96	0.0	1.905232155288082	comet22	0.7895	0.0139
+hard_real_guess	r13ndx4_east	0.96	0.0	1.905232155288082	gemma	54.1520	2.2261
+hard_real_guess	r13ndx4_east	0.96	0.0	1.905232155288082	metricx	4.8567	0.3687
+hard_real_guess	r13ndx4_east	0.96	0.0	1.905232155288082	term_accuracy	54.9409	4.7835
+hard_real_guess	r13ndx4_east	0.96	0.0	1.905232155288082	xcomet	0.6683	0.0204
+hard_real_guess	r13ndx4_east	1.92	0.0	2.568113739735547	bleu	39.3578	
+hard_real_guess	r13ndx4_east	1.92	0.0	2.568113739735547	comet22	0.8125	0.0139
+hard_real_guess	r13ndx4_east	1.92	0.0	2.568113739735547	gemma	59.8277	2.2670
+hard_real_guess	r13ndx4_east	1.92	0.0	2.568113739735547	metricx	4.0751	0.3454
+hard_real_guess	r13ndx4_east	1.92	0.0	2.568113739735547	term_accuracy	62.2044	4.5660
+hard_real_guess	r13ndx4_east	1.92	0.0	2.568113739735547	xcomet	0.7179	0.0186
+hard_real_guess	r13ndx4_east	2.88	0.0	2.9294959621907912	bleu	40.1437	
+hard_real_guess	r13ndx4_east	2.88	0.0	2.9294959621907912	comet22	0.8243	0.0095
+hard_real_guess	r13ndx4_east	2.88	0.0	2.9294959621907912	gemma	61.3547	2.1652
+hard_real_guess	r13ndx4_east	2.88	0.0	2.9294959621907912	metricx	3.7893	0.2723
+hard_real_guess	r13ndx4_east	2.88	0.0	2.9294959621907912	term_accuracy	63.8091	4.5652
+hard_real_guess	r13ndx4_east	2.88	0.0	2.9294959621907912	xcomet	0.7287	0.0172
+hard_real_guess	r13ndx4_east	3.84	0.0	3.5213562723748377	bleu	40.6941	
+hard_real_guess	r13ndx4_east	3.84	0.0	3.5213562723748377	comet22	0.8310	0.0110
+hard_real_guess	r13ndx4_east	3.84	0.0	3.5213562723748377	gemma	64.9595	2.1280
+hard_real_guess	r13ndx4_east	3.84	0.0	3.5213562723748377	metricx	3.5591	0.2812
+hard_real_guess	r13ndx4_east	3.84	0.0	3.5213562723748377	term_accuracy	70.2280	4.4059
+hard_real_guess	r13ndx4_east	3.84	0.0	3.5213562723748377	xcomet	0.7388	0.0181
+hard_real_guess	r13ndx4_hibiki	0.96	0.0	4.7008226225221845	bleu	47.7454	
+hard_real_guess	r13ndx4_hibiki	0.96	0.0	4.7008226225221845	comet22	0.8705	0.0077
+hard_real_guess	r13ndx4_hibiki	0.96	0.0	4.7008226225221845	gemma	79.2027	2.2238
+hard_real_guess	r13ndx4_hibiki	0.96	0.0	4.7008226225221845	metricx	2.4879	0.2391
+hard_real_guess	r13ndx4_hibiki	0.96	0.0	4.7008226225221845	term_accuracy	79.2652	3.5473
+hard_real_guess	r13ndx4_hibiki	0.96	0.0	4.7008226225221845	xcomet	0.8248	0.0169
+hard_real_guess	r13ndx4_hibiki	1.92	0.0	4.691720815647587	bleu	50.9278	
+hard_real_guess	r13ndx4_hibiki	1.92	0.0	4.691720815647587	comet22	0.8749	0.0080
+hard_real_guess	r13ndx4_hibiki	1.92	0.0	4.691720815647587	gemma	82.4899	1.9751
+hard_real_guess	r13ndx4_hibiki	1.92	0.0	4.691720815647587	metricx	2.2455	0.2093
+hard_real_guess	r13ndx4_hibiki	1.92	0.0	4.691720815647587	term_accuracy	81.2922	3.5448
+hard_real_guess	r13ndx4_hibiki	1.92	0.0	4.691720815647587	xcomet	0.8439	0.0158
+hard_real_guess	r13ndx4_hibiki	2.88	0.0	4.69814647504052	bleu	50.9597	
+hard_real_guess	r13ndx4_hibiki	2.88	0.0	4.69814647504052	comet22	0.8806	0.0067
+hard_real_guess	r13ndx4_hibiki	2.88	0.0	4.69814647504052	gemma	84.0608	1.7296
+hard_real_guess	r13ndx4_hibiki	2.88	0.0	4.69814647504052	metricx	2.1148	0.1623
+hard_real_guess	r13ndx4_hibiki	2.88	0.0	4.69814647504052	term_accuracy	82.4747	3.3629
+hard_real_guess	r13ndx4_hibiki	2.88	0.0	4.69814647504052	xcomet	0.8404	0.0153
+hard_real_guess	r13ndx4_hibiki	3.84	0.0	4.938431036567115	bleu	51.3460	
+hard_real_guess	r13ndx4_hibiki	3.84	0.0	4.938431036567115	comet22	0.8803	0.0075
+hard_real_guess	r13ndx4_hibiki	3.84	0.0	4.938431036567115	gemma	84.8041	1.6025
+hard_real_guess	r13ndx4_hibiki	3.84	0.0	4.938431036567115	metricx	2.0918	0.1870
+hard_real_guess	r13ndx4_hibiki	3.84	0.0	4.938431036567115	term_accuracy	82.8970	3.4712
+hard_real_guess	r13ndx4_hibiki	3.84	0.0	4.938431036567115	xcomet	0.8520	0.0147
+hard_real_guess	r13ndx4_hibikilag0	0.96	0.0	2.364469813657755	bleu	44.8040	
+hard_real_guess	r13ndx4_hibikilag0	0.96	0.0	2.364469813657755	comet22	0.8462	0.0126
+hard_real_guess	r13ndx4_hibikilag0	0.96	0.0	2.364469813657755	gemma	72.8682	2.4056
+hard_real_guess	r13ndx4_hibikilag0	0.96	0.0	2.364469813657755	metricx	2.9479	0.3122
+hard_real_guess	r13ndx4_hibikilag0	0.96	0.0	2.364469813657755	term_accuracy	67.5676	3.9791
+hard_real_guess	r13ndx4_hibikilag0	0.96	0.0	2.364469813657755	xcomet	0.7835	0.0188
+hard_real_guess	r13ndx4_hibikilag0	1.92	0.0	2.4282568779099973	bleu	47.3762	
+hard_real_guess	r13ndx4_hibikilag0	1.92	0.0	2.4282568779099973	comet22	0.8595	0.0105
+hard_real_guess	r13ndx4_hibikilag0	1.92	0.0	2.4282568779099973	gemma	78.4054	2.0758
+hard_real_guess	r13ndx4_hibikilag0	1.92	0.0	2.4282568779099973	metricx	2.6125	0.2665
+hard_real_guess	r13ndx4_hibikilag0	1.92	0.0	2.4282568779099973	term_accuracy	69.8480	4.1103
+hard_real_guess	r13ndx4_hibikilag0	1.92	0.0	2.4282568779099973	xcomet	0.8089	0.0174
+hard_real_guess	r13ndx4_hibikilag0	2.88	0.0	2.5924113122137853	bleu	48.4530	
+hard_real_guess	r13ndx4_hibikilag0	2.88	0.0	2.5924113122137853	comet22	0.8669	0.0077
+hard_real_guess	r13ndx4_hibikilag0	2.88	0.0	2.5924113122137853	gemma	79.5845	1.8867
+hard_real_guess	r13ndx4_hibikilag0	2.88	0.0	2.5924113122137853	metricx	2.4502	0.1795
+hard_real_guess	r13ndx4_hibikilag0	2.88	0.0	2.5924113122137853	term_accuracy	70.0591	4.2038
+hard_real_guess	r13ndx4_hibikilag0	2.88	0.0	2.5924113122137853	xcomet	0.8261	0.0152
+hard_real_guess	r13ndx4_hibikilag0	3.84	0.0	2.8829976734596428	bleu	49.9364	
+hard_real_guess	r13ndx4_hibikilag0	3.84	0.0	2.8829976734596428	comet22	0.8757	0.0066
+hard_real_guess	r13ndx4_hibikilag0	3.84	0.0	2.8829976734596428	gemma	81.8412	1.7888
+hard_real_guess	r13ndx4_hibikilag0	3.84	0.0	2.8829976734596428	metricx	2.2018	0.1625
+hard_real_guess	r13ndx4_hibikilag0	3.84	0.0	2.8829976734596428	term_accuracy	74.2821	4.0038
+hard_real_guess	r13ndx4_hibikilag0	3.84	0.0	2.8829976734596428	xcomet	0.8334	0.0152
+hard_real_guess	r13ndx4_mustc	0.96	0.0	1.8501904001073946	bleu	39.9781	
+hard_real_guess	r13ndx4_mustc	0.96	0.0	1.8501904001073946	comet22	0.8261	0.0098
+hard_real_guess	r13ndx4_mustc	0.96	0.0	1.8501904001073946	gemma	63.1554	2.2097
+hard_real_guess	r13ndx4_mustc	0.96	0.0	1.8501904001073946	metricx	3.6569	0.2529
+hard_real_guess	r13ndx4_mustc	0.96	0.0	1.8501904001073946	term_accuracy	59.0372	4.6350
+hard_real_guess	r13ndx4_mustc	0.96	0.0	1.8501904001073946	xcomet	0.7345	0.0178
+hard_real_guess	r13ndx4_mustc	1.92	0.0	2.259710206835318	bleu	42.3164	
+hard_real_guess	r13ndx4_mustc	1.92	0.0	2.259710206835318	comet22	0.8423	0.0086
+hard_real_guess	r13ndx4_mustc	1.92	0.0	2.259710206835318	gemma	67.3784	2.0710
+hard_real_guess	r13ndx4_mustc	1.92	0.0	2.259710206835318	metricx	3.2237	0.2206
+hard_real_guess	r13ndx4_mustc	1.92	0.0	2.259710206835318	term_accuracy	64.0625	4.5807
+hard_real_guess	r13ndx4_mustc	1.92	0.0	2.259710206835318	xcomet	0.7580	0.0166
+hard_real_guess	r13ndx4_mustc	2.88	0.0	2.71210780460292	bleu	43.3129	
+hard_real_guess	r13ndx4_mustc	2.88	0.0	2.71210780460292	comet22	0.8471	0.0082
+hard_real_guess	r13ndx4_mustc	2.88	0.0	2.71210780460292	gemma	67.7534	2.0470
+hard_real_guess	r13ndx4_mustc	2.88	0.0	2.71210780460292	metricx	3.1330	0.2068
+hard_real_guess	r13ndx4_mustc	2.88	0.0	2.71210780460292	term_accuracy	67.4409	4.4946
+hard_real_guess	r13ndx4_mustc	2.88	0.0	2.71210780460292	xcomet	0.7685	0.0156
+hard_real_guess	r13ndx4_mustc	3.84	0.0	3.044622362766757	bleu	44.6208	
+hard_real_guess	r13ndx4_mustc	3.84	0.0	3.044622362766757	comet22	0.8557	0.0081
+hard_real_guess	r13ndx4_mustc	3.84	0.0	3.044622362766757	gemma	72.8818	2.0981
+hard_real_guess	r13ndx4_mustc	3.84	0.0	3.044622362766757	metricx	2.7823	0.2027
+hard_real_guess	r13ndx4_mustc	3.84	0.0	3.044622362766757	term_accuracy	70.8615	4.3916
+hard_real_guess	r13ndx4_mustc	3.84	0.0	3.044622362766757	xcomet	0.7880	0.0168
+hard_real_guess	r13ndx4_wordalign	0.96	0.0	1.3492464194350235	bleu	40.8315	
+hard_real_guess	r13ndx4_wordalign	0.96	0.0	1.3492464194350235	comet22	0.8283	0.0101
+hard_real_guess	r13ndx4_wordalign	0.96	0.0	1.3492464194350235	gemma	68.0743	2.3970
+hard_real_guess	r13ndx4_wordalign	0.96	0.0	1.3492464194350235	metricx	3.5540	0.2713
+hard_real_guess	r13ndx4_wordalign	0.96	0.0	1.3492464194350235	term_accuracy	56.6723	4.5303
+hard_real_guess	r13ndx4_wordalign	0.96	0.0	1.3492464194350235	xcomet	0.7382	0.0199
+hard_real_guess	r13ndx4_wordalign	1.92	0.0	1.7909194950958087	bleu	44.9408	
+hard_real_guess	r13ndx4_wordalign	1.92	0.0	1.7909194950958087	comet22	0.8525	0.0081
+hard_real_guess	r13ndx4_wordalign	1.92	0.0	1.7909194950958087	gemma	74.4730	2.1832
+hard_real_guess	r13ndx4_wordalign	1.92	0.0	1.7909194950958087	metricx	2.8708	0.2194
+hard_real_guess	r13ndx4_wordalign	1.92	0.0	1.7909194950958087	term_accuracy	65.4561	4.4273
+hard_real_guess	r13ndx4_wordalign	1.92	0.0	1.7909194950958087	xcomet	0.7893	0.0170
+hard_real_guess	r13ndx4_wordalign	2.88	0.0	2.2570624664306442	bleu	46.8896	
+hard_real_guess	r13ndx4_wordalign	2.88	0.0	2.2570624664306442	comet22	0.8616	0.0081
+hard_real_guess	r13ndx4_wordalign	2.88	0.0	2.2570624664306442	gemma	77.8209	2.1174
+hard_real_guess	r13ndx4_wordalign	2.88	0.0	2.2570624664306442	metricx	2.6114	0.2030
+hard_real_guess	r13ndx4_wordalign	2.88	0.0	2.2570624664306442	term_accuracy	68.7922	4.3573
+hard_real_guess	r13ndx4_wordalign	2.88	0.0	2.2570624664306442	xcomet	0.8069	0.0171
+hard_real_guess	r13ndx4_wordalign	3.84	0.0	2.657388961552348	bleu	48.7195	
+hard_real_guess	r13ndx4_wordalign	3.84	0.0	2.657388961552348	comet22	0.8688	0.0073
+hard_real_guess	r13ndx4_wordalign	3.84	0.0	2.657388961552348	gemma	80.1520	1.9630
+hard_real_guess	r13ndx4_wordalign	3.84	0.0	2.657388961552348	metricx	2.4974	0.2056
+hard_real_guess	r13ndx4_wordalign	3.84	0.0	2.657388961552348	term_accuracy	74.3243	4.0695
+hard_real_guess	r13ndx4_wordalign	3.84	0.0	2.657388961552348	xcomet	0.8194	0.0162
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	bleu	42.8609	
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	comet22	0.8219	0.0108
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	gemma	60.6366	2.6515
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	metricx	3.9950	0.3476
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	term_accuracy	22.2689	6.3467
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	term_accuracy_qwen	27.1008	6.5532
+hard_synthesized	nat10ndx4_consensus	0.96	0.0	1.6110020660314293	xcomet	0.6961	0.0213
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	bleu	46.2156	
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	comet22	0.8340	0.0105
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	gemma	64.3950	2.6331
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	metricx	3.4675	0.3156
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	term_accuracy	24.3697	6.2564
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	term_accuracy_qwen	28.7815	6.8106
+hard_synthesized	nat10ndx4_consensus	1.92	0.0	2.106718185937452	xcomet	0.7255	0.0217
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	bleu	47.6245	
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	comet22	0.8421	0.0096
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	gemma	67.9307	2.6633
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	metricx	3.2709	0.3141
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	term_accuracy	32.9832	7.5329
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	term_accuracy_qwen	36.1345	7.6626
+hard_synthesized	nat10ndx4_consensus	2.88	0.0	2.7194891638300254	xcomet	0.7436	0.0212
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	bleu	48.5044	
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	comet22	0.8470	0.0091
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	gemma	69.8908	2.5075
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	metricx	3.0390	0.2694
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	term_accuracy	34.4538	7.3271
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	term_accuracy_qwen	38.8655	7.4362
+hard_synthesized	nat10ndx4_consensus	3.84	0.0	3.0813839679456634	xcomet	0.7547	0.0198
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	bleu	35.0675	
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	comet22	0.7605	0.0144
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	gemma	45.4622	2.3478
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	metricx	5.9366	0.4248
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	term_accuracy	19.3277	6.2284
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	term_accuracy_qwen	22.8992	6.3948
+hard_synthesized	nat10x4_east	0.96	0.0	1.4376089362496265	xcomet	0.5978	0.0206
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	bleu	36.2846	
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	comet22	0.7772	0.0134
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	gemma	48.8067	2.3757
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	metricx	5.2876	0.3975
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	term_accuracy	21.0084	6.4056
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	term_accuracy_qwen	23.9496	6.5745
+hard_synthesized	nat10x4_east	1.92	0.0	1.9305079319455885	xcomet	0.6313	0.0205
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	bleu	36.9689	
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	comet22	0.7779	0.0130
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	gemma	48.6366	2.4655
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	metricx	5.3145	0.4022
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	term_accuracy	18.9076	6.0481
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	term_accuracy_qwen	22.6891	6.3790
+hard_synthesized	nat10x4_east	2.88	0.0	2.4152508268838897	xcomet	0.6293	0.0196
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	bleu	38.0802	
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	comet22	0.7886	0.0121
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	gemma	50.2059	2.4367
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	metricx	5.0219	0.3876
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	term_accuracy	22.2689	6.4800
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	term_accuracy_qwen	25.0000	6.8447
+hard_synthesized	nat10x4_east	3.84	0.0	2.7482104191808525	xcomet	0.6384	0.0189
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	bleu	47.1249	
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	comet22	0.8401	0.0097
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	gemma	66.3592	2.6452
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	metricx	3.3156	0.3143
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	term_accuracy	32.7731	7.3215
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	term_accuracy_qwen	36.7647	7.3465
+hard_synthesized	nat10x4_hibiki	0.96	0.0	3.440847821407796	xcomet	0.7378	0.0212
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	bleu	48.5885	
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	comet22	0.8512	0.0088
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	gemma	70.3529	2.6727
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	metricx	2.9568	0.2867
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	term_accuracy	42.8571	7.5829
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	term_accuracy_qwen	45.1681	7.9168
+hard_synthesized	nat10x4_hibiki	1.92	0.0	3.754324058768304	xcomet	0.7588	0.0218
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	bleu	49.3774	
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	comet22	0.8564	0.0083
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	gemma	72.5609	2.5349
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	metricx	2.8435	0.2868
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	term_accuracy	49.7899	8.2390
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	term_accuracy_qwen	50.2101	8.1135
+hard_synthesized	nat10x4_hibiki	2.88	0.0	4.44145782948019	xcomet	0.7680	0.0206
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	bleu	49.2764	
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	comet22	0.8572	0.0083
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	gemma	74.7227	2.3506
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	metricx	2.7733	0.2698
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	term_accuracy	49.7899	7.3156
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	term_accuracy_qwen	51.4706	7.2403
+hard_synthesized	nat10x4_hibiki	3.84	0.0	4.468190264303619	xcomet	0.7783	0.0199
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	bleu	41.1734	
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	comet22	0.8142	0.0111
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	gemma	57.3256	2.6373
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	metricx	4.1130	0.3516
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	term_accuracy	19.1176	5.9552
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	term_accuracy_qwen	24.5798	6.3788
+hard_synthesized	nat10x4_hibikilag0	0.96	0.0	1.5221224662037434	xcomet	0.6859	0.0221
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	bleu	44.2871	
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	comet22	0.8244	0.0112
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	gemma	61.4601	2.6970
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	metricx	3.6895	0.3129
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	term_accuracy	20.7983	6.1422
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	term_accuracy_qwen	24.7899	6.4723
+hard_synthesized	nat10x4_hibikilag0	1.92	0.0	1.864361445302768	xcomet	0.7093	0.0209
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	bleu	45.4023	
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	comet22	0.8356	0.0104
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	gemma	64.2479	2.7060
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	metricx	3.3978	0.2982
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	term_accuracy	28.5714	6.8269
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	term_accuracy_qwen	32.7731	7.0356
+hard_synthesized	nat10x4_hibikilag0	2.88	0.0	2.354135409790804	xcomet	0.7271	0.0218
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	bleu	47.1849	
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	comet22	0.8410	0.0090
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	gemma	66.4139	2.6052
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	metricx	3.2956	0.3019
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	term_accuracy	28.3613	6.9667
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	term_accuracy_qwen	31.5126	7.2679
+hard_synthesized	nat10x4_hibikilag0	3.84	0.0	2.792544440410996	xcomet	0.7429	0.0202
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	bleu	36.7511	
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	comet22	0.7847	0.0119
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	gemma	49.2836	2.4556
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	metricx	5.0847	0.3672
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	term_accuracy	17.4370	5.7164
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	term_accuracy_qwen	21.6387	6.1590
+hard_synthesized	nat10x4_mustc	0.96	0.0	1.6762515244490097	xcomet	0.6259	0.0200
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	bleu	38.4601	
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	comet22	0.8047	0.0112
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	gemma	53.4685	2.4833
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	metricx	4.5186	0.3521
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	term_accuracy	16.5966	5.8560
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	term_accuracy_qwen	20.3782	6.4051
+hard_synthesized	nat10x4_mustc	1.92	0.0	2.10252779771127	xcomet	0.6582	0.0191
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	bleu	40.0614	
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	comet22	0.8090	0.0108
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	gemma	54.8739	2.5077
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	metricx	4.2950	0.3325
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	term_accuracy	21.8487	6.8085
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	term_accuracy_qwen	26.6807	6.8380
+hard_synthesized	nat10x4_mustc	2.88	0.0	2.60791301758144	xcomet	0.6725	0.0187
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	bleu	41.4542	
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	comet22	0.8158	0.0114
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	gemma	57.0609	2.4923
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	metricx	4.0647	0.3373
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	term_accuracy	23.7395	6.7148
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	term_accuracy_qwen	28.3613	7.1842
+hard_synthesized	nat10x4_mustc	3.84	0.0	2.8964834829935926	xcomet	0.6800	0.0196
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	bleu	40.3338	
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	comet22	0.8069	0.0121
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	gemma	56.7878	2.8225
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	metricx	4.4630	0.3686
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	term_accuracy	22.2689	6.5326
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	term_accuracy_qwen	26.6807	6.8630
+hard_synthesized	nat10x4_wordalign	0.96	0.0	1.3244864919127586	xcomet	0.6686	0.0218
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	bleu	44.0842	
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	comet22	0.8244	0.0114
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	gemma	62.9748	2.8505
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	metricx	3.6972	0.3404
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	term_accuracy	23.3193	6.6607
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	term_accuracy_qwen	28.1513	7.0794
+hard_synthesized	nat10x4_wordalign	1.92	0.0	1.8261469265111545	xcomet	0.7104	0.0220
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	bleu	45.7021	
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	comet22	0.8346	0.0104
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	gemma	64.9496	2.6723
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	metricx	3.5083	0.3197
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	term_accuracy	27.9412	7.0944
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	term_accuracy_qwen	31.0924	6.9922
+hard_synthesized	nat10x4_wordalign	2.88	0.0	2.359588522034911	xcomet	0.7297	0.0215
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	bleu	47.0228	
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	comet22	0.8416	0.0095
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	gemma	66.2080	2.6311
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	metricx	3.2671	0.3027
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	term_accuracy	26.0504	6.8795
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	term_accuracy_qwen	31.5126	7.1970
+hard_synthesized	nat10x4_wordalign	3.84	0.0	2.7627462708103727	xcomet	0.7383	0.0216
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	bleu	47.9792	
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	comet22	0.8572	0.0077
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	gemma	74.9433	2.1481
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	metricx	2.7976	0.2298
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	term_accuracy	64.2857	6.8090
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	term_accuracy_qwen	67.6471	6.4685
+hard_synthesized	r13ndx4_consensus	0.96	0.0	2.6986649779796634	xcomet	0.7679	0.0194
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	bleu	51.8542	
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	comet22	0.8640	0.0078
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	gemma	77.3592	2.1881
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	metricx	2.5648	0.2197
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	term_accuracy	66.1765	6.5273
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	term_accuracy_qwen	70.3782	6.1044
+hard_synthesized	r13ndx4_consensus	1.92	0.0	2.843139173405273	xcomet	0.7930	0.0200
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	bleu	51.6594	
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	comet22	0.8639	0.0080
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	gemma	79.5840	2.0210
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	metricx	2.5507	0.2349
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	term_accuracy	68.2773	6.5823
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	term_accuracy_qwen	71.8487	6.3941
+hard_synthesized	r13ndx4_consensus	2.88	0.0	3.34747245043111	xcomet	0.7943	0.0202
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	bleu	53.1301	
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	comet22	0.8668	0.0081
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	gemma	79.9433	2.1907
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	metricx	2.5118	0.2426
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	term_accuracy	72.8992	6.5009
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	term_accuracy_qwen	76.8908	6.1377
+hard_synthesized	r13ndx4_consensus	3.84	0.0	3.713315218550795	xcomet	0.8000	0.0192
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	bleu	37.6367	
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	comet22	0.7757	0.0131
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	gemma	48.7290	2.2831
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	metricx	5.4234	0.3845
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	term_accuracy	20.3782	6.2154
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	term_accuracy_qwen	23.7395	6.3752
+hard_synthesized	r13ndx4_east	0.96	0.0	1.651887274232068	xcomet	0.6203	0.0199
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	bleu	39.3834	
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	comet22	0.7866	0.0133
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	gemma	51.4685	2.4451
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	metricx	4.9661	0.3986
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	term_accuracy	22.2689	6.2106
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	term_accuracy_qwen	25.2101	6.5771
+hard_synthesized	r13ndx4_east	1.92	0.0	2.156581164447377	xcomet	0.6391	0.0199
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	bleu	39.7242	
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	comet22	0.7923	0.0125
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	gemma	51.9202	2.4889
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	metricx	4.8750	0.3548
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	term_accuracy	24.7899	6.6030
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	term_accuracy_qwen	27.9412	6.7990
+hard_synthesized	r13ndx4_east	2.88	0.0	2.578883197129495	xcomet	0.6442	0.0187
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	bleu	39.8828	
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	comet22	0.7986	0.0123
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	gemma	53.2101	2.6912
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	metricx	4.6856	0.3802
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	term_accuracy	27.5210	6.8795
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	term_accuracy_qwen	29.8319	6.9261
+hard_synthesized	r13ndx4_east	3.84	0.0	2.983653494680711	xcomet	0.6517	0.0210
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	bleu	43.5903	
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	comet22	0.8422	0.0116
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	gemma	69.0525	3.0051
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	metricx	3.6496	0.4043
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	term_accuracy	57.5630	7.1754
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	term_accuracy_qwen	57.7731	6.9869
+hard_synthesized	r13ndx4_hibiki	0.96	0.0	4.854442728218613	xcomet	0.7352	0.0229
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	bleu	49.9595	
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	comet22	0.8553	0.0097
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	gemma	73.4286	2.5426
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	metricx	3.0188	0.3534
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	term_accuracy	59.2437	6.6897
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	term_accuracy_qwen	60.0840	6.8026
+hard_synthesized	r13ndx4_hibiki	1.92	0.0	4.922201537945781	xcomet	0.7720	0.0214
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	bleu	51.8539	
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	comet22	0.8616	0.0083
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	gemma	76.2059	2.4664
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	metricx	2.7713	0.2934
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	term_accuracy	60.7143	7.5474
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	term_accuracy_qwen	62.1849	7.3008
+hard_synthesized	r13ndx4_hibiki	2.88	0.0	4.826925118584627	xcomet	0.7839	0.0206
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	bleu	52.9682	
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	comet22	0.8660	0.0087
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	gemma	80.2710	1.9662
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	metricx	2.5620	0.2558
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	term_accuracy	74.3697	6.2837
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	term_accuracy_qwen	75.0000	6.1888
+hard_synthesized	r13ndx4_hibiki	3.84	0.0	5.3609943920029846	xcomet	0.7985	0.0199
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	bleu	44.3522	
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	comet22	0.8232	0.0120
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	gemma	63.4391	2.5880
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	metricx	3.7906	0.3586
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	term_accuracy	31.7227	6.6598
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	term_accuracy_qwen	38.0252	6.9402
+hard_synthesized	r13ndx4_hibikilag0	0.96	0.0	2.4580310002223613	xcomet	0.7108	0.0208
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	bleu	48.0422	
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	comet22	0.8371	0.0104
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	gemma	66.7731	2.6732
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	metricx	3.3259	0.3025
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	term_accuracy	36.1345	6.9856
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	term_accuracy_qwen	38.4454	7.0851
+hard_synthesized	r13ndx4_hibikilag0	1.92	0.0	2.5653916215818926	xcomet	0.7309	0.0222
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	bleu	48.8589	
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	comet22	0.8484	0.0089
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	gemma	70.3445	2.5976
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	metricx	3.1435	0.2937
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	term_accuracy	38.8655	7.0587
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	term_accuracy_qwen	42.6471	7.1944
+hard_synthesized	r13ndx4_hibikilag0	2.88	0.0	2.8353776088287472	xcomet	0.7500	0.0212
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	bleu	49.4482	
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	comet22	0.8497	0.0082
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	gemma	70.8067	2.3691
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	metricx	2.9982	0.2721
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	term_accuracy	39.9160	7.0008
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	term_accuracy_qwen	41.3866	7.0037
+hard_synthesized	r13ndx4_hibikilag0	3.84	0.0	3.0895119176772883	xcomet	0.7573	0.0200
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	bleu	40.4473	
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	comet22	0.8076	0.0110
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	gemma	54.5147	2.4257
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	metricx	4.4728	0.3480
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	term_accuracy	19.3277	6.0047
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	term_accuracy_qwen	22.4790	6.2819
+hard_synthesized	r13ndx4_mustc	0.96	0.0	1.857227222123374	xcomet	0.6596	0.0191
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	bleu	41.5299	
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	comet22	0.8151	0.0112
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	gemma	57.6450	2.5910
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	metricx	4.1737	0.3484
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	term_accuracy	26.0504	6.6004
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	term_accuracy_qwen	29.2017	6.8277
+hard_synthesized	r13ndx4_mustc	1.92	0.0	2.220517855298729	xcomet	0.6799	0.0205
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	bleu	42.4818	
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	comet22	0.8212	0.0108
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	gemma	58.4853	2.5722
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	metricx	3.9984	0.3388
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	term_accuracy	29.8319	7.2635
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	term_accuracy_qwen	33.6134	7.0524
+hard_synthesized	r13ndx4_mustc	2.88	0.0	2.670095598504882	xcomet	0.6854	0.0202
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	bleu	42.9891	
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	comet22	0.8250	0.0105
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	gemma	60.8466	2.6907
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	metricx	3.8466	0.3536
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	term_accuracy	30.0420	6.7840
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	term_accuracy_qwen	31.9328	6.9421
+hard_synthesized	r13ndx4_mustc	3.84	0.0	2.9333929284108122	xcomet	0.6978	0.0209
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	bleu	41.2618	
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	comet22	0.8168	0.0111
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	gemma	59.9160	2.8179
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	metricx	4.0944	0.3551
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	term_accuracy	21.4286	6.1412
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	term_accuracy_qwen	26.0504	6.7794
+hard_synthesized	r13ndx4_wordalign	0.96	0.0	1.4124037275675505	xcomet	0.6810	0.0232
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	bleu	46.5458	
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	comet22	0.8322	0.0105
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	gemma	65.6029	2.7205
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	metricx	3.6394	0.3461
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	term_accuracy	28.5714	6.4931
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	term_accuracy_qwen	32.3529	6.8286
+hard_synthesized	r13ndx4_wordalign	1.92	0.0	1.8117484286052423	xcomet	0.7200	0.0227
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	bleu	45.8171	
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	comet22	0.8350	0.0096
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	gemma	64.1618	2.6439
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	metricx	3.7063	0.3158
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	term_accuracy	28.7815	6.7349
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	term_accuracy_qwen	32.9832	7.0644
+hard_synthesized	r13ndx4_wordalign	2.88	0.0	2.3958537613647777	xcomet	0.7242	0.0210
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	bleu	48.6801	
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	comet22	0.8446	0.0087
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	gemma	69.1176	2.5592
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	metricx	3.2328	0.3141
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	term_accuracy	35.9244	7.0086
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	term_accuracy_qwen	40.5462	7.3504
+hard_synthesized	r13ndx4_wordalign	3.84	0.0	2.779015443375662	xcomet	0.7458	0.0206
+realsi	nat10ndx4_consensus	0.96	0.0	1.66	bleu	27.7494	
+realsi	nat10ndx4_consensus	0.96	0.0	1.66	gemma	69.6936	2.0552
+realsi	nat10ndx4_consensus	0.96	0.0	1.66	metricx	3.7873	0.2415
+realsi	nat10ndx4_consensus	0.96	0.0	1.66	xcomet	0.7084	
+realsi	nat10ndx4_consensus	1.92	0.0	2.23	bleu	28.6825	
+realsi	nat10ndx4_consensus	1.92	0.0	2.23	gemma	73.9884	1.9775
+realsi	nat10ndx4_consensus	1.92	0.0	2.23	metricx	3.4590	0.2344
+realsi	nat10ndx4_consensus	1.92	0.0	2.23	xcomet	0.7296	
+realsi	nat10ndx4_consensus	2.88	0.0	2.80	bleu	29.7452	
+realsi	nat10ndx4_consensus	2.88	0.0	2.80	gemma	72.5000	2.1519
+realsi	nat10ndx4_consensus	2.88	0.0	2.80	metricx	3.6678	0.2588
+realsi	nat10ndx4_consensus	2.88	0.0	2.80	xcomet	0.7237	
+realsi	nat10ndx4_consensus	3.84	0.0	3.21	bleu	29.5761	
+realsi	nat10ndx4_consensus	3.84	0.0	3.21	gemma	73.8121	2.0306
+realsi	nat10ndx4_consensus	3.84	0.0	3.21	metricx	3.5893	0.2298
+realsi	nat10ndx4_consensus	3.84	0.0	3.21	xcomet	0.7263	
+realsi	nat10x4_east	0.96	0.0	1.34	bleu	23.2995	
+realsi	nat10x4_east	0.96	0.0	1.34	gemma	53.3786	1.9667
+realsi	nat10x4_east	0.96	0.0	1.34	metricx	5.7464	0.3129
+realsi	nat10x4_east	0.96	0.0	1.34	xcomet	0.6009	
+realsi	nat10x4_east	1.92	0.0	1.88	bleu	24.0510	
+realsi	nat10x4_east	1.92	0.0	1.88	gemma	55.7514	2.0017
+realsi	nat10x4_east	1.92	0.0	1.88	metricx	5.1499	0.2947
+realsi	nat10x4_east	1.92	0.0	1.88	xcomet	0.6302	
+realsi	nat10x4_east	2.88	0.0	2.37	bleu	24.8562	
+realsi	nat10x4_east	2.88	0.0	2.37	gemma	56.9942	1.9323
+realsi	nat10x4_east	2.88	0.0	2.37	metricx	5.0173	0.2962
+realsi	nat10x4_east	2.88	0.0	2.37	xcomet	0.6334	
+realsi	nat10x4_east	3.84	0.0	2.90	bleu	24.7972	
+realsi	nat10x4_east	3.84	0.0	2.90	gemma	56.8902	1.9404
+realsi	nat10x4_east	3.84	0.0	2.90	metricx	5.0997	0.2996
+realsi	nat10x4_east	3.84	0.0	2.90	xcomet	0.6342	
+realsi	nat10x4_hibiki	0.96	0.0	3.03	bleu	27.7712	
+realsi	nat10x4_hibiki	0.96	0.0	3.03	gemma	70.3613	2.0756
+realsi	nat10x4_hibiki	0.96	0.0	3.03	metricx	3.6949	0.2561
+realsi	nat10x4_hibiki	0.96	0.0	3.03	xcomet	0.7123	
+realsi	nat10x4_hibiki	1.92	0.0	7.26	bleu	16.6255	
+realsi	nat10x4_hibiki	1.92	0.0	7.26	gemma	69.2733	2.6476
+realsi	nat10x4_hibiki	1.92	0.0	7.26	metricx	3.9435	0.2961
+realsi	nat10x4_hibiki	1.92	0.0	7.26	xcomet	0.6930	
+realsi	nat10x4_hibiki	2.88	0.0	3.75	bleu	28.1682	
+realsi	nat10x4_hibiki	2.88	0.0	3.75	gemma	73.8439	2.0379
+realsi	nat10x4_hibiki	2.88	0.0	3.75	metricx	3.5296	0.2403
+realsi	nat10x4_hibiki	2.88	0.0	3.75	xcomet	0.7237	
+realsi	nat10x4_hibiki	3.84	0.0	4.11	bleu	26.5177	
+realsi	nat10x4_hibiki	3.84	0.0	4.11	gemma	73.0347	2.0358
+realsi	nat10x4_hibiki	3.84	0.0	4.11	metricx	3.7148	0.2510
+realsi	nat10x4_hibiki	3.84	0.0	4.11	xcomet	0.7116	
+realsi	nat10x4_hibikilag0	0.96	0.0	1.50	bleu	25.8277	
+realsi	nat10x4_hibikilag0	0.96	0.0	1.50	gemma	65.8266	2.1793
+realsi	nat10x4_hibikilag0	0.96	0.0	1.50	metricx	4.1649	0.2732
+realsi	nat10x4_hibikilag0	0.96	0.0	1.50	xcomet	0.6775	
+realsi	nat10x4_hibikilag0	1.92	0.0	2.05	bleu	27.3707	
+realsi	nat10x4_hibikilag0	1.92	0.0	2.05	gemma	71.9162	2.0025
+realsi	nat10x4_hibikilag0	1.92	0.0	2.05	metricx	3.5821	0.2314
+realsi	nat10x4_hibikilag0	1.92	0.0	2.05	xcomet	0.7126	
+realsi	nat10x4_hibikilag0	2.88	0.0	2.64	bleu	28.1549	
+realsi	nat10x4_hibikilag0	2.88	0.0	2.64	gemma	72.4971	1.9761
+realsi	nat10x4_hibikilag0	2.88	0.0	2.64	metricx	3.6765	0.2468
+realsi	nat10x4_hibikilag0	2.88	0.0	2.64	xcomet	0.7088	
+realsi	nat10x4_hibikilag0	3.84	0.0	3.12	bleu	29.0879	
+realsi	nat10x4_hibikilag0	3.84	0.0	3.12	gemma	74.2110	1.9693
+realsi	nat10x4_hibikilag0	3.84	0.0	3.12	metricx	3.6565	0.2587
+realsi	nat10x4_hibikilag0	3.84	0.0	3.12	xcomet	0.7187	
+realsi	nat10x4_mustc	0.96	0.0	1.54	bleu	23.8041	
+realsi	nat10x4_mustc	0.96	0.0	1.54	gemma	56.5925	2.0436
+realsi	nat10x4_mustc	0.96	0.0	1.54	metricx	5.0433	0.2917
+realsi	nat10x4_mustc	0.96	0.0	1.54	xcomet	0.6293	
+realsi	nat10x4_mustc	1.92	0.0	2.15	bleu	25.2217	
+realsi	nat10x4_mustc	1.92	0.0	2.15	gemma	62.3382	2.0766
+realsi	nat10x4_mustc	1.92	0.0	2.15	metricx	4.4643	0.2739
+realsi	nat10x4_mustc	1.92	0.0	2.15	xcomet	0.6590	
+realsi	nat10x4_mustc	2.88	0.0	2.71	bleu	26.2995	
+realsi	nat10x4_mustc	2.88	0.0	2.71	gemma	65.2283	2.0549
+realsi	nat10x4_mustc	2.88	0.0	2.71	metricx	4.1378	0.2532
+realsi	nat10x4_mustc	2.88	0.0	2.71	xcomet	0.6794	
+realsi	nat10x4_mustc	3.84	0.0	3.32	bleu	26.2192	
+realsi	nat10x4_mustc	3.84	0.0	3.32	gemma	66.4509	1.9840
+realsi	nat10x4_mustc	3.84	0.0	3.32	metricx	4.1486	0.2576
+realsi	nat10x4_mustc	3.84	0.0	3.32	xcomet	0.6859	
+realsi	nat10x4_wordalign	0.96	0.0	1.34	bleu	26.1068	
+realsi	nat10x4_wordalign	0.96	0.0	1.34	gemma	67.8902	2.1168
+realsi	nat10x4_wordalign	0.96	0.0	1.34	metricx	4.1975	0.2759
+realsi	nat10x4_wordalign	0.96	0.0	1.34	xcomet	0.6844	
+realsi	nat10x4_wordalign	1.92	0.0	1.86	bleu	27.5012	
+realsi	nat10x4_wordalign	1.92	0.0	1.86	gemma	70.3497	2.0806
+realsi	nat10x4_wordalign	1.92	0.0	1.86	metricx	3.6794	0.2449
+realsi	nat10x4_wordalign	1.92	0.0	1.86	xcomet	0.7114	
+realsi	nat10x4_wordalign	2.88	0.0	2.37	bleu	29.0559	
+realsi	nat10x4_wordalign	2.88	0.0	2.37	gemma	73.0029	2.0072
+realsi	nat10x4_wordalign	2.88	0.0	2.37	metricx	3.6063	0.2423
+realsi	nat10x4_wordalign	2.88	0.0	2.37	xcomet	0.7197	
+realsi	nat10x4_wordalign	3.84	0.0	2.83	bleu	29.3448	
+realsi	nat10x4_wordalign	3.84	0.0	2.83	gemma	73.8699	1.9899
+realsi	nat10x4_wordalign	3.84	0.0	2.83	metricx	3.4481	0.2347
+realsi	nat10x4_wordalign	3.84	0.0	2.83	xcomet	0.7303	
+realsi	r13ndx4_consensus	0.96	0.0	1.57	bleu	25.5736	
+realsi	r13ndx4_consensus	0.96	0.0	1.57	gemma	68.7919	2.1205
+realsi	r13ndx4_consensus	0.96	0.0	1.57	metricx	3.6912	0.2426
+realsi	r13ndx4_consensus	0.96	0.0	1.57	xcomet	0.7013	
+realsi	r13ndx4_consensus	1.92	0.0	2.10	bleu	26.7994	
+realsi	r13ndx4_consensus	1.92	0.0	2.10	gemma	71.7457	2.0903
+realsi	r13ndx4_consensus	1.92	0.0	2.10	metricx	3.5982	0.2432
+realsi	r13ndx4_consensus	1.92	0.0	2.10	xcomet	0.7179	
+realsi	r13ndx4_consensus	2.88	0.0	2.56	bleu	28.3536	
+realsi	r13ndx4_consensus	2.88	0.0	2.56	gemma	72.0954	2.1627
+realsi	r13ndx4_consensus	2.88	0.0	2.56	metricx	3.6208	0.2579
+realsi	r13ndx4_consensus	2.88	0.0	2.56	xcomet	0.7249	
+realsi	r13ndx4_consensus	3.84	0.0	3.15	bleu	28.3960	
+realsi	r13ndx4_consensus	3.84	0.0	3.15	gemma	73.5549	2.0297
+realsi	r13ndx4_consensus	3.84	0.0	3.15	metricx	3.4270	0.2385
+realsi	r13ndx4_consensus	3.84	0.0	3.15	xcomet	0.7326	
+realsi	r13ndx4_east	0.96	0.0	1.41	bleu	23.2061	
+realsi	r13ndx4_east	0.96	0.0	1.41	gemma	52.2861	2.0258
+realsi	r13ndx4_east	0.96	0.0	1.41	metricx	5.7887	0.3199
+realsi	r13ndx4_east	0.96	0.0	1.41	xcomet	0.5996	
+realsi	r13ndx4_east	1.92	0.0	2.57	bleu	25.1046	
+realsi	r13ndx4_east	1.92	0.0	2.57	gemma	56.1936	1.9672
+realsi	r13ndx4_east	1.92	0.0	2.57	metricx	5.2523	0.3092
+realsi	r13ndx4_east	1.92	0.0	2.57	xcomet	0.6251	
+realsi	r13ndx4_east	2.88	0.0	6.10	bleu	24.4363	
+realsi	r13ndx4_east	2.88	0.0	6.10	gemma	54.5145	2.1471
+realsi	r13ndx4_east	2.88	0.0	6.10	metricx	5.4431	0.3077
+realsi	r13ndx4_east	2.88	0.0	6.10	xcomet	0.6162	
+realsi	r13ndx4_east	3.84	0.0	2.86	bleu	24.3310	
+realsi	r13ndx4_east	3.84	0.0	2.86	gemma	56.3613	1.9848
+realsi	r13ndx4_east	3.84	0.0	2.86	metricx	5.2486	0.3007
+realsi	r13ndx4_east	3.84	0.0	2.86	xcomet	0.6244	
+realsi	r13ndx4_hibiki	0.96	0.0	3.35	bleu	26.3886	
+realsi	r13ndx4_hibiki	0.96	0.0	3.35	gemma	68.9017	2.1768
+realsi	r13ndx4_hibiki	0.96	0.0	3.35	metricx	3.5035	0.2300
+realsi	r13ndx4_hibiki	0.96	0.0	3.35	xcomet	0.7203	
+realsi	r13ndx4_hibiki	1.92	0.0	3.66	bleu	26.4673	
+realsi	r13ndx4_hibiki	1.92	0.0	3.66	gemma	61.3786	3.1448
+realsi	r13ndx4_hibiki	1.92	0.0	3.66	metricx	3.9863	0.2637
+realsi	r13ndx4_hibiki	1.92	0.0	3.66	xcomet	0.7067	
+realsi	r13ndx4_hibiki	2.88	0.0	3.38	bleu	27.1477	
+realsi	r13ndx4_hibiki	2.88	0.0	3.38	gemma	72.1705	2.1229
+realsi	r13ndx4_hibiki	2.88	0.0	3.38	metricx	3.4575	0.2350
+realsi	r13ndx4_hibiki	2.88	0.0	3.38	xcomet	0.7350	
+realsi	r13ndx4_hibiki	3.84	0.0	3.84	bleu	27.0839	
+realsi	r13ndx4_hibiki	3.84	0.0	3.84	gemma	71.9451	2.1224
+realsi	r13ndx4_hibiki	3.84	0.0	3.84	metricx	3.4167	0.2348
+realsi	r13ndx4_hibiki	3.84	0.0	3.84	xcomet	0.7347	
+realsi	r13ndx4_hibikilag0	0.96	0.0	1.43	bleu	26.0012	
+realsi	r13ndx4_hibikilag0	0.96	0.0	1.43	gemma	67.7514	2.1302
+realsi	r13ndx4_hibikilag0	0.96	0.0	1.43	metricx	3.8103	0.2562
+realsi	r13ndx4_hibikilag0	0.96	0.0	1.43	xcomet	0.7094	
+realsi	r13ndx4_hibikilag0	1.92	0.0	2.15	bleu	27.5402	
+realsi	r13ndx4_hibikilag0	1.92	0.0	2.15	gemma	71.7572	2.0735
+realsi	r13ndx4_hibikilag0	1.92	0.0	2.15	metricx	3.3732	0.2061
+realsi	r13ndx4_hibikilag0	1.92	0.0	2.15	xcomet	0.7336	
+realsi	r13ndx4_hibikilag0	2.88	0.0	2.70	bleu	28.4748	
+realsi	r13ndx4_hibikilag0	2.88	0.0	2.70	gemma	71.4480	2.2106
+realsi	r13ndx4_hibikilag0	2.88	0.0	2.70	metricx	3.5245	0.2504
+realsi	r13ndx4_hibikilag0	2.88	0.0	2.70	xcomet	0.7293	
+realsi	r13ndx4_hibikilag0	3.84	0.0	3.09	bleu	28.7181	
+realsi	r13ndx4_hibikilag0	3.84	0.0	3.09	gemma	72.6532	2.1465
+realsi	r13ndx4_hibikilag0	3.84	0.0	3.09	metricx	3.4612	0.2402
+realsi	r13ndx4_hibikilag0	3.84	0.0	3.09	xcomet	0.7378	
+realsi	r13ndx4_mustc	0.96	0.0	1.58	bleu	23.3831	
+realsi	r13ndx4_mustc	0.96	0.0	1.58	gemma	57.4306	2.0103
+realsi	r13ndx4_mustc	0.96	0.0	1.58	metricx	4.9609	0.2712
+realsi	r13ndx4_mustc	0.96	0.0	1.58	xcomet	0.6311	
+realsi	r13ndx4_mustc	1.92	0.0	2.07	bleu	25.0417	
+realsi	r13ndx4_mustc	1.92	0.0	2.07	gemma	60.5058	2.0981
+realsi	r13ndx4_mustc	1.92	0.0	2.07	metricx	4.6832	0.2694
+realsi	r13ndx4_mustc	1.92	0.0	2.07	xcomet	0.6450	
+realsi	r13ndx4_mustc	2.88	0.0	2.75	bleu	26.0866	
+realsi	r13ndx4_mustc	2.88	0.0	2.75	gemma	64.4335	2.0435
+realsi	r13ndx4_mustc	2.88	0.0	2.75	metricx	4.5286	0.2773
+realsi	r13ndx4_mustc	2.88	0.0	2.75	xcomet	0.6653	
+realsi	r13ndx4_mustc	3.84	0.0	3.29	bleu	25.3885	
+realsi	r13ndx4_mustc	3.84	0.0	3.29	gemma	65.3179	2.0753
+realsi	r13ndx4_mustc	3.84	0.0	3.29	metricx	4.3674	0.2820
+realsi	r13ndx4_mustc	3.84	0.0	3.29	xcomet	0.6663	
+realsi	r13ndx4_wordalign	0.96	0.0	1.46	bleu	25.1315	
+realsi	r13ndx4_wordalign	0.96	0.0	1.46	gemma	66.7399	2.1335
+realsi	r13ndx4_wordalign	0.96	0.0	1.46	metricx	3.9941	0.2507
+realsi	r13ndx4_wordalign	0.96	0.0	1.46	xcomet	0.6824	
+realsi	r13ndx4_wordalign	1.92	0.0	1.90	bleu	27.7081	
+realsi	r13ndx4_wordalign	1.92	0.0	1.90	gemma	71.1474	2.0396
+realsi	r13ndx4_wordalign	1.92	0.0	1.90	metricx	3.4579	0.2258
+realsi	r13ndx4_wordalign	1.92	0.0	1.90	xcomet	0.7263	
+realsi	r13ndx4_wordalign	2.88	0.0	2.39	bleu	28.6901	
+realsi	r13ndx4_wordalign	2.88	0.0	2.39	gemma	72.7775	2.1273
+realsi	r13ndx4_wordalign	2.88	0.0	2.39	metricx	3.5005	0.2478
+realsi	r13ndx4_wordalign	2.88	0.0	2.39	xcomet	0.7260	
+realsi	r13ndx4_wordalign	3.84	0.0	2.86	bleu	28.3294	
+realsi	r13ndx4_wordalign	3.84	0.0	2.86	gemma	73.2890	2.0614
+realsi	r13ndx4_wordalign	3.84	0.0	2.86	metricx	3.3540	0.2392
+realsi	r13ndx4_wordalign	3.84	0.0	2.86	xcomet	0.7428	
+ted	nat10ndx4_consensus	0.96	0.0	1.54	bleu	45.4028	
+ted	nat10ndx4_consensus	0.96	0.0	1.54	gemma	79.0641	0.8581
+ted	nat10ndx4_consensus	0.96	0.0	1.54	metricx	2.1168	0.0778
+ted	nat10ndx4_consensus	0.96	0.0	1.54	xcomet	0.8537	
+ted	nat10ndx4_consensus	1.92	0.0	2.02	bleu	46.4774	
+ted	nat10ndx4_consensus	1.92	0.0	2.02	gemma	82.6018	0.7726
+ted	nat10ndx4_consensus	1.92	0.0	2.02	metricx	1.8739	0.0619
+ted	nat10ndx4_consensus	1.92	0.0	2.02	xcomet	0.8681	
+ted	nat10ndx4_consensus	2.88	0.0	2.55	bleu	46.5416	
+ted	nat10ndx4_consensus	2.88	0.0	2.55	gemma	82.8048	0.7666
+ted	nat10ndx4_consensus	2.88	0.0	2.55	metricx	1.8275	0.0607
+ted	nat10ndx4_consensus	2.88	0.0	2.55	xcomet	0.8714	
+ted	nat10ndx4_consensus	3.84	0.0	3.02	bleu	46.8611	
+ted	nat10ndx4_consensus	3.84	0.0	3.02	gemma	83.3544	0.7640
+ted	nat10ndx4_consensus	3.84	0.0	3.02	metricx	1.8123	0.0595
+ted	nat10ndx4_consensus	3.84	0.0	3.02	xcomet	0.8724	
+ted	nat10x4_east	0.96	0.0	1.23	bleu	47.2597	
+ted	nat10x4_east	0.96	0.0	1.23	gemma	66.5012	0.8683
+ted	nat10x4_east	0.96	0.0	1.23	metricx	2.8919	0.0895
+ted	nat10x4_east	0.96	0.0	1.23	xcomet	0.7924	
+ted	nat10x4_east	1.92	0.0	1.89	bleu	48.6502	
+ted	nat10x4_east	1.92	0.0	1.89	gemma	69.6873	0.8385
+ted	nat10x4_east	1.92	0.0	1.89	metricx	2.6206	0.0817
+ted	nat10x4_east	1.92	0.0	1.89	xcomet	0.8106	
+ted	nat10x4_east	2.88	0.0	2.24	bleu	48.9586	
+ted	nat10x4_east	2.88	0.0	2.24	gemma	70.2969	0.8421
+ted	nat10x4_east	2.88	0.0	2.24	metricx	2.5462	0.0794
+ted	nat10x4_east	2.88	0.0	2.24	xcomet	0.8146	
+ted	nat10x4_east	3.84	0.0	2.69	bleu	49.4489	
+ted	nat10x4_east	3.84	0.0	2.69	gemma	70.6744	0.8410
+ted	nat10x4_east	3.84	0.0	2.69	metricx	2.5360	0.0791
+ted	nat10x4_east	3.84	0.0	2.69	xcomet	0.8165	
+ted	nat10x4_hibiki	0.96	0.0	2.75	bleu	45.1954	
+ted	nat10x4_hibiki	0.96	0.0	2.75	gemma	80.0375	0.8607
+ted	nat10x4_hibiki	0.96	0.0	2.75	metricx	1.9709	0.0681
+ted	nat10x4_hibiki	0.96	0.0	2.75	xcomet	0.8626	
+ted	nat10x4_hibiki	1.92	0.0	3.21	bleu	45.7884	
+ted	nat10x4_hibiki	1.92	0.0	3.21	gemma	82.8247	0.7802
+ted	nat10x4_hibiki	1.92	0.0	3.21	metricx	1.8244	0.0621
+ted	nat10x4_hibiki	1.92	0.0	3.21	xcomet	0.8733	
+ted	nat10x4_hibiki	2.88	0.0	3.72	bleu	45.6728	
+ted	nat10x4_hibiki	2.88	0.0	3.72	gemma	82.5433	0.7892
+ted	nat10x4_hibiki	2.88	0.0	3.72	metricx	1.8515	0.0630
+ted	nat10x4_hibiki	2.88	0.0	3.72	xcomet	0.8696	
+ted	nat10x4_hibiki	3.84	0.0	4.01	bleu	46.0262	
+ted	nat10x4_hibiki	3.84	0.0	4.01	gemma	83.1938	0.7472
+ted	nat10x4_hibiki	3.84	0.0	4.01	metricx	1.8122	0.0592
+ted	nat10x4_hibiki	3.84	0.0	4.01	xcomet	0.8709	
+ted	nat10x4_hibikilag0	0.96	0.0	1.46	bleu	43.9169	
+ted	nat10x4_hibikilag0	0.96	0.0	1.46	gemma	77.3382	0.8532
+ted	nat10x4_hibikilag0	0.96	0.0	1.46	metricx	2.1284	0.0711
+ted	nat10x4_hibikilag0	0.96	0.0	1.46	xcomet	0.8496	
+ted	nat10x4_hibikilag0	1.92	0.0	1.98	bleu	45.6288	
+ted	nat10x4_hibikilag0	1.92	0.0	1.98	gemma	81.5489	0.7868
+ted	nat10x4_hibikilag0	1.92	0.0	1.98	metricx	1.8969	0.0614
+ted	nat10x4_hibikilag0	1.92	0.0	1.98	xcomet	0.8665	
+ted	nat10x4_hibikilag0	2.88	0.0	2.53	bleu	46.1806	
+ted	nat10x4_hibikilag0	2.88	0.0	2.53	gemma	82.3642	0.7818
+ted	nat10x4_hibikilag0	2.88	0.0	2.53	metricx	1.8633	0.0638
+ted	nat10x4_hibikilag0	2.88	0.0	2.53	xcomet	0.8709	
+ted	nat10x4_hibikilag0	3.84	0.0	3.02	bleu	46.2292	
+ted	nat10x4_hibikilag0	3.84	0.0	3.02	gemma	83.1307	0.7520
+ted	nat10x4_hibikilag0	3.84	0.0	3.02	metricx	1.7995	0.0585
+ted	nat10x4_hibikilag0	3.84	0.0	3.02	xcomet	0.8738	
+ted	nat10x4_mustc	0.96	0.0	1.32	bleu	47.2360	
+ted	nat10x4_mustc	0.96	0.0	1.32	gemma	70.0147	0.8681
+ted	nat10x4_mustc	0.96	0.0	1.32	metricx	2.6071	0.0828
+ted	nat10x4_mustc	0.96	0.0	1.32	xcomet	0.8083	
+ted	nat10x4_mustc	1.92	0.0	1.89	bleu	50.1099	
+ted	nat10x4_mustc	1.92	0.0	1.89	gemma	74.9597	0.8299
+ted	nat10x4_mustc	1.92	0.0	1.89	metricx	2.2168	0.0717
+ted	nat10x4_mustc	1.92	0.0	1.89	xcomet	0.8363	
+ted	nat10x4_mustc	2.88	0.0	2.51	bleu	50.9590	
+ted	nat10x4_mustc	2.88	0.0	2.51	gemma	76.5149	0.8112
+ted	nat10x4_mustc	2.88	0.0	2.51	metricx	2.1076	0.0685
+ted	nat10x4_mustc	2.88	0.0	2.51	xcomet	0.8467	
+ted	nat10x4_mustc	3.84	0.0	2.96	bleu	51.6458	
+ted	nat10x4_mustc	3.84	0.0	2.96	gemma	78.1588	0.7918
+ted	nat10x4_mustc	3.84	0.0	2.96	metricx	2.0182	0.0658
+ted	nat10x4_mustc	3.84	0.0	2.96	xcomet	0.8529	
+ted	nat10x4_wordalign	0.96	0.0	1.16	bleu	44.4102	
+ted	nat10x4_wordalign	0.96	0.0	1.16	gemma	77.3004	0.8335
+ted	nat10x4_wordalign	0.96	0.0	1.16	metricx	2.1620	0.0697
+ted	nat10x4_wordalign	0.96	0.0	1.16	xcomet	0.8413	
+ted	nat10x4_wordalign	1.92	0.0	1.73	bleu	45.4692	
+ted	nat10x4_wordalign	1.92	0.0	1.73	gemma	81.6828	0.7771
+ted	nat10x4_wordalign	1.92	0.0	1.73	metricx	1.9079	0.0611
+ted	nat10x4_wordalign	1.92	0.0	1.73	xcomet	0.8628	
+ted	nat10x4_wordalign	2.88	0.0	2.24	bleu	46.1168	
+ted	nat10x4_wordalign	2.88	0.0	2.24	gemma	82.2057	0.7807
+ted	nat10x4_wordalign	2.88	0.0	2.24	metricx	1.8766	0.0628
+ted	nat10x4_wordalign	2.88	0.0	2.24	xcomet	0.8668	
+ted	nat10x4_wordalign	3.84	0.0	2.70	bleu	46.3458	
+ted	nat10x4_wordalign	3.84	0.0	2.70	gemma	82.7336	0.7752
+ted	nat10x4_wordalign	3.84	0.0	2.70	metricx	1.8288	0.0598
+ted	nat10x4_wordalign	3.84	0.0	2.70	xcomet	0.8704	
+ted	r13ndx4_consensus	0.96	0.0	1.42	bleu	44.0099	
+ted	r13ndx4_consensus	0.96	0.0	1.42	gemma	77.6088	0.8513
+ted	r13ndx4_consensus	0.96	0.0	1.42	metricx	2.0983	0.0713
+ted	r13ndx4_consensus	0.96	0.0	1.42	xcomet	0.8475	
+ted	r13ndx4_consensus	1.92	0.0	1.93	bleu	45.3977	
+ted	r13ndx4_consensus	1.92	0.0	1.93	gemma	80.1297	0.8160
+ted	r13ndx4_consensus	1.92	0.0	1.93	metricx	1.9618	0.0640
+ted	r13ndx4_consensus	1.92	0.0	1.93	xcomet	0.8583	
+ted	r13ndx4_consensus	2.88	0.0	2.43	bleu	46.6613	
+ted	r13ndx4_consensus	2.88	0.0	2.43	gemma	80.9197	0.7895
+ted	r13ndx4_consensus	2.88	0.0	2.43	metricx	1.9033	0.0624
+ted	r13ndx4_consensus	2.88	0.0	2.43	xcomet	0.8656	
+ted	r13ndx4_consensus	3.84	0.0	3.02	bleu	45.1815	
+ted	r13ndx4_consensus	3.84	0.0	3.02	gemma	80.7647	0.8243
+ted	r13ndx4_consensus	3.84	0.0	3.02	metricx	1.9614	0.0679
+ted	r13ndx4_consensus	3.84	0.0	3.02	xcomet	0.8634	
+ted	r13ndx4_east	0.96	0.0	1.37	bleu	47.1117	
+ted	r13ndx4_east	0.96	0.0	1.37	gemma	66.0743	0.8670
+ted	r13ndx4_east	0.96	0.0	1.37	metricx	2.9649	0.0919
+ted	r13ndx4_east	0.96	0.0	1.37	xcomet	0.7865	
+ted	r13ndx4_east	1.92	0.0	2.09	bleu	49.1136	
+ted	r13ndx4_east	1.92	0.0	2.09	gemma	69.0347	0.8601
+ted	r13ndx4_east	1.92	0.0	2.09	metricx	2.6794	0.0832
+ted	r13ndx4_east	1.92	0.0	2.09	xcomet	0.8042	
+ted	r13ndx4_east	2.88	0.0	2.34	bleu	49.6224	
+ted	r13ndx4_east	2.88	0.0	2.34	gemma	70.4006	0.8410
+ted	r13ndx4_east	2.88	0.0	2.34	metricx	2.6053	0.0802
+ted	r13ndx4_east	2.88	0.0	2.34	xcomet	0.8114	
+ted	r13ndx4_east	3.84	0.0	2.95	bleu	49.9867	
+ted	r13ndx4_east	3.84	0.0	2.95	gemma	70.8637	0.8330
+ted	r13ndx4_east	3.84	0.0	2.95	metricx	2.5825	0.0799
+ted	r13ndx4_east	3.84	0.0	2.95	xcomet	0.8132	
+ted	r13ndx4_hibiki	0.96	0.0	2.68	bleu	43.7670	
+ted	r13ndx4_hibiki	0.96	0.0	2.68	gemma	76.9730	0.8935
+ted	r13ndx4_hibiki	0.96	0.0	2.68	metricx	2.1048	0.0718
+ted	r13ndx4_hibiki	0.96	0.0	2.68	xcomet	0.8525	
+ted	r13ndx4_hibiki	1.92	0.0	3.43	bleu	43.9549	
+ted	r13ndx4_hibiki	1.92	0.0	3.43	gemma	77.9071	0.8976
+ted	r13ndx4_hibiki	1.92	0.0	3.43	metricx	2.0750	0.0731
+ted	r13ndx4_hibiki	1.92	0.0	3.43	xcomet	0.8563	
+ted	r13ndx4_hibiki	2.88	0.0	3.53	bleu	44.2015	
+ted	r13ndx4_hibiki	2.88	0.0	3.53	gemma	78.0343	0.8928
+ted	r13ndx4_hibiki	2.88	0.0	3.53	metricx	2.0136	0.0693
+ted	r13ndx4_hibiki	2.88	0.0	3.53	xcomet	0.8576	
+ted	r13ndx4_hibiki	3.84	0.0	3.82	bleu	43.0833	
+ted	r13ndx4_hibiki	3.84	0.0	3.82	gemma	79.4453	0.8395
+ted	r13ndx4_hibiki	3.84	0.0	3.82	metricx	1.9420	0.0661
+ted	r13ndx4_hibiki	3.84	0.0	3.82	xcomet	0.8618	
+ted	r13ndx4_hibikilag0	0.96	0.0	2.93	bleu	42.3732	
+ted	r13ndx4_hibikilag0	0.96	0.0	2.93	gemma	72.2369	1.0069
+ted	r13ndx4_hibikilag0	0.96	0.0	2.93	metricx	2.6840	0.1182
+ted	r13ndx4_hibikilag0	0.96	0.0	2.93	xcomet	0.8226	
+ted	r13ndx4_hibikilag0	1.92	0.0	1.87	bleu	45.0568	
+ted	r13ndx4_hibikilag0	1.92	0.0	1.87	gemma	78.6526	0.8484
+ted	r13ndx4_hibikilag0	1.92	0.0	1.87	metricx	2.0077	0.0650
+ted	r13ndx4_hibikilag0	1.92	0.0	1.87	xcomet	0.8566	
+ted	r13ndx4_hibikilag0	2.88	0.0	2.39	bleu	45.6200	
+ted	r13ndx4_hibikilag0	2.88	0.0	2.39	gemma	79.7501	0.8317
+ted	r13ndx4_hibikilag0	2.88	0.0	2.39	metricx	1.9952	0.0696
+ted	r13ndx4_hibikilag0	2.88	0.0	2.39	xcomet	0.8627	
+ted	r13ndx4_hibikilag0	3.84	0.0	2.78	bleu	46.2760	
+ted	r13ndx4_hibikilag0	3.84	0.0	2.78	gemma	80.0231	0.8459
+ted	r13ndx4_hibikilag0	3.84	0.0	2.78	metricx	1.9406	0.0660
+ted	r13ndx4_hibikilag0	3.84	0.0	2.78	xcomet	0.8657	
+ted	r13ndx4_mustc	0.96	0.0	1.34	bleu	47.5297	
+ted	r13ndx4_mustc	0.96	0.0	1.34	gemma	68.7666	0.8819
+ted	r13ndx4_mustc	0.96	0.0	1.34	metricx	2.6794	0.0839
+ted	r13ndx4_mustc	0.96	0.0	1.34	xcomet	0.8037	
+ted	r13ndx4_mustc	1.92	0.0	1.92	bleu	49.8908	
+ted	r13ndx4_mustc	1.92	0.0	1.92	gemma	74.6369	0.8223
+ted	r13ndx4_mustc	1.92	0.0	1.92	metricx	2.2778	0.0723
+ted	r13ndx4_mustc	1.92	0.0	1.92	xcomet	0.8319	
+ted	r13ndx4_mustc	2.88	0.0	2.52	bleu	51.7054	
+ted	r13ndx4_mustc	2.88	0.0	2.52	gemma	76.8377	0.7984
+ted	r13ndx4_mustc	2.88	0.0	2.52	metricx	2.1477	0.0696
+ted	r13ndx4_mustc	2.88	0.0	2.52	xcomet	0.8430	
+ted	r13ndx4_mustc	3.84	0.0	3.00	bleu	51.6992	
+ted	r13ndx4_mustc	3.84	0.0	3.00	gemma	77.8591	0.7936
+ted	r13ndx4_mustc	3.84	0.0	3.00	metricx	2.0740	0.0670
+ted	r13ndx4_mustc	3.84	0.0	3.00	xcomet	0.8486	
+ted	r13ndx4_wordalign	0.96	0.0	1.41	bleu	42.8205	
+ted	r13ndx4_wordalign	0.96	0.0	1.41	gemma	75.6792	0.8678
+ted	r13ndx4_wordalign	0.96	0.0	1.41	metricx	2.2219	0.0725
+ted	r13ndx4_wordalign	0.96	0.0	1.41	xcomet	0.8386	
+ted	r13ndx4_wordalign	1.92	0.0	1.73	bleu	46.0823	
+ted	r13ndx4_wordalign	1.92	0.0	1.73	gemma	79.5051	0.8234
+ted	r13ndx4_wordalign	1.92	0.0	1.73	metricx	2.0196	0.0673
+ted	r13ndx4_wordalign	1.92	0.0	1.73	xcomet	0.8584	
+ted	r13ndx4_wordalign	2.88	0.0	2.24	bleu	46.1957	
+ted	r13ndx4_wordalign	2.88	0.0	2.24	gemma	79.8777	0.8273
+ted	r13ndx4_wordalign	2.88	0.0	2.24	metricx	1.9613	0.0646
+ted	r13ndx4_wordalign	2.88	0.0	2.24	xcomet	0.8638	
+ted	r13ndx4_wordalign	3.84	0.0	2.71	bleu	45.8421	
+ted	r13ndx4_wordalign	3.84	0.0	2.71	gemma	80.4420	0.8195
+ted	r13ndx4_wordalign	3.84	0.0	2.71	metricx	1.9371	0.0642
+ted	r13ndx4_wordalign	3.84	0.0	2.71	xcomet	0.8657	
+hard_real	babelfish_simulst	0.96	0.0	2.39	term_accuracy	53.5032	7.8270
+hard_real	babelfish_simulst	0.96	0.0	2.39	gemma	77.4000	2.5184
+hard_synthesized	babelfish_simulst	0.96	0.0	2.19	term_accuracy	21.8487	7.4558
+hard_synthesized	babelfish_simulst	0.96	0.0	2.19	gemma	69.8000	3.1802
+hard_real_guess	babelfish_simulst	0.96	0.0	2.09	term_accuracy	72.2973	5.1070
+hard_real_guess	babelfish_simulst	0.96	0.0	2.09	gemma	83.5574	1.7701
+acl	babelfish_simulst	0.96	0.0	1.97	gemma	85.98	1.4677
+ted	babelfish_simulst	0.96	0.0	1.78	gemma	84.55	0.7633
+realsi	babelfish_simulst	0.96	0.0	2.14	gemma	77.29	2.0653
+hard_real	hy_simulmt	1.60	0.0	1.93	term_accuracy	50.3185	7.8461
+hard_real	hy_simulmt	1.60	0.0	1.93	gemma	70.2000	2.7218
+hard_synthesized	hy_simulmt	1.60	0.0	1.98	term_accuracy	17.6471	6.8785
+hard_synthesized	hy_simulmt	1.60	0.0	1.98	gemma	61.0000	3.2880
+hard_real_guess	hy_simulmt	1.60	0.0	1.75	term_accuracy	66.8919	5.3703
+hard_real_guess	hy_simulmt	1.60	0.0	1.75	gemma	76.1351	2.0500
+acl	hy_simulmt	1.60	0.0	2.64	gemma	77.37	1.9660
+ted	hy_simulmt	1.60	0.0	2.69	gemma	78.18	0.8917
+realsi	hy_simulmt	1.60	0.0	2.80	gemma	71.66	2.1390

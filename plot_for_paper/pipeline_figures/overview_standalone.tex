@@ -1,0 +1,18 @@
+% Stand-alone build of the paper's figure figures/overview_tikz.tex (same fonts and sizes as in the paper).
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pifont}
+\usepackage{CJKutf8}
+\usepackage{xspace}
+\newcommand{\zh}[1]{\begin{CJK}{UTF8}{gbsn}#1\end{CJK}}
+\newcommand{\method}{\textsc{Method}\xspace}  % as in main.tex of the paper
+\begin{document}
+\input{figures/overview_tikz}
+\end{document}

@@ -1,0 +1,29 @@
+r13ndx4_consensus minus r13ndx4_wordalign; * = outside the 95 % range; chunk 0.96 | 1.92 | 2.88 | 3.84 s
+## hard_real: delay A 2.75 / 2.84 / 3.23 / 3.66, B 1.55 / 2.00 / 2.45 / 2.91
+Gemma         same chunk +13.0 ± 2.0* |  +7.9 ± 1.6* |  +7.3 ± 1.7* |  +6.1 ± 1.6*
+              same delay  +1.7 ± 1.7* |  +4.0 ± 1.5* |  no such delay |  no such delay
+term, Sonnet  same chunk +22.9 ± 5.4* | +16.2 ± 5.9* | +13.4 ± 5.5* | +14.0 ± 5.3*
+              same delay  +6.0 ± 5.2* |  +8.5 ± 5.3* |  no such delay |  no such delay
+term, Qwen    same chunk +22.3 ± 5.3* | +15.8 ± 5.8* | +11.9 ± 5.4* | +14.9 ± 5.0*
+              same delay  +7.9 ± 5.0* |  +9.3 ± 5.2* |  no such delay |  no such delay
+## hard_synthesized: delay A 2.70 / 2.84 / 3.35 / 3.71, B 1.41 / 1.81 / 2.40 / 2.78
+Gemma         same chunk +15.0 ± 2.7* | +11.8 ± 2.4* | +15.4 ± 2.6* | +10.8 ± 2.3*
+              same delay  +6.9 ± 2.5* |  no such delay |  no such delay |  no such delay
+term, Sonnet  same chunk +42.9 ± 7.7* | +37.6 ± 7.0* | +39.5 ± 7.9* | +37.0 ± 7.6*
+              same delay +29.9 ± 7.2* |  no such delay |  no such delay |  no such delay
+term, Qwen    same chunk +41.6 ± 7.3* | +38.0 ± 6.8* | +38.9 ± 7.4* | +36.3 ± 7.1*
+              same delay +28.7 ± 6.7* |  no such delay |  no such delay |  no such delay
+## hard_real_guess: delay A 2.51 / 2.59 / 3.02 / 3.33, B 1.35 / 1.79 / 2.26 / 2.66
+Gemma         same chunk +11.3 ± 2.4* |  +7.7 ± 2.2* |  +6.9 ± 2.1* |  +4.5 ± 1.7*
+              same delay  +0.1 ± 2.2  |  +2.4 ± 1.8* |  no such delay |  no such delay
+term, lists   same chunk +18.2 ± 3.8* | +13.4 ± 3.6* | +11.7 ± 3.5* |  +7.4 ± 3.2*
+              same delay  +2.5 ± 3.4  |  +5.5 ± 3.3* |  no such delay |  no such delay
+## acl: delay A 1.62 / 2.11 / 2.68 / 3.16, B 1.45 / 1.99 / 2.51 / 2.98
+Gemma         same chunk  +1.8 ± 1.8  |  +2.2 ± 1.7* |  +0.5 ± 1.6  |  +0.3 ± 1.5 
+              same delay  -0.3 ± 1.7  |  +1.6 ± 1.5* |  +0.1 ± 1.5  |  no such delay
+## ted: delay A 1.42 / 1.93 / 2.43 / 3.02, B 1.41 / 1.73 / 2.24 / 2.71
+Gemma         same chunk  +1.9 ± 0.8* |  +0.6 ± 0.7  |  +1.0 ± 0.8* |  +0.3 ± 0.7 
+              same delay  +1.8 ± 0.8* |  +0.5 ± 0.7  |  +0.8 ± 0.7* |  no such delay
+## realsi: delay A 1.57 / 2.10 / 2.56 / 3.15, B 1.46 / 1.90 / 2.39 / 2.86
+Gemma         same chunk  +2.1 ± 1.9* |  +0.6 ± 1.8  |  -0.7 ± 1.9  |  +0.3 ± 1.9 
+              same delay  +1.0 ± 1.7  |  -0.1 ± 1.6  |  -0.9 ± 1.7  |  no such delay
